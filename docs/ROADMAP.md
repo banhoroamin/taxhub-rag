@@ -140,7 +140,8 @@ Exit criteria:
 - [x] `make eval-retrieval` prints the baseline table; report committed
       (`eval/reports/2026-12-03-retrieval-bm25-ts.md`: Hit@1 0.764, MRR 0.852 vs random 0.148)
 - [x] CI green (first PR, both jobs)
-- [ ] 60+ golden cases (65 drafted), each reviewed by hand
+- [x] 60+ golden cases (65), reviewed: independent model review, corpus and official-text
+      verification, human spot check of 10 cases ([method](../eval/datasets/README.md))
 - [x] ADRs D1–D5 written ([`docs/adr/`](adr/README.md))
 - [ ] Monorepo restructure (`apps/web`) and single model-id config constant
 

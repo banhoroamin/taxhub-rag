@@ -84,24 +84,27 @@ Full plan, decisions and exit criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Evaluation
 
-Quality is measured against a hand-labelled golden set,
+Quality is measured against a golden set,
 [`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 65 questions covering
 answerable, exact-reference, multi-hop, false-premise, out-of-corpus and prompt-injection cases,
-labelled at document and paragraph level.
+labelled at document and paragraph level. How it was reviewed is written down in
+[`eval/datasets/README.md`](eval/datasets/README.md): drafted with AI help, one independent model
+review (38 cases corrected), every cited paragraph checked against the corpus and every statute
+against the official text, and a human spot check of the 10 riskiest cases.
 
 Current baseline (BM25, 55 graded questions,
-[full report](eval/reports/2026-12-03-retrieval-bm25-ts.md)):
+[full report](eval/reports/2026-12-04-retrieval-bm25-ts.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.764** | 0.927 | **0.852** | 0.867 |
+| BM25 (current) | **0.745** | 0.927 | **0.839** | 0.857 |
 | Random ranking | 0.148 | 0.424 | — | — |
 
 How to read it:
 
 - With only 8 documents, Hit@3 is cheap: random ranking already reaches 0.42. Hit@1 and MRR are
   the numbers that matter until the corpus grows.
-- All 13 first-place misses are colloquial client phrasings; formal, statute-worded questions all
+- All 14 first-place misses are colloquial client phrasings; formal, statute-worded questions all
   hit. The typical failure is vocabulary mismatch (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap
   dense retrieval (Phase 2) has to close.
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus

@@ -116,8 +116,9 @@ only at startup — restart after changing it. Never commit it; the repo is publ
 
 ## Evaluation
 
-`eval/datasets/golden.jsonl` is the source of truth for quality. Cases with `reviewed: false` were
-drafted with AI help and still need the owner's review; never flip that flag yourself. When the
+`eval/datasets/golden.jsonl` is the source of truth for quality. `reviewed: true` means the case went
+through the review process described in `eval/datasets/README.md` and the owner accepted it. New
+cases start at `reviewed: false`; never flip that flag yourself. When the
 corpus grows, out-of-corpus cases that become answerable (e.g. q057, q058) are updated, not deleted.
 
 ## Fallback behaviour
