@@ -137,9 +137,9 @@ Tasks:
 Exit criteria:
 - [x] `make eval-retrieval` prints the baseline table; report committed
       (`eval/reports/2026-12-03-retrieval-bm25-ts.md`: Hit@1 0.764, MRR 0.852 vs random 0.148)
-- [ ] CI green on main
+- [x] CI green (first PR, both jobs)
 - [ ] 60+ golden cases (65 drafted), each reviewed by hand
-- [ ] ADRs D1–D5 written
+- [x] ADRs D1–D5 written ([`docs/adr/`](adr/README.md))
 - [ ] Monorepo restructure (`apps/web`) and single model-id config constant
 
 You learn: evaluation design, IR metrics, why labels must survive pipeline changes.

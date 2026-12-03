@@ -187,4 +187,4 @@ docs/                 roadmap and architecture decision records
 - **Hybrid, not replacement**: BM25 stays a first-class retrieval leg next to embeddings, and every
   retrieved chunk can be explained.
 - **The corpus is data**: sources are files, indexes are generated.
-- **One decision, one ADR** in `docs/adr/`.
+- **One decision, one ADR** in [`docs/adr/`](docs/adr/README.md).
