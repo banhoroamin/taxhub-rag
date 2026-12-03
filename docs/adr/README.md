@@ -1,0 +1,18 @@
+# Architecture Decision Records
+
+One significant technical decision per file. A record is short: the context that forced the
+decision, the options considered, what was chosen, and what it costs. Records are never rewritten
+after the fact; a decision that changes gets a new record that *supersedes* the old one.
+
+Format: lightweight [Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
+
+| ADR | Decision | Roadmap | Status |
+|---|---|---|---|
+| [0001](0001-record-decisions-and-project-rules.md) | Record decisions as ADRs; revise project rules for the portfolio phase | D5 | Accepted |
+| [0002](0002-python-rag-core.md) | Python service for the RAG core, Next.js for the UI | D1 | Accepted |
+| [0003](0003-keep-bm25-as-hybrid-leg.md) | Keep BM25 as a first-class leg of hybrid retrieval | D4 | Accepted |
+| [0004](0004-local-embedding-model.md) | Local embedding model (`BAAI/bge-m3`) | D2 | Accepted, to be confirmed by the Phase 2 benchmark |
+| [0005](0005-vector-store-chroma-faiss-benchmark.md) | Chroma in the app, FAISS as a benchmark | D3 | Accepted, to be confirmed by the Phase 2 benchmark |
+
+New record: copy the structure of an existing one, take the next number, add a row here.

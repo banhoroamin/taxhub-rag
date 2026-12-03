@@ -5,117 +5,131 @@ that took real work to arrive at.
 
 ## What this is
 
-A case-study MVP: an AI front desk for German tax firms (Steuerberater). It captures an inbound
-client request, classifies it, answers **only** from a corpus of real German statute plus the firm's
-own internal rules — with resolvable citations — and **refuses and escalates** when the question is
-not covered.
+A portfolio project demonstrating production-grade RAG (retrieval-augmented generation) and AI
+engineering, applied to a real, hard domain: German tax law for Steuerkanzleien.
 
-Three deliverables in the parent folder: `01-investment-memo.md`, `03-one-pager.md`, and this app.
+The assistant captures an inbound client request, classifies it, answers **only** from a corpus of
+real German statute, tax-authority guidance and the firm's internal rules — with resolvable
+citations — and **refuses and escalates** when the question is not covered.
+
+**History.** It started as a 2-hour company-building case study (investment memo + one-pager + live
+MVP). That submitted state is frozen at git tag `case-study-v1` and must not be rewritten. The plan
+from here is `docs/ROADMAP.md`; work through it phase by phase.
+
+**The owner is learning AI engineering through this project.** When you build something, explain
+the concepts behind it (what it is, why it matters, how it works) in plain French, define technical
+terms the first time they appear, and prefer readable, hand-written implementations of core
+algorithms over opaque library calls when the point is understanding them.
 
 ## Non-negotiable design rules
 
-1. **Never answer from model knowledge.** The system prompt forbids it, and `app/api/ask/route.ts`
-   validates every citation ID against the retrieved candidate set server-side. Invented IDs are
-   stripped *and surfaced in the UI*. Do not soften this — it is the core claim of the demo.
+1. **Never answer from model knowledge.** The system prompt forbids it, and every citation is
+   validated server-side against the retrieved candidates. Invented citations are stripped *and
+   surfaced in the UI*. Do not soften this — it is the core claim of the project.
 2. **Refusal is a feature, not a failure.** German tax advice is regulated (§ 203 StGB, StBerG). An
    assistant that improvises is a liability. The escalation path must stay visible and demoable.
-3. **Product UI in German. Documentation and deliverables in English.** The buyer is a German
-   Kanzlei; the case study reviewers read English.
-4. **No vector database, no embeddings vendor.** Retrieval is deterministic BM25 so a reviewer can
-   read one file and know exactly why a chunk was returned, and nothing is cold at demo time.
-5. **The corpus is data, not code.** Add sources as files in `corpus/`, never by editing
-   `data/corpus.json` — that file is generated.
+3. **Measure before you claim.** No retrieval or generation change is merged without a before/after
+   report from `eval/datasets/golden.jsonl`. Negative results are written down, not dropped.
+4. **BM25 stays a first-class retrieval leg.** Embeddings and a vector store are added (Phase 2) as a
+   *hybrid* with BM25, not a replacement: dense retrieval is weak on exact references ("§ 13b",
+   "25 000 Euro"). Every retriever must remain explainable — for any answer, the trace shows why each
+   chunk was retrieved.
+5. **The corpus is data, not code.** Add sources as files in `corpus/`, never by editing generated
+   indexes (`data/corpus.json`, vector stores).
+6. **Client data stays local where possible.** Prefer local embedding/rerank models; anything sent
+   to an external API is a deliberate, documented decision (ADR), because of § 203 StGB and GDPR.
+7. **Product UI in German. Code, docs, reports and commit messages in English** (public portfolio).
+8. **One decision, one ADR.** Significant technical choices get a short record in `docs/adr/`.
 
-## Architecture
+## Architecture (current → target)
+
+Current (Phase 0): Next.js app with a TypeScript BM25 retriever, plus a Python evaluation harness.
+Target: Python RAG service (FastAPI) owning ingestion, retrieval, generation and grounding; Next.js
+becomes the UI only. See the diagram in `docs/ROADMAP.md`.
 
 ```
-lib/german.ts    German tokenising: umlaut folding, light stemming,
-                 compound splitting, § -reference tokens
-lib/bm25.ts      BM25 index. Aliases weighted 3×, titles 2×
-lib/corpus.ts    Loads data/corpus.json, memoises the index
-lib/extraktiv.ts No-model fallback (see below)
-lib/types.ts     Shared types
-scripts/ingest.ts        corpus/*.md → data/corpus.json, with validation
-scripts/test-retrieval.ts 12 German test questions incl. 2 that must be refused
-scripts/check-key.mjs     Diagnoses the API key without printing it
-app/api/ask/route.ts      Retrieval → rerank → answer → citation validation
-app/page.tsx              Single-screen German UI
+app/                      Next.js UI (German) and API routes (/api/ask, /api/draft)
+lib/german.ts             German tokenising: umlaut folding, light stemming,
+                          compound splitting, § -reference tokens
+lib/bm25.ts               BM25 index. Aliases weighted 3×, titles 2×
+lib/corpus.ts             Loads data/corpus.json, memoises the index (hot-reload in dev)
+lib/extraktiv.ts          No-model fallback (see below)
+scripts/ingest.ts         corpus/*.md → data/corpus.json, with validation
+scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
+services/rag/             Python core (uv, ruff, mypy strict, pytest). Today: rag/eval/
+eval/datasets/            golden.jsonl — the evaluation set
+eval/reports/             committed eval reports, one per run
+docs/                     ROADMAP.md, adr/
 ```
-
-Request flow: BM25 top-25 → top-12 to the model → grounded answer tagged with source IDs →
-server-side citation validation → refusal gate.
 
 ## Things that will bite you
 
-**German tokenises badly.** Compound nouns ("Umsatzsteuervoranmeldungsfrist") mean ~20% more tokens
-than equivalent English, and lexical retrieval fails outright without compound splitting. That is
-what `zerlegen()` in `lib/german.ts` is for.
+**German tokenises badly.** Compound nouns ("Umsatzsteuervoranmeldungsfrist") break lexical
+retrieval without compound splitting. That is what `zerlegen()` in `lib/german.ts` is for; it must
+be ported to Python with a parity test, not rewritten from scratch.
 
-**`aliase` is the highest-leverage field in the corpus.** § 19 UStG never contains the word
-"Kleinunternehmerregelung" — the heading is "Besteuerung der Kleinunternehmer". Without the alias,
-the most common client question in Germany does not retrieve the paragraph that answers it.
+**`aliase` is the highest-leverage field in the corpus today.** § 19 UStG never contains the word
+"Kleinunternehmerregelung". Whether dense retrieval makes aliases unnecessary is an open experiment
+(Phase 2) — do not delete aliases until the eval says so.
 
-**The refusal gate is not a score threshold, deliberately.** Measured on this corpus: an
-out-of-corpus question ("Kündigungsfrist Arbeitsvertrag") scored **2.76**, while a genuine in-corpus
-question scored **0.78**. A raw BM25 cutoff would reject the real question and accept the irrelevant
-one. Coverage is judged by the model over retrieved candidates, then verified server-side. Do not
-"simplify" this into a threshold.
+**The refusal gate is not a score threshold, deliberately.** Measured on the golden set
+(`eval/reports/2026-12-03-retrieval-bm25-ts.md`): a threshold strict enough to refuse every
+out-of-corpus question would also refuse 58% of answerable ones. Coverage is judged by the model over
+retrieved candidates, then verified server-side. Do not "simplify" this into a threshold, for BM25
+or for vector similarity.
+
+**On a small corpus, Hit@3 and Recall@5 are nearly free.** The eval report prints a random-ranking
+row; compare against it. Hit@1 and MRR are the meaningful numbers until the corpus grows.
+
+**Relevance labels are document-level on purpose.** `expected_docs` survives any chunking change;
+`expected_spans` (`UStG-19#abs3`) measures citation precision. Rankings of chunk ids are collapsed
+to documents before scoring.
 
 **Timeouts exist for a reason.** The Anthropic client has `timeout: 45_000, maxRetries: 1` and the
 browser fetch has a 55s AbortController. Without them a stalled request hung the dev server so hard
-that Ctrl+C stopped responding. Do not remove them.
+that Ctrl+C stopped responding. Keep equivalent timeouts in the Python service.
 
 **`pdf-parse` is imported via a runtime-built specifier** in `scripts/ingest.ts` so TypeScript does
-not resolve it at compile time. It is optional; a static import breaks the build for anyone who has
-not installed it.
+not resolve it at compile time. It is optional; a static import breaks the build.
 
 **npm symlinks fail on some mounted filesystems.** If `node_modules/.bin` comes out empty,
-`rm -rf node_modules && npm install` on a local (non-mounted) path.
+`rm -rf node_modules && npm install` on a local (non-mounted) path. `tsc --noEmit` can also be very
+slow there; CI runs it on Linux.
 
 ## Commands
 
 ```bash
 npm run dev             # localhost:3000
 npm run ingest          # rebuild data/corpus.json from corpus/
-npm run test:retrieval  # 12 German questions; currently 9/12, refusals 2/2
 npm run build           # runs ingest first via prebuild
 node scripts/check-key.mjs
+make eval-retrieval     # golden-set retrieval eval → eval/reports/ (needs uv)
+make test-rag           # Python tests
+make lint-rag           # ruff + mypy
 ```
 
 `.env.local` needs `ANTHROPIC_API_KEY=sk-ant-...` (no quotes, no trailing space). Next.js reads env
 only at startup — restart after changing it. Never commit it; the repo is public.
 
+## Evaluation
+
+`eval/datasets/golden.jsonl` is the source of truth for quality. Cases with `reviewed: false` were
+drafted with AI help and still need the owner's review; never flip that flag yourself. When the
+corpus grows, out-of-corpus cases that become answerable (e.g. q057, q058) are updated, not deleted.
+
 ## Fallback behaviour
 
 If no key is configured, or the API returns 401/400/429/5xx, the route degrades to
 `lib/extraktiv.ts` instead of erroring: it returns the matching passages and says so via an orange
-banner, with `modus: "extraktiv"` in the response. **It never asserts an answer in this mode** —
-see the refusal-gate note above for why. Purpose is that the live demo can never show a reviewer a
-broken page.
+banner, with `modus: "extraktiv"`. **It never asserts an answer in this mode.** The live demo must
+never show a broken page. Keep this fallback chain in the Python service (LLM down → extractive;
+vector store down → BM25 only).
 
-## Current state
+## Corpus
 
-Done: corpus pipeline · BM25 retrieval · API route with citation validation and refusal · German UI
-with source drawers and a "Nachvollziehbarkeit" panel · extractive fallback · timeouts · memo ·
-one-pager.
-
-Corpus: 7 sources — § 19 UStG, § 257 HGB, § 149 AO (verbatim, from dejure.org, public domain under
-§ 5 UrhG) plus 4 synthetic firm-handbook documents **clearly labelled as synthetic** in data and UI.
-
-### Outstanding
-
-1. **Proactive output** — one click turns an answered request into a ready-to-send German client
-   email plus a case-specific Unterlagen-Checkliste. Promised in the one-pager's v1 scope. Route
-   should be `app/api/draft/route.ts`, grounded in the same retrieved chunks, same citation
-   validation.
-2. **Deploy** — push, then Vercel import, then `ANTHROPIC_API_KEY` as an env var. Do not import the
-   repo before it has a working build. Put the live URL at the top of `README.md`.
-3. **Corpus additions** — highest value are § 14 UStG plus the BMF-Schreiben on E-Rechnung (mandatory
-   B2B e-invoicing since 01.01.2025, the most topical question in the market), and GoBD to populate
-   the currently-empty `verwaltungsanweisung` tier. See `corpus/_SOURCES.md`.
-4. **Adversarial pass** — false premises ("Stimmt es, dass die Kleinunternehmergrenze bei 22.000 €
-   liegt?" — it is €25,000/€100,000 since 01.01.2025), out-of-corpus questions, and prompt injection
-   in the intake field. Every one must refuse or correct with a citation.
+§ 19 UStG, § 13b UStG, § 257 HGB, § 149 AO (verbatim, from dejure.org, public domain under § 5 UrhG)
+plus 4 synthetic firm-handbook documents **clearly labelled as synthetic** in data and UI. Next
+additions are listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
 
 ## Demo script
 

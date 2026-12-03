@@ -12,3 +12,14 @@ next-env.d.ts
 .t.mjs
 
 .claude
+.e.mjs
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Eval run outputs are regenerated; reports are committed
+eval/runs/
