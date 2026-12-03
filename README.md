@@ -1,6 +1,12 @@
 # TaxHub — grounded intake assistant for German tax firms
 
-**Live:** (https://taxhub-mvp-sigma.vercel.app)
+**Case-study demo (frozen):** <https://taxhub-mvp-sigma.vercel.app> · original repo:
+[banhoroamin/taxhub-mvp](https://github.com/banhoroamin/taxhub-mvp)
+
+> **Status.** This began as a 2-hour company-building case study (frozen at tag `case-study-v1`).
+> It is now being developed into a production-grade RAG system — hybrid retrieval, grounded
+> generation, evaluation and LLMOps. Plan: [`docs/ROADMAP.md`](docs/ROADMAP.md). The business
+> sections below are from the original case study.
 
 An AI front desk for Steuerkanzleien. It captures an inbound Mandantenanfrage, classifies and
 prioritises it, answers **only** from a corpus of real German statute and the firm's own internal
