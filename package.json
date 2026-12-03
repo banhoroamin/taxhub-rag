@@ -9,7 +9,8 @@
     "lint": "next lint",
     "ingest": "esbuild scripts/ingest.ts --bundle --platform=node --format=esm --outfile=.ingest.mjs --log-level=error && node .ingest.mjs && rm -f .ingest.mjs",
     "test:retrieval": "esbuild scripts/test-retrieval.ts --bundle --platform=node --format=esm --outfile=.t.mjs --log-level=error && node .t.mjs && rm -f .t.mjs",
-    "prebuild": "npm run ingest"
+    "prebuild": "npm run ingest",
+    "eval:export": "esbuild scripts/export-rankings.ts --bundle --platform=node --format=esm --outfile=.e.mjs --log-level=error && node .e.mjs && rm -f .e.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.68.0",
