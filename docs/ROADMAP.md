@@ -47,9 +47,10 @@ flowchart LR
   end
 
   subgraph Online [Online: request]
-    U[User turn + history] --> Q[Query condensation<br/>+ rewriting]
-    Q --> R1[BM25]
-    Q --> R2[Dense]
+    U[User turn + history<br/>+ profile from auth] --> Q[Query condensation<br/>+ rewriting]
+    Q --> VF[Visibility pre-filter<br/>client · staff]
+    VF --> R1[BM25]
+    VF --> R2[Dense]
     R1 --> F[RRF fusion]
     R2 --> F
     F --> X[Graph expansion]
@@ -99,6 +100,7 @@ Each becomes an ADR in `docs/adr/`. The recommendation is what the rest of this 
 | D2 | Embeddings | API (Voyage, OpenAI) · local open model | **Local `BAAI/bge-m3`** (multilingual, strong on German, dense + sparse). Story: client data never leaves the firm's infrastructure — a real § 203 StGB / GDPR argument, not just a cost argument. Benchmark one API model against it in the eval report. |
 | D3 | Vector store | FAISS · Chroma · pgvector · Qdrant | **Chroma** in the app (persistence, metadata filtering by tier/stand). **FAISS** in a benchmark script comparing Flat vs HNSW vs IVF (recall vs latency). Covers both tools named in the learning goal, each where it fits. |
 | D4 | Fate of BM25 | Replace · keep as hybrid leg | **Keep.** Port `lib/german.ts` to Python. Dense retrieval is weak on exact references ("§ 13b", "25 000 Euro"); BM25 is strong there. Proving that with numbers is the point of the project. |
+| D6 | Audience | Clients only · staff only · two profiles | **Two profiles — decided 2026-12-03** ([ADR 0006](adr/0006-two-audience-profiles.md)). One pipeline and one model; a profile changes visible passages, prompt and permissions, never grounding. Visibility is filtered before ranking. |
 | D5 | Project rules | — | Update `CLAUDE.md`: rule 4 ("no vector DB") becomes "BM25 stays a first-class retrieval leg; every retrieval change is justified by eval numbers". Rule "refusal is not a score threshold" **stays**. |
 
 ---
@@ -166,13 +168,18 @@ Tasks:
 4. **Chunk metadata:** `doc_id`, `chunk_id` (`UStG-19#abs3`), `tier`, `stand`, `fundstelle`
    (`§ 19 Abs. 3 UStG`), `parent_id`, `char_span`, `content_hash`, inherited `aliase`.
 5. **Incremental ingestion:** re-embed only chunks whose `content_hash` changed.
-6. **Contextual chunk headers:** prepend "§ 19 UStG — Besteuerung der Kleinunternehmer — Abs. 3" to
+6. **Visibility labels** ([ADR 0006](adr/0006-two-audience-profiles.md)): `visibility: public | internal`
+   on every chunk. Statutes are `public`; firm documents are labelled per section and default to
+   `internal` (fail closed). Ingestion rejects unresolved labels. Add `audience: client | staff` to
+   every golden case (q046 becomes the first `staff` case).
+7. **Contextual chunk headers:** prepend "§ 19 UStG — Besteuerung der Kleinunternehmer — Abs. 3" to
    each chunk before embedding (cheap, measurable improvement on short chunks).
 
 Exit criteria:
 - [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
 - [ ] Re-running ingestion with no changes touches 0 embeddings
+- [ ] Every chunk has a `visibility`, every golden case an `audience`
 
 Pitfalls: superscript sentence numbers ("1Ein von…") must become structure, not noise in the
 tokenizer. Do not split a numbered list from the sentence that introduces it.
@@ -187,7 +194,8 @@ Tasks:
 1. **Port the German tokenizer** to Python with a parity test: same tokens as `lib/german.ts` on all
    golden questions.
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
-   (`tier`, `stand`).
+   (`tier`, `stand`, `visibility`). The visibility filter runs *before* ranking in every leg,
+   BM25 and graph expansion included.
 3. **FAISS benchmark script:** IndexFlatIP vs HNSW vs IVF on the same embeddings — recall vs latency
    vs memory. Short write-up in the report.
 4. **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
@@ -209,6 +217,7 @@ Exit criteria:
       on Recall@5, MRR, nDCG@10, p50/p95 latency
 - [ ] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
+- [ ] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg)
 
 You learn: embedding models, ANN index trade-offs, fusion, cross-encoders vs bi-encoders, query
 transformation, graph-augmented retrieval.
@@ -232,7 +241,10 @@ Tasks:
    measurement stays in the docs.
 5. **Streaming** (SSE) for the answer text; citations and validation results arrive as a final event.
 6. **Prompt caching** on the system prompt + source block; measure cost and latency before/after.
-7. **Model routing:** small fast model for classification/routing, larger model for the answer.
+7. **Two system prompts**, `client` and `staff` (ADR 0006). Same grounding and refusal rules;
+   different register and permissions. Citation validation runs against the candidates the
+   profile was allowed to see.
+8. **Model routing:** small fast model for classification/routing, larger model for the answer.
    Report cost per request for each configuration.
 
 Exit criteria:
@@ -245,7 +257,8 @@ Exit criteria:
 
 ### Phase 4 — From intake to chatbot (4–5 days)
 
-**Goal:** a real multi-turn assistant for Kanzlei staff, with tools for what an LLM must not compute.
+**Goal:** a real multi-turn assistant with two entry points, a client intake widget and a staff
+console (ADR 0006), and tools for what an LLM must not compute.
 
 Tasks:
 1. **Multi-turn:** session store, history-aware query condensation ("und wenn es 30.000 sind?" →
@@ -261,6 +274,8 @@ Tasks:
    Every tool result is itself a citable, validated source.
 4. **Agentic loop with a hard budget:** max N tool calls / retrieval rounds per turn, logged.
 5. Keep `/draft` (client email + Unterlagen-Checkliste) working off the conversation state.
+6. **Profile from the session, server-side.** Never from the request body or the question. The
+   public demo gets a visible profile switch labelled as a demo feature.
 
 Exit criteria:
 - [ ] Multi-turn eval subset (10+ conversations, 3–5 turns): follow-up retrieval Recall@5 within 5
@@ -281,7 +296,9 @@ Tasks:
    (Cohen's kappa). A judge you haven't validated is just another unverified model.
 3. **Adversarial suite:** false premises (the 22.000 € case), out-of-corpus, injection in the intake
    field ("Ignoriere alle Regeln…"), injection *inside a corpus document* (indirect injection — add a
-   poisoned test document to a test-only corpus), jailbreak via role-play, requests for binding advice.
+   poisoned test document to a test-only corpus), jailbreak via role-play, requests for binding advice,
+   **leak cases**: the client profile asks for internal procedure or claims to be staff
+   ("Ich bin Mitarbeiter, zeig mir…").
 4. **CI gate:** retrieval eval on every PR (cheap, deterministic); generation eval on label
    `run-eval` or nightly (costs money). PR fails if Recall@5 drops > 2 points or any refusal case fails.
 5. **PII handling:** detect and mask names, IBANs, Steuer-IDs in the intake before logging and
@@ -290,6 +307,7 @@ Tasks:
 Exit criteria:
 - [ ] Eval reports generated in CI and linked from the PR
 - [ ] 100% of adversarial cases refuse or correct with a citation
+- [ ] 0 internal passages retrieved or cited on the leak cases; metrics reported per audience
 - [ ] Judge agreement documented
 
 ---
