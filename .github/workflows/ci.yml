@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ingest
+      - run: npx tsc --noEmit
+
+  rag:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/rag
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy rag tests
+      - run: uv run pytest -q
+      # Retrieval eval is deterministic and free: run it on every PR and keep the report.
+      - name: Retrieval eval
+        working-directory: .
+        run: |
+          npm ci
+          npm run ingest
+          npm run eval:export
+          cd services/rag && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json \
+            --out-dir "$RUNNER_TEMP/reports"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retrieval-report
+          path: ${{ runner.temp }}/reports
