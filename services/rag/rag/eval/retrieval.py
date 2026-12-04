@@ -22,6 +22,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
+from rag.domain import active_pack
 from rag.eval.dataset import Case, load_cases, load_corpus_ids
 from rag.eval.metrics import (
     collapse_to_documents,
@@ -177,9 +178,7 @@ def render_report(
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     parser.add_argument("run", type=Path)
-    parser.add_argument(
-        "--dataset", type=Path, default=REPO_ROOT / "eval" / "datasets" / "golden.jsonl"
-    )
+    parser.add_argument("--dataset", type=Path, default=active_pack().golden_set)
     parser.add_argument(
         "--corpus", type=Path, default=REPO_ROOT / "apps" / "web" / "data" / "corpus.json"
     )

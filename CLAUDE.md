@@ -67,7 +67,12 @@ apps/web/                 Next.js app (own package.json, .env.local lives here)
   scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
   scripts/ingest.ts       corpus/*.md → apps/web/data/corpus.json, with validation
   scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
-services/rag/             Python core (uv, ruff, mypy strict, pytest). Today: rag/eval/
+services/rag/             Python core (uv, ruff, mypy strict, pytest)
+  rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
+  rag/ingest/             Document model, Markdown reader (parity-tested against ingest.ts)
+  rag/eval/               golden-set validation, metrics, reports
+  domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names
+  tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 eval/datasets/            golden.jsonl — the evaluation set
 eval/reports/             committed eval reports, one per run
@@ -104,6 +109,10 @@ that Ctrl+C stopped responding. Keep equivalent timeouts in the Python service.
 **`pdf-parse` is imported via a runtime-built specifier** in `apps/web/scripts/ingest.ts` so TypeScript does
 not resolve it at compile time. It is optional; a static import breaks the build.
 
+**Two corpus readers, one behaviour.** Until the Python service builds the index, both
+`apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/markdown.py` read `corpus/`.
+`tests/test_ingest_parity.py` fails if they disagree. Change one, change the other.
+
 **npm symlinks fail on some mounted filesystems.** If `node_modules/.bin` comes out empty,
 `rm -rf node_modules && npm install` on a local (non-mounted) path. `tsc --noEmit` can also be very
 slow there; CI runs it on Linux.
@@ -117,6 +126,7 @@ Run from the repository root (`make` wraps `npm --prefix apps/web`), or `npm run
 make dev                # localhost:3000
 make ingest             # rebuild apps/web/data/corpus.json from corpus/
 make check-key          # diagnose the API key without printing it
+make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # golden-set retrieval eval → eval/reports/ (needs uv)
 make test-rag           # Python tests

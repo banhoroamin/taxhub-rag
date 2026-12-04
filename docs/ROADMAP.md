@@ -193,7 +193,9 @@ Exit criteria:
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [ ] Every chunk has a `visibility`, every golden case an `audience`
-- [ ] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
+- [x] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
+      (pack skeleton, `Document` model and a Markdown reader in parity with the TypeScript
+      ingest; visibility defaults and citation format join the pack with their own tasks)
 
 Pitfalls: superscript sentence numbers ("1Ein von…") must become structure, not noise in the
 tokenizer. Do not split a numbered list from the sentence that introduces it.
