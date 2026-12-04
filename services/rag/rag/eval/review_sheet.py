@@ -20,6 +20,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from rag.domain import active_pack
 from rag.eval.dataset import Case, load_cases
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -190,8 +191,9 @@ by reading the passage.</p>
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
-    parser.add_argument("--dataset", type=Path, default=REPO_ROOT / "eval/datasets/golden.jsonl")
-    parser.add_argument("--corpus-dir", type=Path, default=REPO_ROOT / "corpus")
+    pack = active_pack()
+    parser.add_argument("--dataset", type=Path, default=pack.golden_set)
+    parser.add_argument("--corpus-dir", type=Path, default=pack.corpus_dir)
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "eval/runs/golden-review.html")
     args = parser.parse_args()
 

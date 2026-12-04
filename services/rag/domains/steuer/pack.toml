@@ -1,0 +1,23 @@
+# Domain pack: German tax law for Steuerkanzleien (ADR 0007).
+# Paths are relative to this file. The corpus and the golden set stay at the repository root,
+# shared with the web app.
+
+name = "steuer"
+
+[corpus]
+dir = "../../../../corpus"
+# gesetz = statute, verwaltungsanweisung = tax-authority guidance, kanzlei = firm handbook.
+tiers = ["gesetz", "verwaltungsanweisung", "kanzlei"]
+alias_separator = "|"
+
+# Core field name = front-matter key used by the corpus files.
+[corpus.fields]
+work = "werk"
+citation = "fundstelle"
+title = "titel"
+source_url = "quelle"
+version = "stand"
+aliases = "aliase"
+
+[eval]
+golden_set = "../../../../eval/datasets/golden.jsonl"

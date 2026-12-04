@@ -1,0 +1,11 @@
+# A tiny, domain-neutral pack. Core tests run against it, so the core is proven to work without
+# any tax-law knowledge (ADR 0007, rule 6). Field names are the core's own: no [corpus.fields].
+
+name = "minimal"
+
+[corpus]
+dir = "corpus"
+tiers = ["rule", "faq"]
+
+[eval]
+golden_set = "golden.jsonl"
