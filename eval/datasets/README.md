@@ -58,8 +58,10 @@ Added on 2026-12-04 with section-level visibility in the firm handbook (ADR 0006
   an escalation that reveals none of them, so it is `refuse` with no expected documents.
 - Six former answer cases became leak cases (q041, q042, q043, q047, q048, q049), five client
   cases lost their internal spans (q017, q018, q033, q052, q065), and seven `staff` twins were
-  added (q066–q072) so the internal passages stay covered. These 18 cases are `reviewed: false`
-  until the owner checks them; q046 was already staff-voiced and only gained `audience: staff`.
+  added (q066–q072) so the internal passages stay covered. The owner reviewed these 18 cases on
+  2026-12-04 against the review sheet (audience, internal badges, key facts in the cited
+  passages) and the section labels as proposed, and accepted all of them. q046 was already
+  staff-voiced and only gained `audience: staff`.
 - Every other case gained `audience: client` and no other change; it keeps its review status.
 
 ## Adding cases
