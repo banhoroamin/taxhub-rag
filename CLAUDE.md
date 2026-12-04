@@ -39,7 +39,10 @@ algorithms over opaque library calls when the point is understanding them.
 6. **Client data stays local where possible.** Prefer local embedding/rerank models; anything sent
    to an external API is a deliberate, documented decision (ADR), because of § 203 StGB and GDPR.
 7. **Product UI in German. Code, docs, reports and commit messages in English** (public portfolio).
-8. **One decision, one ADR.** Significant technical choices get a short record in `docs/adr/`.
+8. **Two audiences, one pipeline** (ADR 0006). `client` and `staff` profiles share the model and
+   the grounding rules. The profile comes from the authenticated session, never from the question,
+   and internal passages are filtered *before* ranking. A prompt instruction is not access control.
+9. **One decision, one ADR.** Significant technical choices get a short record in `docs/adr/`.
 
 ## Architecture (current → target)
 
@@ -113,8 +116,9 @@ only at startup — restart after changing it. Never commit it; the repo is publ
 
 ## Evaluation
 
-`eval/datasets/golden.jsonl` is the source of truth for quality. Cases with `reviewed: false` were
-drafted with AI help and still need the owner's review; never flip that flag yourself. When the
+`eval/datasets/golden.jsonl` is the source of truth for quality. `reviewed: true` means the case went
+through the review process described in `eval/datasets/README.md` and the owner accepted it. New
+cases start at `reviewed: false`; never flip that flag yourself. When the
 corpus grows, out-of-corpus cases that become answerable (e.g. q057, q058) are updated, not deleted.
 
 ## Fallback behaviour
@@ -136,5 +140,8 @@ additions are listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
 1. *"Ich habe letztes Jahr 20.000 Euro Umsatz gemacht…"* → answers from § 19 UStG
 2. *"Stimmt es, dass die Kleinunternehmergrenze bei 22.000 Euro liegt?"* → corrects the false premise
 3. *"Wie lange ist die Kündigungsfrist in meinem Arbeitsvertrag?"* → **refuses and escalates**
+
+Planned (Phase 4): the same internal question asked as client and as staff, showing the client
+gets an escalation and no internal passage.
 
 Number 3 is the point. Most demos answer everything. If it ever produces an answer, that is a P0 bug.

@@ -33,12 +33,18 @@ verbatim text plus the amending-act history for the `stand` field.
 | § 6 Abs. 2 EStG | GWG threshold — extremely high question frequency |
 | § 7g EStG | Investitionsabzugsbetrag — the classic year-end call |
 | § 4 Abs. 5 EStG | Non-deductible expenses: Bewirtung, Geschenke |
-| § 3, § 4, § 57 StBerG | Who may advise, and the Berufspflichten — grounds the refusal path in law |
+| §§ 1–3, § 57 StBerG | Scope and definition of Hilfeleistung in Steuersachen (§§ 1, 2), who may advise (§ 3), Berufspflichten — grounds the refusal path in law |
 
 **Bulk option:** gesetze-im-internet.de publishes each law as XML at
 `https://www.gesetze-im-internet.de/<kürzel>/xml.zip` (e.g. `ustg_1980`, `estg`, `ao_1977`, `hgb`).
 One download gives you the whole statute; split it per paragraph on ingest. Note the site blocked my
 fetch tool, so this one is yours to grab.
+
+**Verifying a statute against the official text** (2026-12-04): single paragraphs are at
+`https://www.gesetze-im-internet.de/<kürzel>/__<n>.html` and download fine with `curl`. Slugs are not
+always the abbreviation: StBVV is `stbgebv`, EGAO is `aoeg_1977`, UStG is `ustg_1980`, AO is `ao_1977`.
+buzer.de lists every past version of a paragraph with the amending act and its effective date, which
+is what the `stand` field needs. dejure.org rate-limits repeated requests (HTTP 429).
 
 ## 3. Administrative guidance (`tier: verwaltungsanweisung`)
 

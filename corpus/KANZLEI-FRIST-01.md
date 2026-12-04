@@ -5,14 +5,14 @@ werk: Kanzlei-Handbuch (internes Dokument)
 fundstelle: Kanzlei-Handbuch, Abschnitt 2: Fristenmanagement
 titel: Fristenmanagement und Fristenkalender
 quelle: intern
-stand: Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.
+stand: Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.
 aliase: Fristenkalender | Frist versäumt | Fristenkontrolle | Vorabanforderung | Einspruchsfrist | Mahnung Finanzamt | Erinnerung Mandant | Wiedervorlage
 ---
 2.1 Kanzleiinterne Vorfrist
-Für jede gesetzliche Frist wird eine interne Vorfrist von 30 Kalendertagen gesetzt. Die Vorfrist gilt als die eigentliche Arbeitsfrist; die gesetzliche Frist ist ausschließlich Kontrolldatum.
+Für jede gesetzliche Frist wird eine interne Vorfrist von 30 Kalendertagen gesetzt, soweit Abschnitt 2.2 nichts anderes bestimmt. Die Vorfrist gilt als die eigentliche Arbeitsfrist; die gesetzliche Frist ist ausschließlich Kontrolldatum.
 
 2.2 Beratene Fälle
-Für beratene Fälle gilt die verlängerte Erklärungsfrist nach § 149 Absatz 3 AO. Die Kanzlei plant abweichend davon so, dass alle Erklärungen bis zum 31. Dezember des Folgejahres eingereicht sind, um Vorabanforderungen und Zufallsauswahl nach § 149 Absatz 4 AO nicht zum Kanzleirisiko werden zu lassen.
+Für beratene Fälle gilt die verlängerte Erklärungsfrist nach § 149 Absatz 3 AO. Die Kanzlei plant abweichend davon so, dass alle Erklärungen bis zum 31. Dezember des Folgejahres eingereicht sind, um Vorabanforderungen und Zufallsauswahl nach § 149 Absatz 4 AO nicht zum Kanzleirisiko werden zu lassen. Dieses Datum gilt für beratene Fälle als interne Vorfrist.
 
 2.3 Unterlagenanforderung
 Unterlagen werden spätestens vier Monate vor der internen Vorfrist angefordert. Bei ausbleibender Reaktion erfolgen zwei Erinnerungen im Abstand von 14 Tagen, danach eine schriftliche Mitteilung über das Fristrisiko an den Mandanten mit Kopie zur Akte.
