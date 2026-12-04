@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { MODELL } from "@/lib/modell";
 import { index, chunkById } from "@/lib/corpus";
 import { extraktivBeantworten } from "@/lib/extraktiv";
 import type { AskResponse, Zitat } from "@/lib/types";
@@ -7,7 +8,6 @@ import type { AskResponse, Zitat } from "@/lib/types";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const MODELL = "claude-sonnet-5";
 const KANDIDATEN = 12;
 
 /** Deliberately strict. The model is told it may not use prior knowledge, must

@@ -14,7 +14,7 @@ single strongest signal of AI engineering maturity a portfolio can show.
 
 | Area | Current state | Gap |
 |---|---|---|
-| Ingestion | `corpus/*.md` + front-matter → `data/corpus.json`, validated | No PDF/HTML pipeline in practice, no incremental re-indexing, 8 sources |
+| Ingestion | `corpus/*.md` + front-matter → `apps/web/data/corpus.json`, validated | No PDF/HTML pipeline in practice, no incremental re-indexing, 8 sources |
 | Chunking | **None** — 1 document = 1 chunk (`UStG-13b` = 12,600 chars) | Citations at paragraph level only; long docs dilute context |
 | Retrieval | BM25 with German tokenizer (umlaut folding, compound splitting, § tokens), hand-written aliases | No semantic recall; aliases don't scale past ~50 docs |
 | Vector search | None | — |
@@ -143,7 +143,10 @@ Exit criteria:
 - [x] 60+ golden cases (65), reviewed: independent model review, corpus and official-text
       verification, human spot check of 10 cases ([method](../eval/datasets/README.md))
 - [x] ADRs D1–D5 written ([`docs/adr/`](adr/README.md))
-- [ ] Monorepo restructure (`apps/web`) and single model-id config constant
+- [x] Monorepo restructure (`apps/web`) and single model-id config constant
+      (`apps/web/lib/modell.ts`). The value stays `claude-sonnet-5`: moving to a newer model is a
+      generation change and waits for the generation eval (Phase 5). The Python `config.py` comes
+      with the service itself.
 
 You learn: evaluation design, IR metrics, why labels must survive pipeline changes.
 
@@ -192,7 +195,7 @@ tokenizer. Do not split a numbered list from the sentence that introduces it.
 **Goal:** retrieval that finds colloquial paraphrases *and* exact references, proven by numbers.
 
 Tasks:
-1. **Port the German tokenizer** to Python with a parity test: same tokens as `lib/german.ts` on all
+1. **Port the German tokenizer** to Python with a parity test: same tokens as `apps/web/lib/german.ts` on all
    golden questions.
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
    (`tier`, `stand`, `visibility`). The visibility filter runs *before* ranking in every leg,

@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { BM25Index } from "../lib/bm25";
 import type { Corpus } from "../lib/types";
+import { KORPUS_JSON } from "./pfade";
 
-const korpus = JSON.parse(readFileSync("data/corpus.json", "utf8")) as Corpus;
+const korpus = JSON.parse(readFileSync(KORPUS_JSON, "utf8")) as Corpus;
 const index = new BM25Index(korpus.chunks);
 
 // Realistic inbound Mandanten questions, with the chunk we EXPECT to win.

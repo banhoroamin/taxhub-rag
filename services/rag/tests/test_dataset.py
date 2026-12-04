@@ -8,7 +8,7 @@ from rag.eval.dataset import DatasetError, load_cases, load_corpus_ids
 
 ROOT = Path(__file__).resolve().parents[3]
 GOLDEN = ROOT / "eval" / "datasets" / "golden.jsonl"
-CORPUS = ROOT / "data" / "corpus.json"
+CORPUS = ROOT / "apps" / "web" / "data" / "corpus.json"
 
 
 def test_golden_dataset_is_valid_against_corpus() -> None:

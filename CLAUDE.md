@@ -35,7 +35,7 @@ algorithms over opaque library calls when the point is understanding them.
    "25 000 Euro"). Every retriever must remain explainable — for any answer, the trace shows why each
    chunk was retrieved.
 5. **The corpus is data, not code.** Add sources as files in `corpus/`, never by editing generated
-   indexes (`data/corpus.json`, vector stores).
+   indexes (`apps/web/data/corpus.json`, vector stores).
 6. **Client data stays local where possible.** Prefer local embedding/rerank models; anything sent
    to an external API is a deliberate, documented decision (ADR), because of § 203 StGB and GDPR.
 7. **Product UI in German. Code, docs, reports and commit messages in English** (public portfolio).
@@ -51,15 +51,19 @@ Target: Python RAG service (FastAPI) owning ingestion, retrieval, generation and
 becomes the UI only. See the diagram in `docs/ROADMAP.md`.
 
 ```
-app/                      Next.js UI (German) and API routes (/api/ask, /api/draft)
-lib/german.ts             German tokenising: umlaut folding, light stemming,
+apps/web/                 Next.js app (own package.json, .env.local lives here)
+  app/                    UI (German) and API routes (/api/ask, /api/draft)
+  lib/modell.ts           The one Claude model id. Changing it needs a generation eval
+  lib/german.ts           German tokenising: umlaut folding, light stemming,
                           compound splitting, § -reference tokens
-lib/bm25.ts               BM25 index. Aliases weighted 3×, titles 2×
-lib/corpus.ts             Loads data/corpus.json, memoises the index (hot-reload in dev)
-lib/extraktiv.ts          No-model fallback (see below)
-scripts/ingest.ts         corpus/*.md → data/corpus.json, with validation
-scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
+  lib/bm25.ts             BM25 index. Aliases weighted 3×, titles 2×
+  lib/corpus.ts           Loads data/corpus.json, memoises the index (hot-reload in dev)
+  lib/extraktiv.ts        No-model fallback (see below)
+  scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
+  scripts/ingest.ts       corpus/*.md → apps/web/data/corpus.json, with validation
+  scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
 services/rag/             Python core (uv, ruff, mypy strict, pytest). Today: rag/eval/
+corpus/                   source documents, shared by web and Python
 eval/datasets/            golden.jsonl — the evaluation set
 eval/reports/             committed eval reports, one per run
 docs/                     ROADMAP.md, adr/
@@ -68,7 +72,7 @@ docs/                     ROADMAP.md, adr/
 ## Things that will bite you
 
 **German tokenises badly.** Compound nouns ("Umsatzsteuervoranmeldungsfrist") break lexical
-retrieval without compound splitting. That is what `zerlegen()` in `lib/german.ts` is for; it must
+retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for; it must
 be ported to Python with a parity test, not rewritten from scratch.
 
 **`aliase` is the highest-leverage field in the corpus today.** § 19 UStG never contains the word
@@ -92,7 +96,7 @@ to documents before scoring.
 browser fetch has a 55s AbortController. Without them a stalled request hung the dev server so hard
 that Ctrl+C stopped responding. Keep equivalent timeouts in the Python service.
 
-**`pdf-parse` is imported via a runtime-built specifier** in `scripts/ingest.ts` so TypeScript does
+**`pdf-parse` is imported via a runtime-built specifier** in `apps/web/scripts/ingest.ts` so TypeScript does
 not resolve it at compile time. It is optional; a static import breaks the build.
 
 **npm symlinks fail on some mounted filesystems.** If `node_modules/.bin` comes out empty,
@@ -101,17 +105,20 @@ slow there; CI runs it on Linux.
 
 ## Commands
 
+Run from the repository root (`make` wraps `npm --prefix apps/web`), or `npm run …` inside
+`apps/web`.
+
 ```bash
-npm run dev             # localhost:3000
-npm run ingest          # rebuild data/corpus.json from corpus/
-npm run build           # runs ingest first via prebuild
-node scripts/check-key.mjs
+make dev                # localhost:3000
+make ingest             # rebuild apps/web/data/corpus.json from corpus/
+make check-key          # diagnose the API key without printing it
+npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # golden-set retrieval eval → eval/reports/ (needs uv)
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
 ```
 
-`.env.local` needs `ANTHROPIC_API_KEY=sk-ant-...` (no quotes, no trailing space). Next.js reads env
+`apps/web/.env.local` needs `ANTHROPIC_API_KEY=sk-ant-...` (no quotes, no trailing space). Next.js reads env
 only at startup — restart after changing it. Never commit it; the repo is public.
 
 ## Evaluation
@@ -124,7 +131,7 @@ corpus grows, out-of-corpus cases that become answerable (e.g. q057, q058) are u
 ## Fallback behaviour
 
 If no key is configured, or the API returns 401/400/429/5xx, the route degrades to
-`lib/extraktiv.ts` instead of erroring: it returns the matching passages and says so via an orange
+`apps/web/lib/extraktiv.ts` instead of erroring: it returns the matching passages and says so via an orange
 banner, with `modus: "extraktiv"`. **It never asserts an answer in this mode.** The live demo must
 never show a broken page. Keep this fallback chain in the Python service (LLM down → extractive;
 vector store down → BM25 only).

@@ -180,7 +180,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument(
         "--dataset", type=Path, default=REPO_ROOT / "eval" / "datasets" / "golden.jsonl"
     )
-    parser.add_argument("--corpus", type=Path, default=REPO_ROOT / "data" / "corpus.json")
+    parser.add_argument(
+        "--corpus", type=Path, default=REPO_ROOT / "apps" / "web" / "data" / "corpus.json"
+    )
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "eval" / "reports")
     args = parser.parse_args(argv)
 

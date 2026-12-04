@@ -1,11 +1,23 @@
+WEB := apps/web
 RAG := services/rag
 
-.PHONY: eval-retrieval review-sheet test-rag lint-rag
+.PHONY: dev ingest check-key eval-retrieval review-sheet test-rag lint-rag
+
+# The Next.js UI. Reads apps/web/.env.local.
+dev:
+	npm --prefix $(WEB) run dev
+
+# corpus/*.md → apps/web/data/corpus.json
+ingest:
+	npm --prefix $(WEB) run -s ingest
+
+check-key:
+	npm --prefix $(WEB) run -s check-key
 
 # Export the app's current BM25 rankings and score them against the golden dataset.
 eval-retrieval:
-	npm run -s ingest
-	npm run -s eval:export
+	npm --prefix $(WEB) run -s ingest
+	npm --prefix $(WEB) run -s eval:export
 	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json
 
 # Human-readable sheet of the golden set next to the cited corpus passages.

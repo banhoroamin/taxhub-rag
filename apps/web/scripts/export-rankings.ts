@@ -5,13 +5,15 @@
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { BM25Index } from "../lib/bm25";
 import type { Corpus } from "../lib/types";
+import { EVAL_RUNS, GOLDEN_SET, KORPUS_JSON } from "./pfade";
 
-const korpus = JSON.parse(readFileSync("data/corpus.json", "utf8")) as Corpus;
+const korpus = JSON.parse(readFileSync(KORPUS_JSON, "utf8")) as Corpus;
 const index = new BM25Index(korpus.chunks);
 
-const faelle = readFileSync("eval/datasets/golden.jsonl", "utf8")
+const faelle = readFileSync(GOLDEN_SET, "utf8")
   .split("\n")
   .filter((zeile) => zeile.trim())
   .map((zeile) => JSON.parse(zeile) as { id: string; question: string });
@@ -23,9 +25,9 @@ for (const fall of faelle) {
     .map((t) => ({ id: t.chunk.id, score: Number(t.score.toFixed(4)) }));
 }
 
-mkdirSync("eval/runs", { recursive: true });
+mkdirSync(EVAL_RUNS, { recursive: true });
 writeFileSync(
-  "eval/runs/bm25-ts.json",
+  join(EVAL_RUNS, "bm25-ts.json"),
   JSON.stringify(
     {
       system: "bm25-ts",

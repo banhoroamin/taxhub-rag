@@ -1,6 +1,6 @@
 /** Corpus ingestion.
  *
- *  Reads every source document in ./corpus and builds ./data/corpus.json,
+ *  Reads every source document in <repo>/corpus and builds apps/web/data/corpus.json,
  *  which is what the app searches. Run it whenever you add, edit or remove a
  *  source:
  *
@@ -11,16 +11,17 @@
  *    .pdf         — text extracted automatically; front-matter is read from a
  *                   sibling .meta file with the same base name
  *
- *  Adding a document is: drop the file in ./corpus, fill in the header, run the
+ *  Adding a document is: drop the file in <repo>/corpus, fill in the header, run the
  *  command. No code changes, no redeploy step beyond the normal git push.
  */
 
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, basename } from "node:path";
 import type { Chunk, Corpus, Tier } from "../lib/types";
+import { KORPUS_JSON, KORPUS_QUELLEN } from "./pfade";
 
-const QUELL_ORDNER = "corpus";
-const ZIEL = "data/corpus.json";
+const QUELL_ORDNER = KORPUS_QUELLEN;
+const ZIEL = KORPUS_JSON;
 const GUELTIGE_TIERS: Tier[] = ["gesetz", "verwaltungsanweisung", "kanzlei"];
 
 interface Rohdokument {
