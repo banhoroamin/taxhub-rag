@@ -121,9 +121,11 @@ def render_report(
 ) -> str:
     by_type: dict[str, list[Scored]] = defaultdict(list)
     by_register: dict[str, list[Scored]] = defaultdict(list)
+    by_audience: dict[str, list[Scored]] = defaultdict(list)
     for row in graded:
         by_type[row.case.type].append(row)
         by_register[row.case.register].append(row)
+        by_audience[row.case.audience].append(row)
 
     misses = [row for row in graded if row.metrics["Hit@1"] == 0.0]
     miss_lines = [
@@ -160,6 +162,14 @@ def render_report(
         "`colloquial` = how a Mandant phrases it; `formal` = statute vocabulary.",
         "",
         _table(dict(sorted(by_register.items()))),
+        "",
+        "## By audience",
+        "",
+        "ADR 0006. Client cases are labelled with public passages only; staff cases may expect "
+        "internal ones. The retriever does not filter by visibility yet, so an internal passage "
+        "ranked first for a client case counts as a miss here.",
+        "",
+        _table(dict(sorted(by_audience.items()))),
         "",
         "## Top-1 misses",
         "",

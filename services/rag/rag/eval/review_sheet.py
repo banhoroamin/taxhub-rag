@@ -20,8 +20,10 @@ from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
-from rag.domain import active_pack
+from rag.domain import PUBLIC, DomainPack, active_pack
 from rag.eval.dataset import Case, load_cases
+from rag.ingest.document import Document as SourceDocument
+from rag.ingest.markdown import read_corpus
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -31,22 +33,12 @@ _HANDBOOK_SECTION = re.compile(r"^(\d+\.\d+)\s+\S.*$", re.MULTILINE)
 
 @dataclass(frozen=True)
 class Document:
-    id: str
-    title: str
-    citation: str
-    tier: str
+    source: SourceDocument
     spans: dict[str, str]
 
-
-def _split_front_matter(text: str) -> tuple[dict[str, str], str]:
-    if not text.startswith("---"):
-        return {}, text
-    _, header, body = text.split("---", 2)
-    meta: dict[str, str] = {}
-    for line in header.strip().splitlines():
-        key, _, value = line.partition(":")
-        meta[key.strip()] = value.strip()
-    return meta, body.strip()
+    @property
+    def id(self) -> str:
+        return self.source.id
 
 
 def split_spans(body: str) -> dict[str, str]:
@@ -64,22 +56,9 @@ def split_spans(body: str) -> dict[str, str]:
     return spans
 
 
-def load_documents(corpus_dir: Path) -> dict[str, Document]:
-    documents: dict[str, Document] = {}
-    for path in sorted(corpus_dir.glob("*.md")):
-        if path.name.startswith("_"):
-            continue
-        meta, body = _split_front_matter(path.read_text(encoding="utf-8"))
-        if "id" not in meta:
-            continue
-        documents[meta["id"]] = Document(
-            id=meta["id"],
-            title=meta.get("titel", ""),
-            citation=meta.get("fundstelle", ""),
-            tier=meta.get("tier", ""),
-            spans=split_spans(body),
-        )
-    return documents
+def load_documents(pack: DomainPack) -> dict[str, Document]:
+    """The pack's corpus, read by the core reader (same validation, same visibility rules)."""
+    return {d.id: Document(source=d, spans=split_spans(d.text)) for d in read_corpus(pack)}
 
 
 def _highlight(text: str, facts: tuple[str, ...]) -> str:
@@ -102,6 +81,12 @@ def _render_case(case: Case, documents: dict[str, Document]) -> str:
         doc_id, _, span_id = span.partition("#")
         doc = documents.get(doc_id)
         cited.append((span, doc.spans.get(span_id) if doc else None))
+    internal = {
+        span
+        for span in case.expected_spans
+        if (doc := documents.get(span.partition("#")[0])) is not None
+        and doc.source.visibility_of(span.partition("#")[2] or None) != PUBLIC
+    }
     uncited_docs = [
         d for d in case.expected_docs if not any(s.startswith(d + "#") for s in case.expected_spans)
     ]
@@ -119,8 +104,9 @@ def _render_case(case: Case, documents: dict[str, Document]) -> str:
                 "in the corpus file</div>"
             )
         else:
+            badge = ' <span class="tag internal">internal</span>' if span in internal else ""
             blocks.append(
-                f'<div class="span"><b>{html.escape(span)}</b>'
+                f'<div class="span"><b>{html.escape(span)}</b>{badge}'
                 f"<pre>{_highlight(text, case.key_facts)}</pre></div>"
             )
     for doc_id in uncited_docs:
@@ -134,6 +120,7 @@ def _render_case(case: Case, documents: dict[str, Document]) -> str:
 <section class="case {"done" if case.reviewed else ""}" id="{case.id}">
   <header><span class="id">{case.id}</span>
     <span class="tag">{case.type}</span><span class="tag">{case.register}</span>
+    <span class="tag audience">{case.audience}</span>
     <span class="tag behaviour">{case.expected_behavior}</span>
     <span class="status">{status}</span></header>
   <p class="question">{html.escape(case.question)}</p>
@@ -158,6 +145,7 @@ padding:.1rem .4rem;margin-right:.3rem}.behaviour{background:#efe}
 .notes{color:#555;font-style:italic;font-size:.9rem}
 .span{border-left:3px solid #9ab;padding:.2rem .8rem;margin:.6rem 0;background:#f6f8fa}
 .span pre{white-space:pre-wrap;font:13px/1.45 ui-monospace,monospace;margin:.3rem 0}
+.audience{background:#fde8d8}.internal{background:#fbd5d5;color:#900}
 .span.bad{border-color:#c33;background:#fff0f0}.span.warn{border-color:#c90;background:#fff8e6}
 mark{background:#ffe066;padding:0 1px}
 """
@@ -176,8 +164,8 @@ def render(cases: list[Case], documents: dict[str, Document]) -> str:
         if group == "REFUSE":
             heading = "Refusal cases — check that the corpus does NOT answer them"
         else:
-            doc = documents[group]
-            heading = f"{doc.id} — {html.escape(doc.citation)}: {html.escape(doc.title)}"
+            src = documents[group].source
+            heading = f"{src.id} — {html.escape(src.citation)}: {html.escape(src.title)}"
         body = "".join(_render_case(c, documents) for c in groups[group])
         sections.append(f'<h2 id="g-{group}">{heading}</h2>{body}')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
@@ -185,7 +173,8 @@ def render(cases: list[Case], documents: dict[str, Document]) -> str:
 <h1>Golden set review — {len(cases)} cases, {todo} to review</h1>
 <p>Grouped by first expected document. Edit <code>eval/datasets/golden.jsonl</code>, then
 regenerate. ✓ and highlighted = key fact found verbatim in the cited spans; ○ = paraphrase, check it
-by reading the passage.</p>
+by reading the passage. <span class="tag internal">internal</span> marks a passage clients may not
+see (ADR 0006): it may appear in <i>staff</i> cases only.</p>
 <nav>{nav}</nav>{"".join(sections)}</body></html>"""
 
 
@@ -193,11 +182,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     pack = active_pack()
     parser.add_argument("--dataset", type=Path, default=pack.golden_set)
-    parser.add_argument("--corpus-dir", type=Path, default=pack.corpus_dir)
     parser.add_argument("--out", type=Path, default=REPO_ROOT / "eval/runs/golden-review.html")
     args = parser.parse_args()
 
-    documents = load_documents(args.corpus_dir)
+    documents = load_documents(pack)
     cases = load_cases(args.dataset, known_doc_ids=set(documents))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(render(cases, documents), encoding="utf-8")

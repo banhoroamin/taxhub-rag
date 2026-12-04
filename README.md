@@ -73,8 +73,8 @@ Full plan, decisions and exit criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 | Phase | Scope | Status |
 |---|---|---|
-| 0 | Evaluation baseline, Python core skeleton, CI | in progress |
-| 1 | Ingestion and structure-aware chunking | — |
+| 0 | Evaluation baseline, Python core skeleton, CI | done |
+| 1 | Ingestion and structure-aware chunking | in progress |
 | 2 | Dense, hybrid and reranked retrieval | — |
 | 3 | Grounded generation and claim verification | — |
 | 4 | From intake form to conversational assistant | — |
@@ -85,30 +85,34 @@ Full plan, decisions and exit criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 ## Evaluation
 
 Quality is measured against a golden set,
-[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 65 questions covering
-answerable, exact-reference, multi-hop, false-premise, out-of-corpus and prompt-injection cases,
-labelled at document and paragraph level. How it was reviewed is written down in
+[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 72 questions covering
+answerable, exact-reference, multi-hop, false-premise, out-of-corpus, prompt-injection and leak
+cases (a client asking for internal firm procedure), labelled at document and paragraph level and
+by audience (client or staff). How it was reviewed is written down in
 [`eval/datasets/README.md`](eval/datasets/README.md): drafted with AI help, one independent model
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
 against the official text, and a human spot check of the 10 riskiest cases.
 
-Current baseline (BM25, 55 graded questions,
-[full report](eval/reports/2026-12-04-retrieval-bm25-ts.md)):
+Current baseline (BM25, 56 graded questions,
+[full report](eval/reports/2026-12-04-retrieval-bm25-ts-audience.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.745** | 0.927 | **0.839** | 0.857 |
-| Random ranking | 0.148 | 0.424 | — | — |
+| BM25 (current) | **0.804** | 0.946 | **0.876** | 0.894 |
+| Random ranking | 0.138 | 0.404 | — | — |
 
 How to read it:
 
 - With only 8 documents, Hit@3 is cheap: random ranking already reaches 0.42. Hit@1 and MRR are
   the numbers that matter until the corpus grows.
-- All 14 first-place misses are colloquial client phrasings; formal, statute-worded questions all
-  hit. The typical failure is vocabulary mismatch (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap
-  dense retrieval (Phase 2) has to close.
+- The numbers rose from 0.745 / 0.839 when the golden set was split by audience, with the same
+  retriever: six hard client questions became leak cases and left the graded set. The report
+  decomposes the change; on unchanged cases every metric is identical.
+- 9 of the 11 first-place misses are colloquial client phrasings; the other two are staff
+  questions about the firm handbook. The typical failure is vocabulary mismatch
+  (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close.
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
-  question would also refuse 58% of answerable ones. Coverage is judged by the model over the
+  question would also refuse 57% of answerable ones. Coverage is judged by the model over the
   retrieved candidates, then verified server-side.
 
 ## Berufsrecht: why refusal is architecture

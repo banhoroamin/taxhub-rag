@@ -28,7 +28,8 @@ def main() -> int:
         print(f"  {tier:<22} {per_tier[tier]}")
     for doc in documents:
         warning = "  ⚠ no aliases" if not doc.aliases else ""
-        print(f"  {doc.id:<22} {len(doc.text):>6} characters{warning}")
+        public = f" (public: {', '.join(doc.public_sections)})" if doc.public_sections else ""
+        print(f"  {doc.id:<22} {len(doc.text):>6} characters  {doc.visibility}{public}{warning}")
     return 0
 
 

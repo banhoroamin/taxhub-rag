@@ -193,6 +193,8 @@ Exit criteria:
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [ ] Every chunk has a `visibility`, every golden case an `audience`
+      (done at section level: firm handbook labelled, 72 cases with `audience`, 6 `leak` cases;
+      chunk-level visibility comes with structural chunking)
 - [x] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
       (pack skeleton, `Document` model and a Markdown reader in parity with the TypeScript
       ingest; visibility defaults and citation format join the pack with their own tasks)

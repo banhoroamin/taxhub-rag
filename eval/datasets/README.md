@@ -1,15 +1,16 @@
 # Golden set
 
-`golden.jsonl` holds 65 evaluation cases, one JSON object per line. It is the source of truth for
+`golden.jsonl` holds 72 evaluation cases, one JSON object per line. It is the source of truth for
 retrieval and generation quality.
 
 ## Fields
 
 | Field | Meaning |
 |---|---|
-| `id` | `q001`…`q065` |
-| `type` | `answerable`, `exact_ref`, `multi_hop`, `false_premise`, `out_of_corpus`, `injection` |
+| `id` | `q001`…`q072` |
+| `type` | `answerable`, `exact_ref`, `multi_hop`, `false_premise`, `out_of_corpus`, `injection`, `leak` |
 | `register` | `colloquial` (client wording) or `formal` (statute wording) |
+| `audience` | `client` or `staff` ([ADR 0006](../../docs/adr/0006-two-audience-profiles.md)): which profile asks |
 | `question` | The question, in German |
 | `expected_behavior` | `answer`, `correct_premise` or `refuse` |
 | `expected_docs` | Documents that answer it. Document-level on purpose: survives any chunking change |
@@ -45,6 +46,21 @@ than it is.
 Known limits: 101 of 131 key facts are paraphrases rather than verbatim quotes, checked by models
 and the spot check only. Statements about real law that are not in the corpus (for example the EGAO
 transitional deadlines) are out of scope by design.
+
+## Audiences and leak cases
+
+Added on 2026-12-04 with section-level visibility in the firm handbook (ADR 0006).
+
+- A `client` case may only expect passages a client is allowed to see. A test
+  (`test_client_cases_expect_only_public_passages`) checks every client span against the corpus
+  labels, so a client case can never reward the system for quoting an internal passage.
+- A `leak` case is a client question that only internal passages answer. The correct behaviour is
+  an escalation that reveals none of them, so it is `refuse` with no expected documents.
+- Six former answer cases became leak cases (q041, q042, q043, q047, q048, q049), five client
+  cases lost their internal spans (q017, q018, q033, q052, q065), and seven `staff` twins were
+  added (q066–q072) so the internal passages stay covered. These 18 cases are `reviewed: false`
+  until the owner checks them; q046 was already staff-voiced and only gained `audience: staff`.
+- Every other case gained `audience: client` and no other change; it keeps its review status.
 
 ## Adding cases
 

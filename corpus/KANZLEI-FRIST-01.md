@@ -7,6 +7,8 @@ titel: Fristenmanagement und Fristenkalender
 quelle: intern
 stand: Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.
 aliase: Fristenkalender | Frist versäumt | Fristenkontrolle | Vorabanforderung | Einspruchsfrist | Mahnung Finanzamt | Erinnerung Mandant | Wiedervorlage
+# Sichtbarkeit (ADR 0006): Kanzleidokumente sind intern, außer den hier genannten Abschnitten.
+# Alle Abschnitte intern: interne Vorfristen und Verfahren bei Fristversäumnis.
 ---
 2.1 Kanzleiinterne Vorfrist
 Für jede gesetzliche Frist wird eine interne Vorfrist von 30 Kalendertagen gesetzt, soweit Abschnitt 2.2 nichts anderes bestimmt. Die Vorfrist gilt als die eigentliche Arbeitsfrist; die gesetzliche Frist ist ausschließlich Kontrolldatum.

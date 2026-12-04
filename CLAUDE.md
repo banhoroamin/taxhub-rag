@@ -113,6 +113,11 @@ not resolve it at compile time. It is optional; a static import breaks the build
 `apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/markdown.py` read `corpus/`.
 `tests/test_ingest_parity.py` fails if they disagree. Change one, change the other.
 
+**Visibility fails closed** (ADR 0006). Every tier needs a default in `pack.toml`; firm documents
+are internal except sections listed in `oeffentliche_abschnitte`. A listed section that does not
+exist in the text is an ingestion error. Client golden cases may only expect public passages
+(`test_client_cases_expect_only_public_passages`).
+
 **npm symlinks fail on some mounted filesystems.** If `node_modules/.bin` comes out empty,
 `rm -rf node_modules && npm install` on a local (non-mounted) path. `tsc --noEmit` can also be very
 slow there; CI runs it on Linux.

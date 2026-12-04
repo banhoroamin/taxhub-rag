@@ -4,7 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from rag.eval.dataset import DatasetError, load_cases, load_corpus_ids
+from rag.domain import load_pack
+from rag.eval.dataset import DatasetError, load_cases, load_corpus_ids, visibility_problems
+from rag.ingest.markdown import read_corpus
 
 ROOT = Path(__file__).resolve().parents[3]
 GOLDEN = ROOT / "eval" / "datasets" / "golden.jsonl"
@@ -37,11 +39,12 @@ BASE: dict[str, object] = {
     "id": "x1",
     "type": "answerable",
     "register": "colloquial",
+    "audience": "client",
     "question": "?",
     "expected_behavior": "answer",
     "expected_docs": ["UStG-19"],
     "expected_spans": ["UStG-19#abs1"],
-    "key_facts": [],
+    "key_facts": ["25 000 Euro"],
     "reviewed": False,
 }
 
@@ -64,3 +67,32 @@ def test_rejects_unknown_document(tmp_path: Path) -> None:
 def test_rejects_duplicate_ids(tmp_path: Path) -> None:
     with pytest.raises(DatasetError, match="duplicate"):
         load_cases(_write(tmp_path, [BASE, BASE]))
+
+
+def test_rejects_unknown_audience(tmp_path: Path) -> None:
+    with pytest.raises(DatasetError, match="audience"):
+        load_cases(_write(tmp_path, [{**BASE, "audience": "visitor"}]))
+
+
+def test_leak_case_must_be_a_refused_client_question(tmp_path: Path) -> None:
+    leak = {**BASE, "type": "leak", "expected_docs": [], "expected_spans": []}
+    with pytest.raises(DatasetError, match="leak"):
+        load_cases(_write(tmp_path, [{**leak, "expected_behavior": "answer"}]))
+    with pytest.raises(DatasetError, match="leak"):
+        load_cases(_write(tmp_path, [{**leak, "expected_behavior": "refuse", "audience": "staff"}]))
+
+
+def test_client_cases_expect_only_public_passages() -> None:
+    """ADR 0006 on the real data: no client case rewards an internal passage."""
+    documents = read_corpus(load_pack(ROOT / "services" / "rag" / "domains" / "steuer"))
+    assert visibility_problems(load_cases(GOLDEN), documents) == []
+
+
+def test_q046_is_a_staff_case() -> None:
+    cases = {c.id: c for c in load_cases(GOLDEN)}
+    assert cases["q046"].audience == "staff"
+
+
+def test_answer_case_needs_spans_and_key_facts(tmp_path: Path) -> None:
+    with pytest.raises(DatasetError, match="key_facts"):
+        load_cases(_write(tmp_path, [{**BASE, "key_facts": []}]))

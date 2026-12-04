@@ -25,8 +25,25 @@ DEFAULT_DOMAIN = "steuer"
 
 # The core's own names for document fields. A pack maps them to the keys its source files use
 # (the tax corpus writes German front matter: "titel", "quelle", ...).
-DOCUMENT_FIELDS = ("id", "tier", "work", "citation", "title", "source_url", "version", "aliases")
+DOCUMENT_FIELDS = (
+    "id",
+    "tier",
+    "work",
+    "citation",
+    "title",
+    "source_url",
+    "version",
+    "aliases",
+    "public_sections",
+)
 REQUIRED_FIELDS = ("id", "tier", "work", "citation", "title", "source_url")
+
+# ADR 0006. Who may see a passage: anyone (public) or staff only (internal). This is core
+# behaviour, not domain knowledge: a pack decides which tier defaults to which, never whether the
+# distinction exists.
+PUBLIC = "public"
+INTERNAL = "internal"
+VISIBILITIES = (PUBLIC, INTERNAL)
 
 
 class PackError(ValueError):
@@ -43,6 +60,8 @@ class DomainPack:
     field_names: Mapping[str, str]
     """Core field name → front-matter key in this pack's source files."""
     alias_separator: str
+    default_visibility: Mapping[str, str]
+    """Tier → visibility of a document's sections unless the document lists them as public."""
 
 
 def _resolve(root: Path, raw: Any, key: str) -> Path:
@@ -73,6 +92,16 @@ def load_pack(pack_dir: Path) -> DomainPack:
     if not tiers:
         raise PackError(f"{path}: corpus.tiers is empty")
 
+    # Fail closed (ADR 0006): every tier must say who may see it. A tier without a default is an
+    # error, not "public", so a forgotten line can never expose a source.
+    defaults = dict(raw.get("visibility", {}).get("default", {}))
+    undefined = [t for t in tiers if t not in defaults]
+    if undefined:
+        raise PackError(f"{path}: visibility.default missing for tiers {undefined}")
+    invalid = {t: v for t, v in defaults.items() if v not in VISIBILITIES}
+    if invalid or set(defaults) - set(tiers):
+        raise PackError(f"{path}: visibility.default must map the pack's tiers to {VISIBILITIES}")
+
     root = pack_dir.resolve()
     return DomainPack(
         name=name,
@@ -83,6 +112,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         # Fields a pack does not rename keep the core's name.
         field_names=MappingProxyType({f: fields.get(f, f) for f in DOCUMENT_FIELDS}),
         alias_separator=corpus.get("alias_separator", "|"),
+        default_visibility=MappingProxyType(defaults),
     )
 
 

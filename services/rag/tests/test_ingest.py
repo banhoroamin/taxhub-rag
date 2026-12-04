@@ -24,14 +24,19 @@ def pack_copy(tmp_path: Path) -> Path:
 def test_fixture_pack_loads() -> None:
     pack = load_pack(FIXTURE)
     assert pack.name == "minimal"
-    assert pack.tiers == ("rule", "faq")
+    assert pack.tiers == ("rule", "faq", "handbook")
+    assert dict(pack.default_visibility) == {
+        "rule": "public",
+        "faq": "public",
+        "handbook": "internal",
+    }
     assert pack.field_names["title"] == "title"  # no renaming: core names are used as-is
     assert pack.golden_set.is_file()
 
 
 def test_reads_sources_and_skips_readme_and_drafts() -> None:
     documents = read_corpus(load_pack(FIXTURE))
-    assert [d.id for d in documents] == ["LIB-FAQ-FINES", "LIB-LOAN"]
+    assert [d.id for d in documents] == ["LIB-FAQ-FINES", "LIB-LOAN", "LIB-STAFF"]
 
 
 def test_optional_fields() -> None:
@@ -97,4 +102,35 @@ def test_pack_rejects_unknown_field_mapping(pack_copy: Path) -> None:
     with (pack_copy / "pack.toml").open("a", encoding="utf-8") as f:
         f.write('\n[corpus.fields]\ncolour = "farbe"\n')
     with pytest.raises(PackError, match="unknown document fields"):
+        load_pack(pack_copy)
+
+
+def test_visibility_defaults_and_public_sections() -> None:
+    by_id = {d.id: d for d in read_corpus(load_pack(FIXTURE))}
+    loan, staff = by_id["LIB-LOAN"], by_id["LIB-STAFF"]
+    assert loan.visibility == "public"
+    assert loan.visibility_of("2") == "public"
+    assert staff.visibility == "internal"
+    assert staff.public_sections == ("S.2",)
+    assert staff.visibility_of("S.2") == "public"
+    assert staff.visibility_of("S.1") == "internal"
+    # One internal section is enough to keep the whole document away from clients.
+    assert staff.visibility_of() == "internal"
+
+
+def test_unknown_public_section_is_rejected(pack_copy: Path) -> None:
+    _edit(pack_copy / "corpus" / "LIB-STAFF.md", "public_sections: S.2", "public_sections: S.9")
+    with pytest.raises(CorpusError, match=r'public section "S\.9" not found'):
+        read_corpus(load_pack(pack_copy))
+
+
+def test_public_sections_on_a_public_document_are_rejected(pack_copy: Path) -> None:
+    _edit(pack_copy / "corpus" / "LIB-LOAN.md", "aliases:", "public_sections: (1)\naliases:")
+    with pytest.raises(CorpusError, match="public anyway"):
+        read_corpus(load_pack(pack_copy))
+
+
+def test_tier_without_visibility_default_is_rejected(pack_copy: Path) -> None:
+    _edit(pack_copy / "pack.toml", 'handbook = "internal"\n', "")
+    with pytest.raises(PackError, match=r"visibility\.default missing"):
         load_pack(pack_copy)
