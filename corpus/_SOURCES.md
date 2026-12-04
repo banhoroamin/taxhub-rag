@@ -79,4 +79,4 @@ question in the market plus the empty `verwaltungsanweisung` tier. For each:
 
 1. Save the text as `corpus/<ID>.md` (or `.pdf` + a `.meta` sibling)
 2. Fill in the front-matter — spend your time on `aliase`
-3. `npm run ingest && npm run test:retrieval`
+3. `make ingest && npm --prefix apps/web run test:retrieval`

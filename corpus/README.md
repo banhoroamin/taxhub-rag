@@ -1,15 +1,15 @@
 # Corpus — how to add and change sources
 
 This folder **is** the knowledge base. Everything the assistant can answer from lives here as a
-plain file. `data/corpus.json` is generated output — never edit it by hand.
+plain file. `apps/web/data/corpus.json` is generated output — never edit it by hand.
 
 ## Adding a source
 
 1. Drop a file in this folder: `.md`, `.txt`, or `.pdf`
 2. Give it a front-matter header (see below)
-3. Run `npm run ingest`
+3. Run `make ingest` from the repository root
 
-That's it. `npm run build` runs ingest automatically, so a `git push` to Vercel picks up new sources
+That's it. The web build runs ingest automatically, so a `git push` to Vercel picks up new sources
 without any code change.
 
 ## Front-matter format
@@ -52,14 +52,14 @@ spend the time here: write down how a *client* would phrase it, not how a lawyer
 
 ## Validation
 
-`npm run ingest` refuses to build a broken index. It fails on a missing front-matter block, a missing
+`make ingest` refuses to build a broken index. It fails on a missing front-matter block, a missing
 required field, an invalid `tier`, a duplicate `id`, or a document under 50 characters. A warning is
 printed for any source with no aliases.
 
 ## Check your work
 
 ```bash
-npm run test:retrieval
+npm --prefix apps/web run test:retrieval
 ```
 
 Runs realistic German questions against the index and prints which chunk won. Add a case there when

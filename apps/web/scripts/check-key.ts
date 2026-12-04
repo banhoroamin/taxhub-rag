@@ -1,12 +1,13 @@
 /** Diagnose the API key without printing it.
  *
- *    node scripts/check-key.mjs
+ *    npm run check-key        (from apps/web)
  *
  *  Reads .env.local directly, so it works whether or not the dev server picked
  *  the variable up — which is itself one of the things that can go wrong.
  */
 
 import { readFileSync, existsSync } from "node:fs";
+import { MODELL } from "../lib/modell";
 
 const DATEI = ".env.local";
 
@@ -50,7 +51,7 @@ const r = await fetch("https://api.anthropic.com/v1/messages", {
     "content-type": "application/json",
   },
   body: JSON.stringify({
-    model: "claude-sonnet-5",
+    model: MODELL,
     max_tokens: 8,
     messages: [{ role: "user", content: "ping" }],
   }),
@@ -85,7 +86,7 @@ if (r.status === 400 && /credit balance/i.test(nachricht)) {
   console.log("    Prüfen: Schlüssel widerrufen? Aus einer anderen Organisation? Beim Kopieren");
   console.log("    unvollständig übernommen? Neuen Schlüssel erzeugen und ersetzen.");
 } else if (r.status === 404) {
-  console.log("  → MODELL. Der Schlüssel ist gültig, aber das Modell ist nicht freigeschaltet.");
+  console.log(`  → MODELL. Der Schlüssel ist gültig, aber ${MODELL} ist nicht freigeschaltet.`);
 } else if (r.status === 429) {
   console.log("  → RATENLIMIT.");
 }

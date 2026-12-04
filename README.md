@@ -155,6 +155,7 @@ The third one is the point: most demos answer everything.
 Web app (Node 22):
 
 ```bash
+cd apps/web
 npm install
 cp .env.example .env.local     # then set ANTHROPIC_API_KEY
 npm run dev                    # http://localhost:3000
@@ -173,10 +174,9 @@ make eval-retrieval   # golden-set retrieval eval → eval/reports/
 ## Repository layout
 
 ```
-app/, components/     Next.js UI (German) and API routes
-lib/                  BM25 index, German tokenizer, corpus loader, extractive fallback
+apps/web/             Next.js app: UI (German), API routes, BM25 index, German tokenizer,
+                      extractive fallback, ingestion and ranking-export scripts
 corpus/               source documents (Markdown with front matter)
-scripts/              ingestion, ranking export for evaluation
 services/rag/         Python RAG core (today: evaluation harness)
 eval/                 golden set and committed evaluation reports
 docs/                 roadmap and architecture decision records

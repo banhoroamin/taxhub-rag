@@ -1,12 +1,12 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
+import { MODELL } from "@/lib/modell";
 import { chunkById } from "@/lib/corpus";
 import type { DraftResponse } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const MODELL = "claude-sonnet-5";
 
 /** Turns an answered request into work product: a client email the firm can send
  *  and a document checklist specific to this case.
