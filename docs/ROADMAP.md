@@ -73,12 +73,16 @@ flowchart LR
 ```
 apps/web/                 Next.js UI (German), calls the RAG service
 services/rag/             Python 3.12, FastAPI, uv, pytest
+  rag/                    domain-agnostic core (ADR 0007): never imports domains/
+  rag/lang/               text analyzers per language (de.py: German tokenizer)
   rag/ingest/             parsers, chunker, hashing, incremental index
   rag/retrieval/          bm25.py, dense.py, hybrid.py, rerank.py, graph.py
   rag/generation/         prompts, structured outputs, streaming, tools
   rag/grounding/          citation validation, claim verification
   rag/api/                FastAPI routes (/ask, /chat, /draft, /health)
   rag/eval/               dataset validation, metrics, retrieval/generation eval runners
+  domains/steuer/         tax-law domain pack: config, prompts per profile, intake categories,
+                          citation format
 eval/
   datasets/golden.jsonl   versioned eval set
   runs/                   raw rankings per system (regenerated, git-ignored)
@@ -101,6 +105,7 @@ Each becomes an ADR in `docs/adr/`. The recommendation is what the rest of this 
 | D3 | Vector store | FAISS · Chroma · pgvector · Qdrant | **Chroma** in the app (persistence, metadata filtering by tier/stand). **FAISS** in a benchmark script comparing Flat vs HNSW vs IVF (recall vs latency). Covers both tools named in the learning goal, each where it fits. |
 | D4 | Fate of BM25 | Replace · keep as hybrid leg | **Keep.** Port `lib/german.ts` to Python. Dense retrieval is weak on exact references ("§ 13b", "25 000 Euro"); BM25 is strong there. Proving that with numbers is the point of the project. |
 | D6 | Audience | Clients only · staff only · two profiles | **Two profiles — decided 2026-12-03** ([ADR 0006](adr/0006-two-audience-profiles.md)). One pipeline and one model; a profile changes visible passages, prompt and permissions, never grounding. Visibility is filtered before ranking. |
+| D7 | Reuse | Tax-only code · generic framework first · core + domain pack | **Core + domain pack, one repository — decided 2026-12-04** ([ADR 0007](adr/0007-generic-core-and-domain-packs.md)). The core never imports tax knowledge; tax law is the first pack. Extraction into its own package only when a real second domain needs it. |
 | D5 | Project rules | — | Update `CLAUDE.md`: rule 4 ("no vector DB") becomes "BM25 stays a first-class retrieval leg; every retrieval change is justified by eval numbers". Rule "refusal is not a score threshold" **stays**. |
 
 ---
@@ -176,7 +181,11 @@ Tasks:
    on every chunk. Statutes are `public`; firm documents are labelled per section and default to
    `internal` (fail closed). Ingestion rejects unresolved labels. Add `audience: client | staff` to
    every golden case (q046 becomes the first `staff` case).
-7. **Contextual chunk headers:** prepend "§ 19 UStG — Besteuerung der Kleinunternehmer — Abs. 3" to
+7. **Domain pack skeleton** ([ADR 0007](adr/0007-generic-core-and-domain-packs.md)): `DomainPack`
+   interface, `domains/steuer/` (corpus and golden paths, tiers, visibility defaults, citation
+   format), a synthetic fixture pack for core tests, and a test that fails if `rag/` imports
+   `domains`.
+8. **Contextual chunk headers:** prepend "§ 19 UStG — Besteuerung der Kleinunternehmer — Abs. 3" to
    each chunk before embedding (cheap, measurable improvement on short chunks).
 
 Exit criteria:
@@ -184,6 +193,7 @@ Exit criteria:
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [ ] Every chunk has a `visibility`, every golden case an `audience`
+- [ ] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
 
 Pitfalls: superscript sentence numbers ("1Ein von…") must become structure, not noise in the
 tokenizer. Do not split a numbered list from the sentence that introduces it.
@@ -247,7 +257,8 @@ Tasks:
 6. **Prompt caching** on the system prompt + source block; measure cost and latency before/after.
 7. **Two system prompts**, `client` and `staff` (ADR 0006). Same grounding and refusal rules;
    different register and permissions. Citation validation runs against the candidates the
-   profile was allowed to see.
+   profile was allowed to see. Prompts are files in the domain pack (`domains/steuer/prompts/`,
+   ADR 0007), not strings in code.
 8. **Model routing:** small fast model for classification/routing, larger model for the answer.
    Report cost per request for each configuration.
 
@@ -345,6 +356,9 @@ What a reviewer sees in 90 seconds decides everything else.
    matters in legal RAG — hybrid retrieval on German tax law, with numbers".
 3. **Demo script** in the README with the three questions that prove the point, including the refusal.
 4. Clean commit history on main, tagged releases per phase (`v0.1-baseline` … `v1.0`).
+5. *Stretch:* a second, small domain pack on a public corpus (15–20 golden cases) built with zero
+   core changes, to prove the core is reusable ([ADR 0007](adr/0007-generic-core-and-domain-packs.md)).
+   Any core change it needs is written down as a finding.
 
 ---
 
