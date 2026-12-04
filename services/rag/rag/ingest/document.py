@@ -10,6 +10,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from rag.domain import PUBLIC
+
 
 @dataclass(frozen=True)
 class Document:
@@ -30,3 +32,17 @@ class Document:
     text: str
     """Verbatim source text, never paraphrased."""
     path: Path
+    visibility: str
+    """Visibility of every section not listed in ``public_sections`` (the tier's default)."""
+    public_sections: tuple[str, ...] = ()
+    """Sections of an internal document that clients may see, e.g. ("1.4", "1.5")."""
+
+    def visibility_of(self, section: str | None = None) -> str:
+        """Who may see a section (``"2.5"`` in ``KANZLEI-FRIST-01#2.5``), or the whole document.
+
+        A whole document counts as public only if it is public by default: one internal section
+        is enough to keep the full text away from clients.
+        """
+        if self.visibility == PUBLIC or (section is not None and section in self.public_sections):
+            return PUBLIC
+        return self.visibility

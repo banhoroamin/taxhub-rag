@@ -18,6 +18,15 @@ title = "titel"
 source_url = "quelle"
 version = "stand"
 aliases = "aliase"
+# Sections of an internal document that clients may see: "oeffentliche_abschnitte: 1.4 | 1.5".
+public_sections = "oeffentliche_abschnitte"
+
+# Who may see what (ADR 0006). Statutes and tax-authority guidance are public. The firm
+# handbook is internal unless a document lists a section as public (fail closed).
+[visibility.default]
+gesetz = "public"
+verwaltungsanweisung = "public"
+kanzlei = "internal"
 
 [eval]
 golden_set = "../../../../eval/datasets/golden.jsonl"

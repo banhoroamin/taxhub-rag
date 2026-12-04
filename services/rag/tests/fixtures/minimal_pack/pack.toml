@@ -5,7 +5,12 @@ name = "minimal"
 
 [corpus]
 dir = "corpus"
-tiers = ["rule", "faq"]
+tiers = ["rule", "faq", "handbook"]
+
+[visibility.default]
+rule = "public"
+faq = "public"
+handbook = "internal"
 
 [eval]
 golden_set = "golden.jsonl"

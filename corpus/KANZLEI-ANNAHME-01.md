@@ -7,6 +7,9 @@ titel: Erstkontakt und Mandatsannahme
 quelle: intern
 stand: Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.
 aliase: Erstgespräch | neuer Mandant | Mandat annehmen | Erstkontakt | Anfrage | Termin vereinbaren | Erstberatung Kosten | wer darf beraten | Rückruf
+# Sichtbarkeit (ADR 0006): Kanzleidokumente sind intern, außer den hier genannten Abschnitten.
+# 1.1-1.3 intern: Erfassung, Verhalten im Erstkontakt, Dringlichkeitskriterien.
+oeffentliche_abschnitte: 1.4 | 1.5
 ---
 1.1 Aufnahme jeder Anfrage
 Jede eingehende Anfrage — Telefon, E-Mail, Kontaktformular — wird unabhängig vom Ausgang als Anfrage erfasst. Pflichtangaben: Name, Rechtsform bzw. Privatperson, Erreichbarkeit, Anliegen in eigenen Worten des Anfragenden, betroffener Zeitraum, Fristbezug ja/nein.

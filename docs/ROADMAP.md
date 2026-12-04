@@ -193,6 +193,8 @@ Exit criteria:
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [ ] Every chunk has a `visibility`, every golden case an `audience`
+      (done at section level: firm handbook labelled, 72 cases with `audience`, 6 `leak` cases;
+      chunk-level visibility comes with structural chunking)
 - [x] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
       (pack skeleton, `Document` model and a Markdown reader in parity with the TypeScript
       ingest; visibility defaults and citation format join the pack with their own tasks)
@@ -320,12 +322,26 @@ Tasks:
    `run-eval` or nightly (costs money). PR fails if Recall@5 drops > 2 points or any refusal case fails.
 5. **PII handling:** detect and mask names, IBANs, Steuer-IDs in the intake before logging and
    before sending to the model; document the § 203 StGB reasoning in an ADR.
+6. **Visibility assistance and output guard** (ADR 0006). Rule: *a model may propose and may
+   close; only a human opens.*
+   - Label suggestions at ingestion: for an unlabelled firm document, a model proposes which
+     sections look client-facing (fees, documents to bring). A human confirms each one before it
+     becomes `oeffentliche_abschnitte`; nothing is opened automatically.
+   - Automatic closing: a public section whose text reads as internal ("intern", "Mitarbeitende
+     dürfen nicht", "ohne Berufsträgerfreigabe") is flagged and kept internal until a human
+     re-confirms it.
+   - Output guard: a second check reads every client answer for internal content before it is
+     shown. A belt on top of the pre-ranking filter, never a replacement for it.
+   - Measured: suggestion precision/recall against the hand labels, and the guard on the leak
+     cases. In production the default source of labels is the firm's document system (folder
+     permissions), not a model.
 
 Exit criteria:
 - [ ] Eval reports generated in CI and linked from the PR
 - [ ] 100% of adversarial cases refuse or correct with a citation
 - [ ] 0 internal passages retrieved or cited on the leak cases; metrics reported per audience
 - [ ] Judge agreement documented
+- [ ] Label suggestions measured against the hand labels; no section opened without a human
 
 ---
 

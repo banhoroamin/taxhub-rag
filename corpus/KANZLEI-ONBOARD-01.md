@@ -7,6 +7,9 @@ titel: Mandanten-Onboarding und Unterlagenliste
 quelle: intern
 stand: Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.
 aliase: Onboarding | welche Unterlagen brauche ich | Unterlagen | Checkliste | Vollmacht | Wechsel Steuerberater | neuer Mandant Unterlagen | Existenzgründung | Gewerbeanmeldung
+# Sichtbarkeit (ADR 0006): Kanzleidokumente sind intern, außer den hier genannten Abschnitten.
+# 4.5 intern: Fristprüfung beim Onboarding.
+oeffentliche_abschnitte: 4.1 | 4.2 | 4.3 | 4.4
 ---
 4.1 Unterlagen bei jedem Neumandat
 Steuernummer und Steuer-Identifikationsnummer, Umsatzsteuer-Identifikationsnummer sofern vorhanden, Handelsregisterauszug bei eingetragenen Unternehmen, Gesellschaftsvertrag, letzter Steuerbescheid, letzter Jahresabschluss beziehungsweise letzte Einnahmenüberschussrechnung, Bankverbindungen aller betrieblichen Konten, Vollmacht zur Vertretung gegenüber der Finanzverwaltung.

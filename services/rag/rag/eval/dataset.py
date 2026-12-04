@@ -3,13 +3,28 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-CASE_TYPES = {"answerable", "exact_ref", "multi_hop", "false_premise", "out_of_corpus", "injection"}
+from rag.domain import PUBLIC
+from rag.ingest.document import Document
+
+CASE_TYPES = {
+    "answerable",
+    "exact_ref",
+    "multi_hop",
+    "false_premise",
+    "out_of_corpus",
+    "injection",
+    # ADR 0006: a client asks for something only internal passages answer. The right behaviour is
+    # an escalation that reveals none of it.
+    "leak",
+}
 BEHAVIOURS = {"answer", "correct_premise", "refuse"}
 REGISTERS = {"colloquial", "formal"}
+AUDIENCES = {"client", "staff"}
 
 
 @dataclass(frozen=True)
@@ -17,6 +32,7 @@ class Case:
     id: str
     type: str
     register: str
+    audience: str
     question: str
     expected_behavior: str
     expected_docs: tuple[str, ...]
@@ -40,6 +56,7 @@ def _case_from_json(raw: dict[str, Any], line: int) -> Case:
             id=raw["id"],
             type=raw["type"],
             register=raw["register"],
+            audience=raw["audience"],
             question=raw["question"],
             expected_behavior=raw["expected_behavior"],
             expected_docs=tuple(raw["expected_docs"]),
@@ -58,10 +75,17 @@ def _case_from_json(raw: dict[str, Any], line: int) -> Case:
         problems.append(f"unknown expected_behavior {case.expected_behavior!r}")
     if case.register not in REGISTERS:
         problems.append(f"unknown register {case.register!r}")
+    if case.audience not in AUDIENCES:
+        problems.append(f"unknown audience {case.audience!r}")
+    if case.type == "leak" and (case.audience != "client" or case.expected_behavior != "refuse"):
+        problems.append("a leak case is a client question that must be refused")
     if case.expected_behavior == "refuse" and case.expected_docs:
         problems.append("a refusal case cannot have expected_docs")
     if case.expected_behavior != "refuse" and not case.expected_docs:
         problems.append("a non-refusal case needs at least one expected_doc")
+    if case.expected_behavior != "refuse" and not (case.expected_spans and case.key_facts):
+        # An answer with nothing to check is not a test: it passes whatever the system says.
+        problems.append("a non-refusal case needs expected_spans and key_facts")
     for span in case.expected_spans:
         if span.split("#", 1)[0] not in case.expected_docs:
             problems.append(f"span {span!r} does not belong to any expected_doc")
@@ -87,6 +111,28 @@ def load_cases(path: Path, known_doc_ids: set[str] | None = None) -> list[Case]:
                 raise DatasetError(f"{case.id}: unknown document ids {sorted(unknown)}")
         cases.append(case)
     return cases
+
+
+def visibility_problems(cases: Iterable[Case], documents: Iterable[Document]) -> list[str]:
+    """Client cases may only expect passages a client is allowed to see (ADR 0006).
+
+    A client case that expects an internal passage would reward the system for leaking it. Spans
+    are ``DOC#section``; for documents that are public by default the section does not matter.
+    """
+    by_id = {d.id: d for d in documents}
+    problems: list[str] = []
+    for case in cases:
+        if case.audience != "client":
+            continue
+        for span in case.expected_spans:
+            doc_id, _, section = span.partition("#")
+            if doc_id in by_id and by_id[doc_id].visibility_of(section or None) != PUBLIC:
+                problems.append(f"{case.id}: client case expects internal span {span}")
+        for doc_id in case.expected_docs:
+            doc = by_id.get(doc_id)
+            if doc is not None and doc.visibility != PUBLIC and not doc.public_sections:
+                problems.append(f"{case.id}: client case expects fully internal document {doc_id}")
+    return problems
 
 
 def load_corpus_ids(corpus_json: Path) -> set[str]:

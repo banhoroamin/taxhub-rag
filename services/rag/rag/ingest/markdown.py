@@ -20,7 +20,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from rag.domain import REQUIRED_FIELDS, DomainPack
+from rag.domain import PUBLIC, REQUIRED_FIELDS, DomainPack
 from rag.ingest.document import Document
 
 SOURCE_SUFFIXES = (".md", ".txt", ".pdf")
@@ -83,6 +83,12 @@ def document_from_file(path: Path, pack: DomainPack) -> Document:
         raise CorpusError(f"{path.name}: text too short ({len(text)} characters)")
 
     raw_aliases = header.get(key["aliases"], "").split(pack.alias_separator)
+    visibility = pack.default_visibility[tier]
+    public_sections = _public_sections(header.get(key["public_sections"], ""), text, path, pack)
+    if public_sections and visibility == PUBLIC:
+        raise CorpusError(
+            f'{path.name}: "{key["public_sections"]}" is set, but tier "{tier}" is public anyway'
+        )
     return Document(
         id=header[key["id"]],
         tier=tier,
@@ -94,7 +100,23 @@ def document_from_file(path: Path, pack: DomainPack) -> Document:
         aliases=tuple(a.strip() for a in raw_aliases if a.strip()),
         text=text,
         path=path,
+        visibility=visibility,
+        public_sections=public_sections,
     )
+
+
+def _public_sections(raw: str, text: str, path: Path, pack: DomainPack) -> tuple[str, ...]:
+    """Parse the list of public sections and check that each one exists in the text.
+
+    A section exists if a line of the text starts with its label ("1.4 Erstberatung"). A label
+    that matches nothing is a typo, and a typo here would silently keep a section internal or,
+    worse, point at the wrong one: reject it.
+    """
+    sections = tuple(s.strip() for s in raw.split(pack.alias_separator) if s.strip())
+    for section in sections:
+        if not re.search(rf"^{re.escape(section)}\s", text, re.MULTILINE):
+            raise CorpusError(f'{path.name}: public section "{section}" not found in the text')
+    return sections
 
 
 def read_corpus(pack: DomainPack) -> list[Document]:
