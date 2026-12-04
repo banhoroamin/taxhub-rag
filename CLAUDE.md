@@ -43,6 +43,11 @@ algorithms over opaque library calls when the point is understanding them.
    the grounding rules. The profile comes from the authenticated session, never from the question,
    and internal passages are filtered *before* ranking. A prompt instruction is not access control.
 9. **One decision, one ADR.** Significant technical choices get a short record in `docs/adr/`.
+10. **Core and domain pack** (ADR 0007). Code under `services/rag/rag/` is domain-agnostic and never
+    imports `domains/`. Tax knowledge (prompts, categories, citation format) goes in
+    `domains/steuer/`. Guarantees (citation validation, refusal, visibility filter, fallback) are
+    core behaviour a pack can configure but not disable. Add a configuration point only when the
+    tax pack needs it.
 
 ## Architecture (current → target)
 
