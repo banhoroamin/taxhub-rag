@@ -1,15 +1,20 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-sources check-key check-corpus eval-retrieval review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus eval-retrieval review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
 	npm --prefix $(WEB) run dev
 
+# sources/ → corpus/ (the drop-box, skipped where raw files are absent), then
 # corpus/*.md → apps/web/data/corpus.json
-ingest:
+ingest: import-inbox
 	npm --prefix $(WEB) run -s ingest
+
+# Import every sources/<id>.toml whose raw file is present (ADR 0009). Needs uv.
+import-inbox:
+	cd $(RAG) && uv run python -m rag.ingest.inbox
 
 # Re-import the statutes listed in services/rag/domains/steuer/import-sources.sh (ADR 0008).
 # Aliases written by hand survive. Review the corpus diff before committing.

@@ -10,9 +10,15 @@ plain file. `apps/web/data/corpus.json` is generated output — never edit it by
 by hand in the new file. The importer writes the file below for you, checks it, and keeps your
 aliases when it is run again ([ADR 0008](../docs/adr/0008-import-sources-to-markdown.md)).
 
-**Anything else:**
+**A PDF or an HTML file** (a BMF-Schreiben, a page saved by hand): not here, in the drop-box.
+Put the file in [`sources/`](../sources/README.md), write a `<id>.toml` next to it that says what
+the document is and where its text starts and ends, and run `make ingest`. The file written here
+is generated: change the description and re-import, never this file
+([ADR 0009](../docs/adr/0009-drop-box-and-consolidated-guidance.md)).
 
-1. Drop a file in this folder: `.md`, `.txt`, or `.pdf`
+**Text you write yourself** (a firm handbook page):
+
+1. Drop a file in this folder: `.md` or `.txt`
 2. Give it a front-matter header (see below)
 3. Run `make ingest` from the repository root
 
@@ -21,8 +27,9 @@ without any code change.
 
 ## Front-matter format
 
-Every `.md` / `.txt` file starts with this block. For a `.pdf`, put the same block in a sibling file
-with the same name and a `.meta` extension (`GoBD.pdf` → `GoBD.meta`).
+Every `.md` / `.txt` file starts with this block. A `sources/<id>.toml` description holds the same
+fields under `[document]`, in English (`work`, `citation`, `title`, `source_url`, `version`,
+`aliases`).
 
 ```
 ---
@@ -56,6 +63,11 @@ aliase: Kleinunternehmerregelung | Umsatzgrenze | muss ich Umsatzsteuer zahlen
 Kleinunternehmer". Without an alias, the single most common client question in Germany would not
 retrieve the paragraph that answers it. Aliases are weighted 3× in the index. When you add a source,
 spend the time here: write down how a *client* would phrase it, not how a lawyer would.
+
+Aliases belong to the document and are indexed with **each of its sections**. For a statute with
+a handful of Absätze that is what you want. For a long guidance it is not: the GoBD have 185
+sections, and one alias ("digitale Belege") outranked § 257 HGB for an unrelated question. The
+GoBD have no aliases, measured in `eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md`.
 
 ## Validation
 

@@ -48,10 +48,14 @@ is what the `stand` field needs. dejure.org rate-limits repeated requests (HTTP 
 
 ## 3. Administrative guidance (`tier: verwaltungsanweisung`)
 
-Currently **empty** — the corpus has no document of this class yet, and adding one is the cheapest
-way to make the tier badges in the UI meaningful. All from bundesfinanzministerium.de:
+One document so far. All from bundesfinanzministerium.de:
 
-- **GoBD** (BMF-Schreiben 28.11.2019) — Buchführung and Verfahrensdokumentation. Highest value.
+- ~~**GoBD** (BMF-Schreiben 28.11.2019)~~ — **in the corpus** (2026-12-05) as a consolidated
+  reading version: the 2019 text and the amending letters of 11.03.2024 and 14.07.2025, applied
+  by `sources/GoBD.toml` (ADR 0009). The BMF site serves only the amending letters; the 2019 PDF
+  came from the Bayerisches Landesamt für Steuern (`quelle` in the corpus file). The BMF server's
+  TLS certificate chain failed to verify from here (2026-12-05); the letters were downloaded by
+  hand in a browser. Not in the corpus: the Anlage (export formats, replaced in 2024).
 - **AEAO** — Anwendungserlass zur Abgabenordnung
 - **UStAE** — Umsatzsteuer-Anwendungserlass (very large; take only the relevant Abschnitte)
 - **EStH / EStR** — amtliche Handbücher

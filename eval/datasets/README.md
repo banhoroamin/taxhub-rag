@@ -76,3 +76,11 @@ and a false premise on the GWG limit). All ten are `reviewed: false`. Their key 
 quotes from the corpus, and their notes name what the corpus does not cover (UStDV, § 3a UStG,
 § 238 AO, § 9 EStG), which an answer must not fill in from model knowledge. q058 stays out of
 corpus: § 14 UStG sets the e-invoice obligation but holds no date; only its note changed.
+
+**GoBD (2026-12-05), awaiting owner review.** The first BMF-Schreiben entered the corpus as a
+consolidated reading version (ADR 0009), cut into margin numbers (`GoBD#rz121`). q079–q086 are
+new, all `reviewed: false`, key facts quoted verbatim. q079, q084 and q086 rest on wording added
+by the 2024 or 2025 amendments. Not changed, for the owner to decide: q010 (*Papierrechnungen
+einscannen*) and q013 (*geschäftliche E-Mails aufbewahren*) expect HGB-257 only, reviewed before
+the GoBD existed. GoBD Rz. 136 ff. (scanning) and Rz. 121 (e-mails) answer them too, and q013
+now ranks Rz. 121 first.

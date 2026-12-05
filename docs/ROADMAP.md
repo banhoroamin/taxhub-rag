@@ -167,7 +167,7 @@ Tasks:
    § 14, § 14a, § 15 UStG · BMF-Schreiben E-Rechnung (long PDF — tests chunking) · GoBD
    (fills the empty `verwaltungsanweisung` tier) · §§ 4, 6, 7 EStG (AfA, GWG) · § 18 UStG, § 152 AO
    (deadlines, late-filing surcharge). Record licence and source in `corpus/_SOURCES.md`.
-2. **Parsers:** HTML (dejure.org / gesetze-im-internet.de) and PDF (`pymupdf`), each producing the
+2. **Parsers:** HTML (dejure.org / gesetze-im-internet.de) and PDF (`pypdf`), each producing the
    same intermediate `Document` model.
 3. **Three chunkers, benchmarked against each other** — this comparison is a portfolio piece on its own:
    - `fixed`: 512 tokens, 15% overlap (the baseline every tutorial uses)
@@ -194,9 +194,13 @@ Exit criteria:
       0.786 → 0.750 from new distractors; two tokenizer defects found, stopwords with umlauts and
       amounts split on the thousands dot, fixed and measured in
       `eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`: Hit@1 0.758 → 0.773, span Hit@1
-      0.409 → 0.379, the stopword fix had no effect. GoBD with the PDF reader next)
-- [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged);
-      PDF reader comes with the first BMF-Schreiben
+      0.409 → 0.379, the stopword fix had no effect. 18 with the GoBD, consolidated from the 2019
+      letter and its 2024/2025 amendments, chunked by Rz.:
+      `eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md`, 6 of 8 GoBD cases first, the 66 old
+      cases Hit@1 0.773 → 0.727)
+- [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged)
+- [x] PDF reader (pypdf, not pymupdf: AGPL) and a drop-box, `sources/<id>.toml` + raw file →
+      `make ingest` (ADR 0009); amending letters applied as checked data
 - [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
       (structural vs whole documents done, `eval/reports/2026-12-05-retrieval-bm25-ts-structural.md`:
       context −58 %, span Hit@1 0.464, document Hit@1 −0.018; `fixed` and `parent-child` next.
