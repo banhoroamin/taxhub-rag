@@ -64,9 +64,10 @@ const MARKER: Partial<Record<Tier, Marker>> = {
       return m ? `${m[1]}, Abschnitt ${n}` : null;
     },
   },
-  // Margin numbers of a BMF-Schreiben ("76 Werden ..."), with the section headings right above.
+  // Margin numbers of a BMF-Schreiben ("76 Werden ...", "6a Eine Datei ..." inserted by a later
+  // letter), with the section headings right above ("II. ...", "2.1. ...", "2.1.1 ...").
   verwaltungsanweisung: {
-    muster: /^(?<heading>(?:\d+\.(?:\d+(?:\.\d+)*)? [^\n]*\n)*)(?<n>\d{1,3}) /gm,
+    muster: /^(?<heading>(?:(?:[IVX]+\.|\d+\.(?:\d+(?:\.\d+)*\.?)?) [^\n]*\n)*)(?<n>\d{1,3}[a-z]?) /gm,
     id: (n) => `rz${n}`,
     fundstelle: (f, n) => `${f} Rz. ${n}`, // "GoBD" → "GoBD Rz. 76"
   },

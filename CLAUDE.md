@@ -139,9 +139,11 @@ are internal except sections listed in `oeffentliche_abschnitte`. A listed secti
 exist in the text is an ingestion error. Client golden cases may only expect public passages
 (`test_client_cases_expect_only_public_passages`).
 
-**The GoBD are a consolidated version, built from data** (ADR 0009). `corpus/GoBD.md` is
-generated from the 2019 PDF and the amendments in `sources/GoBD.toml`; never edit the corpus file
-by hand, add or fix an `[[amendment]]` and re-import. Every old wording is checked to occur exactly
+**BMF-Schreiben are consolidated versions, built from data** (ADR 0009). `corpus/GoBD.md` and
+`corpus/E-Rechnung-2024.md` are generated from a PDF and the amendments in `sources/<id>.toml`;
+never edit the corpus file by hand, add or fix an `[[amendment]]` and re-import. A letter that
+inserts margin numbers ("6a") gets `rz = "6a"`; one that supplements without amending
+(E-Rechnung-2026) is a document of its own. Every old wording is checked to occur exactly
 as often as expected, and every item of a letter must be applied or skipped with a reason. The
 PDFs are not in git; without them `make ingest` keeps the committed corpus file. Document-level
 aliases are indexed with every section, so a 185-section document has none (measured).
@@ -187,15 +189,17 @@ vector store down → BM25 only).
 
 ## Corpus
 
-13 statutes (public domain under § 5 UrhG) plus 4 synthetic firm-handbook documents **clearly
+13 statutes (public domain under § 5 UrhG), 3 BMF-Schreiben, plus 4 synthetic firm-handbook documents **clearly
 labelled as synthetic** in data and UI. § 19, § 13b UStG, § 257 HGB, § 149 AO were taken from
 dejure.org and verified by hand; they keep sentence numbers glued to the first word ("1Ein").
 §§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG are imported from
 gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
 aliases, and never touches the four dejure files. A new statute goes into
-`services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. One BMF-Schreiben,
-the GoBD (tier `verwaltungsanweisung`, chunked by Rz.: `GoBD#rz121`, "GoBD Rz. 121"), is a
-consolidated reading version built through the drop-box (ADR 0009). A PDF or another raw file
+`services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. The BMF-Schreiben
+(tier `verwaltungsanweisung`, chunked by margin number: `GoBD#rz121`, "GoBD Rz. 121") come
+through the drop-box (ADR 0009): the GoBD and the E-Rechnung letter of 2024 as consolidated
+reading versions, the E-Rechnung letter of 2026 as published. Citations say "Rz." even where a
+letter says "Rn." (same numbers, one citation format per tier). A PDF or another raw file
 goes into `sources/` with a `<id>.toml` description, never into `corpus/`. Next additions are
 listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
 
