@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus eval-retrieval review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus eval-retrieval eval-chunking review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -33,6 +33,20 @@ eval-retrieval:
 	npm --prefix $(WEB) run -s ingest
 	npm --prefix $(WEB) run -s eval:export
 	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json
+
+# Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
+# side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed
+# analysis is eval/reports/2026-12-05-chunking-comparison.md).
+eval-chunking:
+	npm --prefix $(WEB) run -s ingest
+	npm --prefix $(WEB) run -s eval:chunking
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/chunk-structural.json \
+		--baseline ../../eval/runs/chunk-document.json \
+		--baseline ../../eval/runs/chunk-fixed-2000.json \
+		--baseline ../../eval/runs/chunk-fixed-720.json \
+		--baseline ../../eval/runs/chunk-parent-child.json \
+		--baseline ../../eval/runs/chunk-neighbours.json \
+		--baseline ../../eval/runs/chunk-windows-then-sections.json
 
 # Human-readable sheet of the golden set next to the cited corpus passages.
 review-sheet:

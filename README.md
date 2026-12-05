@@ -134,9 +134,15 @@ How to read it:
 - With 17 documents Hit@3 is no longer cheap (random ranking: 0.19, it was 0.40 on 8), but Hit@1
   and MRR are still the numbers to watch.
 - Paragraph chunks cut the context by 58 % and make paragraph-level citation measurable, at the
-  cost of one first-place document hit: short paragraphs inherit their statute's aliases and
-  title, which then outweigh their own text. The report names the cases; contextual headers and
-  parent-child chunking are the planned comparison.
+  cost of one first-place document hit.
+- The [chunking comparison](eval/reports/2026-12-05-chunking-comparison.md) puts structural
+  chunks next to fixed-size windows, parent-child and whole documents on the same BM25. Structure
+  is what makes citations precise: at equal context, the cited paragraph comes first 1.7 times as
+  often as with windows of the same size. Windows find the right *document* more often (Hit@1
+  0.811 against 0.743, at every size from 400 to 1,400 characters). Two explanations were tested
+  and rejected (BM25 length normalisation, words spread over neighbouring paragraphs), so the
+  cause is still open. The app keeps structural chunks; "find with windows, cite with sections"
+  goes to Phase 2 as a candidate.
 - The typical first-place miss is a colloquial phrasing with no word in common with the statute
   (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close.
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus

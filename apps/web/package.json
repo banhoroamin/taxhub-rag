@@ -11,6 +11,7 @@
     "test:german": "esbuild scripts/test-german.ts --bundle --platform=node --format=esm --outfile=.g.mjs --log-level=error && node .g.mjs && rm -f .g.mjs",
     "test:retrieval": "esbuild scripts/test-retrieval.ts --bundle --platform=node --format=esm --outfile=.t.mjs --log-level=error && node .t.mjs && rm -f .t.mjs",
     "prebuild": "npm run ingest",
+    "eval:chunking": "esbuild scripts/chunking-benchmark.ts --bundle --platform=node --format=esm --outfile=.c.mjs --log-level=error && node .c.mjs && rm -f .c.mjs",
     "eval:export": "esbuild scripts/export-rankings.ts --bundle --platform=node --format=esm --outfile=.e.mjs --log-level=error && node .e.mjs && rm -f .e.mjs",
     "check-key": "esbuild scripts/check-key.ts --bundle --platform=node --format=esm --outfile=.k.mjs --log-level=error && node .k.mjs; s=$?; rm -f .k.mjs; exit $s"
   },
