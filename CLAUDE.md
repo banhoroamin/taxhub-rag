@@ -88,6 +88,13 @@ docs/                     ROADMAP.md, adr/
 retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for; it must
 be ported to Python with a parity test, not rewritten from scratch.
 
+**Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
+"25 000" into "40000"/"25000", except after a reference word ("Absatz 2 200 000 Euro" is Absatz 2
+and 200000). The stopword list is folded like the words it is checked against. Both rules are in
+`npm run test:german` (CI); the Python port must pass the same cases. Matching words cannot tell
+that 22 000 is below 25 000: threshold questions are a known BM25 weakness, measured in
+`eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`.
+
 **`aliase` is the highest-leverage field in the corpus today.** § 19 UStG never contains the word
 "Kleinunternehmerregelung". Whether dense retrieval makes aliases unnecessary is an open experiment
 (Phase 2) — do not delete aliases until the eval says so.

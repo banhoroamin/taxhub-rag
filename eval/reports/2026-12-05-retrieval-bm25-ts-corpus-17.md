@@ -31,6 +31,9 @@
 >      and not tuned to it.
 >   Fixes 1 and 2 are tokenizer changes and get their own before/after run; they are not mixed
 >   into this one.
+>   *Measured afterwards ([tokenizer report](2026-12-05-retrieval-bm25-ts-tokenizer.md)): fix 1
+>   changes nothing, as stopwords already had an IDF near zero, so point 1 explains none of the
+>   losses here. Fix 2 brings q027 back to first place.*
 > - **The ten new and converted cases:** the right document is first in 8 of 10, the right
 >   Absatz first in 4 of 10. q077 (an invoice to a French client) ranks the firm handbook first;
 >   q061 needs § 4 Abs. 5 EStG, a 7,800-character Absatz with 17 numbered items (1 to 13, plus 6a–6c and 8a) that ranks
