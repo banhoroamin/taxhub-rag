@@ -1,8 +1,9 @@
 /** Corpus ingestion.
  *
- *  Reads every source document in <repo>/corpus and builds apps/web/data/corpus.json,
- *  which is what the app searches. Run it whenever you add, edit or remove a
- *  source:
+ *  Reads every source document in <repo>/corpus, cuts it into sections (one chunk
+ *  per Absatz of a statute, one per numbered section of the firm handbook) and
+ *  builds apps/web/data/corpus.json, which is what the app searches. Run it
+ *  whenever you add, edit or remove a source:
  *
  *      npm run ingest
  *
@@ -15,14 +16,55 @@
  *  command. No code changes, no redeploy step beyond the normal git push.
  */
 
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, basename } from "node:path";
-import type { Chunk, Corpus, Tier } from "../lib/types";
+import type { Chunk, Corpus, Sichtbarkeit, Tier } from "../lib/types";
 import { KORPUS_JSON, KORPUS_QUELLEN } from "./pfade";
 
 const QUELL_ORDNER = KORPUS_QUELLEN;
 const ZIEL = KORPUS_JSON;
 const GUELTIGE_TIERS: Tier[] = ["gesetz", "verwaltungsanweisung", "kanzlei"];
+
+/* The rules below mirror services/rag/domains/steuer/pack.toml ([visibility.default] and
+ * [[chunking.markers]]). services/rag/tests/test_ingest_parity.py compares both outputs chunk by
+ * chunk: change one, change the other. */
+
+/** ADR 0006, fail closed: firm documents are internal unless a section is listed as public. */
+const STANDARD_SICHTBARKEIT: Record<Tier, Sichtbarkeit> = {
+  gesetz: "public",
+  verwaltungsanweisung: "public",
+  kanzlei: "internal",
+};
+
+interface Marker {
+  /** Finds the start of each section; group 1 is its label, an optional group 2 its heading. */
+  muster: RegExp;
+  id: (label: string) => string;
+  /** Citation of the section, or null if the document citation has an unexpected shape. */
+  fundstelle: (dokument: string, label: string) => string | null;
+}
+
+const MARKER: Partial<Record<Tier, Marker>> = {
+  // "(3) ..." at the start of a line, possibly indented after a numbered list.
+  gesetz: {
+    muster: /^[ \t]*\((\d+[a-z]?)\)[ \t]/gm,
+    id: (n) => `abs${n}`,
+    fundstelle: (f, n) => {
+      const m = f.match(/^(.+?)\s+(\S+)$/); // "§ 19 UStG" → "§ 19 Abs. 3 UStG"
+      return m ? `${m[1]} Abs. ${n} ${m[2]}` : null;
+    },
+  },
+  // "2.2 Beratene Fälle" on its own line.
+  kanzlei: {
+    muster: /^(\d+\.\d+)[ \t]+(\S.*)$/gm,
+    id: (n) => n,
+    fundstelle: (f, n) => {
+      const m = f.match(/^([^,]+)/); // "Kanzlei-Handbuch, Abschnitt 2: …" → "…, Abschnitt 2.2"
+      return m ? `${m[1]}, Abschnitt ${n}` : null;
+    },
+  },
+};
 
 interface Rohdokument {
   datei: string;
@@ -96,7 +138,19 @@ async function dokumenteLesen(): Promise<Rohdokument[]> {
   return docs;
 }
 
-function pruefen(doc: Rohdokument): Chunk {
+interface Kopfdaten {
+  id: string;
+  tier: Tier;
+  werk: string;
+  fundstelle: string;
+  titel: string;
+  quelle: string;
+  stand: string;
+  aliase: string[];
+  oeffentlich: string[];
+}
+
+function pruefen(doc: Rohdokument): Kopfdaten {
   const { kopf, text, datei } = doc;
   const pflicht = ["id", "tier", "werk", "fundstelle", "titel", "quelle"];
   for (const feld of pflicht) {
@@ -107,46 +161,130 @@ function pruefen(doc: Rohdokument): Chunk {
   }
   if (text.length < 50) throw new Error(`${datei}: Inhalt zu kurz (${text.length} Zeichen).`);
 
+  const liste = (roh: string | undefined) =>
+    (roh ?? "")
+      .split("|")
+      .map((a) => a.trim())
+      .filter(Boolean);
+  const tier = kopf.tier as Tier;
+  const oeffentlich = liste(kopf.oeffentliche_abschnitte);
+  if (oeffentlich.length > 0 && STANDARD_SICHTBARKEIT[tier] === "public") {
+    throw new Error(`${datei}: "oeffentliche_abschnitte" gesetzt, aber tier "${tier}" ist ohnehin öffentlich.`);
+  }
+
   return {
     id: kopf.id,
-    tier: kopf.tier as Tier,
+    tier,
     werk: kopf.werk,
     fundstelle: kopf.fundstelle,
     titel: kopf.titel,
     quelle: kopf.quelle,
     stand: kopf.stand ?? "ohne Angabe",
-    aliase: (kopf.aliase ?? "")
-      .split("|")
-      .map((a) => a.trim())
-      .filter(Boolean),
-    text,
+    aliase: liste(kopf.aliase),
+    oeffentlich,
   };
+}
+
+/** [start, end) without surrounding whitespace. Offsets are UTF-16 units in JavaScript and code
+ *  points in Python; they agree as long as the corpus has no characters outside the BMP. */
+function ohneRand(text: string, start: number, ende: number): [number, number] {
+  const stueck = text.slice(start, ende);
+  return [start + (stueck.length - stueck.trimStart().length), start + stueck.trimEnd().length];
+}
+
+function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
+  const chunk = (
+    abschnitt: string | null,
+    label: string | null,
+    fundstelle: string,
+    ueberschrift: string | null,
+    [start, ende]: [number, number]
+  ): Chunk => {
+    const text = doc.text.slice(start, ende);
+    const offen = STANDARD_SICHTBARKEIT[k.tier] === "public" || (label !== null && k.oeffentlich.includes(label));
+    return {
+      id: abschnitt ? `${k.id}#${abschnitt}` : k.id,
+      dokumentId: k.id,
+      abschnitt,
+      tier: k.tier,
+      werk: k.werk,
+      fundstelle,
+      titel: k.titel,
+      ueberschrift,
+      text,
+      zeichen: [start, ende],
+      sichtbarkeit: offen ? "public" : "internal",
+      hash: createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16),
+      quelle: k.quelle,
+      stand: k.stand,
+      aliase: k.aliase,
+    };
+  };
+
+  const marker = MARKER[k.tier];
+  const anfaenge = marker ? [...doc.text.matchAll(marker.muster)] : [];
+  if (!marker || anfaenge.length === 0) {
+    if (k.oeffentlich.length > 0) {
+      throw new Error(`${doc.datei}: öffentliche Abschnitte angegeben, aber keine Abschnittsmarken gefunden.`);
+    }
+    return [chunk(null, null, k.fundstelle, null, ohneRand(doc.text, 0, doc.text.length))];
+  }
+
+  const chunks: Chunk[] = [];
+  const vorspann = ohneRand(doc.text, 0, anfaenge[0].index!);
+  if (vorspann[1] > vorspann[0]) chunks.push(chunk("intro", null, k.fundstelle, null, vorspann));
+
+  anfaenge.forEach((m, i) => {
+    const label = m[1];
+    const ende = i + 1 < anfaenge.length ? anfaenge[i + 1].index! : doc.text.length;
+    const fundstelle = marker.fundstelle(k.fundstelle, label);
+    if (fundstelle === null) {
+      throw new Error(`${doc.datei}: Fundstelle "${k.fundstelle}" passt nicht zum Abschnittsschema von tier ${k.tier}.`);
+    }
+    const ueberschrift = m[2]?.trim() || null;
+    chunks.push(chunk(marker.id(label), label, fundstelle, ueberschrift, ohneRand(doc.text, m.index!, ende)));
+  });
+
+  const ids = chunks.map((c) => c.id);
+  const doppelt = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+  if (doppelt.length > 0) throw new Error(`${doc.datei}: doppelte Abschnitte ${doppelt.join(", ")}.`);
+
+  const labels = new Set(anfaenge.map((m) => m[1]));
+  const fehlend = k.oeffentlich.filter((a) => !labels.has(a));
+  if (fehlend.length > 0) {
+    throw new Error(`${doc.datei}: öffentliche Abschnitte ${fehlend.join(", ")} existieren nicht im Text.`);
+  }
+  return chunks;
 }
 
 async function main() {
   const docs = await dokumenteLesen();
   if (docs.length === 0) throw new Error(`Keine Quelldokumente in "${QUELL_ORDNER}" gefunden.`);
 
-  const chunks = docs.map(pruefen);
-
+  const kopfdaten = docs.map(pruefen);
   const gesehen = new Set<string>();
-  for (const c of chunks) {
-    if (gesehen.has(c.id)) throw new Error(`Doppelte ID "${c.id}". IDs müssen eindeutig sein.`);
-    gesehen.add(c.id);
+  for (const k of kopfdaten) {
+    if (gesehen.has(k.id)) throw new Error(`Doppelte ID "${k.id}". IDs müssen eindeutig sein.`);
+    gesehen.add(k.id);
   }
+  const chunks = docs.flatMap((d, i) => zerteilen(d, kopfdaten[i]));
 
-  const korpus: Corpus = { version: new Date().toISOString().slice(0, 10), chunks };
+  const korpus: Corpus = { version: new Date().toISOString().slice(0, 10), dokumente: docs.length, chunks };
   writeFileSync(ZIEL, JSON.stringify(korpus, null, 2) + "\n", "utf8");
 
-  const nach = (t: Tier) => chunks.filter((c) => c.tier === t).length;
+  const nach = (t: Tier) => kopfdaten.filter((k) => k.tier === t).length;
   console.log(`\n${ZIEL} geschrieben — Version ${korpus.version}\n`);
-  console.log(`  ${chunks.length} Quellen insgesamt`);
+  console.log(`  ${docs.length} Quellen, ${chunks.length} Abschnitte`);
   console.log(`    Gesetz:               ${nach("gesetz")}`);
   console.log(`    Verwaltungsanweisung: ${nach("verwaltungsanweisung")}`);
   console.log(`    Kanzleiwissen:        ${nach("kanzlei")}\n`);
-  for (const c of chunks) {
-    const ohneAliase = c.aliase.length === 0 ? "  ⚠ keine Aliase — schlechtere Trefferquote" : "";
-    console.log(`  ${c.id.padEnd(22)} ${String(c.text.length).padStart(6)} Zeichen${ohneAliase}`);
+  for (const k of kopfdaten) {
+    const eigene = chunks.filter((c) => c.dokumentId === k.id);
+    const intern = eigene.filter((c) => c.sichtbarkeit === "internal").length;
+    const ohneAliase = k.aliase.length === 0 ? "  ⚠ keine Aliase — schlechtere Trefferquote" : "";
+    console.log(
+      `  ${k.id.padEnd(22)} ${String(eigene.length).padStart(3)} Abschnitte, davon intern ${intern}${ohneAliase}`
+    );
   }
   console.log("");
 }

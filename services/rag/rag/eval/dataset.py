@@ -94,8 +94,14 @@ def _case_from_json(raw: dict[str, Any], line: int) -> Case:
     return case
 
 
-def load_cases(path: Path, known_doc_ids: set[str] | None = None) -> list[Case]:
-    """Load and validate the golden dataset; `known_doc_ids` checks ids against the corpus."""
+def load_cases(
+    path: Path, known_doc_ids: set[str] | None = None, known_span_ids: set[str] | None = None
+) -> list[Case]:
+    """Load and validate the golden dataset.
+
+    ``known_doc_ids`` checks expected documents against the corpus, ``known_span_ids`` checks that
+    every expected span is a chunk the index actually contains, so span-level scores are possible.
+    """
     cases: list[Case] = []
     seen: set[str] = set()
     for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
@@ -109,6 +115,10 @@ def load_cases(path: Path, known_doc_ids: set[str] | None = None) -> list[Case]:
             unknown = set(case.expected_docs) - known_doc_ids
             if unknown:
                 raise DatasetError(f"{case.id}: unknown document ids {sorted(unknown)}")
+        if known_span_ids is not None:
+            unknown = set(case.expected_spans) - known_span_ids
+            if unknown:
+                raise DatasetError(f"{case.id}: spans that are not chunks {sorted(unknown)}")
         cases.append(case)
     return cases
 
@@ -136,5 +146,12 @@ def visibility_problems(cases: Iterable[Case], documents: Iterable[Document]) ->
 
 
 def load_corpus_ids(corpus_json: Path) -> set[str]:
+    """Document ids in the web app's index (each chunk names its document)."""
+    data = json.loads(corpus_json.read_text(encoding="utf-8"))
+    return {chunk["dokumentId"] for chunk in data["chunks"]}
+
+
+def load_chunk_ids(corpus_json: Path) -> set[str]:
+    """Chunk ids in the web app's index: "UStG-19#abs3"."""
     data = json.loads(corpus_json.read_text(encoding="utf-8"))
     return {chunk["id"] for chunk in data["chunks"]}

@@ -5,10 +5,13 @@ A *run* is a JSON file produced by any retriever (TypeScript BM25 today, Python 
     {"system": "bm25-ts", "description": "...", "corpus_version": "2026-12-03",
      "results": {"q001": [{"id": "UStG-19", "score": 3.2}, ...], ...}}
 
-Result ids may be document ids or chunk ids ("UStG-19#abs3"); they are collapsed to documents.
+Result ids may be document ids or chunk ids ("UStG-19#abs3"). Document-level metrics collapse
+them to documents, so runs with different chunking stay comparable. Section-level metrics compare
+chunk ids with the golden set's ``expected_spans`` and exist only for runs that return sections.
 
 Usage:
-    python -m rag.eval.retrieval RUN.json [--dataset ...] [--corpus ...] [--out-dir ...]
+    python -m rag.eval.retrieval RUN.json [--baseline RUN.json] [--dataset ...] [--corpus ...]
+        [--out-dir ...]
 """
 
 from __future__ import annotations
@@ -22,8 +25,8 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-from rag.domain import active_pack
-from rag.eval.dataset import Case, load_cases, load_corpus_ids
+from rag.domain import INTERNAL, PUBLIC, active_pack
+from rag.eval.dataset import Case, load_cases, load_chunk_ids, load_corpus_ids
 from rag.eval.metrics import (
     collapse_to_documents,
     hit_at_k,
@@ -35,12 +38,45 @@ from rag.eval.metrics import (
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 KS = (1, 3, 5, 10)
+APP_CANDIDATES = 12
+"""How many retrieved passages the app sends to the model (KANDIDATEN in /api/ask)."""
+
+
+@dataclass(frozen=True)
+class Passage:
+    document_id: str
+    chars: int
+    visibility: str
+
+
+def load_passages(corpus_json: Path) -> dict[str, Passage]:
+    """Every id a run may return, with its length and visibility.
+
+    Chunk ids come from the index. Document ids are added too, as the whole document (the sum of
+    its chunks; internal if any chunk is), so a document-level run is measured on the same scale.
+    """
+    data = json.loads(corpus_json.read_text(encoding="utf-8"))
+    passages: dict[str, Passage] = {}
+    chars: dict[str, int] = defaultdict(int)
+    internal: set[str] = set()
+    for chunk in data["chunks"]:
+        doc = chunk["dokumentId"]
+        passages[chunk["id"]] = Passage(doc, len(chunk["text"]), chunk["sichtbarkeit"])
+        chars[doc] += len(chunk["text"])
+        if chunk["sichtbarkeit"] != PUBLIC:
+            internal.add(doc)
+    for doc, total in chars.items():
+        passages.setdefault(doc, Passage(doc, total, INTERNAL if doc in internal else PUBLIC))
+    return passages
 
 
 @dataclass(frozen=True)
 class Scored:
     case: Case
     ranking: list[str]
+    """Documents, best first (the run's ids collapsed)."""
+    passages: list[str]
+    """The run's own ids, best first: chunk ids for a chunked run."""
     top_score: float
     metrics: dict[str, float]
 
@@ -72,13 +108,95 @@ def evaluate(cases: list[Case], run: dict[str, Any]) -> tuple[list[Scored], list
     refusals: list[Scored] = []
     for case in cases:
         hits = results[case.id]
-        ranking = collapse_to_documents([h["id"] for h in hits])
+        passages = [h["id"] for h in hits]
+        ranking = collapse_to_documents(passages)
         top = float(hits[0]["score"]) if hits else 0.0
         if case.has_relevant_docs:
-            graded.append(Scored(case, ranking, top, score_case(case, ranking)))
+            graded.append(Scored(case, ranking, passages, top, score_case(case, ranking)))
         else:
-            refusals.append(Scored(case, ranking, top, {}))
+            refusals.append(Scored(case, ranking, passages, top, {}))
     return graded, refusals
+
+
+def is_sectioned(run: dict[str, Any]) -> bool:
+    """Does the run return sections ("UStG-19#abs3") rather than whole documents?"""
+    return any("#" in h["id"] for hits in run["results"].values() for h in hits)
+
+
+def span_metrics(case: Case, passages: list[str]) -> dict[str, float]:
+    """Did the retriever find the paragraph the answer rests on, not just the right statute?"""
+    relevant = set(case.expected_spans)
+    return {
+        "Hit@1": hit_at_k(passages, relevant, 1),
+        "Hit@3": hit_at_k(passages, relevant, 3),
+        "Recall@5": recall_at_k(passages, relevant, 5),
+        "MRR": reciprocal_rank(passages, relevant),
+    }
+
+
+def headline(
+    run: dict[str, Any], graded: list[Scored], refusals: list[Scored], corpus: dict[str, Passage]
+) -> dict[str, float | None]:
+    """The numbers that decide between two chunking strategies, in one row.
+
+    - document level: is the right source found at all (comparable across chunkings);
+    - section level: is the right paragraph found (None for a document-level run);
+    - context: how much text the model has to read for it;
+    - exposure: how often a client question pulls an internal passage into the candidates. The
+      retriever does not filter by audience yet (ADR 0006, Phase 4); this is what the filter will
+      have to remove.
+    """
+    doc = aggregate(graded)
+    with_spans = [r for r in graded if r.case.expected_spans]
+    spans = (
+        {
+            k: mean(span_metrics(r.case, r.passages)[k] for r in with_spans)
+            for k in ("Hit@1", "MRR", "Recall@5")
+        }
+        if is_sectioned(run) and with_spans
+        else {}
+    )
+
+    def chars(rows: list[Scored], k: int) -> float:
+        return mean(sum(corpus[p].chars for p in r.passages[:k]) for r in rows)
+
+    clients = [r for r in graded + refusals if r.case.audience == "client"]
+
+    def exposed(k: int) -> float:
+        return (
+            mean(any(corpus[p].visibility != PUBLIC for p in r.passages[:k]) for r in clients)
+            if clients
+            else 0.0
+        )
+
+    return {
+        "Hit@1": doc["Hit@1"],
+        "MRR": doc["MRR"],
+        "Recall@5": doc["Recall@5"],
+        "span Hit@1": spans.get("Hit@1"),
+        "span MRR": spans.get("MRR"),
+        "span Recall@5": spans.get("Recall@5"),
+        "chars in top 5": chars(graded, 5),
+        f"chars in top {APP_CANDIDATES}": chars(graded, APP_CANDIDATES),
+        "client cases exposed@5": exposed(5),
+        f"client cases exposed@{APP_CANDIDATES}": exposed(APP_CANDIDATES),
+    }
+
+
+def _cell(value: float | None, name: str) -> str:
+    if value is None:
+        return "—"
+    return f"{value:,.0f}" if name.startswith("chars") else f"{value:.3f}"
+
+
+def headline_table(columns: dict[str, dict[str, float | None]]) -> str:
+    names = list(next(iter(columns.values())))
+    lines = ["| | " + " | ".join(columns) + " |", "|---" * (len(columns) + 1) + "|"]
+    for name in names:
+        lines.append(
+            f"| {name} | " + " | ".join(_cell(c[name], name) for c in columns.values()) + " |"
+        )
+    return "\n".join(lines)
 
 
 def _table(groups: dict[str, list[Scored]]) -> str:
@@ -117,8 +235,14 @@ def random_baseline(graded: list[Scored], corpus_size: int) -> str:
 
 
 def render_report(
-    run: dict[str, Any], graded: list[Scored], refusals: list[Scored], corpus_size: int
+    run: dict[str, Any],
+    graded: list[Scored],
+    refusals: list[Scored],
+    corpus: dict[str, Passage],
+    baseline: tuple[dict[str, Any], list[Scored], list[Scored]] | None = None,
 ) -> str:
+    corpus_size = len({p.document_id for p in corpus.values()})
+    chunk_count = sum(1 for key in corpus if "#" in key)
     by_type: dict[str, list[Scored]] = defaultdict(list)
     by_register: dict[str, list[Scored]] = defaultdict(list)
     by_audience: dict[str, list[Scored]] = defaultdict(list)
@@ -140,10 +264,12 @@ def render_report(
         "",
         f"- Date: {date.today().isoformat()}",
         f"- System: {run.get('description', run['system'])}",
-        f"- Corpus version: {run.get('corpus_version', 'unknown')} ({corpus_size} documents)",
+        f"- Corpus version: {run.get('corpus_version', 'unknown')} ({corpus_size} documents, "
+        f"{chunk_count} sections)",
         f"- Cases: {len(graded)} graded (with relevant documents), "
         f"{len(refusals)} refusal cases (no relevant documents, not graded here)",
-        f"- Relevance level: document. Unreviewed cases: {unreviewed}",
+        f"- Relevance: document level in the tables, section level in the span rows. "
+        f"Unreviewed cases: {unreviewed}",
         "",
         "## Overall",
         "",
@@ -153,6 +279,9 @@ def render_report(
         "The random row is the floor: on a small corpus, Hit@3 and Recall@5 are easy to reach by "
         "chance. Hit@1 and MRR are the meaningful numbers until the corpus grows.",
         "",
+        "## Sections, context and exposure",
+        "",
+        *_headline_section(run, graded, refusals, corpus, baseline),
         "## By case type",
         "",
         _table(dict(sorted(by_type.items()))),
@@ -185,6 +314,35 @@ def render_report(
     return "\n".join(parts)
 
 
+def _headline_section(
+    run: dict[str, Any],
+    graded: list[Scored],
+    refusals: list[Scored],
+    corpus: dict[str, Passage],
+    baseline: tuple[dict[str, Any], list[Scored], list[Scored]] | None,
+) -> list[str]:
+    columns: dict[str, dict[str, float | None]] = {}
+    if baseline is not None:
+        base_run, base_graded, base_refusals = baseline
+        columns[f"`{base_run['system']}` (baseline)"] = headline(
+            base_run, base_graded, base_refusals, corpus
+        )
+    columns[f"`{run['system']}`"] = headline(run, graded, refusals, corpus)
+    return [
+        headline_table(columns),
+        "",
+        "- `span` metrics compare retrieved chunk ids with `expected_spans` (the paragraph or "
+        "handbook section the answer rests on); a run that returns whole documents has none.",
+        f"- `chars` is the passage text in the top k, averaged over graded cases; the app sends "
+        f"the top {APP_CANDIDATES} to the model.",
+        "- `exposed` is the share of client cases (graded and refusal) with at least one internal "
+        "passage in the top k. Nothing filters by audience yet (ADR 0006): this is what the "
+        "Phase 4 filter has to bring to zero. A whole document counts as internal if any of its "
+        "sections is.",
+        "",
+    ]
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     parser.add_argument("run", type=Path)
@@ -193,13 +351,24 @@ def main(argv: list[str] | None = None) -> None:
         "--corpus", type=Path, default=REPO_ROOT / "apps" / "web" / "data" / "corpus.json"
     )
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "eval" / "reports")
+    parser.add_argument(
+        "--baseline", type=Path, help="an earlier run to compare against, side by side"
+    )
     args = parser.parse_args(argv)
 
-    corpus_ids = load_corpus_ids(args.corpus)
-    cases = load_cases(args.dataset, known_doc_ids=corpus_ids)
+    cases = load_cases(
+        args.dataset,
+        known_doc_ids=load_corpus_ids(args.corpus),
+        known_span_ids=load_chunk_ids(args.corpus),
+    )
+    corpus = load_passages(args.corpus)
     run = json.loads(args.run.read_text(encoding="utf-8"))
     graded, refusals = evaluate(cases, run)
-    report = render_report(run, graded, refusals, corpus_size=len(corpus_ids))
+    baseline = None
+    if args.baseline is not None:
+        base_run = json.loads(args.baseline.read_text(encoding="utf-8"))
+        baseline = (base_run, *evaluate(cases, base_run))
+    report = render_report(run, graded, refusals, corpus, baseline)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out = args.out_dir / f"{date.today().isoformat()}-retrieval-{run['system']}.md"

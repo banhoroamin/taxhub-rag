@@ -3,12 +3,12 @@
 Each case is shown next to the exact corpus passages it cites, with its key facts highlighted where
 they appear verbatim. The sheet is a reading aid only: edits are made in `golden.jsonl`.
 
-Spans are resolved from the Markdown sources in `corpus/`:
-- statutes: a paragraph starts with "(n)" at the beginning of a line   -> "UStG-19#abs3"
-- firm handbook: a section starts with "n.m Title" on its own line     -> "KANZLEI-FRIST-01#2.2"
+Spans are the chunks the index contains ("UStG-19#abs3", "KANZLEI-FRIST-01#2.2"), cut by the
+same chunker as the index (``rag.ingest.chunking``), so a span the sheet resolves is a span the
+retriever can return.
 
 Usage:
-    python -m rag.eval.review_sheet [--dataset ...] [--corpus-dir ...] [--out ...]
+    python -m rag.eval.review_sheet [--dataset ...] [--out ...]
 """
 
 from __future__ import annotations
@@ -22,13 +22,11 @@ from pathlib import Path
 
 from rag.domain import PUBLIC, DomainPack, active_pack
 from rag.eval.dataset import Case, load_cases
+from rag.ingest.chunking import chunk_document
 from rag.ingest.document import Document as SourceDocument
 from rag.ingest.markdown import read_corpus
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
-
-_STATUTE_PARAGRAPH = re.compile(r"^\s*\((\d+[a-z]?)\)\s", re.MULTILINE)
-_HANDBOOK_SECTION = re.compile(r"^(\d+\.\d+)\s+\S.*$", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -41,24 +39,15 @@ class Document:
         return self.source.id
 
 
-def split_spans(body: str) -> dict[str, str]:
-    """Cut a document body into addressable spans ("abs3", "2.2"). Text before the first marker
-    is dropped; a document without markers yields no spans."""
-    pattern, prefix = _STATUTE_PARAGRAPH, "abs"
-    matches = list(pattern.finditer(body))
-    if not matches:
-        pattern, prefix = _HANDBOOK_SECTION, ""
-        matches = list(pattern.finditer(body))
-    spans: dict[str, str] = {}
-    for i, match in enumerate(matches):
-        end = matches[i + 1].start() if i + 1 < len(matches) else len(body)
-        spans[f"{prefix}{match.group(1)}"] = body[match.start() : end].strip()
-    return spans
-
-
 def load_documents(pack: DomainPack) -> dict[str, Document]:
-    """The pack's corpus, read by the core reader (same validation, same visibility rules)."""
-    return {d.id: Document(source=d, spans=split_spans(d.text)) for d in read_corpus(pack)}
+    """The pack's corpus, read and cut by the core (same validation, same visibility rules)."""
+    return {
+        d.id: Document(
+            source=d,
+            spans={c.section: c.text for c in chunk_document(d, pack) if c.section is not None},
+        )
+        for d in read_corpus(pack)
+    }
 
 
 def _highlight(text: str, facts: tuple[str, ...]) -> str:

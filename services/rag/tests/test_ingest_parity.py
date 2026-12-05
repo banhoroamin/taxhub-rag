@@ -1,4 +1,4 @@
-"""Parity: the Python reader and the TypeScript ingest see the same corpus.
+"""Parity: the Python reader and chunker and the TypeScript ingest see the same corpus.
 
 ``apps/web/data/corpus.json`` is what ``npm run ingest`` produced from ``corpus/``. Until the
 Python service builds the index itself, any difference between the two readers is a bug: the eval
@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from rag.domain import load_pack
+from rag.ingest.chunking import chunk_corpus
 from rag.ingest.markdown import read_corpus
 
 SERVICE = Path(__file__).resolve().parents[1]
@@ -23,19 +24,26 @@ def _ts_chunks() -> dict[str, dict[str, Any]]:
     return {c["id"]: c for c in data["chunks"]}
 
 
-def test_python_reader_matches_typescript_ingest() -> None:
-    documents = read_corpus(load_pack(SERVICE / "domains" / "steuer"))
+def test_python_chunks_match_typescript_ingest() -> None:
+    pack = load_pack(SERVICE / "domains" / "steuer")
+    chunks = chunk_corpus(read_corpus(pack), pack)
     ts = _ts_chunks()
 
-    assert [d.id for d in documents] == list(ts), "same documents, same order"
-    for doc in documents:
-        expected = ts[doc.id]
-        assert doc.tier == expected["tier"], doc.id
-        assert doc.work == expected["werk"], doc.id
-        assert doc.citation == expected["fundstelle"], doc.id
-        assert doc.title == expected["titel"], doc.id
-        assert doc.source_url == expected["quelle"], doc.id
+    assert [c.id for c in chunks] == list(ts), "same chunks, same order"
+    for chunk in chunks:
+        expected = ts[chunk.id]
+        assert chunk.document_id == expected["dokumentId"], chunk.id
+        assert chunk.section == expected["abschnitt"], chunk.id
+        assert chunk.tier == expected["tier"], chunk.id
+        assert chunk.work == expected["werk"], chunk.id
+        assert chunk.citation == expected["fundstelle"], chunk.id
+        assert chunk.title == expected["titel"], chunk.id
+        assert chunk.heading == expected["ueberschrift"], chunk.id
+        assert chunk.source_url == expected["quelle"], chunk.id
         # The TypeScript ingest writes "ohne Angabe" for a missing version; Python keeps None.
-        assert (doc.version or "ohne Angabe") == expected["stand"], doc.id
-        assert list(doc.aliases) == expected["aliase"], doc.id
-        assert doc.text == expected["text"], doc.id
+        assert (chunk.version or "ohne Angabe") == expected["stand"], chunk.id
+        assert list(chunk.aliases) == expected["aliase"], chunk.id
+        assert chunk.text == expected["text"], chunk.id
+        assert list(chunk.char_span) == expected["zeichen"], chunk.id
+        assert chunk.visibility == expected["sichtbarkeit"], chunk.id
+        assert chunk.content_hash == expected["hash"], chunk.id

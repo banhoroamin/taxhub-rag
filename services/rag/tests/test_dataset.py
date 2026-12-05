@@ -5,7 +5,13 @@ from pathlib import Path
 import pytest
 
 from rag.domain import load_pack
-from rag.eval.dataset import DatasetError, load_cases, load_corpus_ids, visibility_problems
+from rag.eval.dataset import (
+    DatasetError,
+    load_cases,
+    load_chunk_ids,
+    load_corpus_ids,
+    visibility_problems,
+)
 from rag.ingest.markdown import read_corpus
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -14,8 +20,16 @@ CORPUS = ROOT / "apps" / "web" / "data" / "corpus.json"
 
 
 def test_golden_dataset_is_valid_against_corpus() -> None:
-    cases = load_cases(GOLDEN, known_doc_ids=load_corpus_ids(CORPUS))
+    cases = load_cases(
+        GOLDEN, known_doc_ids=load_corpus_ids(CORPUS), known_span_ids=load_chunk_ids(CORPUS)
+    )
     assert len(cases) >= 60
+
+
+def test_rejects_span_that_is_not_a_chunk(tmp_path: Path) -> None:
+    path = _write(tmp_path, [{**BASE, "expected_spans": ["UStG-19#abs9"]}])
+    with pytest.raises(DatasetError, match="not chunks"):
+        load_cases(path, known_span_ids={"UStG-19#abs1"})
 
 
 def test_golden_dataset_covers_every_case_type() -> None:

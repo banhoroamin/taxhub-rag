@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { MODELL } from "@/lib/modell";
 import { chunkById } from "@/lib/corpus";
-import type { DraftResponse } from "@/lib/types";
+import { ZITAT_ID, type DraftResponse } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -120,7 +120,7 @@ export async function POST(req: Request) {
 
   // Same citation guarantee as /api/ask.
   const erlaubt = new Set(chunks.map((c) => c.id));
-  const inline = [...String(geparst.email ?? "").matchAll(/\[([A-Za-z0-9ÄÖÜäöü_\-]+)\]/g)].map((m) => m[1]);
+  const inline = [...String(geparst.email ?? "").matchAll(ZITAT_ID)].map((m) => m[1]);
   const behauptet = Array.isArray(geparst.verwendeteQuellen) ? (geparst.verwendeteQuellen as string[]) : [];
   const alle = [...new Set([...inline, ...behauptet])];
   const verworfen = alle.filter((id) => !erlaubt.has(id));

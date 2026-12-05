@@ -12,6 +12,7 @@ A configuration point is added here only when the tax pack actually needs it (AD
 from __future__ import annotations
 
 import os
+import re
 import tomllib
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -51,6 +52,39 @@ class PackError(ValueError):
 
 
 @dataclass(frozen=True)
+class SectionMarker:
+    """How one kind of document is cut into sections (``[[chunking.markers]]`` in pack.toml).
+
+    The core knows nothing about "Absatz" or handbook numbering: a pack names a regular expression
+    that finds the start of each section, and templates that turn the match into an id and a
+    citation. Statutes: ``(3)`` → ``abs3`` and "§ 19 Abs. 3 UStG".
+    """
+
+    tiers: tuple[str, ...]
+    """Tiers whose documents are cut this way. A tier without a marker stays one chunk."""
+    pattern: re.Pattern[str]
+    """Matches at the start of a section (multiline). Group ``n`` is the section's label;
+    an optional group ``heading`` is kept as the chunk's heading."""
+    id: str
+    """Template for the fragment after ``#``, from ``{n}``: ``"abs{n}"``."""
+    citation_split: re.Pattern[str]
+    """Splits the document's citation into named parts the citation template can use."""
+    citation: str
+    """Template for the chunk's citation: ``"{head} Abs. {n} {law}"``."""
+
+    def section_id(self, label: str) -> str:
+        return self.id.format(n=label)
+
+    def section_citation(self, document_citation: str, label: str) -> str | None:
+        """The citation of section ``label``, or None if the document's citation has an
+        unexpected shape (the caller reports it)."""
+        parts = self.citation_split.match(document_citation)
+        if parts is None:
+            return None
+        return self.citation.format(n=label, **parts.groupdict())
+
+
+@dataclass(frozen=True)
 class DomainPack:
     name: str
     root: Path
@@ -62,12 +96,63 @@ class DomainPack:
     alias_separator: str
     default_visibility: Mapping[str, str]
     """Tier → visibility of a document's sections unless the document lists them as public."""
+    section_markers: tuple[SectionMarker, ...] = ()
+
+    def marker_for(self, tier: str) -> SectionMarker | None:
+        return next((m for m in self.section_markers if tier in m.tiers), None)
 
 
 def _resolve(root: Path, raw: Any, key: str) -> Path:
     if not isinstance(raw, str) or not raw:
         raise PackError(f"{key} must be a non-empty path")
     return (root / raw).resolve()
+
+
+def _compile(raw: Any, key: str, flags: int = 0) -> re.Pattern[str]:
+    if not isinstance(raw, str) or not raw:
+        raise PackError(f"{key} must be a non-empty regular expression")
+    try:
+        return re.compile(raw, flags)
+    except re.error as error:
+        raise PackError(f"{key}: invalid regular expression ({error})") from None
+
+
+def _markers(
+    raw: list[dict[str, Any]], tiers: tuple[str, ...], path: Path
+) -> tuple[SectionMarker, ...]:
+    markers: list[SectionMarker] = []
+    claimed: set[str] = set()
+    for i, entry in enumerate(raw):
+        key = f"{path}: chunking.markers[{i}]"
+        try:
+            marker = SectionMarker(
+                tiers=tuple(entry["tiers"]),
+                pattern=_compile(entry["pattern"], f"{key}.pattern", re.MULTILINE),
+                id=entry["id"],
+                citation_split=_compile(entry["citation_split"], f"{key}.citation_split"),
+                citation=entry["citation"],
+            )
+        except KeyError as missing:
+            raise PackError(f"{key}: missing key {missing}") from None
+        if "n" not in marker.pattern.groupindex:
+            raise PackError(f"{key}.pattern needs a named group (?P<n>...) for the label")
+        unknown = set(marker.tiers) - set(tiers)
+        if unknown or not marker.tiers:
+            raise PackError(f"{key}.tiers must name tiers of the pack, got {list(marker.tiers)}")
+        if claimed & set(marker.tiers):
+            raise PackError(
+                f"{key}: tiers {sorted(claimed & set(marker.tiers))} already have a marker"
+            )
+        claimed |= set(marker.tiers)
+        # A template that names a field nobody provides would fail on the first document; fail at
+        # load time instead.
+        try:
+            marker.id.format(n="1")
+            marker.citation.format(n="1", **dict.fromkeys(marker.citation_split.groupindex, "x"))
+        except (KeyError, IndexError, ValueError) as error:
+            raise PackError(f"{key}: template refers to an unknown field ({error})") from None
+        markers.append(marker)
+    return tuple(markers)
 
 
 def load_pack(pack_dir: Path) -> DomainPack:
@@ -113,6 +198,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         field_names=MappingProxyType({f: fields.get(f, f) for f in DOCUMENT_FIELDS}),
         alias_separator=corpus.get("alias_separator", "|"),
         default_visibility=MappingProxyType(defaults),
+        section_markers=_markers(raw.get("chunking", {}).get("markers", []), tiers, path),
     )
 
 

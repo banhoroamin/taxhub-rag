@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { MODELL } from "@/lib/modell";
 import { index, chunkById } from "@/lib/corpus";
 import { extraktivBeantworten } from "@/lib/extraktiv";
-import type { AskResponse, Zitat } from "@/lib/types";
+import { ZITAT_ID, type AskResponse, type Zitat } from "@/lib/types";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -21,7 +21,7 @@ DEINE WISSENSBASIS besteht AUSSCHLIESSLICH aus den unten aufgeführten Quellen. 
 
 HARTE REGELN
 1. Du verwendest ausschliesslich Informationen aus den Quellen. Eigenes Vorwissen ist verboten, auch wenn du die Antwort zu kennen glaubst.
-2. Jede inhaltliche Aussage wird mit der Quellen-ID belegt, Format [ID]. Beispiel: "Die Grenze liegt bei 25.000 Euro [UStG-19]."
+2. Jede inhaltliche Aussage wird mit der Quellen-ID belegt, Format [ID]. Beispiel: "Die Grenze liegt bei 25.000 Euro [UStG-19#abs1]." Übernimm die ID exakt, einschliesslich des Teils nach "#": Jede Quelle ist ein einzelner Absatz oder Abschnitt.
 3. Decken die Quellen die Frage nicht ab, setzt du "ausreichend": false und schreibst KEINE Antwort. Teilweise passende Quellen reichen NICHT.
 4. Enthält die Frage eine falsche Annahme, die den Quellen widerspricht, korrigierst du sie ausdrücklich und belegst die Korrektur.
 5. Du erteilst keine verbindliche steuerliche Beratung. Du fasst die Rechtslage zusammen und verweist auf den Berufsträger.
@@ -133,7 +133,7 @@ export async function POST(req: Request) {
   const behauptet: string[] = Array.isArray(geparst.verwendeteQuellen)
     ? (geparst.verwendeteQuellen as string[])
     : [];
-  const inlineIds = [...String(geparst.antwort ?? "").matchAll(/\[([A-Za-z0-9ÄÖÜäöü_\-]+)\]/g)].map((m) => m[1]);
+  const inlineIds = [...String(geparst.antwort ?? "").matchAll(ZITAT_ID)].map((m) => m[1]);
 
   const alleBehauptet = [...new Set([...behauptet, ...inlineIds])];
   const gueltig = alleBehauptet.filter((id) => erlaubt.has(id));
