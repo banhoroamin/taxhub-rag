@@ -52,3 +52,13 @@ id = "{n}"
 # "Kanzlei-Handbuch, Abschnitt 2: Fristen" → "Kanzlei-Handbuch, Abschnitt 2.2"
 citation_split = '^(?P<book>[^,]+)'
 citation = "{book}, Abschnitt {n}"
+
+# Official statute pages (gesetze-im-internet.de, one page per §): where the text is on the page.
+# Used by the importer (python -m rag.ingest.importer), which writes corpus/<id>.md.
+[import.html]
+content_class = "jnhtml"        # the first one is the statute; the footnote block has its own
+paragraph_class = "jurAbsatz"   # one per Absatz: "(1) ...", "(2) ..."
+title_class = "jnentitel"       # "Ausstellung von Rechnungen"
+# Sentence numbers (<sup class="Rec">2</sup>) would glue onto the next word ("2Entnahmen")
+# and reach the tokenizer as noise. Dropped until Satz becomes structure (ROADMAP, Phase 1).
+skip_classes = ["Rec"]

@@ -87,21 +87,28 @@ Full plan, decisions and exit criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 ## Evaluation
 
 Quality is measured against a golden set,
-[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 72 questions covering
+[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 78 questions covering
 answerable, exact-reference, multi-hop, false-premise, out-of-corpus, prompt-injection and leak
 cases (a client asking for internal firm procedure), labelled at document and paragraph level and
 by audience (client or staff). How it was reviewed is written down in
 [`eval/datasets/README.md`](eval/datasets/README.md): drafted with AI help, one independent model
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
-against the official text, and a human spot check of the 10 riskiest cases.
+against the official text, and a human spot check of the 10 riskiest cases. The ten cases added
+with the last corpus batch await the owner's review.
 
-Current baseline (BM25 over structural chunks, 56 graded questions,
-[full report](eval/reports/2026-12-05-retrieval-bm25-ts-structural.md)):
+Current baseline (BM25 over structural chunks, 17 documents, 66 graded questions,
+[full report](eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.786** | 0.964 | **0.860** | 0.881 |
-| Random ranking | 0.138 | 0.404 | — | — |
+| BM25 (current) | **0.758** | 0.864 | **0.823** | 0.849 |
+| Random ranking | 0.064 | 0.191 | — | — |
+
+Growing the corpus from 8 to 17 documents, on the 56 questions graded before and after: Hit@1
+0.786 → 0.750, MRR 0.860 → 0.815. Nine questions rank their document lower, none higher: more
+documents means more distractors. The report traces it to two tokenizer defects (stopwords with
+umlauts slip through after folding; "40.000" yields a token "000" that matches every large
+amount), to be fixed and measured on their own.
 
 Chunking a document into its paragraphs, measured against the whole-document index it replaced:
 
@@ -114,8 +121,8 @@ Chunking a document into its paragraphs, measured against the whole-document ind
 
 How to read it:
 
-- With only 8 documents, Hit@3 is cheap: random ranking already reaches 0.42. Hit@1 and MRR are
-  the numbers that matter until the corpus grows.
+- With 17 documents Hit@3 is no longer cheap (random ranking: 0.19, it was 0.40 on 8), but Hit@1
+  and MRR are still the numbers to watch.
 - Paragraph chunks cut the context by 58 % and make paragraph-level citation measurable, at the
   cost of one first-place document hit: short paragraphs inherit their statute's aliases and
   title, which then outweigh their own text. The report names the cases; contextual headers and
@@ -123,7 +130,7 @@ How to read it:
 - The typical first-place miss is a colloquial phrasing with no word in common with the statute
   (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close.
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
-  question would also refuse 54% of answerable ones. Coverage is judged by the model over the
+  question would also refuse 50% of answerable ones. Coverage is judged by the model over the
   retrieved candidates, then verified server-side.
 
 ## Berufsrecht: why refusal is architecture
@@ -148,11 +155,19 @@ This shapes the system rather than its footer:
 | `UStG-13b` | § 13b UStG — reverse charge | Recipient owes the VAT for listed supplies |
 | `HGB-257` | § 257 HGB — retention periods | Accounting vouchers cut from 10 to 8 years on 2025-01-01 |
 | `AO-149` | § 149 AO — filing deadlines | Includes the extended deadline for advised taxpayers |
+| `UStG-14`, `UStG-14a` | §§ 14, 14a UStG — invoices | E-invoice obligation, mandatory invoice details, cross-border invoices |
+| `UStG-15` | § 15 UStG — input VAT deduction | |
+| `UStG-18` | § 18 UStG — VAT returns | Voranmeldung due on the 10th |
+| `AO-152`, `AO-233a` | §§ 152, 233a AO — late-filing surcharge, interest | |
+| `EStG-4`, `EStG-6`, `EStG-7g` | §§ 4, 6, 7g EStG — business expenses, valuation, investment deduction | GWG limit €800, home office, gifts |
 | `KANZLEI-*` | Firm handbook: intake, deadlines, fees, onboarding | **Synthetic**, labelled as such in data and UI |
 
-Statutes are verbatim from [dejure.org](https://dejure.org); German federal statutes are
-*amtliche Werke*, free of copyright under § 5 UrhG. Every chunk carries a `stand` field naming the
-amending act, so a citation shows which version of the law it relies on. Planned additions:
+Statutes are verbatim from [gesetze-im-internet.de](https://www.gesetze-im-internet.de) (imported
+by `make import-sources`, [ADR 0008](docs/adr/0008-import-sources-to-markdown.md)) and, for the
+first four, [dejure.org](https://dejure.org); German federal statutes are *amtliche Werke*, free of
+copyright under § 5 UrhG. Every chunk carries a `stand` field, so a citation
+shows which version of the law it relies on: the amending act of the paragraph for the first four,
+the last amendment of the whole statute and the fetch date for the imported ones. Planned additions:
 [`corpus/_SOURCES.md`](corpus/_SOURCES.md).
 
 ## Try it

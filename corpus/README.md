@@ -5,6 +5,13 @@ plain file. `apps/web/data/corpus.json` is generated output — never edit it by
 
 ## Adding a source
 
+**A statute from gesetze-im-internet.de:** add a line to
+`services/rag/domains/steuer/import-sources.sh`, run `make import-sources`, then write its `aliase`
+by hand in the new file. The importer writes the file below for you, checks it, and keeps your
+aliases when it is run again ([ADR 0008](../docs/adr/0008-import-sources-to-markdown.md)).
+
+**Anything else:**
+
 1. Drop a file in this folder: `.md`, `.txt`, or `.pdf`
 2. Give it a front-matter header (see below)
 3. Run `make ingest` from the repository root
