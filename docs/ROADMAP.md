@@ -192,7 +192,9 @@ Exit criteria:
 - [ ] Corpus of 30–50 sources (17 so far: 9 statutes imported from gesetze-im-internet.de,
       `eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md`: on the 56 unchanged cases Hit@1
       0.786 → 0.750 from new distractors; two tokenizer defects found, stopwords with umlauts and
-      amounts split on the thousands dot. GoBD with the PDF reader next)
+      amounts split on the thousands dot, fixed and measured in
+      `eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`: Hit@1 0.758 → 0.773, span Hit@1
+      0.409 → 0.379, the stopword fix had no effect. GoBD with the PDF reader next)
 - [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged);
       PDF reader comes with the first BMF-Schreiben
 - [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
@@ -221,7 +223,8 @@ tokenizer. Do not split a numbered list from the sentence that introduces it.
 
 Tasks:
 1. **Port the German tokenizer** to Python with a parity test: same tokens as `apps/web/lib/german.ts` on all
-   golden questions.
+   golden questions, and the cases of `apps/web/scripts/test-german.ts` (amounts, reference
+   words, folded stopwords).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
    (`tier`, `stand`, `visibility`). The visibility filter runs *before* ranking in every leg,
    BM25 and graph expansion included.

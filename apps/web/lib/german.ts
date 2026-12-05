@@ -5,7 +5,9 @@
  *  vector store, nothing that can be flaky during a live demo.
  */
 
-const STOPWORTER = new Set([
+// Checked against folded words (see tokenisieren), so the list is folded too: "für" must match
+// "fuer", the form it has after falten(). Unfolded, every umlaut stopword counted as content.
+const STOPWORTER_LISTE = [
   "aber","alle","allem","allen","aller","alles","als","also","am","an","ander","andere","anderem",
   "anderen","anderer","anderes","auch","auf","aus","bei","bin","bis","bist","da","damit","dann",
   "der","den","des","dem","die","das","dass","dasselbe","dazu","dein","deine","denn","derselbe",
@@ -23,7 +25,7 @@ const STOPWORTER = new Set([
   "weg","weil","weiter","welche","welchem","welchen","welcher","welches","wenn","werde","werden",
   "wie","wieder","will","wir","wird","wirst","wo","wollen","wollte","wurde","würde","wurden","zu",
   "zum","zur","zwar","zwischen","bzw","ggf","etc","bitte","frage","hallo","guten","tag","danke",
-]);
+];
 
 /** Umlaut + eszett folding so "Umsatzsteuererklärung" and "Umsatzsteuererklaerung" match. */
 export function falten(s: string): string {
@@ -31,6 +33,8 @@ export function falten(s: string): string {
     .toLowerCase()
     .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
 }
+
+const STOPWORTER = new Set(STOPWORTER_LISTE.map(falten));
 
 /** Light German suffix stripper. Not linguistically complete on purpose —
  *  aggressive stemming destroys legal terms of art. */
@@ -101,9 +105,23 @@ export function paragraphen(text: string): string[] {
   return out;
 }
 
+/** Amounts written with thousands separators become one number: "40.000" (how clients type
+ *  it) and "25 000" (how statutes print it) both give "40000" / "25000", like the alias
+ *  "25000 Euro Grenze". Split, they gave "40" and "000", and "000" matched every amount over a
+ *  thousand in the corpus.
+ *
+ *  A group is joined only if it has exactly three digits. A number right after a reference word
+ *  is a reference, not the start of an amount: "Absatz 2 200 000 Euro" (§ 7g EStG) is Absatz 2
+ *  and 200 000 Euro, not 2 200 000. Dates ("29.6.2026") have no three-digit group. */
+const BETRAG = /(?<!(?:absatz|abs\.|satz|nummer|nr\.|buchstabe)\s)(?<!\d)(\d{1,3})((?:[.\u00a0\u202f ]\d{3}(?!\d))+)/g;
+
+export function betraegeZusammenfassen(text: string): string {
+  return text.replace(BETRAG, (_, kopf: string, gruppen: string) => kopf + gruppen.replace(/\D/g, ""));
+}
+
 export function tokenisieren(text: string): string[] {
   const tokens: string[] = [...paragraphen(text)];
-  const roh = falten(text)
+  const roh = betraegeZusammenfassen(falten(text))
     .replace(/§/g, " ")
     .split(/[^a-z0-9]+/)
     .filter(Boolean);

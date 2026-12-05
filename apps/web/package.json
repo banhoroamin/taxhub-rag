@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "ingest": "esbuild scripts/ingest.ts --bundle --platform=node --format=esm --outfile=.ingest.mjs --log-level=error && node .ingest.mjs && rm -f .ingest.mjs",
+    "test:german": "esbuild scripts/test-german.ts --bundle --platform=node --format=esm --outfile=.g.mjs --log-level=error && node .g.mjs && rm -f .g.mjs",
     "test:retrieval": "esbuild scripts/test-retrieval.ts --bundle --platform=node --format=esm --outfile=.t.mjs --log-level=error && node .t.mjs && rm -f .t.mjs",
     "prebuild": "npm run ingest",
     "eval:export": "esbuild scripts/export-rankings.ts --bundle --platform=node --format=esm --outfile=.e.mjs --log-level=error && node .e.mjs && rm -f .e.mjs",

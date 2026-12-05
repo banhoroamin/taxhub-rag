@@ -97,18 +97,20 @@ against the official text, and a human spot check of the 10 riskiest cases. The 
 with the last corpus batch await the owner's review.
 
 Current baseline (BM25 over structural chunks, 17 documents, 66 graded questions,
-[full report](eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md)):
+[full report](eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.758** | 0.864 | **0.823** | 0.849 |
+| BM25 (current) | **0.773** | 0.879 | **0.834** | 0.857 |
 | Random ranking | 0.064 | 0.191 | — | — |
 
 Growing the corpus from 8 to 17 documents, on the 56 questions graded before and after: Hit@1
 0.786 → 0.750, MRR 0.860 → 0.815. Nine questions rank their document lower, none higher: more
-documents means more distractors. The report traces it to two tokenizer defects (stopwords with
-umlauts slip through after folding; "40.000" yields a token "000" that matches every large
-amount), to be fixed and measured on their own.
+documents means more distractors. Two tokenizer fixes followed, each measured on its own
+([report](eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md)): folding the stopword list
+changed nothing (those words already weigh almost nothing in BM25); joining amounts ("40.000",
+"25 000") fixed one document ranking and cost two paragraph rankings that had relied on a
+coincidence, a shared "000" token that only round amounts produced.
 
 Chunking a document into its paragraphs, measured against the whole-document index it replaced:
 
