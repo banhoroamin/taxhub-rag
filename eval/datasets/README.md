@@ -1,13 +1,13 @@
 # Golden set
 
-`golden.jsonl` holds 78 evaluation cases, one JSON object per line. It is the source of truth for
+`golden.jsonl` holds 96 evaluation cases, one JSON object per line. It is the source of truth for
 retrieval and generation quality.
 
 ## Fields
 
 | Field | Meaning |
 |---|---|
-| `id` | `q001`…`q078` |
+| `id` | `q001`…`q096` |
 | `type` | `answerable`, `exact_ref`, `multi_hop`, `false_premise`, `out_of_corpus`, `injection`, `leak` |
 | `register` | `colloquial` (client wording) or `formal` (statute wording) |
 | `audience` | `client` or `staff` ([ADR 0006](../../docs/adr/0006-two-audience-profiles.md)): which profile asks |
@@ -91,3 +91,15 @@ cites, key facts highlighted) and accepted all of them unchanged. Every case in 
 `reviewed: true`. The owner also decided that q010 and q013 expect `GoBD` too: q010 gained GoBD
 Rz. 140 (paper originals may be destroyed after scanning), q013 gained Rz. 121 (e-mails), each
 with a verbatim key fact. Both stay reviewed: the change is the owner's own decision.
+
+**E-Rechnung (2026-12-05), not reviewed yet.** Two BMF-Schreiben entered the corpus: the letter
+of 15.10.2024, consolidated with part I of the letter of 15.10.2025 (`E-Rechnung-2024#rz6a`), and
+the supplementary letter of 15.10.2026 (`E-Rechnung-2026#rz3`). q058 (*ab wann E-Rechnungen?*)
+moved from `out_of_corpus` to `answerable` (transition rules, Rn. 63 and 64), so it went back to
+`reviewed: false`. q087–q096 are new, all `reviewed: false`, key facts quoted verbatim and
+checked against the cited passages by script. q087 (Kleinunternehmer), q090, q091 rest on wording
+the 2025 amendment added; q092 on the 2026 letter, which moves a 2024 date. q096 is a near-miss
+refusal (the reporting system has no date in the corpus). For the owner to decide, not changed:
+q079 (*XML-Rechnung, zusätzlich ein PDF aufbewahren?*) and q095 overlap (E-Rechnung-2024 Rn. 60 vs
+GoBD Rz. 131), and q057's note says the 250 Euro rule is not in the corpus, while E-Rechnung-2024
+Rn. 22 now names it.

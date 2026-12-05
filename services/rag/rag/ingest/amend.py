@@ -18,9 +18,12 @@ import instead of silently changing nothing:
 
 A target is a numbered paragraph (``rz = 76``) or a heading line (``heading = "1.6"``). A
 paragraph is its numbered line and the lines after it, up to the next paragraph, without the
-headings that introduce the next one. Each changed paragraph ends with a note line naming what
-changed it (``note`` in the source file, e.g. "[Geändert durch ...]"), so a reader and the model
-can see the wording is consolidated. Headings get no note.
+headings that introduce the next one. A letter may insert paragraphs between two numbers without
+renumbering: ``rz = "6a"`` comes after 6, ``"6b"`` after ``"6a"``, and both before 7.
+
+Each changed paragraph ends with a note line naming what changed it (``note`` in the source
+file, e.g. "[Geändert durch ...]"), so a reader and the model can see the wording is
+consolidated. Headings get no note.
 
 The engine knows nothing about tax law: the words of the note, the letters and their wording are
 all in the source file.
@@ -34,7 +37,8 @@ from dataclasses import dataclass
 from typing import Any
 
 ACTIONS = ("replace", "set", "append", "prepend", "add")
-_PARAGRAPH = re.compile(r"(\d{1,3}) ")
+_PARAGRAPH = re.compile(r"(\d{1,3})([a-z]?) ")
+_LABEL = re.compile(r"(\d{1,3})([a-z]?)")
 
 
 class AmendmentError(ValueError):
@@ -56,7 +60,8 @@ class Amendment:
     nr: str
     """Item of the letter: "3 a". The part before the first space is the item number."""
     action: str
-    rz: int | None = None
+    rz: str | None = None
+    """Paragraph label: "76", or "6a" for one inserted after 6."""
     heading: str | None = None
     old: str | None = None
     new: str | None = None
@@ -118,7 +123,7 @@ def parse(raw: dict[str, Any]) -> Amendments:
             letter=str(_str(entry, "letter", where)),
             nr=str(_str(entry, "nr", where)),
             action=str(_str(entry, "action", where)),
-            rz=entry.get("rz"),
+            rz=None if entry.get("rz") is None else str(entry["rz"]),
             heading=_str(entry, "heading", where, required=False),
             old=_str(entry, "old", where, required=False),
             new=entry.get("new"),
@@ -133,8 +138,12 @@ def parse(raw: dict[str, Any]) -> Amendments:
             raise AmendmentError(f"{where}: action must be one of {ACTIONS}")
         if (amendment.rz is None) == (amendment.heading is None):
             raise AmendmentError(f"{where}: give exactly one target, rz or heading")
-        if amendment.rz is not None and not isinstance(amendment.rz, int):
-            raise AmendmentError(f"{where}: rz must be a number")
+        raw_rz = entry.get("rz")
+        if raw_rz is not None and not (
+            (isinstance(raw_rz, int) and not isinstance(raw_rz, bool))
+            or (isinstance(raw_rz, str) and _LABEL.fullmatch(raw_rz))
+        ):
+            raise AmendmentError(f"{where}: rz must be a number or a number and letter, 6a")
         if amendment.action == "replace":
             if amendment.old is None or not isinstance(amendment.new, str):
                 raise AmendmentError(f"{where}: replace needs old and new")
@@ -181,24 +190,34 @@ class _Text:
     def _is_heading(self, line: str) -> bool:
         return any(p.match(line) for p in self.headings)
 
-    def paragraphs(self) -> dict[int, int]:
-        """Paragraph number → index of its line (numbers counted in order, as the PDF reader)."""
-        found: dict[int, int] = {}
-        expected = 1
+    def paragraphs(self) -> dict[str, int]:
+        """Paragraph label → index of its line, in document order.
+
+        Labels are counted, as the PDF reader does: after "6" comes "7" or "6a", after "6a"
+        comes "7" or "6b". A line starting "12 " where 12 is not expected is text, not a
+        paragraph.
+        """
+        found: dict[str, int] = {}
+        number, letter = 0, ""
         for i, line in enumerate(self.lines):
             match = _PARAGRAPH.match(line)
-            if match and int(match.group(1)) == expected:
-                found[expected] = i
-                expected += 1
+            if not match:
+                continue
+            n, suffix = int(match.group(1)), match.group(2)
+            next_letter = chr(ord(letter) + 1) if letter else "a"
+            if (n == number + 1 and not suffix) or (n == number and suffix == next_letter):
+                number, letter = n, suffix
+                found[f"{n}{suffix}"] = i
         return found
 
-    def span(self, rz: int) -> tuple[int, int]:
+    def span(self, rz: str) -> tuple[int, int]:
         """Lines [start, end) of paragraph ``rz``, without the headings of the next one."""
         paragraphs = self.paragraphs()
         if rz not in paragraphs:
             raise KeyError(rz)
         start = paragraphs[rz]
-        end = paragraphs.get(rz + 1, len(self.lines))
+        following = [i for i in paragraphs.values() if i > start]
+        end = min(following, default=len(self.lines))
         while end - 1 > start and self._is_heading(self.lines[end - 1]):
             end -= 1
         return start, end
@@ -225,7 +244,17 @@ def _replace(target: str, amendment: Amendment) -> str:
     return target.replace(amendment.old, amendment.new)
 
 
-def _apply_one(doc: _Text, amendment: Amendment) -> int | None:
+def _previous(label: str) -> str:
+    """The paragraph a new one is added after: 185 → 184, 6a → 6, 6b → 6a."""
+    match = _LABEL.fullmatch(label)
+    assert match is not None
+    n, suffix = int(match.group(1)), match.group(2)
+    if not suffix:
+        return str(n - 1)
+    return f"{n}{chr(ord(suffix) - 1)}" if suffix != "a" else str(n)
+
+
+def _apply_one(doc: _Text, amendment: Amendment) -> str | None:
     """Apply one instruction; return the paragraph number it changed (None for a heading)."""
     if amendment.heading is not None:
         try:
@@ -240,10 +269,11 @@ def _apply_one(doc: _Text, amendment: Amendment) -> int | None:
     if amendment.action == "add":
         if rz in doc.paragraphs():
             raise AmendmentError(f"{amendment.label}: Rz. {rz} already exists")
+        previous = _previous(rz)
         try:
-            _, end = doc.span(rz - 1)
+            _, end = doc.span(previous)
         except KeyError:
-            raise AmendmentError(f"{amendment.label}: Rz. {rz - 1} not found") from None
+            raise AmendmentError(f"{amendment.label}: Rz. {previous} not found") from None
         doc.lines[end:end] = f"{rz} {amendment.text}".split("\n")
         return rz
 
@@ -268,7 +298,7 @@ def _apply_one(doc: _Text, amendment: Amendment) -> int | None:
 def apply(text: str, amendments: Amendments, heading_patterns: Sequence[str] = ()) -> str:
     """The text with every amendment applied in order, and a note under each changed paragraph."""
     doc = _Text(text, heading_patterns)
-    changed: dict[int, list[Amendment]] = {}
+    changed: dict[str, list[Amendment]] = {}
     for amendment in amendments.amendments:
         rz = _apply_one(doc, amendment)
         if rz is not None:
@@ -276,7 +306,8 @@ def apply(text: str, amendments: Amendments, heading_patterns: Sequence[str] = (
 
     cites = {letter.key: letter.cite for letter in amendments.letters}
     # Notes go in from the last paragraph up, so earlier line indexes stay valid.
-    for rz in sorted(changed, reverse=True):
+    position = doc.paragraphs()
+    for rz in sorted(changed, key=position.__getitem__, reverse=True):
         by_letter: dict[str, list[str]] = {}
         for amendment in changed[rz]:
             numbers = by_letter.setdefault(amendment.letter, [])

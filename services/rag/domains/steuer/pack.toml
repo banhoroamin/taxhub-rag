@@ -55,10 +55,11 @@ citation = "{book}, Abschnitt {n}"
 
 [[chunking.markers]]
 tiers = ["verwaltungsanweisung"]
-# Margin numbers (Randziffern) of a BMF-Schreiben: "76 Werden neben ..." at the start of a line.
-# The section headings right above a paragraph ("1.6 Beweiskraft ...", "3. Allgemeine ...")
-# belong to it, not to the end of the paragraph before: they are what the paragraph is about.
-pattern = '^(?P<heading>(?:\d+\.(?:\d+(?:\.\d+)*)? [^\n]*\n)*)(?P<n>\d{1,3}) '
+# Margin numbers (Randziffern) of a BMF-Schreiben: "76 Werden neben ..." at the start of a line,
+# or "6a Eine Datei ..." where a later letter inserted one. The section headings right above a
+# paragraph ("II. ...", "1.6 Beweiskraft ...", "2.1. Rechnungsarten ...") belong to it, not to the
+# end of the paragraph before: they are what the paragraph is about.
+pattern = '^(?P<heading>(?:(?:[IVX]+\.|\d+\.(?:\d+(?:\.\d+)*\.?)?) [^\n]*\n)*)(?P<n>\d{1,3}[a-z]?) '
 id = "rz{n}"
 # "GoBD" → "GoBD Rz. 76"
 citation_split = '^(?P<doc>.+)$'
@@ -85,8 +86,12 @@ numbered_paragraphs = true
 # "Seite 11 " opens every page, on the same line as the first text of the page.
 strip_patterns = ['^\s*Seite \d+(?: von \d+)?\s*']
 heading_patterns = [
-  '^\d+(?:\.\d+)+ [A-ZÄÖÜ]',      # "3.2.1 Vollständigkeit"
+  '^\d+(?:\.\d+)+\.? [A-ZÄÖÜ]',   # "3.2.1 Vollständigkeit", "2.1. Rechnungsarten ab dem ..."
   '^\d{1,2}\. [A-ZÄÖÜ][^\d]*$',   # "1. Allgemeines" (a date line "1. Oktober 1969, ..." has digits)
+  # A heading with a date in it ("1. Rechtslage bis zum 31. Dezember 2024"): no month right after
+  # the number, no comma. "5. Kalenderjahres, das ... (Rzn. 167 bis 170)" is a wrapped sentence.
+  '^\d{1,2}\. (?!(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)[A-ZÄÖÜ][^,]*$',
+  '^[IVX]+\. [A-ZÄÖÜ]',            # "II. Aktuelle Rechtslage ..."
 ]
 block_patterns = [
   '^[•▪] ',                        # bullets

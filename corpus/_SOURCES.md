@@ -17,7 +17,7 @@ will feel as current to a reviewer who knows the market.
 |---|---|
 | § 14 UStG — Ausstellung von Rechnungen | https://dejure.org/gesetze/UStG/14.html |
 | § 14a UStG — zusätzliche Pflichten | https://dejure.org/gesetze/UStG/14a.html |
-| BMF-Schreiben zur E-Rechnung (15.10.2024) | bundesfinanzministerium.de → Service → Publikationen → BMF-Schreiben |
+| ~~BMF-Schreiben zur E-Rechnung (15.10.2024)~~ | **in the corpus** (2026-12-05): `sources/E-Rechnung-2024.toml` (consolidated with the letter of 15.10.2025) and `sources/E-Rechnung-2026.toml` (supplementary rules) |
 
 ## 2. Statutes worth adding next
 
@@ -80,9 +80,9 @@ of thing a VC checks whether you've thought about.
 
 §§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG, from gesetze-im-internet.de, by
 `make import-sources` (list: `services/rag/domains/steuer/import-sources.sh`, ADR 0008). Still
-open from the lists above: the BMF-Schreiben E-Rechnung and the GoBD (PDF, need the PDF reader),
-§ 19a UStG, §§ 1–3, 57 StBerG, AEAO/UStAE extracts. q058 (*ab wann E-Rechnungen?*) needs § 27
-Abs. 38 UStG or the BMF-Schreiben to become answerable.
+open from the lists above: § 19a UStG, §§ 1–3, 57 StBerG, AEAO/UStAE extracts, § 27 Abs. 38 UStG.
+The GoBD and the BMF-Schreiben on the E-Rechnung came through the drop-box (ADR 0009); q058
+(*ab wann E-Rechnungen?*) is answerable since.
 
 ## Fastest path
 
