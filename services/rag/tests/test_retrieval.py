@@ -3,8 +3,10 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from rag.eval.dataset import Case
-from rag.eval.retrieval import evaluate, headline, load_passages
+from rag.eval.retrieval import evaluate, headline, load_passages, span_metrics, with_run_passages
 
 CORPUS = {
     "chunks": [
@@ -67,3 +69,40 @@ def test_headline_scores_sections_context_and_exposure(tmp_path: Path) -> None:
     numbers = headline(documents, *evaluate(cases, documents), corpus)
     assert numbers["span Hit@1"] is None  # a document-level run cannot point at a paragraph
     assert numbers["chars in top 5"] == 150
+
+
+def test_declared_passages_hit_the_spans_they_contain(tmp_path: Path) -> None:
+    # A fixed-size window over both Absätze of LAW: it contains abs2, so it is a span hit, and it
+    # costs the length of the window, not of one section.
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps(CORPUS), encoding="utf-8")
+    run = _run({"q1": ["LAW#w1", "LAW#abs1"]})
+    window: dict[str, object] = {
+        "chars": 160,
+        "visibility": "public",
+        "covers": ["LAW#abs1", "LAW#abs2"],
+    }
+    run["passages"] = {"LAW#w1": window}
+    corpus = with_run_passages(load_passages(path), run)
+    cases = [_case("q1", "client", ("LAW#abs2",))]
+    numbers = headline(run, *evaluate(cases, run), corpus)
+    assert numbers["span Hit@1"] == 1.0
+    assert numbers["chars in top 5"] == 160 + 100
+
+    window["covers"] = ["LAW#abs9"]
+    with pytest.raises(SystemExit, match="unknown sections"):
+        with_run_passages(load_passages(path), run)
+
+
+def test_a_section_run_scores_as_before(tmp_path: Path) -> None:
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps(CORPUS), encoding="utf-8")
+    corpus = load_passages(path)
+    case = _case("q1", "client", ("LAW#abs2", "LAW#abs1"))
+    assert span_metrics(case, ["LAW#abs2", "BOOK#1.1"], corpus) == {
+        "Hit@1": 1.0,
+        "Hit@3": 1.0,
+        "Recall@5": 0.5,
+        "MRR": 1.0,
+    }
+    assert span_metrics(case, ["BOOK#1.1", "LAW#abs1"], corpus)["MRR"] == 0.5

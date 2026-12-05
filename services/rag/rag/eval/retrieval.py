@@ -9,6 +9,16 @@ Result ids may be document ids or chunk ids ("UStG-19#abs3"). Document-level met
 them to documents, so runs with different chunking stay comparable. Section-level metrics compare
 chunk ids with the golden set's ``expected_spans`` and exist only for runs that return sections.
 
+A run whose passages are not the index's sections (fixed-size windows, parent passages) declares
+them, so their length, visibility and the sections they contain can be measured:
+
+    "passages": {"UStG-19#w2": {"chars": 1980, "visibility": "public",
+                                "covers": ["UStG-19#abs2", "UStG-19#abs3"]}, ...}
+
+A passage then counts as a span hit when it *contains* an expected section: the model would read
+the paragraph the answer rests on. Read span numbers together with ``chars``: a passage that
+covers more sections hits more often and costs more context.
+
 Usage:
     python -m rag.eval.retrieval RUN.json [--baseline RUN.json] [--dataset ...] [--corpus ...]
         [--out-dir ...]
@@ -47,6 +57,8 @@ class Passage:
     document_id: str
     chars: int
     visibility: str
+    covers: frozenset[str] = frozenset()
+    """The index sections this passage contains (itself, for a section)."""
 
 
 def load_passages(corpus_json: Path) -> dict[str, Passage]:
@@ -59,15 +71,34 @@ def load_passages(corpus_json: Path) -> dict[str, Passage]:
     passages: dict[str, Passage] = {}
     chars: dict[str, int] = defaultdict(int)
     internal: set[str] = set()
+    sections: dict[str, set[str]] = defaultdict(set)
     for chunk in data["chunks"]:
         doc = chunk["dokumentId"]
-        passages[chunk["id"]] = Passage(doc, len(chunk["text"]), chunk["sichtbarkeit"])
+        passages[chunk["id"]] = Passage(
+            doc, len(chunk["text"]), chunk["sichtbarkeit"], frozenset({chunk["id"]})
+        )
         chars[doc] += len(chunk["text"])
+        sections[doc].add(chunk["id"])
         if chunk["sichtbarkeit"] != PUBLIC:
             internal.add(doc)
     for doc, total in chars.items():
-        passages.setdefault(doc, Passage(doc, total, INTERNAL if doc in internal else PUBLIC))
+        passages.setdefault(
+            doc,
+            Passage(doc, total, INTERNAL if doc in internal else PUBLIC, frozenset(sections[doc])),
+        )
     return passages
+
+
+def with_run_passages(corpus: dict[str, Passage], run: dict[str, Any]) -> dict[str, Passage]:
+    """The corpus's passages plus those a run declares (see the module docstring)."""
+    declared = run.get("passages", {})
+    unknown = {s for p in declared.values() for s in p["covers"]} - set(corpus)
+    if unknown:
+        raise SystemExit(f"run passages cover unknown sections: {sorted(unknown)[:5]}")
+    return corpus | {
+        pid: Passage(pid.split("#", 1)[0], p["chars"], p["visibility"], frozenset(p["covers"]))
+        for pid, p in declared.items()
+    }
 
 
 @dataclass(frozen=True)
@@ -119,18 +150,30 @@ def evaluate(cases: list[Case], run: dict[str, Any]) -> tuple[list[Scored], list
 
 
 def is_sectioned(run: dict[str, Any]) -> bool:
-    """Does the run return sections ("UStG-19#abs3") rather than whole documents?"""
-    return any("#" in h["id"] for hits in run["results"].values() for h in hits)
+    """Does the run return sections ("UStG-19#abs3") or declared passages, rather than whole
+    documents only?"""
+    return "passages" in run or any(
+        "#" in h["id"] for hits in run["results"].values() for h in hits
+    )
 
 
-def span_metrics(case: Case, passages: list[str]) -> dict[str, float]:
-    """Did the retriever find the paragraph the answer rests on, not just the right statute?"""
+def span_metrics(
+    case: Case, passages: list[str], corpus: dict[str, Passage] | None = None
+) -> dict[str, float]:
+    """Did the retriever find the paragraph the answer rests on, not just the right statute?
+
+    A passage finds an expected section when it is that section or contains it (``covers``).
+    """
     relevant = set(case.expected_spans)
+    found = [
+        corpus[p].covers & relevant if corpus and p in corpus else {p} & relevant for p in passages
+    ]
+    first = next((i for i, hit in enumerate(found) if hit), None)
     return {
-        "Hit@1": hit_at_k(passages, relevant, 1),
-        "Hit@3": hit_at_k(passages, relevant, 3),
-        "Recall@5": recall_at_k(passages, relevant, 5),
-        "MRR": reciprocal_rank(passages, relevant),
+        "Hit@1": float(bool(found[:1] and found[0])),
+        "Hit@3": float(any(found[:3])),
+        "Recall@5": len(set().union(*found[:5])) / len(relevant) if relevant else 0.0,
+        "MRR": 1.0 / (first + 1) if first is not None else 0.0,
     }
 
 
@@ -150,7 +193,7 @@ def headline(
     with_spans = [r for r in graded if r.case.expected_spans]
     spans = (
         {
-            k: mean(span_metrics(r.case, r.passages)[k] for r in with_spans)
+            k: mean(span_metrics(r.case, r.passages, corpus)[k] for r in with_spans)
             for k in ("Hit@1", "MRR", "Recall@5")
         }
         if is_sectioned(run) and with_spans
@@ -239,7 +282,7 @@ def render_report(
     graded: list[Scored],
     refusals: list[Scored],
     corpus: dict[str, Passage],
-    baseline: tuple[dict[str, Any], list[Scored], list[Scored]] | None = None,
+    baselines: list[tuple[dict[str, Any], list[Scored], list[Scored]]] | None = None,
 ) -> str:
     corpus_size = len({p.document_id for p in corpus.values()})
     chunk_count = sum(1 for key in corpus if "#" in key)
@@ -281,7 +324,7 @@ def render_report(
         "",
         "## Sections, context and exposure",
         "",
-        *_headline_section(run, graded, refusals, corpus, baseline),
+        *_headline_section(run, graded, refusals, corpus, baselines or []),
         "## By case type",
         "",
         _table(dict(sorted(by_type.items()))),
@@ -319,15 +362,14 @@ def _headline_section(
     graded: list[Scored],
     refusals: list[Scored],
     corpus: dict[str, Passage],
-    baseline: tuple[dict[str, Any], list[Scored], list[Scored]] | None,
+    baselines: list[tuple[dict[str, Any], list[Scored], list[Scored]]],
 ) -> list[str]:
     columns: dict[str, dict[str, float | None]] = {}
-    if baseline is not None:
-        base_run, base_graded, base_refusals = baseline
-        columns[f"`{base_run['system']}` (baseline)"] = headline(
-            base_run, base_graded, base_refusals, corpus
+    for base_run, base_graded, base_refusals in baselines:
+        columns[f"`{base_run['system']}`"] = headline(
+            base_run, base_graded, base_refusals, with_run_passages(corpus, base_run)
         )
-    columns[f"`{run['system']}`"] = headline(run, graded, refusals, corpus)
+    columns[f"`{run['system']}`"] = headline(run, graded, refusals, with_run_passages(corpus, run))
     return [
         headline_table(columns),
         "",
@@ -352,7 +394,11 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "eval" / "reports")
     parser.add_argument(
-        "--baseline", type=Path, help="an earlier run to compare against, side by side"
+        "--baseline",
+        type=Path,
+        action="append",
+        default=[],
+        help="an earlier run to compare against, side by side (repeatable)",
     )
     args = parser.parse_args(argv)
 
@@ -364,11 +410,11 @@ def main(argv: list[str] | None = None) -> None:
     corpus = load_passages(args.corpus)
     run = json.loads(args.run.read_text(encoding="utf-8"))
     graded, refusals = evaluate(cases, run)
-    baseline = None
-    if args.baseline is not None:
-        base_run = json.loads(args.baseline.read_text(encoding="utf-8"))
-        baseline = (base_run, *evaluate(cases, base_run))
-    report = render_report(run, graded, refusals, corpus, baseline)
+    baselines = []
+    for path in args.baseline:
+        base_run = json.loads(path.read_text(encoding="utf-8"))
+        baselines.append((base_run, *evaluate(cases, base_run)))
+    report = render_report(run, graded, refusals, with_run_passages(corpus, run), baselines)
 
     args.out_dir.mkdir(parents=True, exist_ok=True)
     out = args.out_dir / f"{date.today().isoformat()}-retrieval-{run['system']}.md"

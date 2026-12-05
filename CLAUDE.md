@@ -162,6 +162,7 @@ make check-key          # diagnose the API key without printing it
 make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # golden-set retrieval eval → eval/reports/ (needs uv)
+make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
 ```

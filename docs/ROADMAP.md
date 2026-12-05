@@ -186,7 +186,9 @@ Tasks:
    format), a synthetic fixture pack for core tests, and a test that fails if `rag/` imports
    `domains`.
 8. **Contextual chunk headers:** prepend "§ 19 UStG — Besteuerung der Kleinunternehmer — Abs. 3" to
-   each chunk before embedding (cheap, measurable improvement on short chunks).
+   each chunk before embedding (cheap, measurable improvement on short chunks). *Moved to Phase 2:*
+   the BM25 index already adds title and citation to every chunk's tokens, so a header changes
+   nothing for lexical retrieval; it matters for embeddings (chunking comparison report).
 
 Exit criteria:
 - [ ] Corpus of 30–50 sources (17 so far: 9 statutes imported from gesetze-im-internet.de,
@@ -201,9 +203,12 @@ Exit criteria:
 - [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged)
 - [x] PDF reader (pypdf, not pymupdf: AGPL) and a drop-box, `sources/<id>.toml` + raw file →
       `make ingest` (ADR 0009); amending letters applied as checked data
-- [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
-      (structural vs whole documents done, `eval/reports/2026-12-05-retrieval-bm25-ts-structural.md`:
-      context −58 %, span Hit@1 0.464, document Hit@1 −0.018; `fixed` and `parent-child` next.
+- [x] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
+      (`eval/reports/2026-12-05-chunking-comparison.md`, `make eval-chunking`: structural keeps the
+      best paragraph precision at equal context, span Hit@1 0.392 against 0.230 for windows of the
+      same size; fixed windows find the right document more often at every size from 400 to 1,400
+      characters, Hit@1 up to 0.811 against 0.743, cause open after two rejected hypotheses;
+      parent-child reaches span 0.730 with 8.7× the context. The app keeps structural chunks.
       Sections are Absätze; `Satz` markers are not split yet and still reach the tokenizer)
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
       (every chunk has a section-level `fundstelle`, "§ 19 Abs. 3 UStG"; the URL is still the
@@ -245,7 +250,14 @@ Tasks:
    ingestion with the existing `paragraphen()` regex, store them as edges, and pull in one hop of
    referenced chunks when they exist in the corpus. A lightweight GraphRAG built from domain
    structure, not LLM-extracted entities.
-8. **Alias retirement experiment:** run the eval with and without aliases on the hybrid pipeline.
+8. **Contextual chunk headers for embeddings** (moved from Phase 1, task 8): the embedded text of
+   "(3) Der Unternehmer kann …" says neither which statute nor which topic; prepend the citation
+   and title, measured with and without.
+9. **Find with windows, cite with sections** (candidate from the chunking comparison): rank
+   documents with fixed windows, return their structural sections. +0.068 document Hit@1 with
+   BM25, but no arrangement of the sections beat the structural index on every row. Measure it again
+   inside the hybrid: dense retrieval may already give the same document-level gain.
+10. **Alias retirement experiment:** run the eval with and without aliases on the hybrid pipeline.
    If dense retrieval recovers what aliases did, that is the headline finding of the project.
 
 Exit criteria:
