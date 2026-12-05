@@ -70,7 +70,8 @@ apps/web/                 Next.js app (own package.json, .env.local lives here)
 services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
   rag/ingest/             Document model, Markdown reader, structural chunker
-                          (parity-tested against ingest.ts)
+                          (parity-tested against ingest.ts), HTML reader and importer
+                          (official page → corpus/<id>.md, ADR 0008)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers
@@ -169,9 +170,14 @@ vector store down → BM25 only).
 
 ## Corpus
 
-§ 19 UStG, § 13b UStG, § 257 HGB, § 149 AO (verbatim, from dejure.org, public domain under § 5 UrhG)
-plus 4 synthetic firm-handbook documents **clearly labelled as synthetic** in data and UI. Next
-additions are listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
+13 statutes (public domain under § 5 UrhG) plus 4 synthetic firm-handbook documents **clearly
+labelled as synthetic** in data and UI. § 19, § 13b UStG, § 257 HGB, § 149 AO were taken from
+dejure.org and verified by hand; they keep sentence numbers glued to the first word ("1Ein").
+§§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG are imported from
+gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
+aliases, and never touches the four dejure files. A new statute goes into
+`services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. Next additions are
+listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
 
 ## Demo script
 

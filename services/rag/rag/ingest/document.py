@@ -1,7 +1,8 @@
 """The intermediate document model every parser produces.
 
-Markdown today, HTML and PDF later (ROADMAP, Phase 1): whatever the source format, a parser's job
-ends when it has produced a ``Document``. Chunkers only ever see ``Document``s, so adding a format
+Whatever the source format, a parser's job ends when it has produced a ``Document``. Official HTML
+pages are imported into Markdown once (``rag.ingest.importer``, ADR 0008), so the corpus readers
+see Markdown only. Chunkers only ever see ``Document``s, so adding a format
 never touches chunking, and changing chunking never touches parsing.
 """
 

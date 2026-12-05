@@ -189,6 +189,12 @@ Tasks:
    each chunk before embedding (cheap, measurable improvement on short chunks).
 
 Exit criteria:
+- [ ] Corpus of 30–50 sources (17 so far: 9 statutes imported from gesetze-im-internet.de,
+      `eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md`: on the 56 unchanged cases Hit@1
+      0.786 → 0.750 from new distractors; two tokenizer defects found, stopwords with umlauts and
+      amounts split on the thousands dot. GoBD with the PDF reader next)
+- [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged);
+      PDF reader comes with the first BMF-Schreiben
 - [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
       (structural vs whole documents done, `eval/reports/2026-12-05-retrieval-bm25-ts-structural.md`:
       context −58 %, span Hit@1 0.464, document Hit@1 −0.018; `fixed` and `parent-child` next.

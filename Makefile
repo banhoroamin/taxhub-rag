@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest check-key check-corpus eval-retrieval review-sheet test-rag lint-rag
+.PHONY: dev ingest import-sources check-key check-corpus eval-retrieval review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -10,6 +10,11 @@ dev:
 # corpus/*.md → apps/web/data/corpus.json
 ingest:
 	npm --prefix $(WEB) run -s ingest
+
+# Re-import the statutes listed in services/rag/domains/steuer/import-sources.sh (ADR 0008).
+# Aliases written by hand survive. Review the corpus diff before committing.
+import-sources:
+	$(RAG)/domains/steuer/import-sources.sh
 
 check-key:
 	npm --prefix $(WEB) run -s check-key

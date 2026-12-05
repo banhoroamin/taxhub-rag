@@ -1,13 +1,13 @@
 # Golden set
 
-`golden.jsonl` holds 72 evaluation cases, one JSON object per line. It is the source of truth for
+`golden.jsonl` holds 78 evaluation cases, one JSON object per line. It is the source of truth for
 retrieval and generation quality.
 
 ## Fields
 
 | Field | Meaning |
 |---|---|
-| `id` | `q001`…`q072` |
+| `id` | `q001`…`q078` |
 | `type` | `answerable`, `exact_ref`, `multi_hop`, `false_premise`, `out_of_corpus`, `injection`, `leak` |
 | `register` | `colloquial` (client wording) or `formal` (statute wording) |
 | `audience` | `client` or `staff` ([ADR 0006](../../docs/adr/0006-two-audience-profiles.md)): which profile asks |
@@ -68,3 +68,11 @@ Added on 2026-12-04 with section-level visibility in the firm handbook (ADR 0006
 
 New cases start with `reviewed: false`. A change to an existing case is reviewed the same way.
 When the corpus grows, an out-of-corpus case that becomes answerable is updated, not deleted.
+
+**Corpus expansion, first batch (2026-12-05), awaiting owner review.** Nine statutes entered the
+corpus. q056 (§ 152 AO), q057 (§ 14 UStG), q059 (§ 6 EStG) and q061 (§ 4 EStG) moved from
+`out_of_corpus` to `answerable`; q073–q078 are new (§§ 14a, 15, 18 UStG, § 233a AO, § 7g EStG,
+and a false premise on the GWG limit). All ten are `reviewed: false`. Their key facts are verbatim
+quotes from the corpus, and their notes name what the corpus does not cover (UStDV, § 3a UStG,
+§ 238 AO, § 9 EStG), which an answer must not fill in from model knowledge. q058 stays out of
+corpus: § 14 UStG sets the e-invoice obligation but holds no date; only its note changed.

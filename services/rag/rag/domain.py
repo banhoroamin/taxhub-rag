@@ -85,6 +85,23 @@ class SectionMarker:
 
 
 @dataclass(frozen=True)
+class HtmlLayout:
+    """Where the text sits on the pack's HTML source pages (``[import.html]`` in pack.toml).
+
+    The HTML reader is generic; these class names are what is specific to one publisher's pages.
+    """
+
+    content_class: str
+    """The first element with this class holds the source text."""
+    paragraph_class: str | None = None
+    """Elements that start a new paragraph (a blank line before them)."""
+    title_class: str | None = None
+    """The element whose text is the document's title, when none is given."""
+    skip_classes: tuple[str, ...] = ()
+    """Elements left out with everything inside them (editorial numbering, notes)."""
+
+
+@dataclass(frozen=True)
 class DomainPack:
     name: str
     root: Path
@@ -97,6 +114,7 @@ class DomainPack:
     default_visibility: Mapping[str, str]
     """Tier → visibility of a document's sections unless the document lists them as public."""
     section_markers: tuple[SectionMarker, ...] = ()
+    html_layout: HtmlLayout | None = None
 
     def marker_for(self, tier: str) -> SectionMarker | None:
         return next((m for m in self.section_markers if tier in m.tiers), None)
@@ -155,6 +173,24 @@ def _markers(
     return tuple(markers)
 
 
+def _html_layout(raw: dict[str, Any] | None, path: Path) -> HtmlLayout | None:
+    if raw is None:
+        return None
+    try:
+        content_class = raw["content_class"]
+    except KeyError:
+        raise PackError(f"{path}: import.html.content_class is required") from None
+    known = {"content_class", "paragraph_class", "title_class", "skip_classes"}
+    if set(raw) - known:
+        raise PackError(f"{path}: unknown keys in import.html: {sorted(set(raw) - known)}")
+    return HtmlLayout(
+        content_class=content_class,
+        paragraph_class=raw.get("paragraph_class"),
+        title_class=raw.get("title_class"),
+        skip_classes=tuple(raw.get("skip_classes", ())),
+    )
+
+
 def load_pack(pack_dir: Path) -> DomainPack:
     """Read and validate ``pack_dir/pack.toml``."""
     path = pack_dir / "pack.toml"
@@ -199,6 +235,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         alias_separator=corpus.get("alias_separator", "|"),
         default_visibility=MappingProxyType(defaults),
         section_markers=_markers(raw.get("chunking", {}).get("markers", []), tiers, path),
+        html_layout=_html_layout(raw.get("import", {}).get("html"), path),
     )
 
 

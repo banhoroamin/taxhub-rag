@@ -72,6 +72,14 @@ of thing a VC checks whether you've thought about.
 
 ---
 
+## Imported so far (2026-12-05)
+
+§§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG, from gesetze-im-internet.de, by
+`make import-sources` (list: `services/rag/domains/steuer/import-sources.sh`, ADR 0008). Still
+open from the lists above: the BMF-Schreiben E-Rechnung and the GoBD (PDF, need the PDF reader),
+§ 19a UStG, §§ 1–3, 57 StBerG, AEAO/UStAE extracts. q058 (*ab wann E-Rechnungen?*) needs § 27
+Abs. 38 UStG or the BMF-Schreiben to become answerable.
+
 ## Fastest path
 
 Grab **§ 14 UStG** and the **GoBD BMF-Schreiben**. Two documents, and they cover the most topical
