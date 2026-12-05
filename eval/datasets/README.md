@@ -14,7 +14,7 @@ retrieval and generation quality.
 | `question` | The question, in German |
 | `expected_behavior` | `answer`, `correct_premise` or `refuse` |
 | `expected_docs` | Documents that answer it. Document-level on purpose: survives any chunking change |
-| `expected_spans` | Paragraph or section that answers it (`UStG-19#abs3`): measures citation precision |
+| `expected_spans` | Paragraph or section that answers it (`UStG-19#abs3`): measures citation precision. Each one must be a chunk id of the index; loading fails otherwise |
 | `key_facts` | Facts a correct answer must contain, in the corpus language |
 | `reviewed` | `true` once the case went through the process below and the owner accepted it |
 | `notes` | Why the case exists, and what a wrong answer would look like |

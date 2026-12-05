@@ -65,13 +65,15 @@ apps/web/                 Next.js app (own package.json, .env.local lives here)
   lib/corpus.ts           Loads data/corpus.json, memoises the index (hot-reload in dev)
   lib/extraktiv.ts        No-model fallback (see below)
   scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
-  scripts/ingest.ts       corpus/*.md → apps/web/data/corpus.json, with validation
+  scripts/ingest.ts       corpus/*.md → sections → apps/web/data/corpus.json, with validation
   scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
 services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
-  rag/ingest/             Document model, Markdown reader (parity-tested against ingest.ts)
+  rag/ingest/             Document model, Markdown reader, structural chunker
+                          (parity-tested against ingest.ts)
   rag/eval/               golden-set validation, metrics, reports
-  domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names
+  domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
+                          visibility defaults, section markers
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 eval/datasets/            golden.jsonl — the evaluation set
@@ -100,7 +102,9 @@ row; compare against it. Hit@1 and MRR are the meaningful numbers until the corp
 
 **Relevance labels are document-level on purpose.** `expected_docs` survives any chunking change;
 `expected_spans` (`UStG-19#abs3`) measures citation precision. Rankings of chunk ids are collapsed
-to documents before scoring.
+to documents for the document metrics; the span rows score the chunk ids directly. Every expected
+span must be a chunk id of the current index (`load_cases(known_span_ids=…)`): a chunking change
+that renames sections breaks the golden set loudly, not the scores quietly.
 
 **Timeouts exist for a reason.** The Anthropic client has `timeout: 45_000, maxRetries: 1` and the
 browser fetch has a 55s AbortController. Without them a stalled request hung the dev server so hard
@@ -110,8 +114,15 @@ that Ctrl+C stopped responding. Keep equivalent timeouts in the Python service.
 not resolve it at compile time. It is optional; a static import breaks the build.
 
 **Two corpus readers, one behaviour.** Until the Python service builds the index, both
-`apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/markdown.py` read `corpus/`.
-`tests/test_ingest_parity.py` fails if they disagree. Change one, change the other.
+`apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/` read and chunk `corpus/`. The section
+rules live in `pack.toml` (`[[chunking.markers]]`) and are mirrored by hand in `MARKER` in
+`ingest.ts`. `tests/test_ingest_parity.py` compares every chunk (id, citation, text, offsets,
+visibility, hash) and fails if they disagree. Change one, change the other.
+
+**Chunk ids contain `#` and `.`** (`UStG-19#abs3`, `KANZLEI-FRIST-01#2.2`). The model cites them
+inline as `[ID]`; the pattern that extracts them is `ZITAT_ID` in `apps/web/lib/types.ts`. A
+pattern without `#` silently strips every valid citation as "invented". The model sees and cites
+sections, not documents: a bare `[UStG-19]` is not in the candidate set and is stripped.
 
 **Visibility fails closed** (ADR 0006). Every tier needs a default in `pack.toml`; firm documents
 are internal except sections listed in `oeffentliche_abschnitte`. A listed section that does not

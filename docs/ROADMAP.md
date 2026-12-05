@@ -190,11 +190,16 @@ Tasks:
 
 Exit criteria:
 - [ ] Eval report: fixed vs structural vs parent-child, BM25 only, on Recall@5 and span-level precision
+      (structural vs whole documents done, `eval/reports/2026-12-05-retrieval-bm25-ts-structural.md`:
+      context −58 %, span Hit@1 0.464, document Hit@1 −0.018; `fixed` and `parent-child` next.
+      Sections are Absätze; `Satz` markers are not split yet and still reach the tokenizer)
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
+      (every chunk has a section-level `fundstelle`, "§ 19 Abs. 3 UStG"; the URL is still the
+      page of the whole §, and handbook sections have none)
 - [ ] Re-running ingestion with no changes touches 0 embeddings
-- [ ] Every chunk has a `visibility`, every golden case an `audience`
-      (done at section level: firm handbook labelled, 72 cases with `audience`, 6 `leak` cases;
-      chunk-level visibility comes with structural chunking)
+- [x] Every chunk has a `visibility`, every golden case an `audience`
+      (firm handbook labelled per section, 72 cases with `audience`, 6 `leak` cases; each chunk
+      carries its section's visibility in Python and in `corpus.json`)
 - [x] Core tests pass on the fixture pack; no module under `rag/` imports `domains`
       (pack skeleton, `Document` model and a Markdown reader in parity with the TypeScript
       ingest; visibility defaults and citation format join the pack with their own tasks)
