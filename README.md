@@ -96,13 +96,19 @@ review (38 cases corrected), every cited paragraph checked against the corpus an
 against the official text, and a human spot check of the 10 riskiest cases. The ten cases added
 with the last corpus batch await the owner's review.
 
-Current baseline (BM25 over structural chunks, 17 documents, 66 graded questions,
-[full report](eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md)):
+Current baseline (BM25 over structural chunks, 18 documents and 327 sections, 74 graded
+questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.773** | 0.879 | **0.834** | 0.857 |
-| Random ranking | 0.064 | 0.191 | — | — |
+| BM25 (current) | **0.730** | 0.878 | **0.812** | 0.839 |
+| Random ranking | 0.060 | 0.179 | — | — |
+
+The GoBD (one BMF-Schreiben, 185 margin-numbered paragraphs, consolidated from three letters)
+answer six of eight new questions with the right document first. They also cost the 66 earlier
+questions three first places net (Hit@1 0.773 → 0.727). One of the four losses is a label the
+GoBD made incomplete. One is a one-word distractor. Two are close ties between statutes that
+flipped because a large document changes BM25's collection statistics.
 
 Growing the corpus from 8 to 17 documents, on the 56 questions graded before and after: Hit@1
 0.786 → 0.750, MRR 0.860 → 0.815. Nine questions rank their document lower, none higher: more
@@ -162,6 +168,7 @@ This shapes the system rather than its footer:
 | `UStG-18` | § 18 UStG — VAT returns | Voranmeldung due on the 10th |
 | `AO-152`, `AO-233a` | §§ 152, 233a AO — late-filing surcharge, interest | |
 | `EStG-4`, `EStG-6`, `EStG-7g` | §§ 4, 6, 7g EStG — business expenses, valuation, investment deduction | GWG limit €800, home office, gifts |
+| `GoBD` | BMF-Schreiben 28.11.2019 (GoBD) — electronic bookkeeping and retention | Consolidated reading version, amended 11.03.2024 and 14.07.2025 (e-invoices); cited by Rz. |
 | `KANZLEI-*` | Firm handbook: intake, deadlines, fees, onboarding | **Synthetic**, labelled as such in data and UI |
 
 Statutes are verbatim from [gesetze-im-internet.de](https://www.gesetze-im-internet.de) (imported
@@ -169,7 +176,11 @@ by `make import-sources`, [ADR 0008](docs/adr/0008-import-sources-to-markdown.md
 first four, [dejure.org](https://dejure.org); German federal statutes are *amtliche Werke*, free of
 copyright under § 5 UrhG. Every chunk carries a `stand` field, so a citation
 shows which version of the law it relies on: the amending act of the paragraph for the first four,
-the last amendment of the whole statute and the fetch date for the imported ones. Planned additions:
+the last amendment of the whole statute and the fetch date for the imported ones. The GoBD are
+the 2019 BMF-Schreiben with the amending letters of 2024 and 2025 applied by the importer, each
+instruction checked against the text and each changed paragraph marked with the letter that
+changed it ([ADR 0009](docs/adr/0009-drop-box-and-consolidated-guidance.md)). The BMF publishes no
+consolidated version; the corpus calls this one *nichtamtlich*. Planned additions:
 [`corpus/_SOURCES.md`](corpus/_SOURCES.md).
 
 ## Try it

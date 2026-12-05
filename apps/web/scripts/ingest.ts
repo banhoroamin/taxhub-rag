@@ -38,7 +38,7 @@ const STANDARD_SICHTBARKEIT: Record<Tier, Sichtbarkeit> = {
 };
 
 interface Marker {
-  /** Finds the start of each section; group 1 is its label, an optional group 2 its heading. */
+  /** Finds the start of each section: named group `n` is its label, an optional group `heading` its heading. */
   muster: RegExp;
   id: (label: string) => string;
   /** Citation of the section, or null if the document citation has an unexpected shape. */
@@ -48,7 +48,7 @@ interface Marker {
 const MARKER: Partial<Record<Tier, Marker>> = {
   // "(3) ..." at the start of a line, possibly indented after a numbered list.
   gesetz: {
-    muster: /^[ \t]*\((\d+[a-z]?)\)[ \t]/gm,
+    muster: /^[ \t]*\((?<n>\d+[a-z]?)\)[ \t]/gm,
     id: (n) => `abs${n}`,
     fundstelle: (f, n) => {
       const m = f.match(/^(.+?)\s+(\S+)$/); // "§ 19 UStG" → "§ 19 Abs. 3 UStG"
@@ -57,12 +57,18 @@ const MARKER: Partial<Record<Tier, Marker>> = {
   },
   // "2.2 Beratene Fälle" on its own line.
   kanzlei: {
-    muster: /^(\d+\.\d+)[ \t]+(\S.*)$/gm,
+    muster: /^(?<n>\d+\.\d+)[ \t]+(?<heading>\S.*)$/gm,
     id: (n) => n,
     fundstelle: (f, n) => {
       const m = f.match(/^([^,]+)/); // "Kanzlei-Handbuch, Abschnitt 2: …" → "…, Abschnitt 2.2"
       return m ? `${m[1]}, Abschnitt ${n}` : null;
     },
+  },
+  // Margin numbers of a BMF-Schreiben ("76 Werden ..."), with the section headings right above.
+  verwaltungsanweisung: {
+    muster: /^(?<heading>(?:\d+\.(?:\d+(?:\.\d+)*)? [^\n]*\n)*)(?<n>\d{1,3}) /gm,
+    id: (n) => `rz${n}`,
+    fundstelle: (f, n) => `${f} Rz. ${n}`, // "GoBD" → "GoBD Rz. 76"
   },
 };
 
@@ -235,13 +241,13 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
   if (vorspann[1] > vorspann[0]) chunks.push(chunk("intro", null, k.fundstelle, null, vorspann));
 
   anfaenge.forEach((m, i) => {
-    const label = m[1];
+    const label = m.groups!.n;
     const ende = i + 1 < anfaenge.length ? anfaenge[i + 1].index! : doc.text.length;
     const fundstelle = marker.fundstelle(k.fundstelle, label);
     if (fundstelle === null) {
       throw new Error(`${doc.datei}: Fundstelle "${k.fundstelle}" passt nicht zum Abschnittsschema von tier ${k.tier}.`);
     }
-    const ueberschrift = m[2]?.trim() || null;
+    const ueberschrift = m.groups!.heading?.trim() || null;
     chunks.push(chunk(marker.id(label), label, fundstelle, ueberschrift, ohneRand(doc.text, m.index!, ende)));
   });
 
@@ -249,7 +255,7 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
   const doppelt = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
   if (doppelt.length > 0) throw new Error(`${doc.datei}: doppelte Abschnitte ${doppelt.join(", ")}.`);
 
-  const labels = new Set(anfaenge.map((m) => m[1]));
+  const labels = new Set(anfaenge.map((m) => m.groups!.n));
   const fehlend = k.oeffentlich.filter((a) => !labels.has(a));
   if (fehlend.length > 0) {
     throw new Error(`${doc.datei}: öffentliche Abschnitte ${fehlend.join(", ")} existieren nicht im Text.`);

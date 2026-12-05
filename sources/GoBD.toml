@@ -1,0 +1,449 @@
+# GoBD: BMF-Schreiben vom 28.11.2019, as amended on 11.03.2024 and 14.07.2025.
+#
+# `make ingest` reads this file, extracts the 2019 text from the PDF named in [source], applies
+# every [[amendment]] in order and writes corpus/GoBD.md (rag.ingest.inbox, rag.ingest.amend).
+# The PDFs are not committed. Download them into sources/ to re-import:
+#   2019-11-28-GoBD-1.pdf          the 2019 text: source_url below (Bayerisches Landesamt für Steuern)
+#   2024-03-11-aenderung-gobd.pdf  and 2025-07-14-GoBD-2-aenderung.pdf: the amending letters, from
+#                                  bundesfinanzministerium.de. Only for review; the import does
+#                                  not read them, the instructions are transcribed below.
+#
+# Transcription rules. Each [[amendment]] is one instruction of one letter, quoted in the comment
+# above it. `old` is copied from the extracted 2019 text, never retyped: the engine fails if it
+# does not occur exactly `count` times (default 1) in the target. `nr` is the letter's own
+# numbering. Every item of a letter is either applied or listed under [[skipped]].
+
+note = "[Geändert durch {changes}]"
+
+[document]
+id = "GoBD"
+tier = "verwaltungsanweisung"
+work = "BMF-Schreiben vom 28.11.2019, BStBl I S. 1269 (GoBD)"
+citation = "GoBD"
+title = "Grundsätze zur ordnungsmäßigen Führung und Aufbewahrung von Büchern, Aufzeichnungen und Unterlagen in elektronischer Form sowie zum Datenzugriff (GoBD)"
+source_url = "https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Weitere_Themen/Aussenpruefung/2019-11-28-GoBD-1.pdf"
+version = "Nichtamtliche Lesefassung, Stand 14.07.2025: BMF-Schreiben vom 28.11.2019 (BStBl I S. 1269), geändert durch BMF-Schreiben vom 11.03.2024 (BStBl I S. 374) und vom 14.07.2025. Ohne Inhaltsverzeichnis und ohne Anlage (Ergänzende Informationen zur Datenüberlassung)."
+# No aliases, measured (eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md): a document's aliases
+# are indexed with each of its sections, here 185 times. "digitale Belege" then outranked
+# HGB-257 for "digital speichern" (q014) and helped none of the GoBD cases.
+
+[source]
+file = "2019-11-28-GoBD-1.pdf"
+sha256 = "db82ce35f85216cfc59d326b47163822ec7cf639e04bd6757c2f3a4782c559dc"
+# The body: from the first heading to the closing formula (cover page and contents go).
+start = '^1\. Allgemeines'
+end = '^Dieses Schreiben wird im Bundessteuerblatt'
+
+[[letter]]
+key = "2024"
+cite = "BMF-Schreiben vom 11.03.2024"
+# The letter's numbering jumps from 18 to 22; there are no items 19 to 21.
+items = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "22"]
+
+[[letter]]
+key = "2025"
+cite = "BMF-Schreiben vom 14.07.2025"
+items = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]
+
+# ----------------------------------------------------------------------------------------------
+# BMF-Schreiben vom 11.03.2024, IV D 2 - S 0316/21/10001 :002, BStBl I S. 374
+# ----------------------------------------------------------------------------------------------
+
+# 1. In der Angabe zu 1.6 [des Inhaltsverzeichnisses] das Wort „Finanzverwaltung" durch
+#    „Finanzbehörde" ersetzt.
+[[skipped]]
+letter = "2024"
+nr = "1"
+reason = "table of contents, not part of the corpus text"
+
+# 2. In Randziffer 6 Satz 3 und in der Überschrift des Unterabschnitts 1.6 wird jeweils das Wort
+#    „Finanzverwaltung" durch das Wort „Finanzbehörde" ersetzt.
+[[amendment]]
+letter = "2024"
+nr = "2"
+rz = 6
+action = "replace"
+old = "Die Finanzverwaltung kann diese Unterlagen"
+new = "Die Finanzbehörde kann diese Unterlagen"
+
+[[amendment]]
+letter = "2024"
+nr = "2"
+heading = "1.6"
+action = "replace"
+old = "durch die Finanzverwaltung"
+new = "durch die Finanzbehörde"
+
+# 3. a) [Rz. 11] Satz 1 wird durch die folgenden Sätze ersetzt: „Nach § 158 Absatz 1 AO ..."
+[[amendment]]
+letter = "2024"
+nr = "3 a"
+rz = 11
+action = "replace"
+old = "Nach § 158 AO sind die Buchführung und die Aufzeichnungen des Steuerpflichtigen, die den Vorschriften der §§ 140 bis 148 AO entsprechen, der Besteuerung zugrunde zu legen, soweit nach den Umständen des Einzelfalls kein Anlass besteht, ihre sachliche Richtigkeit zu beanstanden."
+new = "Nach § 158 Absatz 1 AO sind die Buchführung und die Aufzeichnungen des Steuerpflichtigen, die den Vorschriften der §§ 140 bis 148 AO entsprechen, der Besteuerung zugrunde zu legen. Der Grundsatz gilt nicht, soweit nach den Umständen des Einzelfalls Anlass besteht, die sachliche Richtigkeit der Buchführung oder der Aufzeichnungen zu beanstanden (§ 158 Absatz 2 Nummer 1 AO) oder soweit die elektronischen Daten nicht nach den Vorgaben einer der vorgeschriebenen digitalen Schnittstellen der Finanzbehörde zur Verfügung gestellt werden (§ 158 Absatz 2 Nummer 2 AO)."
+
+# 3. b) In Satz 3 [the old Satz 2, after a)] wird jeweils das Wort „Finanzverwaltung" durch das
+#    Wort „Finanzbehörde" ersetzt.
+[[amendment]]
+letter = "2024"
+nr = "3 b"
+rz = 11
+action = "replace"
+old = "Finanzverwaltung"
+new = "Finanzbehörde"
+count = 2
+
+# 4. Randziffer 15 Satz 3 wird wie folgt gefasst: „Bei Kleinunternehmen, deren Jahresumsatz ..."
+#    (the letter opens the quotation and never closes it; the new sentence ends at "bewerten.")
+[[amendment]]
+letter = "2024"
+nr = "4"
+rz = 15
+action = "replace"
+old = "Bei Kleinstunternehmen, die ihren Gewinn durch Einnahmen-Überschussrechnung ermitteln (bis 17.500 Euro Jahresumsatz), ist die Erfüllung"
+new = "Bei Kleinunternehmen, deren Jahresumsatz die Vorjahresgrenze des § 19 Absatz 1 Satz 1 UStG in seiner jeweils gültigen Fassung nicht übersteigt und die ihren Gewinn durch Einnahmen-Überschussrechnung ermitteln, ist die Erfüllung"
+
+# 5. Randziffer 39, 2. Absatz: a) In Satz 1 wird die Angabe „2.1.4" durch die Angabe „2.2.2"
+#    ersetzt. b) Nach Satz 1 wird folgender Satz eingefügt: „Bei Vorliegen ..."
+[[amendment]]
+letter = "2024"
+nr = "5 a"
+rz = 39
+action = "replace"
+old = "vgl. AEAO zu § 146, Nr. 2.1.4)."
+new = "vgl. AEAO zu § 146, Nr. 2.2.2)."
+
+[[amendment]]
+letter = "2024"
+nr = "5 b"
+rz = 39
+action = "replace"
+old = "Nr. 2.2.2). Wird hingegen"
+new = "Nr. 2.2.2). Bei Vorliegen der übrigen Voraussetzungen des § 146 Absatz 1 Satz 3 AO ist die Zumutbarkeit nicht gesondert zu prüfen. Wird hingegen"
+
+# 6. In Randziffer 43 wird folgender Satz angefügt: „Auf § 146a Absatz 2 AO wird hingewiesen."
+[[amendment]]
+letter = "2024"
+nr = "6"
+rz = 43
+action = "append"
+text = "Auf § 146a Absatz 2 AO wird hingewiesen."
+
+# 7. In Randziffer 94 werden nach dem Tiret „Konto und Gegenkonto" die folgenden Tirets
+#    eingefügt: „• Kontoart (...), • Kontotyp (...),"
+[[amendment]]
+letter = "2024"
+nr = "7"
+rz = 94
+action = "replace"
+old = "• Konto und Gegenkonto,\n"
+new = "• Konto und Gegenkonto,\n• Kontoart (Aktiva, Passiva, Kapital, Aufwand, Ertrag, sonstige),\n• Kontotyp (Bilanz, GuV, Debitor, Kreditor, steuerlicher Gewinn / außerbilanzielle Zu- und Abrechnungen, sonstige),\n"
+
+# 8. Randziffer 124 wird aufgehoben.
+[[amendment]]
+letter = "2024"
+nr = "8"
+rz = 124
+action = "set"
+text = "(aufgehoben)"
+
+# 9. In Randziffer 128 Satz 2 wird das Wort „Datenträgerüberlassung" durch das Wort
+#    „Datenüberlassung" ersetzt und die Wörter „auf dem Datenträger" gestrichen.
+[[amendment]]
+letter = "2024"
+nr = "9"
+rz = 128
+action = "replace"
+old = "Im Rahmen einer Datenträgerüberlassung ist der Erhalt technischer Verlinkungen auf dem Datenträger nicht erforderlich"
+new = "Im Rahmen einer Datenüberlassung ist der Erhalt technischer Verlinkungen nicht erforderlich"
+
+# 10. In Randziffer 136 wird Satz 1 des letzten Absatzes wie folgt gefasst: „Erfolgt im
+#     Zusammenhang mit einer auf § 146 Absatz 2a AO beruhenden ..."
+[[amendment]]
+letter = "2024"
+nr = "10"
+rz = 136
+action = "replace"
+old = "Erfolgt im Zusammenhang mit einer, nach § 146 Absatz 2a AO genehmigten, Verlagerung der elektronischen Buchführung ins Ausland eine ersetzende bildliche Erfassung,"
+new = "Erfolgt im Zusammenhang mit einer auf § 146 Absatz 2a AO beruhenden oder nach § 146 Absatz 2b AO genehmigten Verlagerung der elektronischen Buchführung in einen oder mehrere ausländische Staaten eine ersetzende bildliche Erfassung,"
+
+# 11. In Randziffer 159 wird folgender Satz vorangestellt: „Das Recht auf Datenzugriff ..."
+[[amendment]]
+letter = "2024"
+nr = "11"
+rz = 159
+action = "prepend"
+text = "Das Recht auf Datenzugriff nach § 147 Absatz 6 Satz 1 AO ist in allen dort genannten Ausgestaltungen auf den Rahmen der jeweiligen Außenprüfung beschränkt."
+
+# 12. In Randziffer 160 Satz 3 wird das Wort „Datenträgerüberlassung" durch die Wörter
+#     „überlassenen Daten" sowie das Wort „Finanzverwaltung" durch das Wort „Finanzbehörde" ersetzt.
+[[amendment]]
+letter = "2024"
+nr = "12"
+rz = 160
+action = "replace"
+old = "damit die Finanzverwaltung das"
+new = "damit die Finanzbehörde das"
+
+[[amendment]]
+letter = "2024"
+nr = "12"
+rz = 160
+action = "replace"
+old = "für die Datenträgerüberlassung erstellen"
+new = "für die überlassenen Daten erstellen"
+
+# 13. In Randziffer 161, Beispiel 12, 2. Tiret wird das Wort „Datenträgerüberlassung" durch das
+#     Wort „Datenüberlassung" ersetzt.
+[[amendment]]
+letter = "2024"
+nr = "13"
+rz = 161
+action = "replace"
+old = "stellt für die Datenträgerüberlassung nur"
+new = "stellt für die Datenüberlassung nur"
+
+# 14. Die Randziffern 167 bis 169 werden durch die folgenden Randziffern ersetzt: „167 ..."
+[[amendment]]
+letter = "2024"
+nr = "14"
+rz = 167
+action = "set"
+text = "Datenüberlassung (Z3) Die Finanzbehörde kann ferner verlangen, dass ihr die aufzeichnungs- und aufbewahrungspflichtigen Daten, einschließlich der jeweiligen Meta-, Stamm- und Bewegungsdaten sowie der internen und externen Verknüpfungen (z. B. zwischen den Tabellen einer relationalen Datenbank), und elektronische Dokumente und Unterlagen in einem maschinell lesbaren und auswertbaren Format zur Auswertung überlassen werden. Dies kann z. B. auf einem Datenträger oder durch Zurverfügungstellung der Daten über eine Datenaustauschplattform erfolgen, für die die Finanzbehörde einen Zugang eröffnet hat (§ 87a Absatz 1 AO). Dieses Verlangen kann gem. § 197 Absatz 3 AO mit der Prüfungsanordnung innerhalb einer angemessenen Frist bereits vor dem Beginn der Prüfung geltend gemacht werden. Die Finanzbehörde ist nicht berechtigt, selbst Daten aus dem DV-System herunterzuladen oder Kopien vorhandener Datensicherungen vorzunehmen."
+
+[[amendment]]
+letter = "2024"
+nr = "14"
+rz = 168
+action = "set"
+text = "Die Datenüberlassung umfasst die Mitnahme der Daten aus der Sphäre des Steuerpflichtigen. Eine Verarbeitung und Aufbewahrung der Daten ist auch auf mobilen Datenverarbeitungssystemen der Finanzbehörden unabhängig von deren Einsatzort zulässig. Die Finanzbehörde darf die Daten bis zur Unanfechtbarkeit der die Daten betreffenden Verwaltungsakte auch auf den mobilen Datenverarbeitungssystemen unabhängig vom Einsatzort aufbewahren (vgl. § 147 Absatz 7 AO)."
+
+[[amendment]]
+letter = "2024"
+nr = "14"
+rz = 169
+action = "set"
+text = "Spätestens nach Bestandskraft der aufgrund der Außenprüfung ergangenen Bescheide sind die vom Steuerpflichtigen überlassenen Daten zu löschen und ggf. zur Auswertung überlassene Datenträger an diesen zurückzugeben."
+
+# 15. Randziffer 176: a) In Satz 1 „Datenträgerüberlassung" → „Datenüberlassung". b) In Satz 4
+#     und 5 jeweils „Datenträger" → „Datenüberlassungen". c) In Satz 7 „Finanzverwaltung" →
+#     „Finanzbehörde".
+[[amendment]]
+letter = "2024"
+nr = "15 a"
+rz = 176
+action = "replace"
+old = "Bei der Datenträgerüberlassung sind"
+new = "Bei der Datenüberlassung sind"
+
+[[amendment]]
+letter = "2024"
+nr = "15 b"
+rz = 176
+action = "replace"
+old = "neue Datenträger mit"
+new = "neue Datenüberlassungen mit"
+
+[[amendment]]
+letter = "2024"
+nr = "15 b"
+rz = 176
+action = "replace"
+old = "weitere Datenträger mit"
+new = "weitere Datenüberlassungen mit"
+
+[[amendment]]
+letter = "2024"
+nr = "15 c"
+rz = 176
+action = "replace"
+old = "Systeme der Finanzverwaltung"
+new = "Systeme der Finanzbehörde"
+
+# 16. In Randziffer 177 wird das Wort „Datenträgerüberlassung" durch das Wort „Datenüberlassung"
+#     ersetzt.
+[[amendment]]
+letter = "2024"
+nr = "16"
+rz = 177
+action = "replace"
+old = "zur Datenträgerüberlassung"
+new = "zur Datenüberlassung"
+
+# 17. Randziffer 178 wird wie folgt gefasst: „178 „Ergänzende Informationen ..." (the letter
+#     doubles the opening quotation mark; it is not part of the text). The Anlage it refers to is
+#     not in the corpus (see 22 below).
+[[amendment]]
+letter = "2024"
+nr = "17"
+rz = 178
+action = "set"
+text = "Ergänzende Informationen zur Datenüberlassung sind in der Anlage zusammengefasst. Die Digitalen Schnittstellen der Finanzverwaltung (DSFinV bzw. DLS) stehen auf der Internet-Seite des Bundeszentralamts für Steuern (www.bzst.de) zum Download bereit."
+
+# 18. Randziffern 182 bis 184 werden durch die folgenden Randziffern ersetzt: „182 ..."
+[[amendment]]
+letter = "2024"
+nr = "18"
+rz = 182
+action = "set"
+text = "Die GoBD in der Fassung vom 28. November 2019 treten mit Wirkung vom 1. Januar 2020 an die Stelle des BMF-Schreibens vom 14. November 2014 - IV A 4 - S 0316/13/10003 -, BStBl I S. 1450."
+
+[[amendment]]
+letter = "2024"
+nr = "18"
+rz = 183
+action = "set"
+text = "Die GoBD in der Fassung vom 28. November 2019 sind auf Besteuerungszeiträume anzuwenden, die nach dem 31. Dezember 2019 beginnen. Es wird nicht beanstandet, wenn der Steuerpflichtige diese Grundsätze auf Besteuerungszeiträume anwendet, die vor dem 1. Januar 2020 enden."
+
+[[amendment]]
+letter = "2024"
+nr = "18"
+rz = 184
+action = "set"
+text = "Die GoBD in der Fassung vom 11. März 2024 gelten ab dem 1. April 2024."
+
+# 22. Die Anlage wird wie folgt gefasst: „Ergänzende Informationen zur Datenüberlassung ..."
+[[skipped]]
+letter = "2024"
+nr = "22"
+reason = "annex (technical export formats), not in the 2019 PDF and not part of the corpus; the version line says so"
+
+# ----------------------------------------------------------------------------------------------
+# BMF-Schreiben vom 14.07.2025, IV D 2 - S 0316/00128/005/088
+# ----------------------------------------------------------------------------------------------
+
+# 1. a) Im fünften Satz des ersten Absatzes [von Rz. 76] wird nach dem Wort „Meldungen" die
+#    Wörter „bzw. Datensätze" ergänzt und das Wort „XML-File" durch die Wörter „XML-Datei,
+#    strukturierter Teil einer E-Rechnung" ersetzt.
+[[amendment]]
+letter = "2025"
+nr = "1 a"
+rz = 76
+action = "replace"
+old = "Dies gilt auch für elektronische Meldungen (strukturierte Daten, wie z. B. ein monatlicher Kontoauszug im CSV-Format oder als XML-File)"
+new = "Dies gilt auch für elektronische Meldungen bzw. Datensätze (strukturierte Daten, wie z. B. ein monatlicher Kontoauszug im CSV-Format oder als XML-Datei, strukturierter Teil einer E-Rechnung)"
+
+# 1. b) In dem letzten Satz des ersten Absatzes werden die Wörter „Kontoauszüge in PDF oder
+#    Papier" durch die Wörter „Dateien im PDF-Format oder papierhaften Belegen" und das Wort
+#    „Kontoumsatzdaten" durch das Wort „Dateien" ersetzt.
+[[amendment]]
+letter = "2025"
+nr = "1 b"
+rz = 76
+action = "replace"
+old = "Kontoauszüge in PDF oder Papier"
+new = "Dateien im PDF-Format oder papierhaften Belegen"
+
+[[amendment]]
+letter = "2025"
+nr = "1 b"
+rz = 76
+action = "replace"
+old = "strukturierten Kontoumsatzdaten"
+new = "strukturierten Dateien"
+
+# 1. c) Der zweite Absatz wird wie folgt gefasst: „Bei Einsatz eines Fakturierungsprogramms ..."
+[[amendment]]
+letter = "2025"
+nr = "1 c"
+rz = 76
+action = "replace"
+old = "Bei Einsatz eines Fakturierungsprogramms muss unter Berücksichtigung der vorgenannten Voraussetzungen keine bildhafte Kopie der Ausgangsrechnung (z. B. in Form einer PDF-Datei) ab Erstellung gespeichert bzw. aufbewahrt werden, wenn jederzeit auf Anforderung ein entsprechendes Doppel der Ausgangsrechnung erstellt werden kann."
+new = "Bei Einsatz eines Fakturierungsprogramms muss unter Berücksichtigung der vorgenannten Voraussetzungen keine bildhafte Kopie der Ausgangsrechnung (z. B. in Form einer PDF-Datei oder des PDF-Teils eines hybriden Rechnungsformats) ab Erstellung gespeichert bzw. aufbewahrt werden, wenn jederzeit auf Anforderung ein inhaltlich identisches Mehrstück der Ausgangsrechnung erstellt werden kann."
+
+# 2. In Randziffer 118 wird folgender Satz angefügt: „Werden Buchungsbelege, ..."
+[[amendment]]
+letter = "2025"
+nr = "2"
+rz = 118
+action = "append"
+text = "Werden Buchungsbelege, Handels- oder Geschäftsbriefe in Form eines strukturierten Datensatzes (bspw. als E-Rechnungen) empfangen, bedarf es abweichend zu § 147 Absatz 2 Nr. 1 AO keiner bildlichen, sondern nur einer inhaltlichen Übereinstimmung."
+
+# 3. In Randziffer 119 wird folgende Sätze angefügt: „Bei E-Rechnungen im Sinne des ..."
+[[amendment]]
+letter = "2025"
+nr = "3"
+rz = 119
+action = "append"
+text = "Bei E-Rechnungen im Sinne des § 14 Absatz 1 Satz 3 und 6 UStG ist es ausreichend, wenn nur der strukturierte Teil aufbewahrt wird und die Anforderungen dieses Schreibens erfüllt werden. Eine Aufbewahrung des menschenlesbaren Datenteils einer hybriden E-Rechnung (z. B. des PDF-Teils einer ZUGFeRD-Rechnung) ist nur dann erforderlich, wenn zusätzliche oder abweichende Informationen enthalten sind, die für die Besteuerung von Bedeutung sind (z. B. Buchungsvermerke)."
+
+# 4. In Randziffer 121 wird folgender Absatz angefügt: „Nicht aufbewahrungspflichtig ist auch ..."
+[[amendment]]
+letter = "2025"
+nr = "4"
+rz = 121
+action = "append"
+new_paragraph = true
+text = "Nicht aufbewahrungspflichtig ist auch der zur Dokumentation der technischen Abwicklung einer elektronischen Zahlung erzeugte Nachweis eines Zahlungsabwicklungsdienstes, sofern dieser nicht als Buchungsbeleg verwendet wird oder die einzige Form der Abrechnung mit dem Zahlungsabwicklungsdienst darstellt oder nur mit ihm eine eindeutige Abgrenzung zwischen baren und unbaren Geschäftsvorfällen in der Kassenbuchführung gewährleistet ist."
+
+# 5. In Randziffer 125 wird das Beispiel wie folgt gefasst: „Beispiel 10: E-Rechnungen in einem
+#    hybriden Format ..." ("strukturieren Datenteils" is the letter's wording)
+[[amendment]]
+letter = "2025"
+nr = "5"
+rz = 125
+action = "replace"
+old = "Beispiel 10: Datenformat für elektronische Rechnungen ZUGFeRD (Zentraler User Guide des Forums elektronische Rechnung Deutschland) Hier ist vorgesehen, dass Rechnungen im PDF/A-3-Format versendet werden. Diese bestehen aus einem Rechnungsbild (dem augenlesbaren, sichtbaren Teil der PDF-Datei) und den in die PDF-Datei eingebetteten Rechnungsdaten im standardisierten XML-Format. Entscheidend ist hier jetzt nicht, ob der Rechnungsempfänger nur das Rechnungsbild (Image) nutzt, sondern, dass auch noch tatsächlich XML-Daten vorhanden sind, die nicht durch eine Formatumwandlung (z. B. in TIFF) gelöscht werden dürfen. Die maschinelle Auswertbarkeit bezieht sich auf sämtliche Inhalte der PDF/A-3-Datei."
+new = "Beispiel 10: E-Rechnungen in einem hybriden Format (z. B. Datenformat für elektronische Rechnungen ZUGFeRD (Zentraler User Guide des Forums elektronische Rechnung Deutschland)) E-Rechnungen in einem hybriden Format bestehen neben dem strukturierten Datenteil (z. B. XML-Datei) auch aus einem Datenteil im Bildformat (z. B. PDF-Dokument). Entscheidend ist nicht, ob der Rechnungsempfänger nur das Rechnungsbild (PDF-Dokument) nutzt, sondern dass der strukturierte Datenteil (XML-Datei) vorhanden ist, der nicht durch eine Formatumwandlung (z. B. in TIFF) gelöscht werden darf. Entscheidend ist hier die Aufbewahrung des strukturieren Datenteils (z. B. XML-Datei).\nSollte die PDF-Datei weitere, steuerlich relevante Informationen enthalten, z. B. Buchungsvermerke, so sind diese auch entsprechend aufzubewahren. Die maschinelle Auswertbarkeit in diesem Fall bezieht sich dann auch auf sämtliche Inhalte der PDF-Datei."
+
+# 6. Randziffer 127: a) Im letzten Tiret wird der Punkt durch ein Komma ersetzt. b) Folgender
+#    Tiret wird angefügt: „- Sonstigen strukturierten Dateien (...)."
+[[amendment]]
+letter = "2025"
+nr = "6 a"
+rz = 127
+action = "replace"
+old = "Überstundennachweise)."
+new = "Überstundennachweise),"
+
+[[amendment]]
+letter = "2025"
+nr = "6 b"
+rz = 127
+action = "append"
+new_paragraph = true
+text = "• Sonstigen strukturierten Dateien (z. B. E-Rechnungen im Sinne des § 14 Absatz 1 Satz 3 und 6 UStG)."
+
+# 7. Randziffer 131 wird wie folgt gefasst: „Eingehende elektronische Handels- oder ..."
+[[amendment]]
+letter = "2025"
+nr = "7"
+rz = 131
+action = "set"
+text = "Eingehende elektronische Handels- oder Geschäftsbriefe und Buchungsbelege müssen in dem Format aufbewahrt werden, in dem sie empfangen wurden (z. B. Rechnungen im XML-Format oder Kontoauszüge im PDF- oder Bildformat).\nEine Umwandlung (Konvertierung) in ein anderes Format (z. B. MSG in PDF) ist unter den Voraussetzungen der Rz. 135 zulässig. Erfolgt eine Anreicherung der Bildinformationen, z. B. durch OCR (Beispiel: Erzeugung einer volltextrecherchierbaren PDF-Datei im Erfassungsprozess), sind die dadurch gewonnenen Informationen nach Verifikation und Korrektur ebenfalls aufzubewahren.\nBei E-Rechnungen im Sinne des § 14 Absatz 1 Satz 3 und 6 UStG ist es ausreichend, wenn der strukturierte Teil aufbewahrt wird und insbesondere die Anforderungen dieses Schreibens erfüllt werden. Eine zusätzliche Aufbewahrung des menschenlesbaren Datenteils einer E-Rechnung ist nur dann erforderlich, wenn zusätzliche oder abweichende Informationen enthalten sind, die für die Besteuerung von Bedeutung sind (z. B. Buchungsvermerke oder qualifizierte elektronische Signaturen)."
+
+# 8. In Randziffer 133 werden die Wörter „als Textdokumente" gestrichen.
+[[amendment]]
+letter = "2025"
+nr = "8"
+rz = 133
+action = "replace"
+old = "z. B. als Textdokumente erstellte"
+new = "z. B. erstellte"
+
+# 9. Randziffer 166 wird wie folgt gefasst: „Mittelbarer Datenzugriff (Z2) ..."
+[[amendment]]
+letter = "2025"
+nr = "9"
+rz = 166
+action = "set"
+text = "Mittelbarer Datenzugriff (Z2) Die Finanzbehörde kann vom Steuerpflichtigen auch verlangen, dass er an ihrer Stelle die aufzeichnungs- und aufbewahrungspflichtigen Daten nach ihren Vorgaben maschinell auswertet oder von einem beauftragten Dritten maschinell auswerten lässt und der Finanzbehörde die Datenauswertung im maschinell auswertbaren Format zur Verfügung stellt oder anschließend einen Nur-Lesezugriff ermöglicht. Es kann nur eine maschinelle Auswertung unter Verwendung der im DV-System des Steuerpflichtigen oder des beauftragten Dritten vorhandenen Auswertungsmöglichkeiten verlangt werden."
+
+# 10. In Randziffer 175 Satz 1 wird nach den Wörtern „Hard- und Software" das Wort „auch"
+#     eingefügt.
+[[amendment]]
+letter = "2025"
+nr = "10"
+rz = 175
+action = "replace"
+old = "Hard- und Software die"
+new = "Hard- und Software auch die"
+
+# 11. Nach Randziffer 184 wird folgende Randziffer 185 angefügt: „185 Die GoBD in der Fassung ..."
+[[amendment]]
+letter = "2025"
+nr = "11"
+rz = 185
+action = "add"
+text = "Die GoBD in der Fassung vom 14. Juli 2025 sind mit Wirkung vom 14. Juli 2025 anzuwenden."

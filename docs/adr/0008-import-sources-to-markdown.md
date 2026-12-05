@@ -46,6 +46,7 @@ corpus file; the Markdown file is the corpus, and the HTML page is where it came
 - Statutes imported from gesetze-im-internet.de have no sentence numbers (dropped as `Rec`); the
   four statutes taken earlier from dejure.org keep them glued to the first word ("1Ein").
   Sentence-level structure (`Satz`) is a separate Phase 1 task and will treat both.
-- The PDF reader follows the same rule and comes with the first BMF-Schreiben (GoBD).
+- The PDF reader follows the same rule and came with the first BMF-Schreiben (GoBD). Raw files
+  and their descriptions now live in a drop-box, `sources/` ([ADR 0009](0009-drop-box-and-consolidated-guidance.md)).
 - When the Python service builds the index itself (Phase 3), parsing at index time becomes
   possible again; this decision should then be revisited, not assumed.

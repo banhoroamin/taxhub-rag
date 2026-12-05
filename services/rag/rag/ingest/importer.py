@@ -75,16 +75,25 @@ def existing_header(path: Path, pack: DomainPack) -> dict[str, str]:
 
 
 def import_source(
-    pack: DomainPack, text: str, fields: dict[str, str], target_dir: Path | None = None
+    pack: DomainPack,
+    text: str,
+    fields: dict[str, str],
+    target_dir: Path | None = None,
+    keep_fields: bool = True,
 ) -> Path:
     """Write ``text`` with ``fields`` to ``<corpus>/<id>.md`` and validate the result.
+
+    With ``keep_fields``, front-matter fields of an existing file that ``fields`` does not give
+    are kept (hand-written aliases). Without it, ``fields`` is the whole header: the drop-box's
+    descriptions hold every field, so a field removed there must disappear from the corpus too.
 
     The file is read back with the corpus reader, so an import can never leave a file the
     ingestion would reject (missing field, unknown tier, text too short).
     """
     directory = target_dir or pack.corpus_dir
     path = directory / f"{fields['id']}.md"
-    header = existing_header(path, pack) | {k: v for k, v in fields.items() if v}
+    kept = existing_header(path, pack) if keep_fields else {}
+    header = kept | {k: v for k, v in fields.items() if v}
     previous = path.read_text(encoding="utf-8") if path.exists() else None
     path.write_text(render(header, text, pack), encoding="utf-8")
     try:

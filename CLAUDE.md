@@ -71,12 +71,14 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
   rag/ingest/             Document model, Markdown reader, structural chunker
                           (parity-tested against ingest.ts), HTML reader and importer
-                          (official page → corpus/<id>.md, ADR 0008)
+                          (official page → corpus/<id>.md, ADR 0008), PDF reader,
+                          amendments engine and drop-box (inbox.py, ADR 0009)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
+sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
 eval/datasets/            golden.jsonl — the evaluation set
 eval/reports/             committed eval reports, one per run
 docs/                     ROADMAP.md, adr/
@@ -137,6 +139,13 @@ are internal except sections listed in `oeffentliche_abschnitte`. A listed secti
 exist in the text is an ingestion error. Client golden cases may only expect public passages
 (`test_client_cases_expect_only_public_passages`).
 
+**The GoBD are a consolidated version, built from data** (ADR 0009). `corpus/GoBD.md` is
+generated from the 2019 PDF and the amendments in `sources/GoBD.toml`; never edit the corpus file
+by hand, add or fix an `[[amendment]]` and re-import. Every old wording is checked to occur exactly
+as often as expected, and every item of a letter must be applied or skipped with a reason. The
+PDFs are not in git; without them `make ingest` keeps the committed corpus file. Document-level
+aliases are indexed with every section, so a 185-section document has none (measured).
+
 **npm symlinks fail on some mounted filesystems.** If `node_modules/.bin` comes out empty,
 `rm -rf node_modules && npm install` on a local (non-mounted) path. `tsc --noEmit` can also be very
 slow there; CI runs it on Linux.
@@ -148,7 +157,7 @@ Run from the repository root (`make` wraps `npm --prefix apps/web`), or `npm run
 
 ```bash
 make dev                # localhost:3000
-make ingest             # rebuild apps/web/data/corpus.json from corpus/
+make ingest             # sources/ → corpus/ (skipped without raw files), then corpus.json
 make check-key          # diagnose the API key without printing it
 make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
@@ -183,7 +192,10 @@ dejure.org and verified by hand; they keep sentence numbers glued to the first w
 §§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG are imported from
 gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
 aliases, and never touches the four dejure files. A new statute goes into
-`services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. Next additions are
+`services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. One BMF-Schreiben,
+the GoBD (tier `verwaltungsanweisung`, chunked by Rz.: `GoBD#rz121`, "GoBD Rz. 121"), is a
+consolidated reading version built through the drop-box (ADR 0009). A PDF or another raw file
+goes into `sources/` with a `<id>.toml` description, never into `corpus/`. Next additions are
 listed in Phase 1 of `docs/ROADMAP.md` and `corpus/_SOURCES.md`.
 
 ## Demo script
