@@ -102,14 +102,15 @@ questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.730** | 0.878 | **0.812** | 0.839 |
-| Random ranking | 0.060 | 0.179 | — | — |
+| BM25 (current) | **0.743** | 0.905 | **0.832** | 0.852 |
+| Random ranking | 0.062 | 0.183 | — | — |
 
 The GoBD (one BMF-Schreiben, 185 margin-numbered paragraphs, consolidated from three letters)
 answer six of eight new questions with the right document first. They also cost the 66 earlier
 questions three first places net (Hit@1 0.773 → 0.727). One of the four losses is a label the
 GoBD made incomplete. One is a one-word distractor. Two are close ties between statutes that
-flipped because a large document changes BM25's collection statistics.
+flipped because a large document changes BM25's collection statistics. The owner then added the
+GoBD to the labels of the two cases they answer (q010, q013), which gives the table above.
 
 Growing the corpus from 8 to 17 documents, on the 56 questions graded before and after: Hit@1
 0.786 → 0.750, MRR 0.860 → 0.815. Nine questions rank their document lower, none higher: more

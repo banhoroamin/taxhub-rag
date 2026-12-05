@@ -88,4 +88,6 @@ now ranks Rz. 121 first.
 **Owner review, 2026-12-05.** The owner reviewed the 18 cases of the two batches above (q056,
 q057, q059, q061, q073–q086) on a review sheet of those cases only (each next to the passages it
 cites, key facts highlighted) and accepted all of them unchanged. Every case in the set is now
-`reviewed: true`. Still open, for the owner: whether q010 and q013 should also expect `GoBD`.
+`reviewed: true`. The owner also decided that q010 and q013 expect `GoBD` too: q010 gained GoBD
+Rz. 140 (paper originals may be destroyed after scanning), q013 gained Rz. 121 (e-mails), each
+with a verbatim key fact. Both stay reviewed: the change is the owner's own decision.

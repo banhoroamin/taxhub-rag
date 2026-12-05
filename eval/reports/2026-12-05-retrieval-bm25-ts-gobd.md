@@ -49,6 +49,14 @@
 > 12.98). The conclusion below holds: a threshold cannot separate them, the model judges coverage
 > over the candidates.
 >
+> **Addendum: two labels completed (owner's decision, same day).** q010 (*Papierrechnungen
+> einscannen*) and q013 (*geschäftliche E-Mails*) now expect GoBD next to HGB-257 (Rz. 140 and
+> Rz. 121). Same rankings, new labels: all 74 graded cases Hit@1 0.730 → **0.743**, MRR 0.812 →
+> 0.832, Hit@3 0.878 → 0.905, span Hit@1 0.378 → 0.392. q013 becomes a hit. q010 stays a miss:
+> § 14 UStG ranks first, GoBD Rz. 136 third. The tables below are the run before this change.
+> This is not a retrieval gain: only the labels changed, and they now say what the corpus
+> holds.
+>
 > **What the consolidation is.** The 2019 PDF (LfSt Bayern) is extracted, and the instructions of
 > the BMF letters of 11.03.2024 (Nr. 1–18, 22) and 14.07.2025 (Nr. 1–11) are applied from
 > `sources/GoBD.toml`: 43 instructions, each checked against the text (an old wording that does
