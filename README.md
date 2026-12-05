@@ -40,11 +40,13 @@ flowchart LR
 ```
 
 1. **Retrieval:** a hand-written BM25 index with a German tokenizer (umlaut folding, light stemming,
-   compound splitting, `§`-reference tokens). Client-language aliases weighted 3×, titles 2×.
+   compound splitting, `§`-reference tokens). Client-language aliases weighted 3×, titles 2×. The
+   index holds sections, not whole documents: one chunk per Absatz of a statute
+   (`UStG-19#abs3`, cited "§ 19 Abs. 3 UStG") and one per numbered section of the firm handbook.
 2. **Generation:** the model classifies the request (topic, urgency, entities) and drafts an answer
    tagged with source ids, under a system prompt that forbids using model knowledge.
-3. **Citation validation:** every cited id is checked against the retrieved set. Invented ids are
-   removed *and surfaced in the UI*.
+3. **Citation validation:** every cited section id is checked against the retrieved set. Invented
+   ids are removed *and surfaced in the UI*.
 4. **Refusal gate:** if the sources do not cover the question, no draft is produced; the request is
    escalated with a structured reason.
 5. **Fallback:** without an API key, or when the API fails, the app degrades to an extractive mode
@@ -93,26 +95,35 @@ by audience (client or staff). How it was reviewed is written down in
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
 against the official text, and a human spot check of the 10 riskiest cases.
 
-Current baseline (BM25, 56 graded questions,
-[full report](eval/reports/2026-12-04-retrieval-bm25-ts-audience.md)):
+Current baseline (BM25 over structural chunks, 56 graded questions,
+[full report](eval/reports/2026-12-05-retrieval-bm25-ts-structural.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.804** | 0.946 | **0.876** | 0.894 |
+| BM25 (current) | **0.786** | 0.964 | **0.860** | 0.881 |
 | Random ranking | 0.138 | 0.404 | — | — |
+
+Chunking a document into its paragraphs, measured against the whole-document index it replaced:
+
+| | Whole documents | Paragraphs / sections |
+|---|---|---|
+| Right document first (Hit@1) | 0.804 | 0.786 |
+| Right **paragraph** first (span Hit@1) | — | 0.464 |
+| Text sent to the model (top 12) | ~20,700 chars | ~8,700 chars |
+| Client questions with an internal passage in the top 5 | 89 % | 30 % |
 
 How to read it:
 
 - With only 8 documents, Hit@3 is cheap: random ranking already reaches 0.42. Hit@1 and MRR are
   the numbers that matter until the corpus grows.
-- The numbers rose from 0.745 / 0.839 when the golden set was split by audience, with the same
-  retriever: six hard client questions became leak cases and left the graded set. The report
-  decomposes the change; on unchanged cases every metric is identical.
-- 9 of the 11 first-place misses are colloquial client phrasings; the other two are staff
-  questions about the firm handbook. The typical failure is vocabulary mismatch
+- Paragraph chunks cut the context by 58 % and make paragraph-level citation measurable, at the
+  cost of one first-place document hit: short paragraphs inherit their statute's aliases and
+  title, which then outweigh their own text. The report names the cases; contextual headers and
+  parent-child chunking are the planned comparison.
+- The typical first-place miss is a colloquial phrasing with no word in common with the statute
   (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close.
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
-  question would also refuse 57% of answerable ones. Coverage is judged by the model over the
+  question would also refuse 54% of answerable ones. Coverage is judged by the model over the
   retrieved candidates, then verified server-side.
 
 ## Berufsrecht: why refusal is architecture

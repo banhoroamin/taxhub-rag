@@ -14,3 +14,18 @@ handbook = "internal"
 
 [eval]
 golden_set = "golden.jsonl"
+
+# Rules are cut at "(1)", "(2)"; the staff handbook at "S.1", "S.2". FAQ entries stay whole.
+[[chunking.markers]]
+tiers = ["rule"]
+pattern = '^\((?P<n>\d+)\)\s'
+id = "{n}"
+citation_split = '^(?P<rule>.+)$'
+citation = "{rule}({n})"
+
+[[chunking.markers]]
+tiers = ["handbook"]
+pattern = '^(?P<n>S\.\d+)[ \t]+(?P<heading>\S.*)$'
+id = "{n}"
+citation_split = '^(?P<book>[^,]+)'
+citation = "{book}, section {n}"

@@ -1,12 +1,23 @@
 {
-  "version": "2026-12-03",
+  "version": "2026-12-05",
+  "dokumente": 8,
   "chunks": [
     {
-      "id": "AO-149",
+      "id": "AO-149#abs1",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs1",
       "tier": "gesetz",
       "werk": "Abgabenordnung (AO)",
-      "fundstelle": "§ 149 AO",
+      "fundstelle": "§ 149 Abs. 1 AO",
       "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(1) 1Die Steuergesetze bestimmen, wer zur Abgabe einer Steuererklärung verpflichtet ist. 2Zur Abgabe einer Steuererklärung ist auch verpflichtet, wer hierzu von der Finanzbehörde aufgefordert wird. 3Die Aufforderung kann durch öffentliche Bekanntmachung erfolgen. 4Die Verpflichtung zur Abgabe einer Steuererklärung bleibt auch dann bestehen, wenn die Finanzbehörde die Besteuerungsgrundlagen nach § 162 geschätzt hat.",
+      "zeichen": [
+        0,
+        418
+      ],
+      "sichtbarkeit": "public",
+      "hash": "9f368cb4db01712f",
       "quelle": "https://dejure.org/gesetze/AO/149.html",
       "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
       "aliase": [
@@ -22,15 +33,189 @@
         "Vorabanforderung",
         "Zufallsauswahl",
         "Kontingentierung"
-      ],
-      "text": "(1) 1Die Steuergesetze bestimmen, wer zur Abgabe einer Steuererklärung verpflichtet ist. 2Zur Abgabe einer Steuererklärung ist auch verpflichtet, wer hierzu von der Finanzbehörde aufgefordert wird. 3Die Aufforderung kann durch öffentliche Bekanntmachung erfolgen. 4Die Verpflichtung zur Abgabe einer Steuererklärung bleibt auch dann bestehen, wenn die Finanzbehörde die Besteuerungsgrundlagen nach § 162 geschätzt hat.\n\n(2) 1Soweit die Steuergesetze nichts anderes bestimmen, sind Steuererklärungen, die sich auf ein Kalenderjahr oder auf einen gesetzlich bestimmten Zeitpunkt beziehen, spätestens sieben Monate nach Ablauf des Kalenderjahres oder sieben Monate nach dem gesetzlich bestimmten Zeitpunkt abzugeben. 2Bei Steuerpflichtigen, die den Gewinn aus Land- und Forstwirtschaft nach einem vom Kalenderjahr abweichenden Wirtschaftsjahr ermitteln, endet die Frist nicht vor Ablauf des siebten Monats, der auf den Schluss des in dem Kalenderjahr begonnenen Wirtschaftsjahres folgt.\n\n(3) Sofern Personen, Gesellschaften, Verbände, Vereinigungen, Behörden oder Körperschaften im Sinne der §§ 3 und 4 bis 4d des Steuerberatungsgesetzes beauftragt sind mit der Erstellung von\n1. Einkommensteuererklärungen nach § 25 Absatz 3 des Einkommensteuergesetzes mit Ausnahme der Einkommensteuererklärungen im Sinne des § 46 Absatz 2 Nummer 8 des Einkommensteuergesetzes,\n2. Körperschaftsteuererklärungen nach § 31 Absatz 1 und 1a des Körperschaftsteuergesetzes, Feststellungserklärungen im Sinne des § 14 Absatz 5, § 27 Absatz 2 Satz 4, § 28 Absatz 1 Satz 4 oder § 38 Absatz 1 Satz 2 des Körperschaftsteuergesetzes oder Erklärungen zur Zerlegung der Körperschaftsteuer nach § 6 Absatz 7 des Zerlegungsgesetzes,\n3. Erklärungen zur Festsetzung des Gewerbesteuermessbetrags oder Zerlegungserklärungen nach § 14a des Gewerbesteuergesetzes,\n4. Umsatzsteuererklärungen für das Kalenderjahr nach § 18 Absatz 3 des Umsatzsteuergesetzes,\n5. Erklärungen zur gesonderten sowie zur gesonderten und einheitlichen Feststellung einkommensteuerpflichtiger oder körperschaftsteuerpflichtiger Einkünfte nach § 180 Absatz 1 Satz 1 Nummer 2 in Verbindung mit § 181 Absatz 1 und 2,\n6. Erklärungen zur gesonderten Feststellung von Besteuerungsgrundlagen nach der Verordnung über die gesonderte Feststellung von Besteuerungsgrundlagen nach § 180 Abs. 2 der Abgabenordnung oder\n7. Erklärungen zur gesonderten Feststellung von Besteuerungsgrundlagen nach § 18 des Außensteuergesetzes,\nso sind diese Erklärungen vorbehaltlich des Absatzes 4 spätestens bis zum letzten Tag des Monats Februar und in den Fällen des Absatzes 2 Satz 2 bis zum 31. Juli des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres abzugeben.\n\n(4) 1Das Finanzamt kann anordnen, dass Erklärungen im Sinne des Absatzes 3 vor dem letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres abzugeben sind, wenn\n1. für den betroffenen Steuerpflichtigen\na) für den vorangegangenen Besteuerungszeitraum Erklärungen nicht oder verspätet abgegeben wurden,\nb) für den vorangegangenen Besteuerungszeitraum innerhalb von drei Monaten vor Abgabe der Steuererklärung oder innerhalb von drei Monaten vor dem Beginn des Zinslaufs im Sinne des § 233a Absatz 2 Satz 1 und 2 nachträgliche Vorauszahlungen festgesetzt wurden,\nc) Vorauszahlungen für den Besteuerungszeitraum außerhalb einer Veranlagung herabgesetzt wurden,\nd) die Veranlagung für den vorangegangenen Veranlagungszeitraum zu einer Abschlusszahlung von mindestens 25 Prozent der festgesetzten Steuer oder mehr als 10 000 Euro geführt hat,\ne) die Steuerfestsetzung auf Grund einer Steuererklärung im Sinne des Absatzes 3 Nummer 1, 2 oder 4 voraussichtlich zu einer Abschlusszahlung von mehr als 10 000 Euro führen wird oder\nf) eine Außenprüfung vorgesehen ist,\n2. der betroffene Steuerpflichtige im Besteuerungszeitraum einen Betrieb eröffnet oder eingestellt hat oder\n3. für Beteiligte an Gesellschaften oder Gemeinschaften Verluste festzustellen sind.\n2Für das Befolgen der Anordnung ist eine Frist von vier Monaten nach Bekanntgabe der Anordnung zu setzen. 3Ferner dürfen die Finanzämter nach dem Ergebnis einer automationsgestützten Zufallsauswahl anordnen, dass Erklärungen im Sinne des Absatzes 3 vor dem letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres mit einer Frist von vier Monaten nach Bekanntgabe der Anordnung abzugeben sind. 4In der Aufforderung nach Satz 3 ist darauf hinzuweisen, dass sie auf einer automationsgestützten Zufallsauswahl beruht; eine weitere Begründung ist nicht erforderlich. 5In den Fällen des Absatzes 2 Satz 2 tritt an die Stelle des letzten Tages des Monats Februar der 31. Juli des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres. 6Eine Anordnung nach Satz 1 oder Satz 3 darf für die Abgabe der Erklärung keine kürzere als die in Absatz 2 bestimmte Frist setzen. 7In den Fällen der Sätze 1 und 3 erstreckt sich eine Anordnung auf alle Erklärungen im Sinne des Absatzes 3, die vom betroffenen Steuerpflichtigen für den gleichen Besteuerungszeitraum oder Besteuerungszeitpunkt abzugeben sind.\n\n(5) Absatz 3 gilt nicht für Umsatzsteuererklärungen für das Kalenderjahr, wenn die gewerbliche oder berufliche Tätigkeit vor oder mit dem Ablauf des Besteuerungszeitraums endete.\n\n(6) 1Die oberste Landesfinanzbehörde oder eine von ihr bestimmte Landesfinanzbehörde kann zulassen, dass Personen, Gesellschaften, Verbände, Vereinigungen, Behörden und Körperschaften im Sinne der §§ 3 und 4 des Steuerberatungsgesetzes bis zu bestimmten Stichtagen einen bestimmten prozentualen Anteil der Erklärungen im Sinne des Absatzes 3 einreichen. 2Soweit Erklärungen im Sinne des Absatzes 3 in ein Verfahren nach Satz 1 einbezogen werden, ist Absatz 4 Satz 3 nicht anzuwenden. 3Die Einrichtung eines Verfahrens nach Satz 1 steht im Ermessen der obersten Landesfinanzbehörden und ist nicht einklagbar."
+      ]
     },
     {
-      "id": "HGB-257",
+      "id": "AO-149#abs2",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 149 Abs. 2 AO",
+      "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(2) 1Soweit die Steuergesetze nichts anderes bestimmen, sind Steuererklärungen, die sich auf ein Kalenderjahr oder auf einen gesetzlich bestimmten Zeitpunkt beziehen, spätestens sieben Monate nach Ablauf des Kalenderjahres oder sieben Monate nach dem gesetzlich bestimmten Zeitpunkt abzugeben. 2Bei Steuerpflichtigen, die den Gewinn aus Land- und Forstwirtschaft nach einem vom Kalenderjahr abweichenden Wirtschaftsjahr ermitteln, endet die Frist nicht vor Ablauf des siebten Monats, der auf den Schluss des in dem Kalenderjahr begonnenen Wirtschaftsjahres folgt.",
+      "zeichen": [
+        420,
+        983
+      ],
+      "sichtbarkeit": "public",
+      "hash": "7e6da5fc7ae2eb50",
+      "quelle": "https://dejure.org/gesetze/AO/149.html",
+      "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
+      "aliase": [
+        "Abgabefrist",
+        "Abgabefristen",
+        "Steuererklärung Frist",
+        "wann muss die Steuererklärung abgegeben werden",
+        "Fristverlängerung",
+        "beratene Fälle",
+        "Steuerberaterfrist",
+        "letzter Tag Februar",
+        "sieben Monate",
+        "Vorabanforderung",
+        "Zufallsauswahl",
+        "Kontingentierung"
+      ]
+    },
+    {
+      "id": "AO-149#abs3",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 149 Abs. 3 AO",
+      "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(3) Sofern Personen, Gesellschaften, Verbände, Vereinigungen, Behörden oder Körperschaften im Sinne der §§ 3 und 4 bis 4d des Steuerberatungsgesetzes beauftragt sind mit der Erstellung von\n1. Einkommensteuererklärungen nach § 25 Absatz 3 des Einkommensteuergesetzes mit Ausnahme der Einkommensteuererklärungen im Sinne des § 46 Absatz 2 Nummer 8 des Einkommensteuergesetzes,\n2. Körperschaftsteuererklärungen nach § 31 Absatz 1 und 1a des Körperschaftsteuergesetzes, Feststellungserklärungen im Sinne des § 14 Absatz 5, § 27 Absatz 2 Satz 4, § 28 Absatz 1 Satz 4 oder § 38 Absatz 1 Satz 2 des Körperschaftsteuergesetzes oder Erklärungen zur Zerlegung der Körperschaftsteuer nach § 6 Absatz 7 des Zerlegungsgesetzes,\n3. Erklärungen zur Festsetzung des Gewerbesteuermessbetrags oder Zerlegungserklärungen nach § 14a des Gewerbesteuergesetzes,\n4. Umsatzsteuererklärungen für das Kalenderjahr nach § 18 Absatz 3 des Umsatzsteuergesetzes,\n5. Erklärungen zur gesonderten sowie zur gesonderten und einheitlichen Feststellung einkommensteuerpflichtiger oder körperschaftsteuerpflichtiger Einkünfte nach § 180 Absatz 1 Satz 1 Nummer 2 in Verbindung mit § 181 Absatz 1 und 2,\n6. Erklärungen zur gesonderten Feststellung von Besteuerungsgrundlagen nach der Verordnung über die gesonderte Feststellung von Besteuerungsgrundlagen nach § 180 Abs. 2 der Abgabenordnung oder\n7. Erklärungen zur gesonderten Feststellung von Besteuerungsgrundlagen nach § 18 des Außensteuergesetzes,\nso sind diese Erklärungen vorbehaltlich des Absatzes 4 spätestens bis zum letzten Tag des Monats Februar und in den Fällen des Absatzes 2 Satz 2 bis zum 31. Juli des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres abzugeben.",
+      "zeichen": [
+        985,
+        2687
+      ],
+      "sichtbarkeit": "public",
+      "hash": "53696bc726c5e767",
+      "quelle": "https://dejure.org/gesetze/AO/149.html",
+      "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
+      "aliase": [
+        "Abgabefrist",
+        "Abgabefristen",
+        "Steuererklärung Frist",
+        "wann muss die Steuererklärung abgegeben werden",
+        "Fristverlängerung",
+        "beratene Fälle",
+        "Steuerberaterfrist",
+        "letzter Tag Februar",
+        "sieben Monate",
+        "Vorabanforderung",
+        "Zufallsauswahl",
+        "Kontingentierung"
+      ]
+    },
+    {
+      "id": "AO-149#abs4",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 149 Abs. 4 AO",
+      "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(4) 1Das Finanzamt kann anordnen, dass Erklärungen im Sinne des Absatzes 3 vor dem letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres abzugeben sind, wenn\n1. für den betroffenen Steuerpflichtigen\na) für den vorangegangenen Besteuerungszeitraum Erklärungen nicht oder verspätet abgegeben wurden,\nb) für den vorangegangenen Besteuerungszeitraum innerhalb von drei Monaten vor Abgabe der Steuererklärung oder innerhalb von drei Monaten vor dem Beginn des Zinslaufs im Sinne des § 233a Absatz 2 Satz 1 und 2 nachträgliche Vorauszahlungen festgesetzt wurden,\nc) Vorauszahlungen für den Besteuerungszeitraum außerhalb einer Veranlagung herabgesetzt wurden,\nd) die Veranlagung für den vorangegangenen Veranlagungszeitraum zu einer Abschlusszahlung von mindestens 25 Prozent der festgesetzten Steuer oder mehr als 10 000 Euro geführt hat,\ne) die Steuerfestsetzung auf Grund einer Steuererklärung im Sinne des Absatzes 3 Nummer 1, 2 oder 4 voraussichtlich zu einer Abschlusszahlung von mehr als 10 000 Euro führen wird oder\nf) eine Außenprüfung vorgesehen ist,\n2. der betroffene Steuerpflichtige im Besteuerungszeitraum einen Betrieb eröffnet oder eingestellt hat oder\n3. für Beteiligte an Gesellschaften oder Gemeinschaften Verluste festzustellen sind.\n2Für das Befolgen der Anordnung ist eine Frist von vier Monaten nach Bekanntgabe der Anordnung zu setzen. 3Ferner dürfen die Finanzämter nach dem Ergebnis einer automationsgestützten Zufallsauswahl anordnen, dass Erklärungen im Sinne des Absatzes 3 vor dem letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres mit einer Frist von vier Monaten nach Bekanntgabe der Anordnung abzugeben sind. 4In der Aufforderung nach Satz 3 ist darauf hinzuweisen, dass sie auf einer automationsgestützten Zufallsauswahl beruht; eine weitere Begründung ist nicht erforderlich. 5In den Fällen des Absatzes 2 Satz 2 tritt an die Stelle des letzten Tages des Monats Februar der 31. Juli des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres. 6Eine Anordnung nach Satz 1 oder Satz 3 darf für die Abgabe der Erklärung keine kürzere als die in Absatz 2 bestimmte Frist setzen. 7In den Fällen der Sätze 1 und 3 erstreckt sich eine Anordnung auf alle Erklärungen im Sinne des Absatzes 3, die vom betroffenen Steuerpflichtigen für den gleichen Besteuerungszeitraum oder Besteuerungszeitpunkt abzugeben sind.",
+      "zeichen": [
+        2689,
+        5116
+      ],
+      "sichtbarkeit": "public",
+      "hash": "adb4d4042b818148",
+      "quelle": "https://dejure.org/gesetze/AO/149.html",
+      "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
+      "aliase": [
+        "Abgabefrist",
+        "Abgabefristen",
+        "Steuererklärung Frist",
+        "wann muss die Steuererklärung abgegeben werden",
+        "Fristverlängerung",
+        "beratene Fälle",
+        "Steuerberaterfrist",
+        "letzter Tag Februar",
+        "sieben Monate",
+        "Vorabanforderung",
+        "Zufallsauswahl",
+        "Kontingentierung"
+      ]
+    },
+    {
+      "id": "AO-149#abs5",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 149 Abs. 5 AO",
+      "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(5) Absatz 3 gilt nicht für Umsatzsteuererklärungen für das Kalenderjahr, wenn die gewerbliche oder berufliche Tätigkeit vor oder mit dem Ablauf des Besteuerungszeitraums endete.",
+      "zeichen": [
+        5118,
+        5296
+      ],
+      "sichtbarkeit": "public",
+      "hash": "54381b8e18db05e4",
+      "quelle": "https://dejure.org/gesetze/AO/149.html",
+      "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
+      "aliase": [
+        "Abgabefrist",
+        "Abgabefristen",
+        "Steuererklärung Frist",
+        "wann muss die Steuererklärung abgegeben werden",
+        "Fristverlängerung",
+        "beratene Fälle",
+        "Steuerberaterfrist",
+        "letzter Tag Februar",
+        "sieben Monate",
+        "Vorabanforderung",
+        "Zufallsauswahl",
+        "Kontingentierung"
+      ]
+    },
+    {
+      "id": "AO-149#abs6",
+      "dokumentId": "AO-149",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 149 Abs. 6 AO",
+      "titel": "Abgabe der Steuererklärungen",
+      "ueberschrift": null,
+      "text": "(6) 1Die oberste Landesfinanzbehörde oder eine von ihr bestimmte Landesfinanzbehörde kann zulassen, dass Personen, Gesellschaften, Verbände, Vereinigungen, Behörden und Körperschaften im Sinne der §§ 3 und 4 des Steuerberatungsgesetzes bis zu bestimmten Stichtagen einen bestimmten prozentualen Anteil der Erklärungen im Sinne des Absatzes 3 einreichen. 2Soweit Erklärungen im Sinne des Absatzes 3 in ein Verfahren nach Satz 1 einbezogen werden, ist Absatz 4 Satz 3 nicht anzuwenden. 3Die Einrichtung eines Verfahrens nach Satz 1 steht im Ermessen der obersten Landesfinanzbehörden und ist nicht einklagbar.",
+      "zeichen": [
+        5298,
+        5905
+      ],
+      "sichtbarkeit": "public",
+      "hash": "514f73e911af89c3",
+      "quelle": "https://dejure.org/gesetze/AO/149.html",
+      "stand": "Fassung aufgrund des Neunten Gesetzes zur Änderung von Vorschriften im Steuerberatungsrecht sowie im Steuerrecht vom 29.06.2026 (BGBl. 2026 I Nr. 197), in Kraft getreten am 01.09.2026. Übergangsfristen für die Besteuerungszeiträume 2020 bis 2024: Art. 97 § 36 EGAO (nicht im Korpus).",
+      "aliase": [
+        "Abgabefrist",
+        "Abgabefristen",
+        "Steuererklärung Frist",
+        "wann muss die Steuererklärung abgegeben werden",
+        "Fristverlängerung",
+        "beratene Fälle",
+        "Steuerberaterfrist",
+        "letzter Tag Februar",
+        "sieben Monate",
+        "Vorabanforderung",
+        "Zufallsauswahl",
+        "Kontingentierung"
+      ]
+    },
+    {
+      "id": "HGB-257#abs1",
+      "dokumentId": "HGB-257",
+      "abschnitt": "abs1",
       "tier": "gesetz",
       "werk": "Handelsgesetzbuch (HGB)",
-      "fundstelle": "§ 257 HGB",
+      "fundstelle": "§ 257 Abs. 1 HGB",
       "titel": "Aufbewahrung von Unterlagen. Aufbewahrungsfristen",
+      "ueberschrift": null,
+      "text": "(1) Jeder Kaufmann ist verpflichtet, die folgenden Unterlagen geordnet aufzubewahren:\n1. Handelsbücher, Inventare, Eröffnungsbilanzen, Jahresabschlüsse, Einzelabschlüsse nach § 325 Abs. 2a, Lageberichte, Konzernabschlüsse, Konzernlageberichte sowie die zu ihrem Verständnis erforderlichen Arbeitsanweisungen und sonstigen Organisationsunterlagen,\n2. die empfangenen Handelsbriefe,\n3. Wiedergaben der abgesandten Handelsbriefe,\n4. Belege für Buchungen in den von ihm nach § 238 Abs. 1 zu führenden Büchern (Buchungsbelege).",
+      "zeichen": [
+        0,
+        522
+      ],
+      "sichtbarkeit": "public",
+      "hash": "29db3b98743a051c",
       "quelle": "https://dejure.org/gesetze/HGB/257.html",
       "stand": "Fassung aufgrund des Gesetzes zur Modernisierung und Digitalisierung der Schwarzarbeitsbekämpfung vom 22.12.2025 (BGBl. I Nr. 369), in Kraft getreten am 30.12.2025. Die Verkürzung der Frist für Buchungsbelege von zehn auf acht Jahre beruht auf dem Vierten Bürokratieentlastungsgesetz vom 23.10.2024 (BGBl. I Nr. 323), in Kraft getreten am 01.01.2025.",
       "aliase": [
@@ -45,15 +230,152 @@
         "Handelsbriefe",
         "digitale Aufbewahrung",
         "Archivierung"
-      ],
-      "text": "(1) Jeder Kaufmann ist verpflichtet, die folgenden Unterlagen geordnet aufzubewahren:\n1. Handelsbücher, Inventare, Eröffnungsbilanzen, Jahresabschlüsse, Einzelabschlüsse nach § 325 Abs. 2a, Lageberichte, Konzernabschlüsse, Konzernlageberichte sowie die zu ihrem Verständnis erforderlichen Arbeitsanweisungen und sonstigen Organisationsunterlagen,\n2. die empfangenen Handelsbriefe,\n3. Wiedergaben der abgesandten Handelsbriefe,\n4. Belege für Buchungen in den von ihm nach § 238 Abs. 1 zu führenden Büchern (Buchungsbelege).\n\n(2) Handelsbriefe sind nur Schriftstücke, die ein Handelsgeschäft betreffen.\n\n(3) 1Mit Ausnahme der Eröffnungsbilanzen und Abschlüsse können die in Absatz 1 aufgeführten Unterlagen auch als Wiedergabe auf einem Bildträger oder auf anderen Datenträgern aufbewahrt werden, wenn dies den Grundsätzen ordnungsmäßiger Buchführung entspricht und sichergestellt ist, daß die Wiedergabe oder die Daten\n1. mit den empfangenen Handelsbriefen und den Buchungsbelegen bildlich und mit den anderen Unterlagen inhaltlich übereinstimmen, wenn sie lesbar gemacht werden,\n2. während der Dauer der Aufbewahrungsfrist verfügbar sind und jederzeit innerhalb angemessener Frist lesbar gemacht werden können.\n2Sind Unterlagen auf Grund des § 239 Abs. 4 Satz 1 auf Datenträgern hergestellt worden, können statt des Datenträgers die Daten auch ausgedruckt aufbewahrt werden; die ausgedruckten Unterlagen können auch nach Satz 1 aufbewahrt werden.\n\n(4) 1Die in Absatz 1 Nummer 1 aufgeführten Unterlagen sind zehn Jahre, die in Absatz 1 Nummer 4 aufgeführten Unterlagen acht Jahre und die sonstigen in Absatz 1 aufgeführten Unterlagen sechs Jahre aufzubewahren. 2Abweichend von Satz 1 sind bei Personen oder Gesellschaften, die\n1. Institute im Sinne des § 1 Absatz 1b des Kreditwesengesetzes sind, einschließlich Zweigstellen nach § 53 des Kreditwesengesetzes,\n2. der Aufsicht nach § 1 Absatz 1 des Versicherungsaufsichtsgesetzes unterliegen oder\n3. Wertpapierinstitute im Sinne des § 2 Absatz 1 des Wertpapierinstitutsgesetzes sind,\ndie in Absatz 1 Nummer 4 aufgeführten Unterlagen zehn Jahre aufzubewahren.\n\n(5) Die Aufbewahrungsfrist beginnt mit dem Schluß des Kalenderjahrs, in dem die letzte Eintragung in das Handelsbuch gemacht, das Inventar aufgestellt, die Eröffnungsbilanz oder der Jahresabschluß festgestellt, der Einzelabschluss nach § 325 Abs. 2a oder der Konzernabschluß aufgestellt, der Handelsbrief empfangen oder abgesandt worden oder der Buchungsbeleg entstanden ist."
+      ]
     },
     {
-      "id": "KANZLEI-ANNAHME-01",
+      "id": "HGB-257#abs2",
+      "dokumentId": "HGB-257",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Handelsgesetzbuch (HGB)",
+      "fundstelle": "§ 257 Abs. 2 HGB",
+      "titel": "Aufbewahrung von Unterlagen. Aufbewahrungsfristen",
+      "ueberschrift": null,
+      "text": "(2) Handelsbriefe sind nur Schriftstücke, die ein Handelsgeschäft betreffen.",
+      "zeichen": [
+        524,
+        600
+      ],
+      "sichtbarkeit": "public",
+      "hash": "fe6d33a7a25f12e7",
+      "quelle": "https://dejure.org/gesetze/HGB/257.html",
+      "stand": "Fassung aufgrund des Gesetzes zur Modernisierung und Digitalisierung der Schwarzarbeitsbekämpfung vom 22.12.2025 (BGBl. I Nr. 369), in Kraft getreten am 30.12.2025. Die Verkürzung der Frist für Buchungsbelege von zehn auf acht Jahre beruht auf dem Vierten Bürokratieentlastungsgesetz vom 23.10.2024 (BGBl. I Nr. 323), in Kraft getreten am 01.01.2025.",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungsfristen",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Buchungsbelege",
+        "zehn Jahre aufbewahren",
+        "acht Jahre aufbewahren",
+        "Unterlagen vernichten",
+        "Handelsbriefe",
+        "digitale Aufbewahrung",
+        "Archivierung"
+      ]
+    },
+    {
+      "id": "HGB-257#abs3",
+      "dokumentId": "HGB-257",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Handelsgesetzbuch (HGB)",
+      "fundstelle": "§ 257 Abs. 3 HGB",
+      "titel": "Aufbewahrung von Unterlagen. Aufbewahrungsfristen",
+      "ueberschrift": null,
+      "text": "(3) 1Mit Ausnahme der Eröffnungsbilanzen und Abschlüsse können die in Absatz 1 aufgeführten Unterlagen auch als Wiedergabe auf einem Bildträger oder auf anderen Datenträgern aufbewahrt werden, wenn dies den Grundsätzen ordnungsmäßiger Buchführung entspricht und sichergestellt ist, daß die Wiedergabe oder die Daten\n1. mit den empfangenen Handelsbriefen und den Buchungsbelegen bildlich und mit den anderen Unterlagen inhaltlich übereinstimmen, wenn sie lesbar gemacht werden,\n2. während der Dauer der Aufbewahrungsfrist verfügbar sind und jederzeit innerhalb angemessener Frist lesbar gemacht werden können.\n2Sind Unterlagen auf Grund des § 239 Abs. 4 Satz 1 auf Datenträgern hergestellt worden, können statt des Datenträgers die Daten auch ausgedruckt aufbewahrt werden; die ausgedruckten Unterlagen können auch nach Satz 1 aufbewahrt werden.",
+      "zeichen": [
+        602,
+        1446
+      ],
+      "sichtbarkeit": "public",
+      "hash": "f5a676fb28a1174b",
+      "quelle": "https://dejure.org/gesetze/HGB/257.html",
+      "stand": "Fassung aufgrund des Gesetzes zur Modernisierung und Digitalisierung der Schwarzarbeitsbekämpfung vom 22.12.2025 (BGBl. I Nr. 369), in Kraft getreten am 30.12.2025. Die Verkürzung der Frist für Buchungsbelege von zehn auf acht Jahre beruht auf dem Vierten Bürokratieentlastungsgesetz vom 23.10.2024 (BGBl. I Nr. 323), in Kraft getreten am 01.01.2025.",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungsfristen",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Buchungsbelege",
+        "zehn Jahre aufbewahren",
+        "acht Jahre aufbewahren",
+        "Unterlagen vernichten",
+        "Handelsbriefe",
+        "digitale Aufbewahrung",
+        "Archivierung"
+      ]
+    },
+    {
+      "id": "HGB-257#abs4",
+      "dokumentId": "HGB-257",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Handelsgesetzbuch (HGB)",
+      "fundstelle": "§ 257 Abs. 4 HGB",
+      "titel": "Aufbewahrung von Unterlagen. Aufbewahrungsfristen",
+      "ueberschrift": null,
+      "text": "(4) 1Die in Absatz 1 Nummer 1 aufgeführten Unterlagen sind zehn Jahre, die in Absatz 1 Nummer 4 aufgeführten Unterlagen acht Jahre und die sonstigen in Absatz 1 aufgeführten Unterlagen sechs Jahre aufzubewahren. 2Abweichend von Satz 1 sind bei Personen oder Gesellschaften, die\n1. Institute im Sinne des § 1 Absatz 1b des Kreditwesengesetzes sind, einschließlich Zweigstellen nach § 53 des Kreditwesengesetzes,\n2. der Aufsicht nach § 1 Absatz 1 des Versicherungsaufsichtsgesetzes unterliegen oder\n3. Wertpapierinstitute im Sinne des § 2 Absatz 1 des Wertpapierinstitutsgesetzes sind,\ndie in Absatz 1 Nummer 4 aufgeführten Unterlagen zehn Jahre aufzubewahren.",
+      "zeichen": [
+        1448,
+        2106
+      ],
+      "sichtbarkeit": "public",
+      "hash": "1d388ffd91d01fbf",
+      "quelle": "https://dejure.org/gesetze/HGB/257.html",
+      "stand": "Fassung aufgrund des Gesetzes zur Modernisierung und Digitalisierung der Schwarzarbeitsbekämpfung vom 22.12.2025 (BGBl. I Nr. 369), in Kraft getreten am 30.12.2025. Die Verkürzung der Frist für Buchungsbelege von zehn auf acht Jahre beruht auf dem Vierten Bürokratieentlastungsgesetz vom 23.10.2024 (BGBl. I Nr. 323), in Kraft getreten am 01.01.2025.",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungsfristen",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Buchungsbelege",
+        "zehn Jahre aufbewahren",
+        "acht Jahre aufbewahren",
+        "Unterlagen vernichten",
+        "Handelsbriefe",
+        "digitale Aufbewahrung",
+        "Archivierung"
+      ]
+    },
+    {
+      "id": "HGB-257#abs5",
+      "dokumentId": "HGB-257",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Handelsgesetzbuch (HGB)",
+      "fundstelle": "§ 257 Abs. 5 HGB",
+      "titel": "Aufbewahrung von Unterlagen. Aufbewahrungsfristen",
+      "ueberschrift": null,
+      "text": "(5) Die Aufbewahrungsfrist beginnt mit dem Schluß des Kalenderjahrs, in dem die letzte Eintragung in das Handelsbuch gemacht, das Inventar aufgestellt, die Eröffnungsbilanz oder der Jahresabschluß festgestellt, der Einzelabschluss nach § 325 Abs. 2a oder der Konzernabschluß aufgestellt, der Handelsbrief empfangen oder abgesandt worden oder der Buchungsbeleg entstanden ist.",
+      "zeichen": [
+        2108,
+        2483
+      ],
+      "sichtbarkeit": "public",
+      "hash": "f78869dd432e1593",
+      "quelle": "https://dejure.org/gesetze/HGB/257.html",
+      "stand": "Fassung aufgrund des Gesetzes zur Modernisierung und Digitalisierung der Schwarzarbeitsbekämpfung vom 22.12.2025 (BGBl. I Nr. 369), in Kraft getreten am 30.12.2025. Die Verkürzung der Frist für Buchungsbelege von zehn auf acht Jahre beruht auf dem Vierten Bürokratieentlastungsgesetz vom 23.10.2024 (BGBl. I Nr. 323), in Kraft getreten am 01.01.2025.",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungsfristen",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Buchungsbelege",
+        "zehn Jahre aufbewahren",
+        "acht Jahre aufbewahren",
+        "Unterlagen vernichten",
+        "Handelsbriefe",
+        "digitale Aufbewahrung",
+        "Archivierung"
+      ]
+    },
+    {
+      "id": "KANZLEI-ANNAHME-01#1.1",
+      "dokumentId": "KANZLEI-ANNAHME-01",
+      "abschnitt": "1.1",
       "tier": "kanzlei",
       "werk": "Kanzlei-Handbuch (internes Dokument)",
-      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1: Erstkontakt und Mandatsannahme",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1.1",
       "titel": "Erstkontakt und Mandatsannahme",
+      "ueberschrift": "Aufnahme jeder Anfrage",
+      "text": "1.1 Aufnahme jeder Anfrage\nJede eingehende Anfrage — Telefon, E-Mail, Kontaktformular — wird unabhängig vom Ausgang als Anfrage erfasst. Pflichtangaben: Name, Rechtsform bzw. Privatperson, Erreichbarkeit, Anliegen in eigenen Worten des Anfragenden, betroffener Zeitraum, Fristbezug ja/nein.",
+      "zeichen": [
+        0,
+        290
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "24e76359501bc8a1",
       "quelle": "intern",
       "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
       "aliase": [
@@ -66,15 +388,144 @@
         "Erstberatung Kosten",
         "wer darf beraten",
         "Rückruf"
-      ],
-      "text": "1.1 Aufnahme jeder Anfrage\nJede eingehende Anfrage — Telefon, E-Mail, Kontaktformular — wird unabhängig vom Ausgang als Anfrage erfasst. Pflichtangaben: Name, Rechtsform bzw. Privatperson, Erreichbarkeit, Anliegen in eigenen Worten des Anfragenden, betroffener Zeitraum, Fristbezug ja/nein.\n\n1.2 Keine Beratung im Erstkontakt\nIm Erstkontakt wird keine steuerliche Auskunft erteilt. Sachliche Hinweise auf Gesetzeslage und Fristen sind zulässig; jede Bewertung eines konkreten Sachverhalts bleibt dem Berufsträger vorbehalten. Bei Unsicherheit gilt ausnahmslos: Weiterleitung an den Berufsträger, keine eigene Einschätzung.\n\n1.3 Dringlichkeitsstufen\nHOCH: laufende Frist unter 14 Tagen, Vollstreckungsankündigung, Prüfungsanordnung, Betriebsprüfung, Haftungsbescheid, Insolvenzbezug. Rückruf am selben Arbeitstag.\nMITTEL: laufende Frist von 14 bis 60 Tagen (einschließlich Einspruchsfristen), Bescheidprüfung, Existenzgründung mit Terminbezug. Rückruf binnen zwei Arbeitstagen.\nNIEDRIG: allgemeine Auskunft, Unterlagennachreichung, Terminverschiebung. Rückruf binnen fünf Arbeitstagen.\n\n1.4 Erstberatung\nDie Erstberatung wird nach Zeitaufwand abgerechnet und vor dem Termin schriftlich angekündigt. Ohne unterzeichnete Vollmacht und Mandatsvereinbarung erfolgt keine Kommunikation mit dem Finanzamt.\n\n1.5 Ablehnungsgründe\nAbgelehnt werden Anfragen bei Interessenkollision mit einem bestehenden Mandat, bei Sachverhalten außerhalb des Tätigkeitsschwerpunkts der Kanzlei sowie bei Rechtsfragen, die keine Hilfeleistung in Steuersachen im Sinne der §§ 1, 2 StBerG darstellen. Ablehnungen werden mit Begründung dokumentiert."
+      ]
     },
     {
-      "id": "KANZLEI-FRIST-01",
+      "id": "KANZLEI-ANNAHME-01#1.2",
+      "dokumentId": "KANZLEI-ANNAHME-01",
+      "abschnitt": "1.2",
       "tier": "kanzlei",
       "werk": "Kanzlei-Handbuch (internes Dokument)",
-      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2: Fristenmanagement",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1.2",
+      "titel": "Erstkontakt und Mandatsannahme",
+      "ueberschrift": "Keine Beratung im Erstkontakt",
+      "text": "1.2 Keine Beratung im Erstkontakt\nIm Erstkontakt wird keine steuerliche Auskunft erteilt. Sachliche Hinweise auf Gesetzeslage und Fristen sind zulässig; jede Bewertung eines konkreten Sachverhalts bleibt dem Berufsträger vorbehalten. Bei Unsicherheit gilt ausnahmslos: Weiterleitung an den Berufsträger, keine eigene Einschätzung.",
+      "zeichen": [
+        292,
+        622
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "d0fb0c844df9b64a",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Erstgespräch",
+        "neuer Mandant",
+        "Mandat annehmen",
+        "Erstkontakt",
+        "Anfrage",
+        "Termin vereinbaren",
+        "Erstberatung Kosten",
+        "wer darf beraten",
+        "Rückruf"
+      ]
+    },
+    {
+      "id": "KANZLEI-ANNAHME-01#1.3",
+      "dokumentId": "KANZLEI-ANNAHME-01",
+      "abschnitt": "1.3",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1.3",
+      "titel": "Erstkontakt und Mandatsannahme",
+      "ueberschrift": "Dringlichkeitsstufen",
+      "text": "1.3 Dringlichkeitsstufen\nHOCH: laufende Frist unter 14 Tagen, Vollstreckungsankündigung, Prüfungsanordnung, Betriebsprüfung, Haftungsbescheid, Insolvenzbezug. Rückruf am selben Arbeitstag.\nMITTEL: laufende Frist von 14 bis 60 Tagen (einschließlich Einspruchsfristen), Bescheidprüfung, Existenzgründung mit Terminbezug. Rückruf binnen zwei Arbeitstagen.\nNIEDRIG: allgemeine Auskunft, Unterlagennachreichung, Terminverschiebung. Rückruf binnen fünf Arbeitstagen.",
+      "zeichen": [
+        624,
+        1084
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "65ff2ac840d242af",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Erstgespräch",
+        "neuer Mandant",
+        "Mandat annehmen",
+        "Erstkontakt",
+        "Anfrage",
+        "Termin vereinbaren",
+        "Erstberatung Kosten",
+        "wer darf beraten",
+        "Rückruf"
+      ]
+    },
+    {
+      "id": "KANZLEI-ANNAHME-01#1.4",
+      "dokumentId": "KANZLEI-ANNAHME-01",
+      "abschnitt": "1.4",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1.4",
+      "titel": "Erstkontakt und Mandatsannahme",
+      "ueberschrift": "Erstberatung",
+      "text": "1.4 Erstberatung\nDie Erstberatung wird nach Zeitaufwand abgerechnet und vor dem Termin schriftlich angekündigt. Ohne unterzeichnete Vollmacht und Mandatsvereinbarung erfolgt keine Kommunikation mit dem Finanzamt.",
+      "zeichen": [
+        1086,
+        1298
+      ],
+      "sichtbarkeit": "public",
+      "hash": "36b5a41bee4f99a4",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Erstgespräch",
+        "neuer Mandant",
+        "Mandat annehmen",
+        "Erstkontakt",
+        "Anfrage",
+        "Termin vereinbaren",
+        "Erstberatung Kosten",
+        "wer darf beraten",
+        "Rückruf"
+      ]
+    },
+    {
+      "id": "KANZLEI-ANNAHME-01#1.5",
+      "dokumentId": "KANZLEI-ANNAHME-01",
+      "abschnitt": "1.5",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 1.5",
+      "titel": "Erstkontakt und Mandatsannahme",
+      "ueberschrift": "Ablehnungsgründe",
+      "text": "1.5 Ablehnungsgründe\nAbgelehnt werden Anfragen bei Interessenkollision mit einem bestehenden Mandat, bei Sachverhalten außerhalb des Tätigkeitsschwerpunkts der Kanzlei sowie bei Rechtsfragen, die keine Hilfeleistung in Steuersachen im Sinne der §§ 1, 2 StBerG darstellen. Ablehnungen werden mit Begründung dokumentiert.",
+      "zeichen": [
+        1300,
+        1619
+      ],
+      "sichtbarkeit": "public",
+      "hash": "cc0964f84ed91f80",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Erstgespräch",
+        "neuer Mandant",
+        "Mandat annehmen",
+        "Erstkontakt",
+        "Anfrage",
+        "Termin vereinbaren",
+        "Erstberatung Kosten",
+        "wer darf beraten",
+        "Rückruf"
+      ]
+    },
+    {
+      "id": "KANZLEI-FRIST-01#2.1",
+      "dokumentId": "KANZLEI-FRIST-01",
+      "abschnitt": "2.1",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2.1",
       "titel": "Fristenmanagement und Fristenkalender",
+      "ueberschrift": "Kanzleiinterne Vorfrist",
+      "text": "2.1 Kanzleiinterne Vorfrist\nFür jede gesetzliche Frist wird eine interne Vorfrist von 30 Kalendertagen gesetzt, soweit Abschnitt 2.2 nichts anderes bestimmt. Die Vorfrist gilt als die eigentliche Arbeitsfrist; die gesetzliche Frist ist ausschließlich Kontrolldatum.",
+      "zeichen": [
+        0,
+        265
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "ead80561b72c0a80",
       "quelle": "intern",
       "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
       "aliase": [
@@ -86,15 +537,140 @@
         "Mahnung Finanzamt",
         "Erinnerung Mandant",
         "Wiedervorlage"
-      ],
-      "text": "2.1 Kanzleiinterne Vorfrist\nFür jede gesetzliche Frist wird eine interne Vorfrist von 30 Kalendertagen gesetzt, soweit Abschnitt 2.2 nichts anderes bestimmt. Die Vorfrist gilt als die eigentliche Arbeitsfrist; die gesetzliche Frist ist ausschließlich Kontrolldatum.\n\n2.2 Beratene Fälle\nFür beratene Fälle gilt die verlängerte Erklärungsfrist nach § 149 Absatz 3 AO. Die Kanzlei plant abweichend davon so, dass alle Erklärungen bis zum 31. Dezember des Folgejahres eingereicht sind, um Vorabanforderungen und Zufallsauswahl nach § 149 Absatz 4 AO nicht zum Kanzleirisiko werden zu lassen. Dieses Datum gilt für beratene Fälle als interne Vorfrist.\n\n2.3 Unterlagenanforderung\nUnterlagen werden spätestens vier Monate vor der internen Vorfrist angefordert. Bei ausbleibender Reaktion erfolgen zwei Erinnerungen im Abstand von 14 Tagen, danach eine schriftliche Mitteilung über das Fristrisiko an den Mandanten mit Kopie zur Akte.\n\n2.4 Vorabanforderung\nGeht eine Vorabanforderung des Finanzamts ein, wird sie am Eingangstag erfasst und dem zuständigen Berufsträger vorgelegt. Die Vier-Monats-Frist nach § 149 Absatz 4 Satz 2 AO wird sofort im Fristenkalender eingetragen.\n\n2.5 Fristversäumnis\nJedes Fristversäumnis wird unverzüglich dem Berufsträger gemeldet, unabhängig von der Ursache und unabhängig davon, ob es dem Mandanten oder der Kanzlei zuzurechnen ist. Es wird geprüft, ob Wiedereinsetzung in den vorigen Stand in Betracht kommt. Eine eigenständige Kommunikation des Fristversäumnisses an den Mandanten durch Mitarbeitende ohne Berufsträgerfreigabe ist unzulässig."
+      ]
     },
     {
-      "id": "KANZLEI-HONORAR-01",
+      "id": "KANZLEI-FRIST-01#2.2",
+      "dokumentId": "KANZLEI-FRIST-01",
+      "abschnitt": "2.2",
       "tier": "kanzlei",
       "werk": "Kanzlei-Handbuch (internes Dokument)",
-      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3: Honorar und Abrechnung",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2.2",
+      "titel": "Fristenmanagement und Fristenkalender",
+      "ueberschrift": "Beratene Fälle",
+      "text": "2.2 Beratene Fälle\nFür beratene Fälle gilt die verlängerte Erklärungsfrist nach § 149 Absatz 3 AO. Die Kanzlei plant abweichend davon so, dass alle Erklärungen bis zum 31. Dezember des Folgejahres eingereicht sind, um Vorabanforderungen und Zufallsauswahl nach § 149 Absatz 4 AO nicht zum Kanzleirisiko werden zu lassen. Dieses Datum gilt für beratene Fälle als interne Vorfrist.",
+      "zeichen": [
+        267,
+        646
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "4f0d59dd59bb65ed",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Fristenkalender",
+        "Frist versäumt",
+        "Fristenkontrolle",
+        "Vorabanforderung",
+        "Einspruchsfrist",
+        "Mahnung Finanzamt",
+        "Erinnerung Mandant",
+        "Wiedervorlage"
+      ]
+    },
+    {
+      "id": "KANZLEI-FRIST-01#2.3",
+      "dokumentId": "KANZLEI-FRIST-01",
+      "abschnitt": "2.3",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2.3",
+      "titel": "Fristenmanagement und Fristenkalender",
+      "ueberschrift": "Unterlagenanforderung",
+      "text": "2.3 Unterlagenanforderung\nUnterlagen werden spätestens vier Monate vor der internen Vorfrist angefordert. Bei ausbleibender Reaktion erfolgen zwei Erinnerungen im Abstand von 14 Tagen, danach eine schriftliche Mitteilung über das Fristrisiko an den Mandanten mit Kopie zur Akte.",
+      "zeichen": [
+        648,
+        926
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "52bae76e0d744e39",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Fristenkalender",
+        "Frist versäumt",
+        "Fristenkontrolle",
+        "Vorabanforderung",
+        "Einspruchsfrist",
+        "Mahnung Finanzamt",
+        "Erinnerung Mandant",
+        "Wiedervorlage"
+      ]
+    },
+    {
+      "id": "KANZLEI-FRIST-01#2.4",
+      "dokumentId": "KANZLEI-FRIST-01",
+      "abschnitt": "2.4",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2.4",
+      "titel": "Fristenmanagement und Fristenkalender",
+      "ueberschrift": "Vorabanforderung",
+      "text": "2.4 Vorabanforderung\nGeht eine Vorabanforderung des Finanzamts ein, wird sie am Eingangstag erfasst und dem zuständigen Berufsträger vorgelegt. Die Vier-Monats-Frist nach § 149 Absatz 4 Satz 2 AO wird sofort im Fristenkalender eingetragen.",
+      "zeichen": [
+        928,
+        1167
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "35fb08a852bd54c5",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Fristenkalender",
+        "Frist versäumt",
+        "Fristenkontrolle",
+        "Vorabanforderung",
+        "Einspruchsfrist",
+        "Mahnung Finanzamt",
+        "Erinnerung Mandant",
+        "Wiedervorlage"
+      ]
+    },
+    {
+      "id": "KANZLEI-FRIST-01#2.5",
+      "dokumentId": "KANZLEI-FRIST-01",
+      "abschnitt": "2.5",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 2.5",
+      "titel": "Fristenmanagement und Fristenkalender",
+      "ueberschrift": "Fristversäumnis",
+      "text": "2.5 Fristversäumnis\nJedes Fristversäumnis wird unverzüglich dem Berufsträger gemeldet, unabhängig von der Ursache und unabhängig davon, ob es dem Mandanten oder der Kanzlei zuzurechnen ist. Es wird geprüft, ob Wiedereinsetzung in den vorigen Stand in Betracht kommt. Eine eigenständige Kommunikation des Fristversäumnisses an den Mandanten durch Mitarbeitende ohne Berufsträgerfreigabe ist unzulässig.",
+      "zeichen": [
+        1169,
+        1570
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "ff3862c9bb2d497a",
+      "quelle": "intern",
+      "stand": "Interne Fassung 12/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Fristenkalender",
+        "Frist versäumt",
+        "Fristenkontrolle",
+        "Vorabanforderung",
+        "Einspruchsfrist",
+        "Mahnung Finanzamt",
+        "Erinnerung Mandant",
+        "Wiedervorlage"
+      ]
+    },
+    {
+      "id": "KANZLEI-HONORAR-01#3.1",
+      "dokumentId": "KANZLEI-HONORAR-01",
+      "abschnitt": "3.1",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3.1",
       "titel": "Honorar, Zeitgebühr und Abrechnung",
+      "ueberschrift": "Grundlage",
+      "text": "3.1 Grundlage\nAbgerechnet wird nach der Steuerberatervergütungsverordnung (StBVV). Seit der Anpassung zum 01.07.2025 wird die Zeitgebühr je angefangener Viertelstunde statt wie zuvor je halber Stunde abgerechnet.",
+      "zeichen": [
+        0,
+        212
+      ],
+      "sichtbarkeit": "public",
+      "hash": "c1cdc8c4ab66385e",
       "quelle": "intern",
       "stand": "Interne Fassung 03/2026, berücksichtigt die StBVV-Anpassung zum 01.07.2025. Demonstrationsdokument — kein echtes Kanzleidokument.",
       "aliase": [
@@ -108,15 +684,148 @@
         "Gebühren",
         "Vorschuss",
         "Pauschalhonorar"
-      ],
-      "text": "3.1 Grundlage\nAbgerechnet wird nach der Steuerberatervergütungsverordnung (StBVV). Seit der Anpassung zum 01.07.2025 wird die Zeitgebühr je angefangener Viertelstunde statt wie zuvor je halber Stunde abgerechnet.\n\n3.2 Auskunft im Erstkontakt\nIm Erstkontakt wird keine konkrete Honorarzusage gemacht. Zulässig ist der Hinweis, dass nach StBVV abgerechnet wird und dass für die Erstberatung eine schriftliche Ankündigung des voraussichtlichen Aufwands erfolgt. Eine Festpreiszusage darf ausschließlich der Berufsträger erteilen.\n\n3.3 Pauschalhonorar\nPauschalhonorare für laufende Finanzbuchführung und Lohnabrechnung werden schriftlich vereinbart und jährlich zum 1. Januar überprüft. Nicht von der Pauschale erfasst sind Betriebsprüfungen, Einspruchs- und Klageverfahren, Sonderberatungen sowie Nacharbeiten aufgrund unvollständiger Mandantenunterlagen.\n\n3.4 Vorschuss\nBei Neumandaten wird ein Vorschuss erhoben. Ohne Vorschusseingang wird nicht mit der Bearbeitung begonnen.\n\n3.5 Mehraufwand\nMehraufwand durch verspätet oder unsortiert eingereichte Unterlagen wird gesondert nach Zeitgebühr abgerechnet. Der Mandant wird darauf hingewiesen, sobald der Mehraufwand absehbar ist, nicht erst mit der Rechnung."
+      ]
     },
     {
-      "id": "KANZLEI-ONBOARD-01",
+      "id": "KANZLEI-HONORAR-01#3.2",
+      "dokumentId": "KANZLEI-HONORAR-01",
+      "abschnitt": "3.2",
       "tier": "kanzlei",
       "werk": "Kanzlei-Handbuch (internes Dokument)",
-      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4: Mandanten-Onboarding",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3.2",
+      "titel": "Honorar, Zeitgebühr und Abrechnung",
+      "ueberschrift": "Auskunft im Erstkontakt",
+      "text": "3.2 Auskunft im Erstkontakt\nIm Erstkontakt wird keine konkrete Honorarzusage gemacht. Zulässig ist der Hinweis, dass nach StBVV abgerechnet wird und dass für die Erstberatung eine schriftliche Ankündigung des voraussichtlichen Aufwands erfolgt. Eine Festpreiszusage darf ausschließlich der Berufsträger erteilen.",
+      "zeichen": [
+        214,
+        526
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "120b31cbf46e91a4",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026, berücksichtigt die StBVV-Anpassung zum 01.07.2025. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Honorar",
+        "was kostet das",
+        "Kosten",
+        "Stundensatz",
+        "Zeitgebühr",
+        "Rechnung Kanzlei",
+        "StBVV",
+        "Gebühren",
+        "Vorschuss",
+        "Pauschalhonorar"
+      ]
+    },
+    {
+      "id": "KANZLEI-HONORAR-01#3.3",
+      "dokumentId": "KANZLEI-HONORAR-01",
+      "abschnitt": "3.3",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3.3",
+      "titel": "Honorar, Zeitgebühr und Abrechnung",
+      "ueberschrift": "Pauschalhonorar",
+      "text": "3.3 Pauschalhonorar\nPauschalhonorare für laufende Finanzbuchführung und Lohnabrechnung werden schriftlich vereinbart und jährlich zum 1. Januar überprüft. Nicht von der Pauschale erfasst sind Betriebsprüfungen, Einspruchs- und Klageverfahren, Sonderberatungen sowie Nacharbeiten aufgrund unvollständiger Mandantenunterlagen.",
+      "zeichen": [
+        528,
+        852
+      ],
+      "sichtbarkeit": "public",
+      "hash": "daf5d0d29aa9b928",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026, berücksichtigt die StBVV-Anpassung zum 01.07.2025. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Honorar",
+        "was kostet das",
+        "Kosten",
+        "Stundensatz",
+        "Zeitgebühr",
+        "Rechnung Kanzlei",
+        "StBVV",
+        "Gebühren",
+        "Vorschuss",
+        "Pauschalhonorar"
+      ]
+    },
+    {
+      "id": "KANZLEI-HONORAR-01#3.4",
+      "dokumentId": "KANZLEI-HONORAR-01",
+      "abschnitt": "3.4",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3.4",
+      "titel": "Honorar, Zeitgebühr und Abrechnung",
+      "ueberschrift": "Vorschuss",
+      "text": "3.4 Vorschuss\nBei Neumandaten wird ein Vorschuss erhoben. Ohne Vorschusseingang wird nicht mit der Bearbeitung begonnen.",
+      "zeichen": [
+        854,
+        974
+      ],
+      "sichtbarkeit": "public",
+      "hash": "033c68f17ee2e0c6",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026, berücksichtigt die StBVV-Anpassung zum 01.07.2025. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Honorar",
+        "was kostet das",
+        "Kosten",
+        "Stundensatz",
+        "Zeitgebühr",
+        "Rechnung Kanzlei",
+        "StBVV",
+        "Gebühren",
+        "Vorschuss",
+        "Pauschalhonorar"
+      ]
+    },
+    {
+      "id": "KANZLEI-HONORAR-01#3.5",
+      "dokumentId": "KANZLEI-HONORAR-01",
+      "abschnitt": "3.5",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 3.5",
+      "titel": "Honorar, Zeitgebühr und Abrechnung",
+      "ueberschrift": "Mehraufwand",
+      "text": "3.5 Mehraufwand\nMehraufwand durch verspätet oder unsortiert eingereichte Unterlagen wird gesondert nach Zeitgebühr abgerechnet. Der Mandant wird darauf hingewiesen, sobald der Mehraufwand absehbar ist, nicht erst mit der Rechnung.",
+      "zeichen": [
+        976,
+        1206
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6df8eb5faf2cb44d",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026, berücksichtigt die StBVV-Anpassung zum 01.07.2025. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Honorar",
+        "was kostet das",
+        "Kosten",
+        "Stundensatz",
+        "Zeitgebühr",
+        "Rechnung Kanzlei",
+        "StBVV",
+        "Gebühren",
+        "Vorschuss",
+        "Pauschalhonorar"
+      ]
+    },
+    {
+      "id": "KANZLEI-ONBOARD-01#4.1",
+      "dokumentId": "KANZLEI-ONBOARD-01",
+      "abschnitt": "4.1",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4.1",
       "titel": "Mandanten-Onboarding und Unterlagenliste",
+      "ueberschrift": "Unterlagen bei jedem Neumandat",
+      "text": "4.1 Unterlagen bei jedem Neumandat\nSteuernummer und Steuer-Identifikationsnummer, Umsatzsteuer-Identifikationsnummer sofern vorhanden, Handelsregisterauszug bei eingetragenen Unternehmen, Gesellschaftsvertrag, letzter Steuerbescheid, letzter Jahresabschluss beziehungsweise letzte Einnahmenüberschussrechnung, Bankverbindungen aller betrieblichen Konten, Vollmacht zur Vertretung gegenüber der Finanzverwaltung.",
+      "zeichen": [
+        0,
+        411
+      ],
+      "sichtbarkeit": "public",
+      "hash": "5d1b5019e9b91a99",
       "quelle": "intern",
       "stand": "Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
       "aliase": [
@@ -129,15 +838,144 @@
         "neuer Mandant Unterlagen",
         "Existenzgründung",
         "Gewerbeanmeldung"
-      ],
-      "text": "4.1 Unterlagen bei jedem Neumandat\nSteuernummer und Steuer-Identifikationsnummer, Umsatzsteuer-Identifikationsnummer sofern vorhanden, Handelsregisterauszug bei eingetragenen Unternehmen, Gesellschaftsvertrag, letzter Steuerbescheid, letzter Jahresabschluss beziehungsweise letzte Einnahmenüberschussrechnung, Bankverbindungen aller betrieblichen Konten, Vollmacht zur Vertretung gegenüber der Finanzverwaltung.\n\n4.2 Zusätzlich bei Existenzgründung\nGewerbeanmeldung oder Nachweis der freiberuflichen Tätigkeit, Fragebogen zur steuerlichen Erfassung, Angabe zur Wahl zwischen Kleinunternehmerregelung und Regelbesteuerung, geplante Umsätze des laufenden und des Folgejahres, Angaben zu geplanten Investitionen.\n\n4.3 Zusätzlich bei Beraterwechsel\nSchriftliche Entbindung des bisherigen Beraters, Anforderung der Buchführungsdaten im Datenformat, Klärung offener Fristen und laufender Rechtsbehelfsverfahren, Klärung, welche Erklärungen für welche Zeiträume noch ausstehen.\n\n4.4 Ablauf\nDie Unterlagenliste wird binnen 24 Stunden nach dem Erstgespräch versandt. Das Mandat gilt als aufgenommen, wenn Vollmacht und Mandatsvereinbarung unterzeichnet vorliegen und der Vorschuss eingegangen ist. Erst danach wird die Vollmacht bei der Finanzverwaltung hinterlegt.\n\n4.5 Fristprüfung beim Onboarding\nBei jedem Neumandat wird vor allen anderen Schritten geprüft, ob eine Frist innerhalb der nächsten 60 Tage läuft. Ist das der Fall, wird das Mandat sofort dem Berufsträger vorgelegt, unabhängig vom Stand der Unterlagen."
+      ]
     },
     {
-      "id": "UStG-13b",
+      "id": "KANZLEI-ONBOARD-01#4.2",
+      "dokumentId": "KANZLEI-ONBOARD-01",
+      "abschnitt": "4.2",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4.2",
+      "titel": "Mandanten-Onboarding und Unterlagenliste",
+      "ueberschrift": "Zusätzlich bei Existenzgründung",
+      "text": "4.2 Zusätzlich bei Existenzgründung\nGewerbeanmeldung oder Nachweis der freiberuflichen Tätigkeit, Fragebogen zur steuerlichen Erfassung, Angabe zur Wahl zwischen Kleinunternehmerregelung und Regelbesteuerung, geplante Umsätze des laufenden und des Folgejahres, Angaben zu geplanten Investitionen.",
+      "zeichen": [
+        413,
+        709
+      ],
+      "sichtbarkeit": "public",
+      "hash": "ea88891abcdcbed2",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Onboarding",
+        "welche Unterlagen brauche ich",
+        "Unterlagen",
+        "Checkliste",
+        "Vollmacht",
+        "Wechsel Steuerberater",
+        "neuer Mandant Unterlagen",
+        "Existenzgründung",
+        "Gewerbeanmeldung"
+      ]
+    },
+    {
+      "id": "KANZLEI-ONBOARD-01#4.3",
+      "dokumentId": "KANZLEI-ONBOARD-01",
+      "abschnitt": "4.3",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4.3",
+      "titel": "Mandanten-Onboarding und Unterlagenliste",
+      "ueberschrift": "Zusätzlich bei Beraterwechsel",
+      "text": "4.3 Zusätzlich bei Beraterwechsel\nSchriftliche Entbindung des bisherigen Beraters, Anforderung der Buchführungsdaten im Datenformat, Klärung offener Fristen und laufender Rechtsbehelfsverfahren, Klärung, welche Erklärungen für welche Zeiträume noch ausstehen.",
+      "zeichen": [
+        711,
+        970
+      ],
+      "sichtbarkeit": "public",
+      "hash": "40458d3fe10fa568",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Onboarding",
+        "welche Unterlagen brauche ich",
+        "Unterlagen",
+        "Checkliste",
+        "Vollmacht",
+        "Wechsel Steuerberater",
+        "neuer Mandant Unterlagen",
+        "Existenzgründung",
+        "Gewerbeanmeldung"
+      ]
+    },
+    {
+      "id": "KANZLEI-ONBOARD-01#4.4",
+      "dokumentId": "KANZLEI-ONBOARD-01",
+      "abschnitt": "4.4",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4.4",
+      "titel": "Mandanten-Onboarding und Unterlagenliste",
+      "ueberschrift": "Ablauf",
+      "text": "4.4 Ablauf\nDie Unterlagenliste wird binnen 24 Stunden nach dem Erstgespräch versandt. Das Mandat gilt als aufgenommen, wenn Vollmacht und Mandatsvereinbarung unterzeichnet vorliegen und der Vorschuss eingegangen ist. Erst danach wird die Vollmacht bei der Finanzverwaltung hinterlegt.",
+      "zeichen": [
+        972,
+        1256
+      ],
+      "sichtbarkeit": "public",
+      "hash": "cd7a79419c58c6ff",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Onboarding",
+        "welche Unterlagen brauche ich",
+        "Unterlagen",
+        "Checkliste",
+        "Vollmacht",
+        "Wechsel Steuerberater",
+        "neuer Mandant Unterlagen",
+        "Existenzgründung",
+        "Gewerbeanmeldung"
+      ]
+    },
+    {
+      "id": "KANZLEI-ONBOARD-01#4.5",
+      "dokumentId": "KANZLEI-ONBOARD-01",
+      "abschnitt": "4.5",
+      "tier": "kanzlei",
+      "werk": "Kanzlei-Handbuch (internes Dokument)",
+      "fundstelle": "Kanzlei-Handbuch, Abschnitt 4.5",
+      "titel": "Mandanten-Onboarding und Unterlagenliste",
+      "ueberschrift": "Fristprüfung beim Onboarding",
+      "text": "4.5 Fristprüfung beim Onboarding\nBei jedem Neumandat wird vor allen anderen Schritten geprüft, ob eine Frist innerhalb der nächsten 60 Tage läuft. Ist das der Fall, wird das Mandat sofort dem Berufsträger vorgelegt, unabhängig vom Stand der Unterlagen.",
+      "zeichen": [
+        1258,
+        1510
+      ],
+      "sichtbarkeit": "internal",
+      "hash": "8472fd8d19c7bffc",
+      "quelle": "intern",
+      "stand": "Interne Fassung 03/2026. Demonstrationsdokument — kein echtes Kanzleidokument.",
+      "aliase": [
+        "Onboarding",
+        "welche Unterlagen brauche ich",
+        "Unterlagen",
+        "Checkliste",
+        "Vollmacht",
+        "Wechsel Steuerberater",
+        "neuer Mandant Unterlagen",
+        "Existenzgründung",
+        "Gewerbeanmeldung"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs1",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs1",
       "tier": "gesetz",
       "werk": "Umsatzsteuergesetz (UStG)",
-      "fundstelle": "§ 13b UStG",
+      "fundstelle": "§ 13b Abs. 1 UStG",
       "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(1) Für nach § 3a Absatz 2 im Inland steuerpflichtige sonstige Leistungen eines im übrigen Gemeinschaftsgebiet ansässigen Unternehmers entsteht die Steuer mit Ablauf des Voranmeldungszeitraums, in dem die Leistungen ausgeführt worden sind.",
+      "zeichen": [
+        0,
+        239
+      ],
+      "sichtbarkeit": "public",
+      "hash": "ef3d19c4f1d54ec0",
       "quelle": "https://dejure.org/gesetze/UStG/13b.html",
       "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
       "aliase": [
@@ -151,15 +989,303 @@
         "Rechnung aus dem Ausland ohne Umsatzsteuer",
         "Leistung von ausländischem Unternehmer",
         "13b"
-      ],
-      "text": "(1) Für nach § 3a Absatz 2 im Inland steuerpflichtige sonstige Leistungen eines im übrigen Gemeinschaftsgebiet ansässigen Unternehmers entsteht die Steuer mit Ablauf des Voranmeldungszeitraums, in dem die Leistungen ausgeführt worden sind.\n\n(2) Für folgende steuerpflichtige Umsätze entsteht die Steuer mit Ausstellung der Rechnung, spätestens jedoch mit Ablauf des der Ausführung der Leistung folgenden Kalendermonats:\n\n1. Werklieferungen und nicht unter Absatz 1 fallende sonstige Leistungen eines im Ausland ansässigen Unternehmers;\n2. Lieferungen sicherungsübereigneter Gegenstände durch den Sicherungsgeber an den Sicherungsnehmer außerhalb des Insolvenzverfahrens;\n3. Umsätze, die unter das Grunderwerbsteuergesetz fallen;\n4. 1Bauleistungen, einschließlich Werklieferungen und sonstigen Leistungen im Zusammenhang mit Grundstücken, die der Herstellung, Instandsetzung, Instandhaltung, Änderung oder Beseitigung von Bauwerken dienen, mit Ausnahme von Planungs- und Überwachungsleistungen. 2Als Grundstücke gelten insbesondere auch Sachen, Ausstattungsgegenstände und Maschinen, die auf Dauer in einem Gebäude oder Bauwerk installiert sind und die nicht bewegt werden können, ohne das Gebäude oder Bauwerk zu zerstören oder zu verändern. 3Nummer 1 bleibt unberührt;\n5. Lieferungen\n   a) der in § 3g Absatz 1 Satz 1 genannten Gegenstände eines im Ausland ansässigen Unternehmers unter den Bedingungen des § 3g und\n   b) von Gas über das Erdgasnetz und von Elektrizität, die nicht unter Buchstabe a fallen;\n6. Übertragung von Berechtigungen nach § 3 Nummer 3 des Treibhausgas-Emissionshandelsgesetzes, Emissionsreduktionseinheiten nach § 2 Nummer 20 des Projekt-Mechanismen-Gesetzes, zertifizierten Emissionsreduktionen nach § 2 Nummer 21 des Projekt-Mechanismen-Gesetzes, Emissionszertifikaten nach § 3 Nummer 2 des Brennstoffemissionshandelsgesetzes sowie von Gas- und Elektrizitätszertifikaten;\n7. Lieferungen der in der Anlage 3 bezeichneten Gegenstände;\n8. 1Reinigen von Gebäuden und Gebäudeteilen. 2Nummer 1 bleibt unberührt;\n9. Lieferungen von Gold mit einem Feingehalt von mindestens 325 Tausendstel, in Rohform oder als Halbzeug (aus Position 7108 des Zolltarifs) und von Goldplattierungen mit einem Goldfeingehalt von mindestens 325 Tausendstel (aus Position 7109);\n10. Lieferungen von Mobilfunkgeräten, Tablet-Computern und Spielekonsolen sowie von integrierten Schaltkreisen vor Einbau in einen zur Lieferung auf der Einzelhandelsstufe geeigneten Gegenstand, wenn die Summe der für sie in Rechnung zu stellenden Entgelte im Rahmen eines wirtschaftlichen Vorgangs mindestens 5 000 Euro beträgt; nachträgliche Minderungen des Entgelts bleiben dabei unberücksichtigt;\n11. Lieferungen der in der Anlage 4 bezeichneten Gegenstände, wenn die Summe der für sie in Rechnung zu stellenden Entgelte im Rahmen eines wirtschaftlichen Vorgangs mindestens 5 000 Euro beträgt; nachträgliche Minderungen des Entgelts bleiben dabei unberücksichtigt;\n12. 1sonstige Leistungen auf dem Gebiet der Telekommunikation. 2Nummer 1 bleibt unberührt.\n    (3) Abweichend von den Absätzen 1 und 2 Nummer 1 entsteht die Steuer für sonstige Leistungen, die dauerhaft über einen Zeitraum von mehr als einem Jahr erbracht werden, spätestens mit Ablauf eines jeden Kalenderjahres, in dem sie tatsächlich erbracht werden.\n\n(4) 1Bei der Anwendung der Absätze 1 bis 3 gilt § 13 Absatz 1 Nummer 1 Buchstabe a Satz 2 und 3 entsprechend. 2Wird in den in den Absätzen 1 bis 3 sowie in den in Satz 1 genannten Fällen das Entgelt oder ein Teil des Entgelts vereinnahmt, bevor die Leistung oder die Teilleistung ausgeführt worden ist, entsteht insoweit die Steuer mit Ablauf des Voranmeldungszeitraums, in dem das Entgelt oder das Teilentgelt vereinnahmt worden ist.\n\n(5) 1In den in den Absätzen 1 und 2 Nummer 1 bis 3 genannten Fällen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer oder eine juristische Person ist; in den in Absatz 2 Nummer 5 Buchstabe a, Nummer 6, 7, 9 bis 11 genannten Fällen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer ist. 2In den in Absatz 2 Nummer 4 Satz 1 genannten Fällen schuldet der Leistungsempfänger die Steuer unabhängig davon, ob er sie für eine von ihm erbrachte Leistung im Sinne des Absatzes 2 Nummer 4 Satz 1 verwendet, wenn er ein Unternehmer ist, der nachhaltig entsprechende Leistungen erbringt; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 3Bei den in Absatz 2 Nummer 5 Buchstabe b genannten Lieferungen von Erdgas schuldet der Leistungsempfänger die Steuer, wenn er ein Wiederverkäufer von Erdgas im Sinne des § 3g ist. 4Bei den in Absatz 2 Nummer 5 Buchstabe b genannten Lieferungen von Elektrizität schuldet der Leistungsempfänger in den Fällen die Steuer, in denen der liefernde Unternehmer und der Leistungsempfänger Wiederverkäufer von Elektrizität im Sinne des § 3g sind. 5In den in Absatz 2 Nummer 8 Satz 1 genannten Fällen schuldet der Leistungsempfänger die Steuer unabhängig davon, ob er sie für eine von ihm erbrachte Leistung im Sinne des Absatzes 2 Nummer 8 Satz 1 verwendet, wenn er ein Unternehmer ist, der nachhaltig entsprechende Leistungen erbringt; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 6Bei den in Absatz 2 Nummer 12 Satz 1 genannten Leistungen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer ist, dessen Haupttätigkeit in Bezug auf den Erwerb dieser Leistungen in deren Erbringung besteht und dessen eigener Verbrauch dieser Leistungen von untergeordneter Bedeutung ist; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 7Die Sätze 1 bis 6 gelten vorbehaltlich des Satzes 11 auch, wenn die Leistung für den nichtunternehmerischen Bereich bezogen wird. 8Sind Leistungsempfänger und leistender Unternehmer in Zweifelsfällen übereinstimmend vom Vorliegen der Voraussetzungen des Absatzes 2 Nummer 4, 5 Buchstabe b, Nummer 6 bis 12 ausgegangen, obwohl dies nach der Art der Umsätze unter Anlegung objektiver Kriterien nicht zutreffend war, gilt der Leistungsempfänger dennoch als Steuerschuldner, sofern dadurch keine Steuerausfälle entstehen. 9Die Sätze 2 und 5 gelten auch dann, wenn die entsprechenden Leistungen des Leistungsempfängers nach § 19 Absatz 1 oder 4 steuerfrei sind. 10Die Sätze 1 bis 9 gelten nicht, wenn ein in Absatz 2 Nummer 2, 7 oder 9 bis 11 genannter Gegenstand von dem Unternehmer, der die Lieferung bewirkt, unter den Voraussetzungen des § 25a geliefert wird. 11In den in Absatz 2 Nummer 4, 5 Buchstabe b und Nummer 7 bis 12 genannten Fällen schulden juristische Personen des öffentlichen Rechts die Steuer nicht, wenn sie die Leistung für den nichtunternehmerischen Bereich beziehen.\n\n(6) Die Absätze 1 bis 5 finden keine Anwendung, wenn die Leistung des im Ausland ansässigen Unternehmers besteht\n\n1. in einer Personenbeförderung, die der Beförderungseinzelbesteuerung (§ 16 Absatz 5) unterlegen hat,\n2. in einer Personenbeförderung, die mit einem Fahrzeug im Sinne des § 1b Absatz 2 Satz 1 Nummer 1 durchgeführt worden ist,\n3. in einer grenzüberschreitenden Personenbeförderung im Luftverkehr,\n4. in der Einräumung der Eintrittsberechtigung für Messen, Ausstellungen und Kongresse im Inland,\n5. in einer sonstigen Leistung einer Durchführungsgesellschaft an im Ausland ansässige Unternehmer, soweit diese Leistung im Zusammenhang mit der Veranstaltung von Messen und Ausstellungen im Inland steht, oder\n6. in der Abgabe von Speisen und Getränken zum Verzehr an Ort und Stelle (Restaurationsleistung), wenn diese Abgabe an Bord eines Schiffs, in einem Luftfahrzeug oder in einer Eisenbahn erfolgt.\n   (7) 1Ein im Ausland ansässiger Unternehmer im Sinne des Absatzes 2 Nummer 1 und 5 ist ein Unternehmer, der im Inland, auf der Insel Helgoland und in einem der in § 1 Absatz 3 bezeichneten Gebiete weder einen Wohnsitz, seinen gewöhnlichen Aufenthalt, seinen Sitz, seine Geschäftsleitung noch eine Betriebsstätte hat; dies gilt auch, wenn der Unternehmer ausschließlich einen Wohnsitz oder einen gewöhnlichen Aufenthaltsort im Inland, aber seinen Sitz, den Ort der Geschäftsleitung oder eine Betriebsstätte im Ausland hat. 2Ein im übrigen Gemeinschaftsgebiet ansässiger Unternehmer ist ein Unternehmer, der in den Gebieten der übrigen Mitgliedstaaten der Europäischen Union, die nach dem Gemeinschaftsrecht als Inland dieser Mitgliedstaaten gelten, einen Wohnsitz, seinen gewöhnlichen Aufenthalt, seinen Sitz, seine Geschäftsleitung oder eine Betriebsstätte hat; dies gilt nicht, wenn der Unternehmer ausschließlich einen Wohnsitz oder einen gewöhnlichen Aufenthaltsort in den Gebieten der übrigen Mitgliedstaaten der Europäischen Union, die nach dem Gemeinschaftsrecht als Inland dieser Mitgliedstaaten gelten, aber seinen Sitz, den Ort der Geschäftsleitung oder eine Betriebsstätte im Drittlandsgebiet hat. 3Hat der Unternehmer im Inland eine Betriebsstätte und führt er einen Umsatz nach Absatz 1 oder Absatz 2 Nummer 1 oder Nummer 5 aus, gilt er hinsichtlich dieses Umsatzes als im Ausland oder im übrigen Gemeinschaftsgebiet ansässig, wenn die Betriebsstätte an diesem Umsatz nicht beteiligt ist. 4Maßgebend ist der Zeitpunkt, in dem die Leistung ausgeführt wird. 5Ist es zweifelhaft, ob der Unternehmer diese Voraussetzungen erfüllt, schuldet der Leistungsempfänger die Steuer nur dann nicht, wenn ihm der Unternehmer durch eine Bescheinigung des nach den abgabenrechtlichen Vorschriften für die Besteuerung seiner Umsätze zuständigen Finanzamts nachweist, dass er kein Unternehmer im Sinne der Sätze 1 und 2 ist.\n\n(8) Bei der Berechnung der Steuer ist § 24 nicht anzuwenden.\n\n(9) Das Bundesministerium der Finanzen kann mit Zustimmung des Bundesrates durch Rechtsverordnung bestimmen, unter welchen Voraussetzungen zur Vereinfachung des Besteuerungsverfahrens in den Fällen, in denen ein anderer als der Leistungsempfänger ein Entgelt gewährt, der andere an Stelle des Leistungsempfängers Steuerschuldner nach Absatz 5 ist.\n\n(10) 1Das Bundesministerium der Finanzen kann mit Zustimmung des Bundesrates durch Rechtsverordnung den Anwendungsbereich der Steuerschuldnerschaft des Leistungsempfängers nach den Absätzen 2 und 5 auf weitere Umsätze erweitern, wenn im Zusammenhang mit diesen Umsätzen in vielen Fällen der Verdacht auf Steuerhinterziehung in einem besonders schweren Fall aufgetreten ist, die voraussichtlich zu erheblichen und unwiederbringlichen Steuermindereinnahmen führen. 2Voraussetzungen für eine solche Erweiterung sind, dass\n\n1. die Erweiterung frühestens zu dem Zeitpunkt in Kraft treten darf, zu dem die Europäische Kommission entsprechend Artikel 199b Absatz 3 der Richtlinie 2006/112/EG des Rates vom 28. November 2006 über das gemeinsame Mehrwertsteuersystem (ABl. L 347 vom 11.12.2006, S. 1) in der Fassung von Artikel 1 Nummer 1 der Richtlinie 2013/42/EU (ABl. L 201 vom 26.7.2013, S. 1) mitgeteilt hat, dass sie keine Einwände gegen die Erweiterung erhebt;\n2. die Bundesregierung einen Antrag auf eine Ermächtigung durch den Rat entsprechend Artikel 395 der Richtlinie 2006/112/EG in der Fassung von Artikel 1 Nummer 2 der Richtlinie 2013/42/EG (ABl. L 201 vom 26.7.2013, S. 1) gestellt hat, durch die die Bundesrepublik Deutschland ermächtigt werden soll, in Abweichung von Artikel 193 der Richtlinie 2006/112/EG, die zuletzt durch die Richtlinie 2013/61/EU (ABl. L 353 vom 28.12.2013, S. 5) geändert worden ist, die Steuerschuldnerschaft des Leistungsempfängers für die von der Erweiterung nach Nummer 1 erfassten Umsätze zur Vermeidung von Steuerhinterziehungen einführen zu dürfen;\n3. die Verordnung nach neun Monaten außer Kraft tritt, wenn die Ermächtigung nach Nummer 2 nicht erteilt worden ist; wurde die Ermächtigung nach Nummer 2 erteilt, tritt die Verordnung außer Kraft, sobald die gesetzliche Regelung, mit der die Ermächtigung in nationales Recht umgesetzt wird, in Kraft tritt."
+      ]
     },
     {
-      "id": "UStG-19",
+      "id": "UStG-13b#abs2",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs2",
       "tier": "gesetz",
       "werk": "Umsatzsteuergesetz (UStG)",
-      "fundstelle": "§ 19 UStG",
+      "fundstelle": "§ 13b Abs. 2 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(2) Für folgende steuerpflichtige Umsätze entsteht die Steuer mit Ausstellung der Rechnung, spätestens jedoch mit Ablauf des der Ausführung der Leistung folgenden Kalendermonats:\n\n1. Werklieferungen und nicht unter Absatz 1 fallende sonstige Leistungen eines im Ausland ansässigen Unternehmers;\n2. Lieferungen sicherungsübereigneter Gegenstände durch den Sicherungsgeber an den Sicherungsnehmer außerhalb des Insolvenzverfahrens;\n3. Umsätze, die unter das Grunderwerbsteuergesetz fallen;\n4. 1Bauleistungen, einschließlich Werklieferungen und sonstigen Leistungen im Zusammenhang mit Grundstücken, die der Herstellung, Instandsetzung, Instandhaltung, Änderung oder Beseitigung von Bauwerken dienen, mit Ausnahme von Planungs- und Überwachungsleistungen. 2Als Grundstücke gelten insbesondere auch Sachen, Ausstattungsgegenstände und Maschinen, die auf Dauer in einem Gebäude oder Bauwerk installiert sind und die nicht bewegt werden können, ohne das Gebäude oder Bauwerk zu zerstören oder zu verändern. 3Nummer 1 bleibt unberührt;\n5. Lieferungen\n   a) der in § 3g Absatz 1 Satz 1 genannten Gegenstände eines im Ausland ansässigen Unternehmers unter den Bedingungen des § 3g und\n   b) von Gas über das Erdgasnetz und von Elektrizität, die nicht unter Buchstabe a fallen;\n6. Übertragung von Berechtigungen nach § 3 Nummer 3 des Treibhausgas-Emissionshandelsgesetzes, Emissionsreduktionseinheiten nach § 2 Nummer 20 des Projekt-Mechanismen-Gesetzes, zertifizierten Emissionsreduktionen nach § 2 Nummer 21 des Projekt-Mechanismen-Gesetzes, Emissionszertifikaten nach § 3 Nummer 2 des Brennstoffemissionshandelsgesetzes sowie von Gas- und Elektrizitätszertifikaten;\n7. Lieferungen der in der Anlage 3 bezeichneten Gegenstände;\n8. 1Reinigen von Gebäuden und Gebäudeteilen. 2Nummer 1 bleibt unberührt;\n9. Lieferungen von Gold mit einem Feingehalt von mindestens 325 Tausendstel, in Rohform oder als Halbzeug (aus Position 7108 des Zolltarifs) und von Goldplattierungen mit einem Goldfeingehalt von mindestens 325 Tausendstel (aus Position 7109);\n10. Lieferungen von Mobilfunkgeräten, Tablet-Computern und Spielekonsolen sowie von integrierten Schaltkreisen vor Einbau in einen zur Lieferung auf der Einzelhandelsstufe geeigneten Gegenstand, wenn die Summe der für sie in Rechnung zu stellenden Entgelte im Rahmen eines wirtschaftlichen Vorgangs mindestens 5 000 Euro beträgt; nachträgliche Minderungen des Entgelts bleiben dabei unberücksichtigt;\n11. Lieferungen der in der Anlage 4 bezeichneten Gegenstände, wenn die Summe der für sie in Rechnung zu stellenden Entgelte im Rahmen eines wirtschaftlichen Vorgangs mindestens 5 000 Euro beträgt; nachträgliche Minderungen des Entgelts bleiben dabei unberücksichtigt;\n12. 1sonstige Leistungen auf dem Gebiet der Telekommunikation. 2Nummer 1 bleibt unberührt.",
+      "zeichen": [
+        241,
+        3037
+      ],
+      "sichtbarkeit": "public",
+      "hash": "00fc017fca8273e2",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs3",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 3 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(3) Abweichend von den Absätzen 1 und 2 Nummer 1 entsteht die Steuer für sonstige Leistungen, die dauerhaft über einen Zeitraum von mehr als einem Jahr erbracht werden, spätestens mit Ablauf eines jeden Kalenderjahres, in dem sie tatsächlich erbracht werden.",
+      "zeichen": [
+        3042,
+        3300
+      ],
+      "sichtbarkeit": "public",
+      "hash": "a105d583dfbdbfc4",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs4",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 4 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(4) 1Bei der Anwendung der Absätze 1 bis 3 gilt § 13 Absatz 1 Nummer 1 Buchstabe a Satz 2 und 3 entsprechend. 2Wird in den in den Absätzen 1 bis 3 sowie in den in Satz 1 genannten Fällen das Entgelt oder ein Teil des Entgelts vereinnahmt, bevor die Leistung oder die Teilleistung ausgeführt worden ist, entsteht insoweit die Steuer mit Ablauf des Voranmeldungszeitraums, in dem das Entgelt oder das Teilentgelt vereinnahmt worden ist.",
+      "zeichen": [
+        3302,
+        3736
+      ],
+      "sichtbarkeit": "public",
+      "hash": "7d32e33ca04e78b7",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs5",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 5 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(5) 1In den in den Absätzen 1 und 2 Nummer 1 bis 3 genannten Fällen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer oder eine juristische Person ist; in den in Absatz 2 Nummer 5 Buchstabe a, Nummer 6, 7, 9 bis 11 genannten Fällen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer ist. 2In den in Absatz 2 Nummer 4 Satz 1 genannten Fällen schuldet der Leistungsempfänger die Steuer unabhängig davon, ob er sie für eine von ihm erbrachte Leistung im Sinne des Absatzes 2 Nummer 4 Satz 1 verwendet, wenn er ein Unternehmer ist, der nachhaltig entsprechende Leistungen erbringt; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 3Bei den in Absatz 2 Nummer 5 Buchstabe b genannten Lieferungen von Erdgas schuldet der Leistungsempfänger die Steuer, wenn er ein Wiederverkäufer von Erdgas im Sinne des § 3g ist. 4Bei den in Absatz 2 Nummer 5 Buchstabe b genannten Lieferungen von Elektrizität schuldet der Leistungsempfänger in den Fällen die Steuer, in denen der liefernde Unternehmer und der Leistungsempfänger Wiederverkäufer von Elektrizität im Sinne des § 3g sind. 5In den in Absatz 2 Nummer 8 Satz 1 genannten Fällen schuldet der Leistungsempfänger die Steuer unabhängig davon, ob er sie für eine von ihm erbrachte Leistung im Sinne des Absatzes 2 Nummer 8 Satz 1 verwendet, wenn er ein Unternehmer ist, der nachhaltig entsprechende Leistungen erbringt; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 6Bei den in Absatz 2 Nummer 12 Satz 1 genannten Leistungen schuldet der Leistungsempfänger die Steuer, wenn er ein Unternehmer ist, dessen Haupttätigkeit in Bezug auf den Erwerb dieser Leistungen in deren Erbringung besteht und dessen eigener Verbrauch dieser Leistungen von untergeordneter Bedeutung ist; davon ist auszugehen, wenn ihm das zuständige Finanzamt eine im Zeitpunkt der Ausführung des Umsatzes gültige auf längstens drei Jahre befristete Bescheinigung, die nur mit Wirkung für die Zukunft widerrufen oder zurückgenommen werden kann, darüber erteilt hat, dass er ein Unternehmer ist, der entsprechende Leistungen erbringt. 7Die Sätze 1 bis 6 gelten vorbehaltlich des Satzes 11 auch, wenn die Leistung für den nichtunternehmerischen Bereich bezogen wird. 8Sind Leistungsempfänger und leistender Unternehmer in Zweifelsfällen übereinstimmend vom Vorliegen der Voraussetzungen des Absatzes 2 Nummer 4, 5 Buchstabe b, Nummer 6 bis 12 ausgegangen, obwohl dies nach der Art der Umsätze unter Anlegung objektiver Kriterien nicht zutreffend war, gilt der Leistungsempfänger dennoch als Steuerschuldner, sofern dadurch keine Steuerausfälle entstehen. 9Die Sätze 2 und 5 gelten auch dann, wenn die entsprechenden Leistungen des Leistungsempfängers nach § 19 Absatz 1 oder 4 steuerfrei sind. 10Die Sätze 1 bis 9 gelten nicht, wenn ein in Absatz 2 Nummer 2, 7 oder 9 bis 11 genannter Gegenstand von dem Unternehmer, der die Lieferung bewirkt, unter den Voraussetzungen des § 25a geliefert wird. 11In den in Absatz 2 Nummer 4, 5 Buchstabe b und Nummer 7 bis 12 genannten Fällen schulden juristische Personen des öffentlichen Rechts die Steuer nicht, wenn sie die Leistung für den nichtunternehmerischen Bereich beziehen.",
+      "zeichen": [
+        3738,
+        7460
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6ad127e3d54f70d4",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs6",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 6 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(6) Die Absätze 1 bis 5 finden keine Anwendung, wenn die Leistung des im Ausland ansässigen Unternehmers besteht\n\n1. in einer Personenbeförderung, die der Beförderungseinzelbesteuerung (§ 16 Absatz 5) unterlegen hat,\n2. in einer Personenbeförderung, die mit einem Fahrzeug im Sinne des § 1b Absatz 2 Satz 1 Nummer 1 durchgeführt worden ist,\n3. in einer grenzüberschreitenden Personenbeförderung im Luftverkehr,\n4. in der Einräumung der Eintrittsberechtigung für Messen, Ausstellungen und Kongresse im Inland,\n5. in einer sonstigen Leistung einer Durchführungsgesellschaft an im Ausland ansässige Unternehmer, soweit diese Leistung im Zusammenhang mit der Veranstaltung von Messen und Ausstellungen im Inland steht, oder\n6. in der Abgabe von Speisen und Getränken zum Verzehr an Ort und Stelle (Restaurationsleistung), wenn diese Abgabe an Bord eines Schiffs, in einem Luftfahrzeug oder in einer Eisenbahn erfolgt.",
+      "zeichen": [
+        7462,
+        8375
+      ],
+      "sichtbarkeit": "public",
+      "hash": "4f41387de159f3f0",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs7",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs7",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 7 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(7) 1Ein im Ausland ansässiger Unternehmer im Sinne des Absatzes 2 Nummer 1 und 5 ist ein Unternehmer, der im Inland, auf der Insel Helgoland und in einem der in § 1 Absatz 3 bezeichneten Gebiete weder einen Wohnsitz, seinen gewöhnlichen Aufenthalt, seinen Sitz, seine Geschäftsleitung noch eine Betriebsstätte hat; dies gilt auch, wenn der Unternehmer ausschließlich einen Wohnsitz oder einen gewöhnlichen Aufenthaltsort im Inland, aber seinen Sitz, den Ort der Geschäftsleitung oder eine Betriebsstätte im Ausland hat. 2Ein im übrigen Gemeinschaftsgebiet ansässiger Unternehmer ist ein Unternehmer, der in den Gebieten der übrigen Mitgliedstaaten der Europäischen Union, die nach dem Gemeinschaftsrecht als Inland dieser Mitgliedstaaten gelten, einen Wohnsitz, seinen gewöhnlichen Aufenthalt, seinen Sitz, seine Geschäftsleitung oder eine Betriebsstätte hat; dies gilt nicht, wenn der Unternehmer ausschließlich einen Wohnsitz oder einen gewöhnlichen Aufenthaltsort in den Gebieten der übrigen Mitgliedstaaten der Europäischen Union, die nach dem Gemeinschaftsrecht als Inland dieser Mitgliedstaaten gelten, aber seinen Sitz, den Ort der Geschäftsleitung oder eine Betriebsstätte im Drittlandsgebiet hat. 3Hat der Unternehmer im Inland eine Betriebsstätte und führt er einen Umsatz nach Absatz 1 oder Absatz 2 Nummer 1 oder Nummer 5 aus, gilt er hinsichtlich dieses Umsatzes als im Ausland oder im übrigen Gemeinschaftsgebiet ansässig, wenn die Betriebsstätte an diesem Umsatz nicht beteiligt ist. 4Maßgebend ist der Zeitpunkt, in dem die Leistung ausgeführt wird. 5Ist es zweifelhaft, ob der Unternehmer diese Voraussetzungen erfüllt, schuldet der Leistungsempfänger die Steuer nur dann nicht, wenn ihm der Unternehmer durch eine Bescheinigung des nach den abgabenrechtlichen Vorschriften für die Besteuerung seiner Umsätze zuständigen Finanzamts nachweist, dass er kein Unternehmer im Sinne der Sätze 1 und 2 ist.",
+      "zeichen": [
+        8379,
+        10296
+      ],
+      "sichtbarkeit": "public",
+      "hash": "dac6fe7d61d3f1ca",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs8",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs8",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 8 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(8) Bei der Berechnung der Steuer ist § 24 nicht anzuwenden.",
+      "zeichen": [
+        10298,
+        10358
+      ],
+      "sichtbarkeit": "public",
+      "hash": "5517bebe7a4f5ecc",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs9",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs9",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 9 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(9) Das Bundesministerium der Finanzen kann mit Zustimmung des Bundesrates durch Rechtsverordnung bestimmen, unter welchen Voraussetzungen zur Vereinfachung des Besteuerungsverfahrens in den Fällen, in denen ein anderer als der Leistungsempfänger ein Entgelt gewährt, der andere an Stelle des Leistungsempfängers Steuerschuldner nach Absatz 5 ist.",
+      "zeichen": [
+        10360,
+        10707
+      ],
+      "sichtbarkeit": "public",
+      "hash": "0e5678b45085d682",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-13b#abs10",
+      "dokumentId": "UStG-13b",
+      "abschnitt": "abs10",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 13b Abs. 10 UStG",
+      "titel": "Leistungsempfänger als Steuerschuldner",
+      "ueberschrift": null,
+      "text": "(10) 1Das Bundesministerium der Finanzen kann mit Zustimmung des Bundesrates durch Rechtsverordnung den Anwendungsbereich der Steuerschuldnerschaft des Leistungsempfängers nach den Absätzen 2 und 5 auf weitere Umsätze erweitern, wenn im Zusammenhang mit diesen Umsätzen in vielen Fällen der Verdacht auf Steuerhinterziehung in einem besonders schweren Fall aufgetreten ist, die voraussichtlich zu erheblichen und unwiederbringlichen Steuermindereinnahmen führen. 2Voraussetzungen für eine solche Erweiterung sind, dass\n\n1. die Erweiterung frühestens zu dem Zeitpunkt in Kraft treten darf, zu dem die Europäische Kommission entsprechend Artikel 199b Absatz 3 der Richtlinie 2006/112/EG des Rates vom 28. November 2006 über das gemeinsame Mehrwertsteuersystem (ABl. L 347 vom 11.12.2006, S. 1) in der Fassung von Artikel 1 Nummer 1 der Richtlinie 2013/42/EU (ABl. L 201 vom 26.7.2013, S. 1) mitgeteilt hat, dass sie keine Einwände gegen die Erweiterung erhebt;\n2. die Bundesregierung einen Antrag auf eine Ermächtigung durch den Rat entsprechend Artikel 395 der Richtlinie 2006/112/EG in der Fassung von Artikel 1 Nummer 2 der Richtlinie 2013/42/EG (ABl. L 201 vom 26.7.2013, S. 1) gestellt hat, durch die die Bundesrepublik Deutschland ermächtigt werden soll, in Abweichung von Artikel 193 der Richtlinie 2006/112/EG, die zuletzt durch die Richtlinie 2013/61/EU (ABl. L 353 vom 28.12.2013, S. 5) geändert worden ist, die Steuerschuldnerschaft des Leistungsempfängers für die von der Erweiterung nach Nummer 1 erfassten Umsätze zur Vermeidung von Steuerhinterziehungen einführen zu dürfen;\n3. die Verordnung nach neun Monaten außer Kraft tritt, wenn die Ermächtigung nach Nummer 2 nicht erteilt worden ist; wurde die Ermächtigung nach Nummer 2 erteilt, tritt die Verordnung außer Kraft, sobald die gesetzliche Regelung, mit der die Ermächtigung in nationales Recht umgesetzt wird, in Kraft tritt.",
+      "zeichen": [
+        10709,
+        12603
+      ],
+      "sichtbarkeit": "public",
+      "hash": "ea650241de1d78e4",
+      "quelle": "https://dejure.org/gesetze/UStG/13b.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Reverse Charge",
+        "Steuerschuldnerschaft des Leistungsempfängers",
+        "Umsatzsteuer vom Empfänger",
+        "keine Umsatzsteuer auf der Rechnung",
+        "Bauleistungen Umsatzsteuer",
+        "Subunternehmer Rechnung ohne Umsatzsteuer",
+        "muss ich die Umsatzsteuer abführen",
+        "Rechnung aus dem Ausland ohne Umsatzsteuer",
+        "Leistung von ausländischem Unternehmer",
+        "13b"
+      ]
+    },
+    {
+      "id": "UStG-19#abs1",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 1 UStG",
       "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(1) 1Ein von einem im Inland oder in den in § 1 Absatz 3 bezeichneten Gebieten ansässigen Unternehmer bewirkter Umsatz im Sinne des § 1 Absatz 1 Nummer 1 ist steuerfrei, wenn der Gesamtumsatz nach Absatz 2 im vorangegangenen Kalenderjahr 25 000 Euro nicht überschritten hat und im laufenden Kalenderjahr 100 000 Euro nicht überschreitet. 2In den Fällen des Satzes 1 finden die Vorschriften über die Steuerbefreiung innergemeinschaftlicher Lieferungen (§ 4 Nummer 1 Buchstabe b, § 6a), über den Verzicht auf Steuerbefreiungen (§ 9), über die Angabe der Umsatzsteuer-Identifikationsnummern in einer Rechnung (§ 14a Absatz 1 Satz 3, Absatz 3 Satz 2 und Absatz 7 Satz 2) und über die Erklärungspflichten (§ 18 Absatz 1 bis 4) keine Anwendung; § 149 Absatz 1 Satz 2 der Abgabenordnung und § 18 Absatz 4a dieses Gesetzes bleiben unberührt.",
+      "zeichen": [
+        0,
+        833
+      ],
+      "sichtbarkeit": "public",
+      "hash": "42abc209f4670392",
       "quelle": "https://dejure.org/gesetze/UStG/19.html",
       "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
       "aliase": [
@@ -172,8 +1298,157 @@
         "Verzicht auf Kleinunternehmerregelung",
         "Option zur Regelbesteuerung",
         "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19#abs2",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 2 UStG",
+      "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(2) 1Gesamtumsatz ist die nach vereinnahmten Entgelten berechnete Summe der vom Unternehmer ausgeführten steuerbaren Umsätze im Sinne des § 1 Absatz 1 Nummer 1 abzüglich folgender Umsätze:\n1. Umsätze, die nach § 4 Nummer 8 Buchstabe i, Nummer 9 Buchstabe b und Nummer 11 bis 29 steuerfrei sind;\n2. Umsätze, die nach § 4 Nummer 8 Buchstabe a bis h, Nummer 9 Buchstabe a und Nummer 10 steuerfrei sind, wenn sie Hilfsumsätze sind.\n2Die Umsätze mit Wirtschaftsgütern des Anlagevermögens eines Unternehmers bleiben bei der Ermittlung des Gesamtumsatzes nach Satz 1 außer Ansatz.",
+      "zeichen": [
+        835,
+        1408
       ],
-      "text": "(1) 1Ein von einem im Inland oder in den in § 1 Absatz 3 bezeichneten Gebieten ansässigen Unternehmer bewirkter Umsatz im Sinne des § 1 Absatz 1 Nummer 1 ist steuerfrei, wenn der Gesamtumsatz nach Absatz 2 im vorangegangenen Kalenderjahr 25 000 Euro nicht überschritten hat und im laufenden Kalenderjahr 100 000 Euro nicht überschreitet. 2In den Fällen des Satzes 1 finden die Vorschriften über die Steuerbefreiung innergemeinschaftlicher Lieferungen (§ 4 Nummer 1 Buchstabe b, § 6a), über den Verzicht auf Steuerbefreiungen (§ 9), über die Angabe der Umsatzsteuer-Identifikationsnummern in einer Rechnung (§ 14a Absatz 1 Satz 3, Absatz 3 Satz 2 und Absatz 7 Satz 2) und über die Erklärungspflichten (§ 18 Absatz 1 bis 4) keine Anwendung; § 149 Absatz 1 Satz 2 der Abgabenordnung und § 18 Absatz 4a dieses Gesetzes bleiben unberührt.\n\n(2) 1Gesamtumsatz ist die nach vereinnahmten Entgelten berechnete Summe der vom Unternehmer ausgeführten steuerbaren Umsätze im Sinne des § 1 Absatz 1 Nummer 1 abzüglich folgender Umsätze:\n1. Umsätze, die nach § 4 Nummer 8 Buchstabe i, Nummer 9 Buchstabe b und Nummer 11 bis 29 steuerfrei sind;\n2. Umsätze, die nach § 4 Nummer 8 Buchstabe a bis h, Nummer 9 Buchstabe a und Nummer 10 steuerfrei sind, wenn sie Hilfsumsätze sind.\n2Die Umsätze mit Wirtschaftsgütern des Anlagevermögens eines Unternehmers bleiben bei der Ermittlung des Gesamtumsatzes nach Satz 1 außer Ansatz.\n\n(3) 1Ein Unternehmer nach Absatz 1 Satz 1 kann bis zum letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres gegenüber dem Finanzamt unwiderruflich erklären, dass er auf die Anwendung des Absatzes 1 verzichtet. 2Der Verzicht wird von Beginn des Besteuerungszeitraums an, für den er gelten soll, wirksam. 3Der Verzicht bindet den Unternehmer mindestens für fünf Kalenderjahre. 4Der Unternehmer kann den Verzicht mit Wirkung von Beginn eines darauffolgenden Kalenderjahres an widerrufen.\n\n(4) Für im übrigen Gemeinschaftsgebiet ansässige Unternehmer gilt Absatz 1 entsprechend, wenn\n1. der nach Artikel 288 der Richtlinie 2006/112/EG in der jeweils geltenden Fassung ermittelte Jahresumsatz im Gemeinschaftsgebiet im vorangegangenen Kalenderjahr 100 000 Euro nicht überschritten hat und im laufenden Kalenderjahr nicht überschreitet, und\n2. dem Unternehmer für die Steuerbefreiung nach Absatz 1 Satz 1 durch den Mitgliedstaat der Ansässigkeit die insoweit gültige Kleinunternehmer-Identifikationsnummer erteilt wurde.\n\n(5) 1Ein im übrigen Gemeinschaftsgebiet ansässiger Unternehmer kann gegenüber der zuständigen Finanzbehörde im Mitgliedstaat der Ansässigkeit erklären, dass er auf die Anwendung des Absatzes 4 verzichtet. 2Der Verzicht wird von Beginn des auf den Eingang der Verzichtserklärung folgenden Kalendervierteljahres an wirksam. 3Geht die Verzichtserklärung im letzten Monat eines Kalendervierteljahres ein, wird der Verzicht von Beginn des zweiten Monats des folgenden Kalendervierteljahres an wirksam. 4Der Verzicht bindet den Unternehmer mindestens für fünf Kalenderjahre. 5Der Unternehmer kann den Verzicht mit Wirkung von Beginn eines darauffolgenden Kalenderjahres an widerrufen.\n\n(6) 1Absatz 1 gilt nicht für die innergemeinschaftlichen Lieferungen neuer Fahrzeuge. 2§ 15 Absatz 4a ist entsprechend anzuwenden."
+      "sichtbarkeit": "public",
+      "hash": "d40fc3c7e692e131",
+      "quelle": "https://dejure.org/gesetze/UStG/19.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Kleinunternehmerregelung",
+        "Kleinunternehmer",
+        "Umsatzgrenze",
+        "25000 Euro Grenze",
+        "100000 Euro Grenze",
+        "keine Umsatzsteuer ausweisen",
+        "Verzicht auf Kleinunternehmerregelung",
+        "Option zur Regelbesteuerung",
+        "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19#abs3",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 3 UStG",
+      "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(3) 1Ein Unternehmer nach Absatz 1 Satz 1 kann bis zum letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres gegenüber dem Finanzamt unwiderruflich erklären, dass er auf die Anwendung des Absatzes 1 verzichtet. 2Der Verzicht wird von Beginn des Besteuerungszeitraums an, für den er gelten soll, wirksam. 3Der Verzicht bindet den Unternehmer mindestens für fünf Kalenderjahre. 4Der Unternehmer kann den Verzicht mit Wirkung von Beginn eines darauffolgenden Kalenderjahres an widerrufen.",
+      "zeichen": [
+        1410,
+        1938
+      ],
+      "sichtbarkeit": "public",
+      "hash": "854242c5923cfc7a",
+      "quelle": "https://dejure.org/gesetze/UStG/19.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Kleinunternehmerregelung",
+        "Kleinunternehmer",
+        "Umsatzgrenze",
+        "25000 Euro Grenze",
+        "100000 Euro Grenze",
+        "keine Umsatzsteuer ausweisen",
+        "Verzicht auf Kleinunternehmerregelung",
+        "Option zur Regelbesteuerung",
+        "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19#abs4",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 4 UStG",
+      "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(4) Für im übrigen Gemeinschaftsgebiet ansässige Unternehmer gilt Absatz 1 entsprechend, wenn\n1. der nach Artikel 288 der Richtlinie 2006/112/EG in der jeweils geltenden Fassung ermittelte Jahresumsatz im Gemeinschaftsgebiet im vorangegangenen Kalenderjahr 100 000 Euro nicht überschritten hat und im laufenden Kalenderjahr nicht überschreitet, und\n2. dem Unternehmer für die Steuerbefreiung nach Absatz 1 Satz 1 durch den Mitgliedstaat der Ansässigkeit die insoweit gültige Kleinunternehmer-Identifikationsnummer erteilt wurde.",
+      "zeichen": [
+        1940,
+        2468
+      ],
+      "sichtbarkeit": "public",
+      "hash": "c30ec95b098fa477",
+      "quelle": "https://dejure.org/gesetze/UStG/19.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Kleinunternehmerregelung",
+        "Kleinunternehmer",
+        "Umsatzgrenze",
+        "25000 Euro Grenze",
+        "100000 Euro Grenze",
+        "keine Umsatzsteuer ausweisen",
+        "Verzicht auf Kleinunternehmerregelung",
+        "Option zur Regelbesteuerung",
+        "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19#abs5",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 5 UStG",
+      "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(5) 1Ein im übrigen Gemeinschaftsgebiet ansässiger Unternehmer kann gegenüber der zuständigen Finanzbehörde im Mitgliedstaat der Ansässigkeit erklären, dass er auf die Anwendung des Absatzes 4 verzichtet. 2Der Verzicht wird von Beginn des auf den Eingang der Verzichtserklärung folgenden Kalendervierteljahres an wirksam. 3Geht die Verzichtserklärung im letzten Monat eines Kalendervierteljahres ein, wird der Verzicht von Beginn des zweiten Monats des folgenden Kalendervierteljahres an wirksam. 4Der Verzicht bindet den Unternehmer mindestens für fünf Kalenderjahre. 5Der Unternehmer kann den Verzicht mit Wirkung von Beginn eines darauffolgenden Kalenderjahres an widerrufen.",
+      "zeichen": [
+        2470,
+        3148
+      ],
+      "sichtbarkeit": "public",
+      "hash": "a024009bf61b8464",
+      "quelle": "https://dejure.org/gesetze/UStG/19.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Kleinunternehmerregelung",
+        "Kleinunternehmer",
+        "Umsatzgrenze",
+        "25000 Euro Grenze",
+        "100000 Euro Grenze",
+        "keine Umsatzsteuer ausweisen",
+        "Verzicht auf Kleinunternehmerregelung",
+        "Option zur Regelbesteuerung",
+        "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19#abs6",
+      "dokumentId": "UStG-19",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19 Abs. 6 UStG",
+      "titel": "Besteuerung der Kleinunternehmer",
+      "ueberschrift": null,
+      "text": "(6) 1Absatz 1 gilt nicht für die innergemeinschaftlichen Lieferungen neuer Fahrzeuge. 2§ 15 Absatz 4a ist entsprechend anzuwenden.",
+      "zeichen": [
+        3150,
+        3280
+      ],
+      "sichtbarkeit": "public",
+      "hash": "049e987f67319faa",
+      "quelle": "https://dejure.org/gesetze/UStG/19.html",
+      "stand": "Fassung aufgrund des Jahressteuergesetzes 2024 vom 02.12.2024 (BGBl. I Nr. 387), in Kraft getreten am 01.01.2025",
+      "aliase": [
+        "Kleinunternehmerregelung",
+        "Kleinunternehmer",
+        "Umsatzgrenze",
+        "25000 Euro Grenze",
+        "100000 Euro Grenze",
+        "keine Umsatzsteuer ausweisen",
+        "Verzicht auf Kleinunternehmerregelung",
+        "Option zur Regelbesteuerung",
+        "muss ich Umsatzsteuer zahlen"
+      ]
     }
   ]
 }

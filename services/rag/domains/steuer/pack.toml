@@ -30,3 +30,25 @@ kanzlei = "internal"
 
 [eval]
 golden_set = "../../../../eval/datasets/golden.jsonl"
+
+# Structural chunking: one chunk per Absatz of a statute, one per numbered section of the firm
+# handbook. Ids are what the golden set's expected_spans use ("UStG-19#abs3", "...-01#2.2").
+# The TypeScript ingest (apps/web/scripts/ingest.ts) applies the same rules; the parity test
+# fails if they drift apart.
+[[chunking.markers]]
+tiers = ["gesetz"]
+# "(3) ..." at the start of a line, possibly indented after a numbered list.
+pattern = '^[ \t]*\((?P<n>\d+[a-z]?)\)[ \t]'
+id = "abs{n}"
+# "§ 19 UStG" → head "§ 19", law "UStG" → "§ 19 Abs. 3 UStG"
+citation_split = '^(?P<head>.+?)\s+(?P<law>\S+)$'
+citation = "{head} Abs. {n} {law}"
+
+[[chunking.markers]]
+tiers = ["kanzlei"]
+# "2.2 Beratene Fälle" on its own line; the heading is kept as metadata.
+pattern = '^(?P<n>\d+\.\d+)[ \t]+(?P<heading>\S.*)$'
+id = "{n}"
+# "Kanzlei-Handbuch, Abschnitt 2: Fristen" → "Kanzlei-Handbuch, Abschnitt 2.2"
+citation_split = '^(?P<book>[^,]+)'
+citation = "{book}, Abschnitt {n}"

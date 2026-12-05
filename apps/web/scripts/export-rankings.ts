@@ -31,7 +31,7 @@ writeFileSync(
   JSON.stringify(
     {
       system: "bm25-ts",
-      description: "Current app retriever: lib/bm25.ts, German tokenizer, aliases x3, titles x2, 1 chunk per document",
+      description: "Current app retriever: lib/bm25.ts, German tokenizer, aliases x3, titles x2, structural chunks (Absatz / handbook section)",
       corpus_version: korpus.version,
       results,
     },

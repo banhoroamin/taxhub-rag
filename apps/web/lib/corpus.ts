@@ -28,7 +28,7 @@ function neuLadenFallsGeaendert(): void {
     aktuellerKorpus = JSON.parse(readFileSync(PFAD, "utf8")) as Corpus;
     indexCache = null;
     console.log(
-      `[TaxHub] Korpus neu geladen: ${aktuellerKorpus.chunks.length} Quellen (Version ${aktuellerKorpus.version})`
+      `[TaxHub] Korpus neu geladen: ${aktuellerKorpus.chunks.length} Abschnitte aus ${aktuellerKorpus.dokumente} Quellen (Version ${aktuellerKorpus.version})`
     );
   } catch {
     // Keep serving the bundled corpus if the file is missing or mid-write.
@@ -54,6 +54,7 @@ export function statistik() {
   const alle = chunks();
   const nach = (t: Chunk["tier"]) => alle.filter((c) => c.tier === t).length;
   return {
+    dokumente: aktuellerKorpus.dokumente,
     gesamt: alle.length,
     gesetz: nach("gesetz"),
     verwaltungsanweisung: nach("verwaltungsanweisung"),

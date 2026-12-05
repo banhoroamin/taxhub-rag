@@ -1,20 +1,42 @@
+/** A citation marker in model output: "[UStG-19#abs3]", "[KANZLEI-FRIST-01#2.2]". Chunk ids
+ *  contain "#" and "."; a pattern without them would silently drop every section citation and
+ *  report it as invented. */
+export const ZITAT_ID = /\[([A-Za-z0-9ÄÖÜäöü_.#\-]+)\]/g;
+
 /** Corpus tiers. The UI renders these differently so a user always knows
  *  whether an answer rests on statute, on tax-authority guidance, or on the
  *  firm's own internal knowledge. */
 export type Tier = "gesetz" | "verwaltungsanweisung" | "kanzlei";
 
+/** ADR 0006: who may see a passage. Values are the core's (services/rag/rag/domain.py). */
+export type Sichtbarkeit = "public" | "internal";
+
+/** One section of a source document: an Absatz of a statute, a numbered section of the firm
+ *  handbook. This is what the index ranks and what the model cites. */
 export interface Chunk {
-  /** Stable, human-readable citation id, e.g. "UStG-19" or "KANZLEI-FRIST-01". */
+  /** Stable, human-readable citation id, e.g. "UStG-19#abs3" or "KANZLEI-FRIST-01#2.2";
+   *  the document id alone when a document is not split. */
   id: string;
+  /** The source document, e.g. "UStG-19". */
+  dokumentId: string;
+  /** The fragment after "#" ("abs3", "2.2"), null for a whole document. */
+  abschnitt: string | null;
   tier: Tier;
   /** Short work title, e.g. "Umsatzsteuergesetz (UStG)". */
   werk: string;
-  /** Paragraph / section reference, e.g. "§ 19 UStG". */
+  /** Citation of this section, e.g. "§ 19 Abs. 3 UStG". */
   fundstelle: string;
-  /** Human title of the provision, e.g. "Besteuerung der Kleinunternehmer". */
+  /** Title of the document, e.g. "Besteuerung der Kleinunternehmer". */
   titel: string;
-  /** Verbatim source text. Never paraphrased. */
+  /** The section's own heading, if it has one ("Beratene Fälle"). */
+  ueberschrift: string | null;
+  /** Verbatim slice of the source text. Never paraphrased. */
   text: string;
+  /** Where the text sits in the document body: [start, end). */
+  zeichen: [number, number];
+  sichtbarkeit: Sichtbarkeit;
+  /** First 16 hex chars of sha256(text): changes whenever the text changes. */
+  hash: string;
   /** Canonical public URL the citation links to. */
   quelle: string;
   /** Retrieval-time date of the source snapshot (ISO). */
@@ -27,6 +49,8 @@ export interface Chunk {
 
 export interface Corpus {
   version: string;
+  /** Number of source documents the chunks come from. */
+  dokumente: number;
   chunks: Chunk[];
 }
 
