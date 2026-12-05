@@ -69,7 +69,7 @@ Added on 2026-12-04 with section-level visibility in the firm handbook (ADR 0006
 New cases start with `reviewed: false`. A change to an existing case is reviewed the same way.
 When the corpus grows, an out-of-corpus case that becomes answerable is updated, not deleted.
 
-**Corpus expansion, first batch (2026-12-05), awaiting owner review.** Nine statutes entered the
+**Corpus expansion, first batch (2026-12-05), reviewed.** Nine statutes entered the
 corpus. q056 (§ 152 AO), q057 (§ 14 UStG), q059 (§ 6 EStG) and q061 (§ 4 EStG) moved from
 `out_of_corpus` to `answerable`; q073–q078 are new (§§ 14a, 15, 18 UStG, § 233a AO, § 7g EStG,
 and a false premise on the GWG limit). All ten are `reviewed: false`. Their key facts are verbatim
@@ -77,10 +77,15 @@ quotes from the corpus, and their notes name what the corpus does not cover (USt
 § 238 AO, § 9 EStG), which an answer must not fill in from model knowledge. q058 stays out of
 corpus: § 14 UStG sets the e-invoice obligation but holds no date; only its note changed.
 
-**GoBD (2026-12-05), awaiting owner review.** The first BMF-Schreiben entered the corpus as a
+**GoBD (2026-12-05), reviewed.** The first BMF-Schreiben entered the corpus as a
 consolidated reading version (ADR 0009), cut into margin numbers (`GoBD#rz121`). q079–q086 are
 new, all `reviewed: false`, key facts quoted verbatim. q079, q084 and q086 rest on wording added
 by the 2024 or 2025 amendments. Not changed, for the owner to decide: q010 (*Papierrechnungen
 einscannen*) and q013 (*geschäftliche E-Mails aufbewahren*) expect HGB-257 only, reviewed before
 the GoBD existed. GoBD Rz. 136 ff. (scanning) and Rz. 121 (e-mails) answer them too, and q013
 now ranks Rz. 121 first.
+
+**Owner review, 2026-12-05.** The owner reviewed the 18 cases of the two batches above (q056,
+q057, q059, q061, q073–q086) on a review sheet of those cases only (each next to the passages it
+cites, key facts highlighted) and accepted all of them unchanged. Every case in the set is now
+`reviewed: true`. Still open, for the owner: whether q010 and q013 should also expect `GoBD`.

@@ -93,8 +93,9 @@ cases (a client asking for internal firm procedure), labelled at document and pa
 by audience (client or staff). How it was reviewed is written down in
 [`eval/datasets/README.md`](eval/datasets/README.md): drafted with AI help, one independent model
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
-against the official text, and a human spot check of the 10 riskiest cases. The ten cases added
-with the last corpus batch await the owner's review.
+against the official text, and a human spot check of the 10 riskiest cases. The 18 cases added
+with the corpus expansion and the GoBD were reviewed by the owner on a sheet showing each case
+next to the passages it cites; every case in the set is now reviewed.
 
 Current baseline (BM25 over structural chunks, 18 documents and 327 sections, 74 graded
 questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md)):
