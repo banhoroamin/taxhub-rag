@@ -102,6 +102,21 @@ class HtmlLayout:
 
 
 @dataclass(frozen=True)
+class PdfLayout:
+    """How the pack's PDF sources are laid out (``[import.pdf]`` in pack.toml)."""
+
+    strip_patterns: tuple[str, ...] = ()
+    """Removed everywhere before anything else (multiline): page headers, page numbers."""
+    heading_patterns: tuple[str, ...] = ()
+    """A line matching one of these is a heading: it starts a block of its own, and an amendment
+    of the paragraph before it leaves it alone."""
+    block_patterns: tuple[str, ...] = ()
+    """A line matching one of these starts a new block inside a paragraph (bullet, example)."""
+    numbered_paragraphs: bool = False
+    """Paragraphs are numbered 1, 2, 3 ... at the start of a line (margin numbers)."""
+
+
+@dataclass(frozen=True)
 class DomainPack:
     name: str
     root: Path
@@ -115,6 +130,10 @@ class DomainPack:
     """Tier → visibility of a document's sections unless the document lists them as public."""
     section_markers: tuple[SectionMarker, ...] = ()
     html_layout: HtmlLayout | None = None
+    pdf_layout: PdfLayout | None = None
+    inbox_dir: Path | None = None
+    """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
+    document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
 
     def marker_for(self, tier: str) -> SectionMarker | None:
         return next((m for m in self.section_markers if tier in m.tiers), None)
@@ -191,6 +210,23 @@ def _html_layout(raw: dict[str, Any] | None, path: Path) -> HtmlLayout | None:
     )
 
 
+def _pdf_layout(raw: dict[str, Any] | None, path: Path) -> PdfLayout | None:
+    if raw is None:
+        return None
+    known = {"strip_patterns", "heading_patterns", "block_patterns", "numbered_paragraphs"}
+    if set(raw) - known:
+        raise PackError(f"{path}: unknown keys in import.pdf: {sorted(set(raw) - known)}")
+    layout = PdfLayout(
+        strip_patterns=tuple(raw.get("strip_patterns", ())),
+        heading_patterns=tuple(raw.get("heading_patterns", ())),
+        block_patterns=tuple(raw.get("block_patterns", ())),
+        numbered_paragraphs=bool(raw.get("numbered_paragraphs", False)),
+    )
+    for pattern in (*layout.strip_patterns, *layout.heading_patterns, *layout.block_patterns):
+        _compile(pattern, f"{path}: import.pdf pattern")
+    return layout
+
+
 def load_pack(pack_dir: Path) -> DomainPack:
     """Read and validate ``pack_dir/pack.toml``."""
     path = pack_dir / "pack.toml"
@@ -224,6 +260,10 @@ def load_pack(pack_dir: Path) -> DomainPack:
         raise PackError(f"{path}: visibility.default must map the pack's tiers to {VISIBILITIES}")
 
     root = pack_dir.resolve()
+    imports = raw.get("import", {})
+    known_imports = {"html", "pdf", "inbox"}
+    if set(imports) - known_imports:
+        raise PackError(f"{path}: unknown keys in import: {sorted(set(imports) - known_imports)}")
     return DomainPack(
         name=name,
         root=root,
@@ -235,7 +275,9 @@ def load_pack(pack_dir: Path) -> DomainPack:
         alias_separator=corpus.get("alias_separator", "|"),
         default_visibility=MappingProxyType(defaults),
         section_markers=_markers(raw.get("chunking", {}).get("markers", []), tiers, path),
-        html_layout=_html_layout(raw.get("import", {}).get("html"), path),
+        html_layout=_html_layout(imports.get("html"), path),
+        pdf_layout=_pdf_layout(imports.get("pdf"), path),
+        inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
     )
 
 

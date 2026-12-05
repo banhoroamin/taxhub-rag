@@ -66,9 +66,13 @@ def is_source_file(path: Path) -> bool:
 
 def document_from_file(path: Path, pack: DomainPack) -> Document:
     if path.suffix.lower() == ".pdf":
-        # The TypeScript ingest can read PDFs through an optional package; no PDF is in the
-        # corpus yet. The Python PDF parser comes with the parsers task of Phase 1.
-        raise CorpusError(f"{path.name}: PDF sources are not supported by the Python reader yet")
+        # A PDF is imported once into Markdown through the drop-box (ADR 0009), so both corpus
+        # readers see the same text. The TypeScript ingest still reads one through an optional
+        # package; no source uses that path.
+        raise CorpusError(
+            f"{path.name}: a PDF does not go into the corpus. Put it in the drop-box (sources/) "
+            "with a <id>.toml description and run `make ingest` (ADR 0009)"
+        )
 
     header, text = parse_front_matter(path.read_text(encoding="utf-8"), path.name)
     key = pack.field_names

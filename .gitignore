@@ -24,3 +24,9 @@ __pycache__/
 
 # Eval run outputs are regenerated; reports are committed
 eval/runs/
+
+# Raw source files in the drop-box (ADR 0009): downloaded again from their source_url. The
+# description (sources/<id>.toml) and the corpus file it produces are committed.
+sources/*
+!sources/*.toml
+!sources/README.md
