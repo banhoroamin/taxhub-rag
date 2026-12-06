@@ -95,8 +95,8 @@ by audience (client or staff). How it was reviewed is written down in
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
 against the official text, and a human spot check of the 10 riskiest cases. The 18 cases added
 with the corpus expansion and the GoBD were reviewed by the owner on a sheet showing each case
-next to the passages it cites. The 11 cases added or changed with the E-Rechnung letters are
-not reviewed yet.
+next to the passages it cites. The 11 cases added or changed with the E-Rechnung letters were
+reviewed the same way.
 
 Current baseline (BM25 over structural chunks, 20 documents and 428 sections, 84 graded
 questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-e-rechnung.md)):

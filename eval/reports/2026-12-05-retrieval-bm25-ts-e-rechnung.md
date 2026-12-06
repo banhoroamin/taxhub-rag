@@ -68,21 +68,25 @@
 > `sources/E-Rechnung-2026.toml`. Citations read "BMF E-Rechnung 2024 Rz. 35" although the
 > letters say "Rn.": the pack has one citation format for guidance, and Rz. and Rn. are the same
 > margin numbers.
+>
+> **After review (2026-12-06).** The owner accepted the 11 new cases. q079 now also expects
+> E-Rechnung-2024 Rn. 60 (the VAT side of the same rule): span Recall@5 0.613 → 0.609, every
+> other number unchanged. The generated part below is that re-run.
 
 # Retrieval eval — `bm25-ts`
 
-- Date: 2026-12-05
+- Date: 2026-12-06
 - System: Current app retriever: lib/bm25.ts, German tokenizer, aliases x3, titles x2, structural chunks (Absatz / handbook section)
-- Corpus version: 2026-12-05 (20 documents, 428 sections)
+- Corpus version: 2026-12-06 (20 documents, 428 sections)
 - Cases: 84 graded (with relevant documents), 12 refusal cases (no relevant documents, not graded here)
-- Relevance: document level in the tables, section level in the span rows. Unreviewed cases: 11
+- Relevance: document level in the tables, section level in the span rows. Unreviewed cases: 0
 
 ## Overall
 
 | Slice | n | Hit@1 | Hit@3 | Recall@5 | MRR | nDCG@10 |
 |---|---|---|---|---|---|---|
 | all | 84 | 0.679 | 0.929 | 0.917 | 0.800 | 0.827 |
-| random ranking (expected) | 84 | 0.055 | 0.163 | | | |
+| random ranking (expected) | 84 | 0.055 | 0.164 | | | |
 
 The random row is the floor: on a small corpus, Hit@3 and Recall@5 are easy to reach by chance. Hit@1 and MRR are the meaningful numbers until the corpus grows.
 
@@ -95,7 +99,7 @@ The random row is the floor: on a small corpus, Hit@3 and Recall@5 are easy to r
 | Recall@5 | 0.917 |
 | span Hit@1 | 0.345 |
 | span MRR | 0.480 |
-| span Recall@5 | 0.613 |
+| span Recall@5 | 0.609 |
 | chars in top 5 | 3,200 |
 | chars in top 12 | 8,778 |
 | client cases exposed@5 | 0.161 |
