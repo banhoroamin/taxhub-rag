@@ -27,8 +27,8 @@ sources/
 ## Amended guidance
 
 When a later letter amends a document instead of restating it, its instructions go into the
-description as data. Each `[[amendment]]` targets a margin number (`rz = 76`) or a heading
-(`heading = "1.6"`). The action is one of these:
+description as data. Each `[[amendment]]` targets a margin number (`rz = 76`, or `rz = "6a"`
+for one a letter inserts between 6 and 7) or a heading (`heading = "1.6"`). The action is one of these:
 
 | `action` | Fields | Effect |
 |---|---|---|
@@ -36,6 +36,11 @@ description as data. Each `[[amendment]]` targets a margin number (`rz = 76`) or
 | `set` | `text` | new wording of the whole paragraph ("wird wie folgt gefasst") |
 | `append` / `prepend` | `text`, `new_paragraph` | a sentence (or paragraph) added at the end / start |
 | `add` | `text` | a new paragraph after the previous number ("wird angefügt") |
+
+A letter that restates the paragraphs it changes instead of giving instructions (E-Rechnung
+2025: "wird in folgenden Randnummern geändert bzw. ergänzt") becomes one `set` or `add` per
+restated paragraph, with the paragraph as its item. A letter that supplements without amending
+(E-Rechnung 2026) is a document of its own, with its own description.
 
 Each `[[letter]]` lists all its item numbers. Every item must be applied or listed under
 `[[skipped]]` with a reason, or the import fails. Copy `old` from the extracted text, not from the

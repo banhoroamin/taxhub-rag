@@ -199,7 +199,9 @@ Exit criteria:
       0.409 → 0.379, the stopword fix had no effect. 18 with the GoBD, consolidated from the 2019
       letter and its 2024/2025 amendments, chunked by Rz.:
       `eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md`, 6 of 8 GoBD cases first, the 66 old
-      cases Hit@1 0.773 → 0.727)
+      cases Hit@1 0.773 → 0.727. 20 with the E-Rechnung letters of 2024 (consolidated with 2025)
+      and 2026: `eval/reports/2026-12-05-retrieval-bm25-ts-e-rechnung.md`, 4 of 10 E-Rechnung
+      cases first, the 74 old cases Hit@1 0.743 → 0.716)
 - [x] HTML import into the corpus (ADR 0008: parsed once into Markdown, both ingestions unchanged)
 - [x] PDF reader (pypdf, not pymupdf: AGPL) and a drop-box, `sources/<id>.toml` + raw file →
       `make ingest` (ADR 0009); amending letters applied as checked data

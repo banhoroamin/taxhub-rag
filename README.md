@@ -87,7 +87,7 @@ Full plan, decisions and exit criteria: [`docs/ROADMAP.md`](docs/ROADMAP.md).
 ## Evaluation
 
 Quality is measured against a golden set,
-[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 78 questions covering
+[`eval/datasets/golden.jsonl`](eval/datasets/golden.jsonl): 96 questions covering
 answerable, exact-reference, multi-hop, false-premise, out-of-corpus, prompt-injection and leak
 cases (a client asking for internal firm procedure), labelled at document and paragraph level and
 by audience (client or staff). How it was reviewed is written down in
@@ -95,15 +95,25 @@ by audience (client or staff). How it was reviewed is written down in
 review (38 cases corrected), every cited paragraph checked against the corpus and every statute
 against the official text, and a human spot check of the 10 riskiest cases. The 18 cases added
 with the corpus expansion and the GoBD were reviewed by the owner on a sheet showing each case
-next to the passages it cites; every case in the set is now reviewed.
+next to the passages it cites. The 11 cases added or changed with the E-Rechnung letters were
+reviewed the same way.
 
-Current baseline (BM25 over structural chunks, 18 documents and 327 sections, 74 graded
-questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md)):
+Current baseline (BM25 over structural chunks, 20 documents and 428 sections, 84 graded
+questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-e-rechnung.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.743** | 0.905 | **0.832** | 0.852 |
-| Random ranking | 0.062 | 0.183 | — | — |
+| BM25 (current) | **0.679** | 0.929 | **0.800** | 0.827 |
+| Random ranking | 0.055 | 0.163 | — | — |
+
+The two BMF-Schreiben on the E-Rechnung (2024 consolidated with its 2025 amendment, and the
+supplementary letter of 2026) bring 101 margin numbers and ten questions. BM25 ranks the right
+document first for four of them: the two letters share their vocabulary, and § 14 UStG competes
+for every question about invoices. The 74 earlier questions lose two first places net (Hit@1
+0.743 → 0.716), two of them to "E-Mail" and "PDF" passages of the new letters. Written down as a
+negative result, and the case for dense retrieval in Phase 2. Before the E-Rechnung, with the
+GoBD: Hit@1 0.743, MRR 0.832 on 74 questions
+([report](eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md)).
 
 The GoBD (one BMF-Schreiben, 185 margin-numbered paragraphs, consolidated from three letters)
 answer six of eight new questions with the right document first. They also cost the 66 earlier
@@ -177,6 +187,8 @@ This shapes the system rather than its footer:
 | `AO-152`, `AO-233a` | §§ 152, 233a AO — late-filing surcharge, interest | |
 | `EStG-4`, `EStG-6`, `EStG-7g` | §§ 4, 6, 7g EStG — business expenses, valuation, investment deduction | GWG limit €800, home office, gifts |
 | `GoBD` | BMF-Schreiben 28.11.2019 (GoBD) — electronic bookkeeping and retention | Consolidated reading version, amended 11.03.2024 and 14.07.2025 (e-invoices); cited by Rz. |
+| `E-Rechnung-2024` | BMF-Schreiben 15.10.2024 — mandatory e-invoicing between domestic businesses | Consolidated with the letter of 15.10.2025 (Rn. 6a, 35a, 51a … inserted); transition rules to 2027 |
+| `E-Rechnung-2026` | BMF-Schreiben 15.10.2026 — supplementary rules | Final invoices, construction, gross prices, sanctions; its own Rn. 1–28 |
 | `KANZLEI-*` | Firm handbook: intake, deadlines, fees, onboarding | **Synthetic**, labelled as such in data and UI |
 
 Statutes are verbatim from [gesetze-im-internet.de](https://www.gesetze-im-internet.de) (imported
@@ -188,7 +200,8 @@ the last amendment of the whole statute and the fetch date for the imported ones
 the 2019 BMF-Schreiben with the amending letters of 2024 and 2025 applied by the importer, each
 instruction checked against the text and each changed paragraph marked with the letter that
 changed it ([ADR 0009](docs/adr/0009-drop-box-and-consolidated-guidance.md)). The BMF publishes no
-consolidated version; the corpus calls this one *nichtamtlich*. Planned additions:
+consolidated version; the corpus calls this one *nichtamtlich*. The E-Rechnung letter of 2024 is
+built the same way from the 2025 letter, which restates the margin numbers it changes. Planned additions:
 [`corpus/_SOURCES.md`](corpus/_SOURCES.md).
 
 ## Try it

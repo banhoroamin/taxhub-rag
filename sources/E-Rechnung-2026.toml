@@ -1,0 +1,26 @@
+# E-Rechnung, ergänzende Regelungen: BMF-Schreiben vom 15.10.2026.
+#
+# `make ingest` reads this file, extracts the text from the PDF named in [source] and writes
+# corpus/E-Rechnung-2026.md (rag.ingest.inbox). The PDF is not committed: download it from
+# source_url into sources/ to re-import.
+#
+# This letter supplements the letters of 15.10.2024 and 15.10.2025 ("gilt ergänzend"); it does
+# not amend them. It has its own margin numbers, Rn. 1 to 28, and is a document of its own. The
+# consolidated 2024/2025 text is E-Rechnung-2024.toml.
+
+[document]
+id = "E-Rechnung-2026"
+tier = "verwaltungsanweisung"
+work = "BMF-Schreiben vom 15.10.2026 (E-Rechnung, ergänzende Regelungen)"
+citation = "BMF E-Rechnung 2026"
+title = "Einführung der obligatorischen elektronischen Rechnung bei Umsätzen zwischen inländischen Unternehmern ab dem 1. Januar 2025; Ergänzende Regelungen"
+source_url = "https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2"
+version = "BMF-Schreiben vom 15.10.2026, GZ III C 5 - S 7287-a/00019/021/017, Teil I (Rn. 1 bis 28). Ohne Inhaltsverzeichnis, ohne Teil II (Änderungen des Umsatzsteuer-Anwendungserlasses, Rn. 29) und ohne die Anwendungsregelung."
+# No aliases, as for the other BMF-Schreiben.
+
+[source]
+file = "2026-10-15-obligatorische-elektronische-rechnung.pdf"
+sha256 = "af65d13f4d06bec52c425a0a021b2526f5acaa70a8c8b8fc628d9785547b12e6"
+# From Rn. 1 (it comes before the first heading) to part II, which amends the UStAE.
+start = '^1 Nach Abstimmung'
+end = '^II\. Änderungen des Umsatzsteuer-Anwendungserlasses\s*$'

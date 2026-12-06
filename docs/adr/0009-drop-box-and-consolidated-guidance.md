@@ -83,3 +83,22 @@ because they say what the paragraph is about. The marker uses named groups in bo
 - Measured effect (eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md): one 185-section document
   shifts BM25's collection statistics for every other question. Document-level aliases are
   indexed 185 times, so the GoBD have none.
+
+## Addendum (2026-12-05): the E-Rechnung letters
+
+The second guidance through the drop-box tested the decision on three shapes it had not met:
+
+- **A letter that restates instead of instructing.** Part I of the letter of 15.10.2025 gives
+  the full new wording of each margin number it changes, changes in bold. Each restated number is
+  a `set`, each new one an `add`, with the number as its item. No new action was needed.
+- **Inserted numbers.** That letter adds Rn. 6a, 6b, 35a, 51a, 51b without renumbering. The
+  engine counts them like the PDF reader counts numbers (after 6 comes 7 or 6a, after 6a comes 7
+  or 6b), and the section marker of both ingestions accepts a letter suffix (`rz6a`).
+- **A letter that supplements.** The letter of 15.10.2026 adds rules "ergänzend" with its own
+  Rn. 1 to 28. Merging it into the 2024 text would invent a structure the BMF did not publish, so
+  it is a document of its own (`E-Rechnung-2026`).
+
+Parts that amend the Umsatzsteuer-Anwendungserlass are left out and named in `stand`: the corpus
+does not hold the UStAE. The pack's heading patterns gained Roman numerals ("II. ...") and a
+trailing dot ("2.1. ..."); the GoBD re-import is byte-identical. Citations keep "Rz." where these
+letters say "Rn.": one citation format per tier, and the numbers are the same.

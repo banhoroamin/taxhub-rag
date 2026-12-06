@@ -67,7 +67,8 @@ spend the time here: write down how a *client* would phrase it, not how a lawyer
 Aliases belong to the document and are indexed with **each of its sections**. For a statute with
 a handful of Absätze that is what you want. For a long guidance it is not: the GoBD have 185
 sections, and one alias ("digitale Belege") outranked § 257 HGB for an unrelated question. The
-GoBD have no aliases, measured in `eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md`.
+GoBD have no aliases, measured in `eval/reports/2026-12-05-retrieval-bm25-ts-gobd.md`, and
+neither have the E-Rechnung letters (73 and 28 sections).
 
 ## Validation
 

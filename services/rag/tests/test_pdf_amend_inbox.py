@@ -137,6 +137,38 @@ def test_a_wrong_transcription_fails() -> None:
         apply(BASE, parse(taken), HEADINGS)
 
 
+def test_paragraphs_inserted_between_two_numbers() -> None:
+    # A later letter adds 1a and 1b after 1 without renumbering, then restates 1b and 2.
+    raw = amendments(
+        {"nr": "1a", "rz": "1a", "action": "add", "text": "Children may borrow two items."},
+        {"nr": "1b", "rz": "1b", "action": "add", "text": "Guests may borrow none."},
+        {"nr": "1b2", "rz": "1b", "action": "set", "text": "Guests may borrow one item."},
+        {"nr": "2", "rz": "2", "action": "prepend", "text": "Not for guests."},
+    )
+    lines = apply(BASE, parse(raw), HEADINGS).split("\n")
+    assert lines[:8] == [
+        "1. General",
+        "1 Members may borrow five items. The desk decides.",
+        "1a Children may borrow two items.",
+        "[Changed by Letter 1 (Nr. 1a)]",
+        "1b Guests may borrow one item.",
+        "[Changed by Letter 1 (Nr. 1b, 1b2)]",
+        "2 Not for guests. Loans run for three weeks.",
+        "• renewals once,",
+    ]
+    # Inserted paragraphs are counted too: 1c needs 1b, and 1a cannot be added twice.
+    with pytest.raises(AmendmentError, match=r"Rz\. 1b not found"):
+        apply(BASE, parse(amendments({"nr": "1", "rz": "1c", "action": "add", "text": "x"})))
+    twice = amendments(
+        {"nr": "1", "rz": "1a", "action": "add", "text": "x"},
+        {"nr": "2", "rz": "1a", "action": "add", "text": "y"},
+    )
+    with pytest.raises(AmendmentError, match="already exists"):
+        apply(BASE, parse(twice), HEADINGS)
+    with pytest.raises(AmendmentError, match="rz must be"):
+        parse(amendments({"nr": "1", "rz": "a1", "action": "set", "text": "x"}))
+
+
 def test_every_item_of_a_letter_is_accounted_for() -> None:
     one = {"nr": "1", "rz": 1, "action": "set", "text": "x"}
     with pytest.raises(AmendmentError, match=r"not accounted for \['2'\]"):
