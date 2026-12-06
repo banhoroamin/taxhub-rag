@@ -99,12 +99,17 @@ next to the passages it cites. The 11 cases added or changed with the E-Rechnung
 reviewed the same way.
 
 Current baseline (BM25 over structural chunks, 20 documents and 428 sections, 84 graded
-questions, [full report](eval/reports/2026-12-05-retrieval-bm25-ts-e-rechnung.md)):
+questions, [full report](eval/reports/2026-12-06-retrieval-bm25-ts-satz.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.679** | 0.929 | **0.800** | 0.827 |
+| BM25 (current) | **0.690** | 0.929 | **0.808** | 0.832 |
 | Random ranking | 0.055 | 0.163 | — | — |
+
+Every statute now carries its sentence numbers ("§ 19 Abs. 3 ¹Ein … ²Der Verzicht"), so a
+passage can be cited as "Satz 2" (ADR 0010). Where the source prints none, hand-written rules
+write them; on six statutes they agree with dejure.org on 66 of 67 paragraphs. Small effect on
+retrieval (Hit@1 0.679 → 0.690): the four dejure copies lose tokens such as "1gesamtumsatz".
 
 The two BMF-Schreiben on the E-Rechnung (2024 consolidated with its 2025 amendment, and the
 supplementary letter of 2026) bring 101 margin numbers and ten questions. BM25 ranks the right

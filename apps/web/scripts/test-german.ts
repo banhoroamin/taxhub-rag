@@ -38,6 +38,13 @@ const faelle: [string, () => void][] = [
     assert.equal(betraegeZusammenfassen("20 km"), "20 km");
     assert.equal(betraegeZusammenfassen("§ 13 1234"), "§ 13 1234");
   }],
+  ["a sentence number is a separator, not part of the word", () => {
+    // The corpus writes "¹Gesamtumsatz ist ..."; the dejure copies used to say "1Gesamtumsatz",
+    // which gave the token "1gesamtumsatz" that no question contains.
+    assert.deepEqual(tokenisieren("¹Gesamtumsatz ist"), tokenisieren("Gesamtumsatz ist"));
+    assert.deepEqual(tokenisieren("verzichtet. ²Der Verzicht"), tokenisieren("verzichtet. Der Verzicht"));
+    assert.ok(tokenisieren("überschritten hat. ²In den 25 000 Euro").includes("25000"));
+  }],
 ];
 
 let fehler = 0;

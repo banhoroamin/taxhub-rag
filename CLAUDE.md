@@ -73,6 +73,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (parity-tested against ingest.ts), HTML reader and importer
                           (official page → corpus/<id>.md, ADR 0008), PDF reader,
                           amendments engine and drop-box (inbox.py, ADR 0009)
+                          sentence numbers (sentences.py, ADR 0010)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers
@@ -127,7 +128,8 @@ not resolve it at compile time. It is optional; a static import breaks the build
 `apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/` read and chunk `corpus/`. The section
 rules live in `pack.toml` (`[[chunking.markers]]`) and are mirrored by hand in `MARKER` in
 `ingest.ts`. `tests/test_ingest_parity.py` compares every chunk (id, citation, text, offsets,
-visibility, hash) and fails if they disagree. Change one, change the other.
+visibility, hash, sentences) and fails if they disagree. The sentence reader is `lib/saetze.ts`
+in TypeScript, `spans()` in `rag/ingest/sentences.py`. Change one, change the other.
 
 **Chunk ids contain `#` and `.`** (`UStG-19#abs3`, `KANZLEI-FRIST-01#2.2`). The model cites them
 inline as `[ID]`; the pattern that extracts them is `ZITAT_ID` in `apps/web/lib/types.ts`. A
@@ -191,7 +193,10 @@ vector store down → BM25 only).
 
 13 statutes (public domain under § 5 UrhG), 3 BMF-Schreiben, plus 4 synthetic firm-handbook documents **clearly
 labelled as synthetic** in data and UI. § 19, § 13b UStG, § 257 HGB, § 149 AO were taken from
-dejure.org and verified by hand; they keep sentence numbers glued to the first word ("1Ein").
+dejure.org and verified by hand. Every statute carries its sentence numbers as superscripts
+glued to the first word ("(3) ¹Ein … ²Der Verzicht", ADR 0010): printed by the source where it
+prints them, written by the importer's rules (`rag/ingest/sentences.py`) elsewhere. Chunks stay
+Absätze and list their sentences (`saetze`); numbers that do not run 1, 2, 3 fail ingestion.
 §§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG are imported from
 gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
 aliases, and never touches the four dejure files. A new statute goes into

@@ -27,6 +27,7 @@ from pathlib import Path
 from rag.domain import DomainPack, PackError, active_pack
 from rag.ingest.html import decode, html_to_text, page_title
 from rag.ingest.markdown import CorpusError, document_from_file, parse_front_matter
+from rag.ingest.sentences import number_sections
 
 FETCH_TIMEOUT_S = 30
 """A stalled server must not hang the import (CLAUDE.md: timeouts exist for a reason)."""
@@ -53,6 +54,15 @@ def fetch(source: str) -> tuple[bytes, str | None]:
         with urllib.request.urlopen(request, timeout=FETCH_TIMEOUT_S) as response:
             return response.read(), response.headers.get_content_charset()
     return Path(source).read_bytes(), None
+
+
+def with_sentence_numbers(text: str, tier: str | None, pack: DomainPack) -> str:
+    """Number the sentences of each section, for the tiers the pack counts sentences in."""
+    rules = pack.sentences
+    marker = pack.marker_for(tier) if tier else None
+    if rules is None or tier not in rules.tiers or marker is None:
+        return text
+    return number_sections(text, marker.pattern, rules)
 
 
 def render(header: dict[str, str], text: str, pack: DomainPack) -> str:
@@ -130,7 +140,8 @@ def main(argv: list[str] | None = None) -> int:
             raise CorpusError(f"pack {pack.name} has no [import.html] layout")
         raw, charset = fetch(args.source)
         markup = decode(raw, charset)
-        text = html_to_text(markup, pack.html_layout)
+        tier = args.tier or existing_header(pack.corpus_dir / f"{args.id}.md", pack).get("tier")
+        text = with_sentence_numbers(html_to_text(markup, pack.html_layout), tier, pack)
         title = args.title or page_title(markup, pack.html_layout)
         is_url = args.source.startswith(("http://", "https://"))
         fields: dict[str, str | None] = {

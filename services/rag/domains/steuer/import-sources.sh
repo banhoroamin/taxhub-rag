@@ -8,7 +8,8 @@
 # After a re-import: read the diff against the official page, then `make eval-retrieval`.
 #
 # The four statutes from dejure.org (AO-149, HGB-257, UStG-13b, UStG-19) are not imported here:
-# their text was verified by hand against the official version and keeps its sentence numbers.
+# their text was verified by hand against the official version. Sentence numbers: printed ones
+# are kept, the others written by the importer (ADR 0010).
 set -euo pipefail
 cd "$(dirname "$0")/../.."   # services/rag
 

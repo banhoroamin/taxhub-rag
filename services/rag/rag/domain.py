@@ -99,6 +99,30 @@ class HtmlLayout:
     """The element whose text is the document's title, when none is given."""
     skip_classes: tuple[str, ...] = ()
     """Elements left out with everything inside them (editorial numbering, notes)."""
+    sentence_class: str | None = None
+    """Elements holding a sentence number the page prints ("<sup>2</sup>"), written as a
+    superscript glued to the sentence (:mod:`rag.ingest.sentences`)."""
+
+
+@dataclass(frozen=True)
+class SentenceRules:
+    """How sentences are counted in the pack's paragraphs (``[chunking.sentences]``).
+
+    Numbering them is generic (:mod:`rag.ingest.sentences`); what ends a sentence in the pack's
+    language is not: its abbreviations, its month names, the words after which a number is a
+    reference ("Satz 2.") rather than an ordinal ("zum 10. Tag").
+    """
+
+    tiers: tuple[str, ...]
+    """Tiers whose paragraphs are numbered by sentence; a chunk of them carries its sentences."""
+    abbreviations: frozenset[str] = frozenset()
+    """Words that end with a full stop without ending a sentence ("Abs", "Nr"), without the stop.
+    A single letter ("z. B.") always counts as one."""
+    months: frozenset[str] = frozenset()
+    """A number before a full stop and a month is a date: "19. Oktober"."""
+    reference_words: frozenset[str] = frozenset()
+    """A number after one of these words and before a full stop ends a sentence: "nach Satz 2."
+    After any other word it is an ordinal: "bis zum 10. Tag"."""
 
 
 @dataclass(frozen=True)
@@ -131,6 +155,7 @@ class DomainPack:
     section_markers: tuple[SectionMarker, ...] = ()
     html_layout: HtmlLayout | None = None
     pdf_layout: PdfLayout | None = None
+    sentences: SentenceRules | None = None
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -199,7 +224,7 @@ def _html_layout(raw: dict[str, Any] | None, path: Path) -> HtmlLayout | None:
         content_class = raw["content_class"]
     except KeyError:
         raise PackError(f"{path}: import.html.content_class is required") from None
-    known = {"content_class", "paragraph_class", "title_class", "skip_classes"}
+    known = {"content_class", "paragraph_class", "title_class", "skip_classes", "sentence_class"}
     if set(raw) - known:
         raise PackError(f"{path}: unknown keys in import.html: {sorted(set(raw) - known)}")
     return HtmlLayout(
@@ -207,7 +232,29 @@ def _html_layout(raw: dict[str, Any] | None, path: Path) -> HtmlLayout | None:
         paragraph_class=raw.get("paragraph_class"),
         title_class=raw.get("title_class"),
         skip_classes=tuple(raw.get("skip_classes", ())),
+        sentence_class=raw.get("sentence_class"),
     )
+
+
+def _sentence_rules(
+    raw: dict[str, Any] | None, tiers: tuple[str, ...], path: Path
+) -> SentenceRules | None:
+    if raw is None:
+        return None
+    known = {"tiers", "abbreviations", "months", "reference_words"}
+    if set(raw) - known:
+        raise PackError(f"{path}: unknown keys in chunking.sentences: {sorted(set(raw) - known)}")
+    rules = SentenceRules(
+        tiers=tuple(raw.get("tiers", ())),
+        abbreviations=frozenset(raw.get("abbreviations", ())),
+        months=frozenset(raw.get("months", ())),
+        reference_words=frozenset(raw.get("reference_words", ())),
+    )
+    if not rules.tiers or set(rules.tiers) - set(tiers):
+        raise PackError(f"{path}: chunking.sentences.tiers must name tiers of the pack")
+    if any(a.endswith(".") for a in rules.abbreviations):
+        raise PackError(f"{path}: chunking.sentences.abbreviations are written without the stop")
+    return rules
 
 
 def _pdf_layout(raw: dict[str, Any] | None, path: Path) -> PdfLayout | None:
@@ -277,6 +324,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         section_markers=_markers(raw.get("chunking", {}).get("markers", []), tiers, path),
         html_layout=_html_layout(imports.get("html"), path),
         pdf_layout=_pdf_layout(imports.get("pdf"), path),
+        sentences=_sentence_rules(raw.get("chunking", {}).get("sentences"), tiers, path),
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
     )
 

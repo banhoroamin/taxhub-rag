@@ -65,6 +65,29 @@ id = "rz{n}"
 citation_split = '^(?P<doc>.+)$'
 citation = "{doc} Rz. {n}"
 
+# Sentences ("Satz") inside an Absatz, so a passage can be cited as "§ 19 Abs. 3 Satz 2 UStG".
+# The corpus writes them as printed law does, superscripts glued to the first word ("¹Ein ...
+# ²Der Verzicht"); the importer numbers the paragraphs of a new statute with these rules, and the
+# chunkers read the numbers back (rag/ingest/sentences.py). Measured against dejure.org's
+# numbering of the corpus statutes in tests/test_sentences.py.
+[chunking.sentences]
+tiers = ["gesetz"]
+# End with a full stop without ending a sentence (written without the stop).
+abbreviations = [
+  "Abs", "Nr", "Art", "Buchst", "Ziff", "Anl", "Rz", "Rn", "Tz", "ABl", "BGBl", "BStBl",
+  "vgl", "bzw", "ggf", "usw", "gem", "ff", "lfd", "Nrn", "Abschn",
+]
+months = [
+  "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+  "Oktober", "November", "Dezember",
+]
+# "... nach Absatz 2 Satz 1 Nummer 3." ends a sentence; "bis zum 10. Tag" does not.
+reference_words = [
+  "Satz", "Satzes", "Sätze", "Nummer", "Nummern", "Nr", "Absatz", "Absatzes", "Absätze",
+  "Abs", "Buchstabe", "Buchstaben", "Artikel", "Art", "§", "§§", "bis", "und", "oder", "Seite",
+  "S", "Anlage", "Halbsatz",
+]
+
 # The drop-box: sources/<id>.toml describes one document and names its raw file (PDF, HTML),
 # which stays out of git. `make ingest` imports every description whose raw file is present.
 [import]
@@ -76,9 +99,9 @@ inbox = "../../../../sources"
 content_class = "jnhtml"        # the first one is the statute; the footnote block has its own
 paragraph_class = "jurAbsatz"   # one per Absatz: "(1) ...", "(2) ..."
 title_class = "jnentitel"       # "Ausstellung von Rechnungen"
-# Sentence numbers (<sup class="Rec">2</sup>) would glue onto the next word ("2Entnahmen")
-# and reach the tokenizer as noise. Dropped until Satz becomes structure (ROADMAP, Phase 1).
-skip_classes = ["Rec"]
+# The page numbers sentences only inside list items (<sup class="Rec">2</sup>, "Nummer 5 Satz
+# 2"); they become superscripts. The Absatz's own sentences are numbered by the importer.
+sentence_class = "Rec"
 
 # BMF-Schreiben as PDF (GoBD): margin-numbered paragraphs ("Randziffern", Rz.), 1, 2, 3 ...
 [import.pdf]

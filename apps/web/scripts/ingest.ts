@@ -19,6 +19,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, basename } from "node:path";
+import { saetze, SATZ_TIERS } from "../lib/saetze";
 import type { Chunk, Corpus, Sichtbarkeit, Tier } from "../lib/types";
 import { KORPUS_JSON, KORPUS_QUELLEN } from "./pfade";
 
@@ -208,6 +209,15 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
     [start, ende]: [number, number]
   ): Chunk => {
     const text = doc.text.slice(start, ende);
+    let saetzeImText: [number, number][] = [];
+    if (SATZ_TIERS.has(k.tier)) {
+      try {
+        saetzeImText = saetze(text);
+      } catch (fehler) {
+        // A wrong number would be a wrong citation ("Satz 3" for what is Satz 4).
+        throw new Error(`${doc.datei}, Abschnitt ${abschnitt}: ${(fehler as Error).message}`);
+      }
+    }
     const offen = STANDARD_SICHTBARKEIT[k.tier] === "public" || (label !== null && k.oeffentlich.includes(label));
     return {
       id: abschnitt ? `${k.id}#${abschnitt}` : k.id,
@@ -222,6 +232,7 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
       zeichen: [start, ende],
       sichtbarkeit: offen ? "public" : "internal",
       hash: createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16),
+      saetze: saetzeImText,
       quelle: k.quelle,
       stand: k.stand,
       aliase: k.aliase,
