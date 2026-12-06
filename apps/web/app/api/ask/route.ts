@@ -151,7 +151,7 @@ export async function POST(req: Request) {
       tier: c.tier,
       titel: c.titel,
       text: c.text,
-      quelle: c.quelle,
+      url: c.url,
     }));
 
   const ergebnis: AskResponse = {

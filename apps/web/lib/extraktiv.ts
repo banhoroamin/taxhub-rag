@@ -92,7 +92,7 @@ export function extraktivBeantworten(frage: string): AskResponse {
     tier: t.chunk.tier,
     titel: t.chunk.titel,
     text: t.chunk.text,
-    quelle: t.chunk.quelle,
+    url: t.chunk.url,
   }));
 
   const auszuege = top

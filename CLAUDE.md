@@ -73,7 +73,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (parity-tested against ingest.ts), HTML reader and importer
                           (official page → corpus/<id>.md, ADR 0008), PDF reader,
                           amendments engine and drop-box (inbox.py, ADR 0009)
-                          sentence numbers (sentences.py, ADR 0010)
+                          sentence numbers (sentences.py, ADR 0010), section links
+                          (links.py: anchor, text fragment or PDF page, ADR 0011)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers
@@ -128,8 +129,10 @@ not resolve it at compile time. It is optional; a static import breaks the build
 `apps/web/scripts/ingest.ts` and `services/rag/rag/ingest/` read and chunk `corpus/`. The section
 rules live in `pack.toml` (`[[chunking.markers]]`) and are mirrored by hand in `MARKER` in
 `ingest.ts`. `tests/test_ingest_parity.py` compares every chunk (id, citation, text, offsets,
-visibility, hash, sentences) and fails if they disagree. The sentence reader is `lib/saetze.ts`
-in TypeScript, `spans()` in `rag/ingest/sentences.py`. Change one, change the other.
+visibility, hash, sentences, url) and fails if they disagree. The sentence reader is
+`lib/saetze.ts` in TypeScript, `spans()` in `rag/ingest/sentences.py`; section links are
+`lib/abschnittslink.ts` and `rag/ingest/links.py`, with the `[[links]]` rules of `pack.toml`
+mirrored in `REGELN`. Change one, change the other.
 
 **Chunk ids contain `#` and `.`** (`UStG-19#abs3`, `KANZLEI-FRIST-01#2.2`). The model cites them
 inline as `[ID]`; the pattern that extracts them is `ZITAT_ID` in `apps/web/lib/types.ts`. A

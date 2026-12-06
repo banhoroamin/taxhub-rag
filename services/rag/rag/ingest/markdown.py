@@ -106,7 +106,26 @@ def document_from_file(path: Path, pack: DomainPack) -> Document:
         path=path,
         visibility=visibility,
         public_sections=public_sections,
+        pages=_pages(header.get(key["pages"], ""), path, pack),
     )
+
+
+def _pages(raw: str, path: Path, pack: DomainPack) -> tuple[tuple[str, int], ...]:
+    """Parse "1=3 | 5=4": section 1 starts on page 3, section 5 on page 4.
+
+    Whether each section exists is checked by the chunker, which knows the sections.
+    """
+    pages: list[tuple[str, int]] = []
+    for entry in (e.strip() for e in raw.split(pack.alias_separator) if e.strip()):
+        section, sep, page = entry.partition("=")
+        if not sep or not section.strip() or not page.strip().isdigit() or int(page) < 1:
+            raise CorpusError(f'{path.name}: page entry "{entry}" is not "section=page"')
+        if pages and int(page) < pages[-1][1]:
+            raise CorpusError(f'{path.name}: page entry "{entry}" goes back a page')
+        pages.append((section.strip(), int(page)))
+    if len({s for s, _ in pages}) < len(pages):
+        raise CorpusError(f"{path.name}: a section is listed twice in the pages")
+    return tuple(pages)
 
 
 def _public_sections(raw: str, text: str, path: Path, pack: DomainPack) -> tuple[str, ...]:

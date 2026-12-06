@@ -6,6 +6,7 @@ fundstelle: BMF E-Rechnung 2026
 titel: Einführung der obligatorischen elektronischen Rechnung bei Umsätzen zwischen inländischen Unternehmern ab dem 1. Januar 2025; Ergänzende Regelungen
 quelle: https://www.bundesfinanzministerium.de/Content/DE/Downloads/BMF_Schreiben/Steuerarten/Umsatzsteuer/Umsatzsteuer-Anwendungserlass/2026-10-15-obligatorische-elektronische-rechnung.pdf?__blob=publicationFile&v=2
 stand: BMF-Schreiben vom 15.10.2026, GZ III C 5 - S 7287-a/00019/021/017, Teil I (Rn. 1 bis 28). Ohne Inhaltsverzeichnis, ohne Teil II (Änderungen des Umsatzsteuer-Anwendungserlasses, Rn. 29) und ohne die Anwendungsregelung.
+seiten: 1=2 | 5=3 | 11=4 | 15=5 | 20=6 | 24=7 | 28=8
 ---
 1 Nach Abstimmung mit den obersten Finanzbehörden der Länder gilt ergänzend zu den BMF-Schreiben vom 15. Oktober 2024, BStBl I S. 1320, und vom 15. Oktober 2025, BStBl I S. 1806, hinsichtlich der Einführung der obligatorischen E-Rechnung das Folgende. Diese Regelungen werden zu gegebener Zeit noch im Hinblick auf die dann bestehenden Anforderungen des Meldesystems überprüft und ggf. angepasst.
 I. Ergänzende Regelungen zu E-Rechnungen

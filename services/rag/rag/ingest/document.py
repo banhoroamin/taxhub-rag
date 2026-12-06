@@ -37,6 +37,10 @@ class Document:
     """Visibility of every section not listed in ``public_sections`` (the tier's default)."""
     public_sections: tuple[str, ...] = ()
     """Sections of an internal document that clients may see, e.g. ("1.4", "1.5")."""
+    pages: tuple[tuple[str, int], ...] = ()
+    """For a document imported from a PDF: (section, page) where a new page starts, in order.
+    A section is on the page of the last entry at or before it: ``(("1", 3), ("5", 4))`` puts
+    sections 1 to 4 on page 3."""
 
     def visibility_of(self, section: str | None = None) -> str:
         """Who may see a section (``"2.5"`` in ``KANZLEI-FRIST-01#2.5``), or the whole document.
