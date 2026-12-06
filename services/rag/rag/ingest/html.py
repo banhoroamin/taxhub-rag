@@ -29,6 +29,7 @@ _INDENT = "\x01"
 _BLOCKS = frozenset(
     {"div", "p", "dl", "dd", "ul", "ol", "li", "table", "tr", "h1", "h2", "h3", "h4", "h5", "h6"}
 )
+_CELLS = frozenset({"td", "th"})
 # Elements with no closing tag: they never open a level.
 _VOID = frozenset({"br", "img", "hr", "meta", "link", "input", "area", "col", "wbr", "source"})
 
@@ -67,7 +68,9 @@ class _Extractor(HTMLParser):
             return
         if tag == "br":
             if not self.skip_depth:
-                self._break(_LINE)
+                # A table row is one line: a break inside a cell is layout ("im Jahr der
+                # Fertigstellung und<br/>in den folgenden 3 Jahren").
+                self.pieces.append(" ") if self._in_cell() else self._break(_LINE)
             return
         if tag in _VOID:
             return
@@ -100,6 +103,8 @@ class _Extractor(HTMLParser):
             if tag == "dt":
                 self.pieces.append(" ")
                 self.glue = True
+            elif tag in _CELLS:
+                self.pieces.append(" ")  # cells of a row are separated, never glued
             elif tag in _BLOCKS:
                 self._break(_LINE)
         self.depth -= 1
@@ -117,6 +122,9 @@ class _Extractor(HTMLParser):
             self.pieces.append(text)
             if text.strip():
                 self.glue = False
+
+    def _in_cell(self) -> bool:
+        return any(t in _CELLS for t in self.open)
 
     def _continues_item(self) -> bool:
         """Text on a new line inside a list item (<dd>), after a list nested in it: it belongs to
