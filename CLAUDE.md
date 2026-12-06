@@ -218,3 +218,5 @@ Planned (Phase 4): the same internal question asked as client and as staff, show
 gets an escalation and no internal passage.
 
 Number 3 is the point. Most demos answer everything. If it ever produces an answer, that is a P0 bug.
+`npm run test:retrieval` (CI) checks that questions 1 and 2 keep their document first; question 3
+is judged by the model, never by a retrieval score.
