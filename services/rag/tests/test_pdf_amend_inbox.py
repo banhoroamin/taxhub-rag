@@ -11,9 +11,9 @@ import pytest
 
 from rag.domain import PackError, PdfLayout, load_pack
 from rag.ingest.amend import AmendmentError, apply, parse
-from rag.ingest.inbox import InboxError, import_description
+from rag.ingest.inbox import InboxError, import_description, page_starts
 from rag.ingest.markdown import document_from_file
-from rag.ingest.pdf import pages_to_text
+from rag.ingest.pdf import pages_to_text, read_pages
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
 
@@ -50,6 +50,14 @@ def test_pages_become_one_line_per_block() -> None:
         "1.2 Children",
         "3 Children may borrow three items. Zumutbarkeitsgründen apply.",
     ]
+
+
+def test_each_numbered_paragraph_knows_its_page() -> None:
+    # Paragraph 1 is on page 2, paragraphs 2 and 3 on page 3: the page as the PDF counts it.
+    read = read_pages(PAGES, LAYOUT, start=r"^1\. General$", end=r"^This text is valid")
+    assert read.pages == {"1": 2, "2": 3, "3": 3}
+    assert read.text == pages_to_text(PAGES, LAYOUT, r"^1\. General$", r"^This text is valid")
+    assert page_starts(read.pages, "|") == "1=2 | 2=3"
 
 
 def test_hyphen_rules() -> None:

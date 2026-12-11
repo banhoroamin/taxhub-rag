@@ -21,6 +21,7 @@ from dataclasses import dataclass
 
 from rag.domain import DomainPack
 from rag.ingest.document import Document
+from rag.ingest.links import section_url
 from rag.ingest.markdown import CorpusError
 from rag.ingest.sentences import spans
 
@@ -58,6 +59,10 @@ class Chunk:
     sentences: tuple[tuple[int, int], ...] = ()
     """Where Satz 1, 2, 3 ... sit in ``text`` (start, end), read from their numbers ("¹Ein ...
     ²Der"). Empty when the section has one sentence, or its tier is not counted by sentence."""
+    url: str | None = None
+    """Where the citation links to: this section in its source (``…#Abs3``, a text fragment,
+    ``…pdf#page=12``), the document where the source has no deeper link, None for a source that
+    is not a web address (:mod:`rag.ingest.links`, ADR 0011)."""
 
     @property
     def content_hash(self) -> str:
@@ -74,6 +79,7 @@ def _chunk(
     heading: str | None,
     span: tuple[int, int],
     pack: DomainPack,
+    url: str | None,
 ) -> Chunk:
     text = doc.text[span[0] : span[1]]
     sentences: list[tuple[int, int]] = []
@@ -99,6 +105,7 @@ def _chunk(
         char_span=span,
         visibility=doc.visibility_of(label),
         sentences=tuple(sentences),
+        url=url,
     )
 
 
@@ -118,13 +125,15 @@ def chunk_document(doc: Document, pack: DomainPack) -> list[Chunk]:
             # internal while its author believes part of it is public. Say so instead.
             raise CorpusError(f"{doc.path.name}: public sections listed, but no section markers")
         whole = _span(doc.text, 0, len(doc.text))
-        return [_chunk(doc, None, None, doc.citation, None, whole, pack)]
+        return [_chunk(doc, None, None, doc.citation, None, whole, pack, section_url(doc, ()))]
 
     chunks: list[Chunk] = []
     preamble = _span(doc.text, 0, starts[0].start())
     if preamble[1] > preamble[0]:
-        chunks.append(_chunk(doc, PREAMBLE, None, doc.citation, None, preamble, pack))
+        url = section_url(doc, ())
+        chunks.append(_chunk(doc, PREAMBLE, None, doc.citation, None, preamble, pack, url))
 
+    order = [m.group("n") for m in starts]
     for i, match in enumerate(starts):
         label = match.group("n")
         end = starts[i + 1].start() if i + 1 < len(starts) else len(doc.text)
@@ -137,7 +146,18 @@ def chunk_document(doc: Document, pack: DomainPack) -> list[Chunk]:
             )
         heading = match.groupdict().get("heading")
         heading = heading.strip() if heading else None
-        chunks.append(_chunk(doc, marker.section_id(label), label, citation, heading, span, pack))
+        opening = match.group(0)
+        url = section_url(
+            doc,
+            pack.links,
+            label,
+            label_text=opening.strip(),
+            label_at=match.start() + len(opening) - len(opening.lstrip()),
+            section_text=doc.text[match.end() : end],
+            order=order,
+        )
+        section = marker.section_id(label)
+        chunks.append(_chunk(doc, section, label, citation, heading, span, pack, url))
 
     ids = [c.id for c in chunks]
     duplicates = sorted({i for i in ids if ids.count(i) > 1})

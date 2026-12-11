@@ -216,9 +216,11 @@ Exit criteria:
       importer's rules (66 of 67 Absätze agree with dejure.org, the difference is dejure's), and
       every chunk lists its sentences: `eval/reports/2026-12-06-retrieval-bm25-ts-satz.md`,
       Hit@1 0.679 → 0.690, span Recall@5 0.609 → 0.597)
-- [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
-      (every chunk has a section-level `fundstelle`, "§ 19 Abs. 3 UStG"; the URL is still the
-      page of the whole §, and handbook sections have none)
+- [x] Every chunk in the index resolves to a clickable `fundstelle` + URL
+      (ADR 0011: dejure.org anchors, `#Abs3`; text fragments on gesetze-im-internet.de, which
+      has no anchors, checked against the 95 official Absätze; PDF pages for the BMF letters,
+      checked against the 280 margin numbers of the original PDFs. Firm handbook sections have
+      no URL by design: internal, and synthetic)
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [x] Every chunk has a `visibility`, every golden case an `audience`
       (firm handbook labelled per section, 72 cases with `audience`, 6 `leak` cases; each chunk
