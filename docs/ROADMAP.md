@@ -191,7 +191,10 @@ Tasks:
    nothing for lexical retrieval; it matters for embeddings (chunking comparison report).
 
 Exit criteria:
-- [ ] Corpus of 30–50 sources (17 so far: 9 statutes imported from gesetze-im-internet.de,
+- [x] Corpus of 30–50 sources (30: §§ 12, 19a UStG, § 7 EStG, §§ 108, 109, 147, 355 AO, §§ 2, 3,
+      57 StBerG, `eval/reports/2026-12-06-retrieval-bm25-ts-corpus-30.md`: the 84 earlier cases
+      Hit@1 0.690 → 0.667 from new distractors, the 14 new cases first at document level, 4 of
+      14 at Absatz level. Earlier steps — 17: 9 statutes imported from gesetze-im-internet.de,
       `eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md`: on the 56 unchanged cases Hit@1
       0.786 → 0.750 from new distractors; two tokenizer defects found, stopwords with umlauts and
       amounts split on the thousands dot, fixed and measured in

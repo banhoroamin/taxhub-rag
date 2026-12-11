@@ -1,7 +1,620 @@
 {
   "version": "2026-12-06",
-  "dokumente": 20,
+  "dokumente": 30,
   "chunks": [
+    {
+      "id": "AO-108#abs1",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 1 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(1) Für die Berechnung von Fristen und für die Bestimmung von Terminen gelten die §§ 187 bis 193 des Bürgerlichen Gesetzbuchs entsprechend, soweit nicht durch die Absätze 2 bis 5 etwas anderes bestimmt ist.",
+      "zeichen": [
+        0,
+        206
+      ],
+      "sichtbarkeit": "public",
+      "hash": "c488758d3769350d",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%281%29,die%20Berechnung%20von",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-108#abs2",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 2 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(2) Der Lauf einer Frist, die von einer Behörde gesetzt wird, beginnt mit dem Tag, der auf die Bekanntgabe der Frist folgt, außer wenn der betroffenen Person etwas anderes mitgeteilt wird.",
+      "zeichen": [
+        208,
+        396
+      ],
+      "sichtbarkeit": "public",
+      "hash": "2fa4572906645756",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%282%29,Lauf%20einer%20Frist%2C",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-108#abs3",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 3 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(3) Fällt das Ende einer Frist auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend, so endet die Frist mit dem Ablauf des nächstfolgenden Werktags.",
+      "zeichen": [
+        398,
+        561
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6d22b5c1a15f4b1a",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%283%29,das%20Ende%20einer",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-108#abs4",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 4 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(4) Hat eine Behörde Leistungen nur für einen bestimmten Zeitraum zu erbringen, so endet dieser Zeitraum auch dann mit dem Ablauf seines letzten Tages, wenn dieser auf einen Sonntag, einen gesetzlichen Feiertag oder einen Sonnabend fällt.",
+      "zeichen": [
+        563,
+        801
+      ],
+      "sichtbarkeit": "public",
+      "hash": "e2b63aa02a6c0420",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%284%29,eine%20Beh%C3%B6rde%20Leistungen",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-108#abs5",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 5 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(5) Der von einer Behörde gesetzte Termin ist auch dann einzuhalten, wenn er auf einen Sonntag, gesetzlichen Feiertag oder Sonnabend fällt.",
+      "zeichen": [
+        803,
+        942
+      ],
+      "sichtbarkeit": "public",
+      "hash": "21d71ad47b0eaec7",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%285%29,von%20einer%20Beh%C3%B6rde",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-108#abs6",
+      "dokumentId": "AO-108",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 108 Abs. 6 AO",
+      "titel": "Fristen und Termine",
+      "ueberschrift": null,
+      "text": "(6) Ist eine Frist nach Stunden bestimmt, so werden Sonntage, gesetzliche Feiertage oder Sonnabende mitgerechnet.",
+      "zeichen": [
+        944,
+        1057
+      ],
+      "sichtbarkeit": "public",
+      "hash": "f3a7f2bd543249c2",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__108.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__108.html#:~:text=%286%29,eine%20Frist%20nach",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristberechnung",
+        "Frist berechnen",
+        "wann endet die Frist",
+        "Frist am Wochenende",
+        "Frist fällt auf Samstag",
+        "Frist fällt auf Sonntag",
+        "Frist an einem Feiertag",
+        "nächster Werktag"
+      ]
+    },
+    {
+      "id": "AO-109#abs1",
+      "dokumentId": "AO-109",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 109 Abs. 1 AO",
+      "titel": "Verlängerung von Fristen",
+      "ueberschrift": null,
+      "text": "(1) ¹Fristen zur Einreichung von Steuererklärungen und Fristen, die von einer Finanzbehörde gesetzt sind, können vorbehaltlich des Absatzes 2 verlängert werden. ²Sind solche Fristen bereits abgelaufen, können sie vorbehaltlich des Absatzes 2 rückwirkend verlängert werden, insbesondere wenn es unbillig wäre, die durch den Fristablauf eingetretenen Rechtsfolgen bestehen zu lassen.",
+      "zeichen": [
+        0,
+        381
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6c101cd9ef6be587",
+      "saetze": [
+        [
+          4,
+          160
+        ],
+        [
+          161,
+          381
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__109.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__109.html#:~:text=%281%29,zur%20Einreichung%20von",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristverlängerung",
+        "Frist verlängern",
+        "Fristverlängerung beantragen",
+        "Verlängerung der Abgabefrist",
+        "rückwirkende Fristverlängerung",
+        "mehr Zeit für die Steuererklärung"
+      ]
+    },
+    {
+      "id": "AO-109#abs2",
+      "dokumentId": "AO-109",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 109 Abs. 2 AO",
+      "titel": "Verlängerung von Fristen",
+      "ueberschrift": null,
+      "text": "(2) ¹Absatz 1 ist\n1. in den Fällen des § 149 Absatz 3 auf Zeiträume nach dem letzten Tag des Monats Februar des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres und\n2. in den Fällen des § 149 Absatz 4 auf Zeiträume nach dem in der Anordnung bestimmten Zeitpunkt\nnur anzuwenden, falls der Steuerpflichtige ohne Verschulden verhindert ist oder war, die Steuererklärungsfrist einzuhalten. ²Bei Steuerpflichtigen, die ihren Gewinn aus Land- und Forstwirtschaft nach einem vom Kalenderjahr abweichenden Wirtschaftsjahr ermitteln, tritt an die Stelle des letzten Tages des Monats Februar der 31. Juli des zweiten auf den Besteuerungszeitraum folgenden Kalenderjahres. ³Das Verschulden eines Vertreters oder eines Erfüllungsgehilfen ist dem Steuerpflichtigen zuzurechnen.",
+      "zeichen": [
+        383,
+        1160
+      ],
+      "sichtbarkeit": "public",
+      "hash": "67b69ab2e7da370e",
+      "saetze": [
+        [
+          4,
+          398
+        ],
+        [
+          399,
+          674
+        ],
+        [
+          675,
+          777
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__109.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__109.html#:~:text=%282%29,1%20ist",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristverlängerung",
+        "Frist verlängern",
+        "Fristverlängerung beantragen",
+        "Verlängerung der Abgabefrist",
+        "rückwirkende Fristverlängerung",
+        "mehr Zeit für die Steuererklärung"
+      ]
+    },
+    {
+      "id": "AO-109#abs3",
+      "dokumentId": "AO-109",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 109 Abs. 3 AO",
+      "titel": "Verlängerung von Fristen",
+      "ueberschrift": null,
+      "text": "(3) Die Finanzbehörde kann die Verlängerung der Frist mit einer Nebenbestimmung versehen, insbesondere von einer Sicherheitsleistung abhängig machen.",
+      "zeichen": [
+        1162,
+        1311
+      ],
+      "sichtbarkeit": "public",
+      "hash": "1a0282ffbc7f7f69",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__109.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__109.html#:~:text=%283%29,Finanzbeh%C3%B6rde%20kann%20die",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristverlängerung",
+        "Frist verlängern",
+        "Fristverlängerung beantragen",
+        "Verlängerung der Abgabefrist",
+        "rückwirkende Fristverlängerung",
+        "mehr Zeit für die Steuererklärung"
+      ]
+    },
+    {
+      "id": "AO-109#abs4",
+      "dokumentId": "AO-109",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 109 Abs. 4 AO",
+      "titel": "Verlängerung von Fristen",
+      "ueberschrift": null,
+      "text": "(4) Fristen zur Einreichung von Steuererklärungen und Fristen, die von einer Finanzbehörde gesetzt sind, können ausschließlich automationsgestützt verlängert werden, sofern zur Prüfung der Fristverlängerung ein automationsgestütztes Risikomanagementsystem nach § 88 Absatz 5 eingesetzt wird und kein Anlass dazu besteht, den Einzelfall durch Amtsträger zu bearbeiten.",
+      "zeichen": [
+        1313,
+        1680
+      ],
+      "sichtbarkeit": "public",
+      "hash": "2906600830c7f7bb",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__109.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__109.html#:~:text=%284%29,zur%20Einreichung%20von",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Fristverlängerung",
+        "Frist verlängern",
+        "Fristverlängerung beantragen",
+        "Verlängerung der Abgabefrist",
+        "rückwirkende Fristverlängerung",
+        "mehr Zeit für die Steuererklärung"
+      ]
+    },
+    {
+      "id": "AO-147#abs1",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 1 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(1) Die folgenden Unterlagen sind geordnet aufzubewahren:\n1. Bücher und Aufzeichnungen, Inventare, Jahresabschlüsse, Lageberichte, die Eröffnungsbilanz sowie die zu ihrem Verständnis erforderlichen Arbeitsanweisungen und sonstigen Organisationsunterlagen,\n2. die empfangenen Handels- oder Geschäftsbriefe,\n3. Wiedergaben der abgesandten Handels- oder Geschäftsbriefe,\n4. Buchungsbelege,\n4a. Unterlagen nach Artikel 15 Absatz 1 und Artikel 163 des Zollkodex der Union,\n5. sonstige Unterlagen, soweit sie für die Besteuerung von Bedeutung sind.",
+      "zeichen": [
+        0,
+        542
+      ],
+      "sichtbarkeit": "public",
+      "hash": "c75476e82cc06ac0",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%281%29,folgenden%20Unterlagen%20sind",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs2",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 2 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(2) Mit Ausnahme der Jahresabschlüsse, der Eröffnungsbilanz und der Unterlagen nach Absatz 1 Nummer 4a, sofern es sich bei letztgenannten Unterlagen um amtliche Urkunden oder handschriftlich zu unterschreibende nicht förmliche Präferenznachweise handelt, können die in Absatz 1 aufgeführten Unterlagen auch als Wiedergabe auf einem Bildträger oder auf anderen Datenträgern aufbewahrt werden, wenn dies den Grundsätzen ordnungsmäßiger Buchführung entspricht und sichergestellt ist, dass die Wiedergabe oder die Daten\n1. mit den empfangenen Handels- oder Geschäftsbriefen und den Buchungsbelegen bildlich und mit den anderen Unterlagen inhaltlich übereinstimmen, wenn sie lesbar gemacht werden,\n2. während der Dauer der Aufbewahrungsfrist jederzeit verfügbar sind, unverzüglich lesbar gemacht und maschinell ausgewertet werden können.",
+      "zeichen": [
+        544,
+        1376
+      ],
+      "sichtbarkeit": "public",
+      "hash": "1de8b9b3d1b836f0",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%282%29,Ausnahme%20der%20Jahresabschl%C3%BCsse%2C",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs3",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 3 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(3) ¹Die in Absatz 1 Nummer 1 und 4a aufgeführten Unterlagen sind zehn Jahre, die in Absatz 1 Nummer 4 aufgeführten Unterlagen acht Jahre und die sonstigen in Absatz 1 aufgeführten Unterlagen sechs Jahre aufzubewahren, sofern nicht in anderen Steuergesetzen kürzere Aufbewahrungsfristen zugelassen sind. ²Kürzere Aufbewahrungsfristen nach außersteuerlichen Gesetzen lassen die in Satz 1 bestimmte Frist unberührt. ³Bei empfangenen Lieferscheinen, die keine Buchungsbelege nach Absatz 1 Nummer 4 sind, endet die Aufbewahrungsfrist mit dem Erhalt der Rechnung. ⁴Für abgesandte Lieferscheine, die keine Buchungsbelege nach Absatz 1 Nummer 4 sind, endet die Aufbewahrungsfrist mit dem Versand der Rechnung. ⁵Die Aufbewahrungsfrist läuft jedoch nicht ab, soweit und solange die Unterlagen für Steuern von Bedeutung sind, für welche die Festsetzungsfrist noch nicht abgelaufen ist; § 169 Absatz 2 Satz 2 gilt nicht.",
+      "zeichen": [
+        1378,
+        2287
+      ],
+      "sichtbarkeit": "public",
+      "hash": "9fbd0c1475626192",
+      "saetze": [
+        [
+          4,
+          303
+        ],
+        [
+          304,
+          413
+        ],
+        [
+          414,
+          558
+        ],
+        [
+          559,
+          702
+        ],
+        [
+          703,
+          909
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%283%29,in%20Absatz%201",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs4",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 4 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(4) Die Aufbewahrungsfrist beginnt mit dem Schluss des Kalenderjahrs, in dem die letzte Eintragung in das Buch gemacht, das Inventar, die Eröffnungsbilanz, der Jahresabschluss oder der Lagebericht aufgestellt, der Handels- oder Geschäftsbrief empfangen oder abgesandt worden oder der Buchungsbeleg entstanden ist, ferner die Aufzeichnung vorgenommen worden ist oder die sonstigen Unterlagen entstanden sind.",
+      "zeichen": [
+        2289,
+        2696
+      ],
+      "sichtbarkeit": "public",
+      "hash": "a56c9b89246d32c2",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%284%29,Aufbewahrungsfrist%20beginnt%20mit",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs5",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 5 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(5) Wer aufzubewahrende Unterlagen in der Form einer Wiedergabe auf einem Bildträger oder auf anderen Datenträgern vorlegt, ist verpflichtet, auf seine Kosten diejenigen Hilfsmittel zur Verfügung zu stellen, die erforderlich sind, um die Unterlagen lesbar zu machen; auf Verlangen der Finanzbehörde hat er auf seine Kosten die Unterlagen unverzüglich ganz oder teilweise auszudrucken oder ohne Hilfsmittel lesbare Reproduktionen beizubringen.",
+      "zeichen": [
+        2698,
+        3140
+      ],
+      "sichtbarkeit": "public",
+      "hash": "4f4c72d25d5b485e",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%285%29,aufzubewahrende%20Unterlagen%20in",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs6",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 6 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(6) ¹Sind die Unterlagen nach Absatz 1 mit Hilfe eines Datenverarbeitungssystems erstellt worden, kann die Finanzbehörde im Rahmen einer Außenprüfung\n1. Einsicht in die gespeicherten Daten nehmen und das Datenverarbeitungssystem zur Prüfung dieser Unterlagen nutzen,\n2. verlangen, dass die Daten nach ihren Vorgaben maschinell ausgewertet zur Verfügung gestellt werden, oder\n3. verlangen, dass die Daten nach ihren Vorgaben in einem maschinell auswertbaren Format an sie übertragen werden.\n²Teilt der Steuerpflichtige der Finanzbehörde mit, dass sich seine Daten nach Absatz 1 bei einem Dritten befinden, so hat der Dritte\n1. der Finanzbehörde Einsicht in die für den Steuerpflichtigen gespeicherten Daten zu gewähren oder\n2. diese Daten nach den Vorgaben der Finanzbehörde maschinell auszuwerten oder\n3. ihr nach ihren Vorgaben die für den Steuerpflichtigen gespeicherten Daten in einem maschinell auswertbaren Format zu übertragen.\n³Die Kosten trägt der Steuerpflichtige. ⁴In den Fällen des Satzes 2 hat der mit der Außenprüfung betraute Amtsträger den in § 3 Satz 1 und § 4c Absatz 2 des Steuerberatungsgesetzes bezeichneten Personen sein Erscheinen in angemessener Frist anzukündigen. ⁵Sofern noch nicht mit einer Außenprüfung begonnen wurde, ist es im Fall eines Wechsels des Datenverarbeitungssystems oder im Fall der Auslagerung von aufzeichnungs- und aufbewahrungspflichtigen Daten aus dem Produktivsystem in ein anderes Datenverarbeitungssystem ausreichend, wenn der Steuerpflichtige nach Ablauf des fünften Kalenderjahres, das auf die Umstellung oder Auslagerung folgt, diese Daten ausschließlich auf einem maschinell lesbaren und maschinell auswertbaren Datenträger vorhält.",
+      "zeichen": [
+        3142,
+        4827
+      ],
+      "sichtbarkeit": "public",
+      "hash": "3a4f6b15069c84c6",
+      "saetze": [
+        [
+          4,
+          489
+        ],
+        [
+          490,
+          933
+        ],
+        [
+          934,
+          973
+        ],
+        [
+          974,
+          1188
+        ],
+        [
+          1189,
+          1685
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%286%29,die%20Unterlagen%20nach",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
+    {
+      "id": "AO-147#abs7",
+      "dokumentId": "AO-147",
+      "abschnitt": "abs7",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 147 Abs. 7 AO",
+      "titel": "Ordnungsvorschriften für die Aufbewahrung von Unterlagen",
+      "ueberschrift": null,
+      "text": "(7) ¹Die Verarbeitung und Aufbewahrung der nach Absatz 6 zur Verfügung gestellten Daten ist auch auf mobilen Datenverarbeitungssystemen der Finanzbehörden unabhängig von deren Einsatzort zulässig. ²Die Finanzbehörde darf die nach Absatz 6 zur Verfügung gestellten und gespeicherten Daten bis zur Unanfechtbarkeit der die Daten betreffenden Verwaltungsakte auch auf den mobilen Datenverarbeitungssystemen unabhängig von deren Einsatzort aufbewahren.",
+      "zeichen": [
+        4829,
+        5277
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6b041915d56123dc",
+      "saetze": [
+        [
+          4,
+          196
+        ],
+        [
+          197,
+          448
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__147.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__147.html#:~:text=%287%29,Verarbeitung%20und%20Aufbewahrung",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Aufbewahrungsfrist",
+        "Aufbewahrungspflicht",
+        "wie lange Belege aufbewahren",
+        "Belege aufbewahren",
+        "Unterlagen aufbewahren Steuer",
+        "acht Jahre aufbewahren",
+        "Rechnungen aufbewahren",
+        "digitale Aufbewahrung",
+        "Datenzugriff",
+        "Betriebsprüfung Daten",
+        "Unterlagen vernichten"
+      ]
+    },
     {
       "id": "AO-149#abs1",
       "dokumentId": "AO-149",
@@ -1126,6 +1739,75 @@
         "Vollverzinsung",
         "Zinslauf",
         "Zinsen Steuernachforderung"
+      ]
+    },
+    {
+      "id": "AO-355#abs1",
+      "dokumentId": "AO-355",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 355 Abs. 1 AO",
+      "titel": "Einspruchsfrist",
+      "ueberschrift": null,
+      "text": "(1) ¹Der Einspruch nach § 347 Absatz 1 Satz 1 ist innerhalb eines Monats nach Bekanntgabe des Verwaltungsakts einzulegen. ²Ein Einspruch gegen eine Steueranmeldung ist innerhalb eines Monats nach Eingang der Steueranmeldung bei der Finanzbehörde, in den Fällen des § 168 Satz 2 innerhalb eines Monats nach Bekanntwerden der Zustimmung, einzulegen.",
+      "zeichen": [
+        0,
+        347
+      ],
+      "sichtbarkeit": "public",
+      "hash": "ee403c327153df33",
+      "saetze": [
+        [
+          4,
+          121
+        ],
+        [
+          122,
+          347
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__355.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__355.html#:~:text=%281%29,Einspruch%20nach%20%C2%A7",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Einspruchsfrist",
+        "Einspruch einlegen",
+        "Einspruch gegen Steuerbescheid",
+        "Steuerbescheid falsch",
+        "Frist für den Einspruch",
+        "ein Monat Einspruch",
+        "gegen den Bescheid wehren"
+      ]
+    },
+    {
+      "id": "AO-355#abs2",
+      "dokumentId": "AO-355",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Abgabenordnung (AO)",
+      "fundstelle": "§ 355 Abs. 2 AO",
+      "titel": "Einspruchsfrist",
+      "ueberschrift": null,
+      "text": "(2) Der Einspruch nach § 347 Absatz 1 Satz 2 ist unbefristet.",
+      "zeichen": [
+        349,
+        410
+      ],
+      "sichtbarkeit": "public",
+      "hash": "1357465144126036",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ao_1977/__355.html",
+      "url": "https://www.gesetze-im-internet.de/ao_1977/__355.html#:~:text=%282%29,Einspruch%20nach%20%C2%A7",
+      "stand": "Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Einspruchsfrist",
+        "Einspruch einlegen",
+        "Einspruch gegen Steuerbescheid",
+        "Steuerbescheid falsch",
+        "Frist für den Einspruch",
+        "ein Monat Einspruch",
+        "gegen den Bescheid wehren"
       ]
     },
     {
@@ -4379,6 +5061,447 @@
         "1-Prozent-Regelung",
         "Elektroauto Dienstwagen",
         "Bewertung Anlagevermögen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs1",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 1 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(1) ¹Bei Wirtschaftsgütern, deren Verwendung oder Nutzung durch den Steuerpflichtigen zur Erzielung von Einkünften sich erfahrungsgemäß auf einen Zeitraum von mehr als einem Jahr erstreckt, ist jeweils für ein Jahr der Teil der Anschaffungs- oder Herstellungskosten abzusetzen, der bei gleichmäßiger Verteilung dieser Kosten auf die Gesamtdauer der Verwendung oder Nutzung auf ein Jahr entfällt (Absetzung für Abnutzung in gleichen Jahresbeträgen). ²Die Absetzung bemisst sich hierbei nach der betriebsgewöhnlichen Nutzungsdauer des Wirtschaftsguts. ³Als betriebsgewöhnliche Nutzungsdauer des Geschäfts- oder Firmenwerts eines Gewerbebetriebs oder eines Betriebs der Land- und Forstwirtschaft gilt ein Zeitraum von 15 Jahren. ⁴Im Jahr der Anschaffung oder Herstellung des Wirtschaftsguts vermindert sich für dieses Jahr der Absetzungsbetrag nach Satz 1 um jeweils ein Zwölftel für jeden vollen Monat, der dem Monat der Anschaffung oder Herstellung vorangeht. ⁵Bei Wirtschaftsgütern, die nach einer Verwendung zur Erzielung von Einkünften im Sinne des § 2 Absatz 1 Satz 1 Nummer 4 bis 7 in ein Betriebsvermögen eingelegt worden sind, mindert sich der Einlagewert um die Absetzungen für Abnutzung oder Substanzverringerung, Sonderabschreibungen oder erhöhte Absetzungen, die bis zum Zeitpunkt der Einlage vorgenommen worden sind, höchstens jedoch bis zu den fortgeführten Anschaffungs- oder Herstellungskosten; ist der Einlagewert niedriger als dieser Wert, bemisst sich die weitere Absetzung für Abnutzung vom Einlagewert. ⁶Bei beweglichen Wirtschaftsgütern des Anlagevermögens, bei denen es wirtschaftlich begründet ist, die Absetzung für Abnutzung nach Maßgabe der Leistung des Wirtschaftsguts vorzunehmen, kann der Steuerpflichtige dieses Verfahren statt der Absetzung für Abnutzung in gleichen Jahresbeträgen anwenden, wenn er den auf das einzelne Jahr entfallenden Umfang der Leistung nachweist. ⁷Absetzungen für außergewöhnliche technische oder wirtschaftliche Abnutzung sind zulässig; soweit der Grund hierfür in späteren Wirtschaftsjahren entfällt, ist in den Fällen der Gewinnermittlung nach § 4 Absatz 1 oder nach § 5 eine entsprechende Zuschreibung vorzunehmen.",
+      "zeichen": [
+        0,
+        2171
+      ],
+      "sichtbarkeit": "public",
+      "hash": "5c5de17a7b5960f7",
+      "saetze": [
+        [
+          4,
+          448
+        ],
+        [
+          449,
+          549
+        ],
+        [
+          550,
+          725
+        ],
+        [
+          726,
+          958
+        ],
+        [
+          959,
+          1521
+        ],
+        [
+          1522,
+          1899
+        ],
+        [
+          1900,
+          2171
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%281%29,Wirtschaftsg%C3%BCtern%2C%20deren%20Verwendung",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs2",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 2 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(2) ¹Bei beweglichen Wirtschaftsgütern des Anlagevermögens, die nach dem 30. Juni 2025 und vor dem 1. Januar 2028 angeschafft oder hergestellt worden sind, kann der Steuerpflichtige statt der Absetzung für Abnutzung in gleichen Jahresbeträgen die Absetzung für Abnutzung in fallenden Jahresbeträgen bemessen. ²Die Absetzung für Abnutzung in fallenden Jahresbeträgen kann nach einem unveränderlichen Prozentsatz vom jeweiligen Buchwert (Restwert) vorgenommen werden; der dabei anzuwendende Prozentsatz darf höchstens das Dreifache des bei der Absetzung für Abnutzung in gleichen Jahresbeträgen in Betracht kommenden Prozentsatzes betragen und 30 Prozent nicht übersteigen. ³Absatz 1 Satz 4 und § 7a Absatz 8 gelten entsprechend. ⁴Bei Wirtschaftsgütern, bei denen die Absetzung für Abnutzung in fallenden Jahresbeträgen bemessen wird, sind Absetzungen für außergewöhnliche technische oder wirtschaftliche Abnutzung nicht zulässig.",
+      "zeichen": [
+        2173,
+        3101
+      ],
+      "sichtbarkeit": "public",
+      "hash": "985ccceb4641f1e6",
+      "saetze": [
+        [
+          4,
+          308
+        ],
+        [
+          309,
+          671
+        ],
+        [
+          672,
+          727
+        ],
+        [
+          728,
+          928
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%282%29,beweglichen%20Wirtschaftsg%C3%BCtern%20des",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs2a",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs2a",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 2a EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(2a) ¹Bei Elektrofahrzeugen nach § 9 Absatz 2 des Kraftfahrzeugsteuergesetzes, die zum Anlagevermögen gehören und nach dem 30. Juni 2025 und vor dem 1. Januar 2028 angeschafft worden sind, können abweichend von Absatz 1 oder 2 als Absetzung für Abnutzung die folgenden Beträge in Prozent der Anschaffungskosten abgezogen werden: im Jahr der Anschaffung 75 Prozent, im ersten darauf folgenden Jahr zehn Prozent, im zweiten und dritten darauf folgenden Jahr jeweils fünf Prozent, im vierten darauf folgenden Jahr drei Prozent und im fünften darauf folgenden Jahr zwei Prozent. ²Satz 1 kann nur angewendet werden, wenn der Steuerpflichtige keine Sonderabschreibungen für das Wirtschaftsgut in Anspruch genommen hat. ³Absatz 1 Satz 4 gilt nicht.",
+      "zeichen": [
+        3103,
+        3844
+      ],
+      "sichtbarkeit": "public",
+      "hash": "0ab4f72e732c677e",
+      "saetze": [
+        [
+          5,
+          574
+        ],
+        [
+          575,
+          712
+        ],
+        [
+          713,
+          741
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%282a%29,Elektrofahrzeugen%20nach%20%C2%A7",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs3",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 3 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(3) ¹Der Übergang von der Absetzung für Abnutzung in fallenden Jahresbeträgen zur Absetzung für Abnutzung in gleichen Jahresbeträgen ist zulässig. ²In diesem Fall bemisst sich die Absetzung für Abnutzung vom Zeitpunkt des Übergangs an nach dem dann noch vorhandenen Restwert und der Restnutzungsdauer des einzelnen Wirtschaftsguts. ³Der Übergang von der Absetzung für Abnutzung in gleichen Jahresbeträgen zur Absetzung für Abnutzung in fallenden Jahresbeträgen ist nicht zulässig.",
+      "zeichen": [
+        3846,
+        4326
+      ],
+      "sichtbarkeit": "public",
+      "hash": "a89384a211eb3c9d",
+      "saetze": [
+        [
+          4,
+          146
+        ],
+        [
+          147,
+          331
+        ],
+        [
+          332,
+          480
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%283%29,%C3%9Cbergang%20von%20der",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs4",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 4 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(4) ¹Bei Gebäuden sind abweichend von Absatz 1 als Absetzung für Abnutzung die folgenden Beträge bis zur vollen Absetzung abzuziehen:\n1. bei Gebäuden, soweit sie zu einem Betriebsvermögen gehören und nicht Wohnzwecken dienen und für die der Bauantrag nach dem 31. März 1985 gestellt worden ist, jährlich 3 Prozent,\n2. bei Gebäuden, soweit sie die Voraussetzungen der Nummer 1 nicht erfüllen und die\na) nach dem 31. Dezember 2022 fertiggestellt worden sind, jährlich 3 Prozent,\nb) vor dem 1. Januar 2023 und nach dem 31. Dezember 1924 fertiggestellt worden sind, jährlich 2 Prozent,\nc) vor dem 1. Januar 1925 fertiggestellt worden sind, jährlich 2,5 Prozent\nder Anschaffungs- oder Herstellungskosten; Absatz 1 Satz 5 gilt entsprechend. ²Beträgt die tatsächliche Nutzungsdauer eines Gebäudes in den Fällen des Satzes 1 Nummer 1 und 2 Buchstabe a weniger als 33 Jahre, in den Fällen des Satzes 1 Nummer 2 Buchstabe b weniger als 50 Jahre, in den Fällen des Satzes 1 Nummer 2 Buchstabe c weniger als 40 Jahre, so können anstelle der Absetzungen nach Satz 1 die der tatsächlichen Nutzungsdauer entsprechenden Absetzungen für Abnutzung vorgenommen werden. ³Absatz 1 letzter Satz bleibt unberührt. ⁴Bei Gebäuden im Sinne der Nummer 2 rechtfertigt die für Gebäude im Sinne der Nummer 1 geltende Regelung weder die Anwendung des Absatzes 1 letzter Satz noch den Ansatz des niedrigeren Teilwerts (§ 6 Absatz 1 Nummer 1 Satz 2).",
+      "zeichen": [
+        4328,
+        5745
+      ],
+      "sichtbarkeit": "public",
+      "hash": "c2d006b9b74211b0",
+      "saetze": [
+        [
+          4,
+          734
+        ],
+        [
+          735,
+          1149
+        ],
+        [
+          1150,
+          1190
+        ],
+        [
+          1191,
+          1417
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%284%29,Geb%C3%A4uden%20sind%20abweichend",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs5",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs5",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 5 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(5) ¹Bei Gebäuden, die in einem Mitgliedstaat der Europäischen Union oder einem anderen Staat belegen sind, auf den das Abkommen über den Europäischen Wirtschaftsraum (EWR-Abkommen) angewendet wird, und die vom Steuerpflichtigen hergestellt oder bis zum Ende des Jahres der Fertigstellung angeschafft worden sind, können abweichend von Absatz 4 als Absetzung für Abnutzung die folgenden Beträge abgezogen werden:\n1. bei Gebäuden im Sinne des Absatzes 4 Satz 1 Nummer 1, die vom Steuerpflichtigen auf Grund eines vor dem 1. Januar 1994 gestellten Bauantrags hergestellt oder auf Grund eines vor diesem Zeitpunkt rechtswirksam abgeschlossenen obligatorischen Vertrags angeschafft worden sind,\n   – im Jahr der Fertigstellung und in den folgenden 3 Jahren jeweils 10 Prozent,\n   – in den darauf folgenden 3 Jahren jeweils 5 Prozent,\n   – in den darauf folgenden 18 Jahren jeweils 2,5 Prozent,\n2. bei Gebäuden im Sinne des Absatzes 4 Satz 1 Nummer 2, die vom Steuerpflichtigen auf Grund eines vor dem 1. Januar 1995 gestellten Bauantrags hergestellt oder auf Grund eines vor diesem Zeitpunkt rechtswirksam abgeschlossenen obligatorischen Vertrags angeschafft worden sind,\n   – im Jahr der Fertigstellung und in den folgenden 7 Jahren jeweils 5 Prozent,\n   – in den darauf folgenden 6 Jahren jeweils 2,5 Prozent,\n   – in den darauf folgenden 36 Jahren jeweils 1,25 Prozent,\n3. bei Gebäuden im Sinne des Absatzes 4 Satz 1 Nummer 2, soweit sie Wohnzwecken dienen, die vom Steuerpflichtigen\na) auf Grund eines nach dem 28. Februar 1989 und vor dem 1. Januar 1996 gestellten Bauantrags hergestellt oder nach dem 28. Februar 1989 auf Grund eines nach dem 28. Februar 1989 und vor dem 1. Januar 1996 rechtswirksam abgeschlossenen obligatorischen Vertrags angeschafft worden sind,\n   – im Jahr der Fertigstellung und in den folgenden 3 Jahren jeweils 7 Prozent,\n   – in den darauf folgenden 6 Jahren jeweils 5 Prozent,\n   – in den darauf folgenden 6 Jahren jeweils 2 Prozent,\n   – in den darauf folgenden 24 Jahren jeweils 1,25 Prozent,\nb) auf Grund eines nach dem 31. Dezember 1995 und vor dem 1. Januar 2004 gestellten Bauantrags hergestellt oder auf Grund eines nach dem 31. Dezember 1995 und vor dem 1. Januar 2004 rechtswirksam abgeschlossenen obligatorischen Vertrags angeschafft worden sind,\n   – im Jahr der Fertigstellung und in den folgenden 7 Jahren jeweils 5 Prozent,\n   – in den darauf folgenden 6 Jahren jeweils 2,5 Prozent,\n   – in den darauf folgenden 36 Jahren jeweils 1,25 Prozent,\nc) auf Grund eines nach dem 31. Dezember 2003 und vor dem 1. Januar 2006 gestellten Bauantrags hergestellt oder auf Grund eines nach dem 31. Dezember 2003 und vor dem 1. Januar 2006 rechtswirksam abgeschlossenen obligatorischen Vertrags angeschafft worden sind,\n   – im Jahr der Fertigstellung und in den folgenden 9 Jahren jeweils 4 Prozent,\n   – in den darauf folgenden 8 Jahren jeweils 2,5 Prozent,\n   – in den darauf folgenden 32 Jahren jeweils 1,25 Prozent,\nder Anschaffungs- oder Herstellungskosten. ²Im Fall der Anschaffung kann Satz 1 nur angewendet werden, wenn der Hersteller für das veräußerte Gebäude weder Absetzungen für Abnutzung nach Satz 1 vorgenommen noch erhöhte Absetzungen oder Sonderabschreibungen in Anspruch genommen hat. ³Absatz 1 Satz 4 gilt nicht.",
+      "zeichen": [
+        5747,
+        9009
+      ],
+      "sichtbarkeit": "public",
+      "hash": "f7806dcd2ea99efa",
+      "saetze": [
+        [
+          4,
+          2993
+        ],
+        [
+          2994,
+          3233
+        ],
+        [
+          3234,
+          3262
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%285%29,Geb%C3%A4uden%2C%20die%20in",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs5a",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs5a",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 5a EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(5a) ¹Bei Gebäuden, die in einem Mitgliedstaat der Europäischen Union oder einem anderen Staat belegen sind, auf den das Abkommen über den Europäischen Wirtschaftsraum (EWR-Abkommen) angewendet wird, soweit sie Wohnzwecken dienen und vom Steuerpflichtigen hergestellt oder bis zum Ende des Jahres der Fertigstellung angeschafft worden sind, kann statt der Absetzung für Abnutzung in gleichen Jahresbeträgen nach Absatz 4 Nummer 2 Buchstabe a die Absetzung für Abnutzung in fallenden Jahresbeträgen erfolgen, wenn mit der Herstellung nach dem 30. September 2023 und vor dem 1. Oktober 2029 begonnen wurde oder die Anschaffung auf Grund eines nach dem 30. September 2023 und vor dem 1. Oktober 2029 rechtswirksam abgeschlossenen obligatorischen Vertrags erfolgt. ²Als Beginn der Herstellung gilt das Datum in der nach den jeweiligen landesrechtlichen Vorschriften einzureichenden Baubeginnsanzeige. ³Sollten landesrechtlich im Einzelfall keine Baubeginnsanzeigen vorgeschrieben sein, hat der Steuerpflichtige zu erklären, dass er den Baubeginn gegenüber der zuständigen Baubehörde freiwillig angezeigt hat. ⁴Die Absetzung für Abnutzung in fallenden Jahresbeträgen kann nach einem unveränderlichen Prozentsatz in Höhe von 5 Prozent vom jeweiligen Buchwert (Restwert) vorgenommen werden. ⁵Absatz 1 Satz 4 gilt entsprechend. ⁶Bei Gebäuden, bei denen die Absetzung für Abnutzung in fallenden Jahresbeträgen bemessen wird, sind Absetzungen für außergewöhnliche technische oder wirtschaftliche Abnutzung nicht zulässig. ⁷Der Übergang von der Absetzung für Abnutzung in fallenden Jahresbeträgen zur Absetzung für Abnutzung in gleichen Jahresbeträgen ist zulässig. ⁸Die weitere Absetzung für Abnutzung bemisst sich nach dem Übergang zur Absetzung für Abnutzung im Sinne des Absatzes 4 vom Restwert und dem nach Absatz 4 unter Berücksichtigung der Restnutzungsdauer maßgebenden Prozentsatz.",
+      "zeichen": [
+        9011,
+        10890
+      ],
+      "sichtbarkeit": "public",
+      "hash": "e871ea9a821cbb7b",
+      "saetze": [
+        [
+          5,
+          760
+        ],
+        [
+          761,
+          896
+        ],
+        [
+          897,
+          1104
+        ],
+        [
+          1105,
+          1283
+        ],
+        [
+          1284,
+          1319
+        ],
+        [
+          1320,
+          1511
+        ],
+        [
+          1512,
+          1654
+        ],
+        [
+          1655,
+          1879
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%285a%29,Geb%C3%A4uden%2C%20die%20in",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs5b",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs5b",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 5b EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(5b) Die Absätze 4 bis 5a sind auf Gebäudeteile, die selbständige unbewegliche Wirtschaftsgüter sind, sowie auf Eigentumswohnungen und auf im Teileigentum stehende Räume entsprechend anzuwenden.",
+      "zeichen": [
+        10892,
+        11086
+      ],
+      "sichtbarkeit": "public",
+      "hash": "a2f25556eb1099ba",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%285b%29,Abs%C3%A4tze%204%20bis",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
+      ]
+    },
+    {
+      "id": "EStG-7#abs6",
+      "dokumentId": "EStG-7",
+      "abschnitt": "abs6",
+      "tier": "gesetz",
+      "werk": "Einkommensteuergesetz (EStG)",
+      "fundstelle": "§ 7 Abs. 6 EStG",
+      "titel": "Absetzung für Abnutzung oder Substanzverringerung",
+      "ueberschrift": null,
+      "text": "(6) Bei Bergbauunternehmen, Steinbrüchen und anderen Betrieben, die einen Verbrauch der Substanz mit sich bringen, ist Absatz 1 entsprechend anzuwenden; dabei sind Absetzungen nach Maßgabe des Substanzverzehrs zulässig (Absetzung für Substanzverringerung).",
+      "zeichen": [
+        11088,
+        11344
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6c06ecb350914e0a",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/estg/__7.html",
+      "url": "https://www.gesetze-im-internet.de/estg/__7.html#:~:text=%286%29,Bergbauunternehmen%2C%20Steinbr%C3%BCchen%20und",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Abschreibung",
+        "AfA",
+        "lineare Abschreibung",
+        "degressive Abschreibung",
+        "Nutzungsdauer",
+        "Abschreibung Gebäude",
+        "Gebäude-AfA",
+        "Immobilie abschreiben",
+        "Abschreibung Elektroauto",
+        "Firmenwert abschreiben",
+        "über mehrere Jahre absetzen"
       ]
     },
     {
@@ -9581,6 +10704,567 @@
       ]
     },
     {
+      "id": "StBerG-2#abs1",
+      "dokumentId": "StBerG-2",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 2 Abs. 1 StBerG",
+      "titel": "Geschäftsmäßige Hilfeleistung",
+      "ueberschrift": null,
+      "text": "(1) ¹Die Hilfeleistung in Steuersachen darf geschäftsmäßig nur von Personen und Vereinigungen ausgeübt werden, die hierzu befugt sind. ²Dies gilt ohne Unterschied für hauptberufliche, nebenberufliche, entgeltliche oder unentgeltliche Tätigkeiten und dient dem Schutz der Rechtsuchenden, des Rechtsverkehrs und der Rechtsordnung vor unqualifizierter Hilfeleistung in Steuersachen.",
+      "zeichen": [
+        0,
+        379
+      ],
+      "sichtbarkeit": "public",
+      "hash": "9da07dc670d4ff65",
+      "saetze": [
+        [
+          4,
+          134
+        ],
+        [
+          135,
+          379
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__2.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__2.html#:~:text=%281%29,Hilfeleistung%20in%20Steuersachen",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Steuerberatung",
+        "wer darf Steuerberatung machen",
+        "unerlaubte Steuerberatung",
+        "Hilfeleistung in Steuersachen",
+        "Steuerhilfe",
+        "Buchhaltung machen lassen",
+        "Belege kontieren",
+        "Buchungsanweisungen"
+      ]
+    },
+    {
+      "id": "StBerG-2#abs2",
+      "dokumentId": "StBerG-2",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 2 Abs. 2 StBerG",
+      "titel": "Geschäftsmäßige Hilfeleistung",
+      "ueberschrift": null,
+      "text": "(2) Hilfeleistung in Steuersachen ist jede Tätigkeit in fremden Angelegenheiten im Anwendungsbereich dieses Gesetzes, sobald sie eine rechtliche Prüfung des Einzelfalls erfordert.",
+      "zeichen": [
+        381,
+        560
+      ],
+      "sichtbarkeit": "public",
+      "hash": "2844d90f1c0c392c",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__2.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__2.html#:~:text=%282%29,in%20Steuersachen%20ist",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Steuerberatung",
+        "wer darf Steuerberatung machen",
+        "unerlaubte Steuerberatung",
+        "Hilfeleistung in Steuersachen",
+        "Steuerhilfe",
+        "Buchhaltung machen lassen",
+        "Belege kontieren",
+        "Buchungsanweisungen"
+      ]
+    },
+    {
+      "id": "StBerG-2#abs3",
+      "dokumentId": "StBerG-2",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 2 Abs. 3 StBerG",
+      "titel": "Geschäftsmäßige Hilfeleistung",
+      "ueberschrift": null,
+      "text": "(3) ¹Nicht als Hilfeleistung in Steuersachen gelten\n1. die Erstattung wissenschaftlicher Gutachten und\n2. die Durchführung mechanischer Arbeitsgänge bei der Führung von Büchern und Aufzeichnungen, die für die Besteuerung von Bedeutung sind.\n²Satz 1 Nummer 2 gilt nicht für das Kontieren von Belegen und das Erteilen von Buchungsanweisungen.",
+      "zeichen": [
+        562,
+        902
+      ],
+      "sichtbarkeit": "public",
+      "hash": "b2c0de381a339448",
+      "saetze": [
+        [
+          4,
+          240
+        ],
+        [
+          241,
+          340
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__2.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__2.html#:~:text=%283%29,als%20Hilfeleistung%20in",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Steuerberatung",
+        "wer darf Steuerberatung machen",
+        "unerlaubte Steuerberatung",
+        "Hilfeleistung in Steuersachen",
+        "Steuerhilfe",
+        "Buchhaltung machen lassen",
+        "Belege kontieren",
+        "Buchungsanweisungen"
+      ]
+    },
+    {
+      "id": "StBerG-3",
+      "dokumentId": "StBerG-3",
+      "abschnitt": null,
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 3 StBerG",
+      "titel": "Befugnis zu unbeschränkter Hilfeleistung in Steuersachen",
+      "ueberschrift": null,
+      "text": "¹Zur geschäftsmäßigen Hilfeleistung in Steuersachen sind befugt:\n1. Steuerberater, Steuerbevollmächtigte, Rechtsanwälte, niedergelassene europäische Rechtsanwälte, Wirtschaftsprüfer und vereidigte Buchprüfer,\n2. Berufsausübungsgesellschaften nach den §§ 49 und 50 und im Sinne der Bundesrechtsanwaltsordnung,\n3. Gesellschaften nach § 44b Absatz 1 der Wirtschaftsprüferordnung, deren Gesellschafter oder Partner ausschließlich Wirtschaftsprüfer oder vereidigte Buchprüfer sind, sowie Wirtschaftsprüfungsgesellschaften und Buchprüfungsgesellschaften.\n4. (weggefallen)\n²Gesellschaften nach Satz 1 Nummer 2 und 3 handeln durch ihre Gesellschafter und Vertreter, in deren Person die für die Erbringung der geschäftsmäßigen Hilfeleistung in Steuersachen gesetzlich vorgeschriebenen Voraussetzungen im Einzelfall vorliegen müssen.",
+      "zeichen": [
+        0,
+        823
+      ],
+      "sichtbarkeit": "public",
+      "hash": "9afa2566862ecd03",
+      "saetze": [
+        [
+          0,
+          565
+        ],
+        [
+          566,
+          823
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__3.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__3.html",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "wer darf beraten",
+        "Befugnis zur Steuerberatung",
+        "Steuerberater",
+        "Rechtsanwalt Steuerberatung",
+        "Wirtschaftsprüfer",
+        "Steuerberatungsgesellschaft"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs1",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 1 StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(1) ¹Steuerberater und Steuerbevollmächtigte haben ihren Beruf unabhängig, eigenverantwortlich, gewissenhaft, verschwiegen und unter Verzicht auf berufswidrige Werbung auszuüben. ²Die Verschwiegenheitspflicht bezieht sich auf alles, was in Ausübung des Berufs bekannt geworden ist. ³Sie gilt nicht für Tatsachen, die offenkundig sind oder ihrer Bedeutung nach keiner Geheimhaltung bedürfen.",
+      "zeichen": [
+        0,
+        390
+      ],
+      "sichtbarkeit": "public",
+      "hash": "d7dc57feaaabb8b0",
+      "saetze": [
+        [
+          4,
+          178
+        ],
+        [
+          179,
+          281
+        ],
+        [
+          282,
+          390
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%281%29,und%20Steuerbevollm%C3%A4chtigte%20haben",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs1a",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs1a",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 1a StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(1a) Steuerberater und Steuerbevollmächtigte dürfen nicht tätig werden, wenn eine Kollision mit eigenen Interessen gegeben ist.",
+      "zeichen": [
+        392,
+        519
+      ],
+      "sichtbarkeit": "public",
+      "hash": "189d183950e26fb4",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%281a%29,und%20Steuerbevollm%C3%A4chtigte%20d%C3%BCrfen",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs1b",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs1b",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 1b StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(1b) Berät oder vertritt ein Steuerberater oder Steuerbevollmächtigter mehrere Auftraggeber in derselben Sache, ist er bei Interessenkollisionen verpflichtet, auf die widerstreitenden Interessen der Auftraggeber ausdrücklich hinzuweisen und darf nur vermittelnd tätig werden.",
+      "zeichen": [
+        521,
+        796
+      ],
+      "sichtbarkeit": "public",
+      "hash": "e82eea552e886fa1",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%281b%29,oder%20vertritt%20ein",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs1c",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs1c",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 1c StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(1c) ¹Die Absätze 1a und 1b gelten auch für Steuerberater und Steuerbevollmächtigte, die ihren Beruf gemeinschaftlich mit einem Steuerberater oder Steuerbevollmächtigten ausüben, der einem Tätigkeitsverbot nach Absatz 1a unterliegt oder der nach Absatz 1b nur vermittelnd tätig werden darf. ²Ein Tätigkeitsverbot nach Satz 1 bleibt bestehen, wenn der dem Tätigkeitsverbot unterliegende Steuerberater oder Steuerbevollmächtigte die gemeinschaftliche Berufsausübung beendet. ³Die Sätze 1 und 2 sind nicht anzuwenden, wenn die betroffenen Auftraggeber der Tätigkeit nach umfassender Information in Textform zugestimmt haben und geeignete Vorkehrungen die Einhaltung der Verschwiegenheit sicherstellen. ⁴Ein Tätigkeitsverbot nach Absatz 1a oder Absatz 1b, das gegenüber einer Berufsausübungsgesellschaft besteht, entfällt, wenn die Voraussetzungen des Satzes 3 erfüllt sind. ⁵Soweit es für die Prüfung eines Tätigkeitsverbots oder einer Beschränkung auf vermittelnde Tätigkeit erforderlich ist, dürfen der Verschwiegenheitspflicht unterliegende Tatsachen einem Steuerberater oder Steuerbevollmächtigten auch ohne Einwilligung des Auftraggebers offenbart werden.",
+      "zeichen": [
+        798,
+        1955
+      ],
+      "sichtbarkeit": "public",
+      "hash": "654d8812b8432e6c",
+      "saetze": [
+        [
+          5,
+          290
+        ],
+        [
+          291,
+          472
+        ],
+        [
+          473,
+          698
+        ],
+        [
+          699,
+          870
+        ],
+        [
+          871,
+          1157
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%281c%29,Abs%C3%A4tze%201a%20und",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs2",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 2 StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(2) ¹Steuerberater und Steuerbevollmächtigte haben sich jeder Tätigkeit zu enthalten, die mit ihrem Beruf oder mit dem Ansehen des Berufs nicht vereinbar ist. ²Sie haben sich auch außerhalb der Berufstätigkeit des Vertrauens und der Achtung würdig zu erweisen, die ihr Beruf erfordert.",
+      "zeichen": [
+        1957,
+        2242
+      ],
+      "sichtbarkeit": "public",
+      "hash": "bbe6c162f4efef5b",
+      "saetze": [
+        [
+          4,
+          158
+        ],
+        [
+          159,
+          285
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%282%29,und%20Steuerbevollm%C3%A4chtigte%20haben",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs2a",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs2a",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 2a StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(2a) Steuerberater und Steuerbevollmächtigte sind verpflichtet, sich fortzubilden.",
+      "zeichen": [
+        2244,
+        2326
+      ],
+      "sichtbarkeit": "public",
+      "hash": "6e6c852693482a36",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%282a%29,und%20Steuerbevollm%C3%A4chtigte%20sind",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs3",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 3 StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(3) Mit dem Beruf eines Steuerberaters oder eines Steuerbevollmächtigten sind insbesondere vereinbar\n1. die Tätigkeit als Wirtschaftsprüfer, Rechtsanwalt, niedergelassener europäischer Rechtsanwalt oder vereidigter Buchprüfer;\n2. eine freiberufliche Tätigkeit, die die Wahrnehmung fremder Interessen einschließlich der Beratung zum Gegenstand hat;\n3. eine wirtschaftsberatende, gutachtliche oder treuhänderische Tätigkeit sowie die Erteilung von Bescheinigungen über die Beachtung steuerrechtlicher Vorschriften in Vermögensübersichten und Erfolgsrechnungen;\n4. die Tätigkeit eines Lehrers oder eines wissenschaftlichen Mitarbeiters an Hochschulen und wissenschaftlichen Instituten, sofern der wissenschaftliche Mitarbeiter ihm übertragene Aufgaben in Forschung und Lehre überwiegend selbständig erfüllt; nicht vereinbar hingegen ist die Tätigkeit eines Lehrers oder eines wissenschaftlichen Mitarbeiters an staatlichen verwaltungsinternen Fachhochschulen mit Ausbildungsgängen für den öffentlichen Dienst;\n5. eine freie schriftstellerische Tätigkeit sowie eine freie Vortrags- und Lehrtätigkeit;\n6. die Durchführung von Lehr- und Vortragsveranstaltungen zur Vorbereitung auf die Steuerberaterprüfung sowie die Prüfung als Wirtschaftsprüfer und vereidigter Buchprüfer und zur Fortbildung der Mitglieder der Steuerberaterkammern und deren Mitarbeiter.",
+      "zeichen": [
+        2328,
+        3678
+      ],
+      "sichtbarkeit": "public",
+      "hash": "9b12e3dbfb9cdb31",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%283%29,dem%20Beruf%20eines",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "StBerG-57#abs4",
+      "dokumentId": "StBerG-57",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Steuerberatungsgesetz (StBerG)",
+      "fundstelle": "§ 57 Abs. 4 StBerG",
+      "titel": "Allgemeine Berufspflichten",
+      "ueberschrift": null,
+      "text": "(4) Als Tätigkeiten, die mit dem Beruf des Steuerberaters und des Steuerbevollmächtigten nicht vereinbar sind, gelten insbesondere\n1. eine gewerbliche Tätigkeit; die zuständige Steuerberaterkammer kann von diesem Verbot Ausnahmen zulassen, soweit durch die Tätigkeit eine Verletzung von Berufspflichten nicht zu erwarten ist;\n2. eine Tätigkeit als Arbeitnehmer mit Ausnahme der Fälle des Absatzes 3 Nr. 4 sowie der §§ 58 und 59. Eine Tätigkeit als Angestellter der Finanzverwaltung ist stets mit dem Beruf des Steuerberaters oder Steuerbevollmächtigten unvereinbar.",
+      "zeichen": [
+        3680,
+        4245
+      ],
+      "sichtbarkeit": "public",
+      "hash": "fe2b0dd03e0cefef",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/stberg/__57.html",
+      "url": "https://www.gesetze-im-internet.de/stberg/__57.html#:~:text=%284%29,T%C3%A4tigkeiten%2C%20die%20mit",
+      "stand": "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Schweigepflicht",
+        "Verschwiegenheit",
+        "Verschwiegenheitspflicht",
+        "Berufspflichten",
+        "Steuerberater Schweigepflicht",
+        "Interessenkonflikt",
+        "Interessenkollision",
+        "Werbung Steuerberater",
+        "Fortbildungspflicht",
+        "unvereinbare Tätigkeiten"
+      ]
+    },
+    {
+      "id": "UStG-12#abs1",
+      "dokumentId": "UStG-12",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 12 Abs. 1 UStG",
+      "titel": "Steuersätze",
+      "ueberschrift": null,
+      "text": "(1) Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage (§§ 10, 11, 25 Abs. 3 und § 25a Abs. 3 und 4).",
+      "zeichen": [
+        0,
+        139
+      ],
+      "sichtbarkeit": "public",
+      "hash": "2ca048735c56b111",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html#:~:text=%281%29,Steuer%20betr%C3%A4gt%20f%C3%BCr",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Mehrwertsteuersatz",
+        "Umsatzsteuersatz",
+        "Steuersatz",
+        "ermäßigter Steuersatz",
+        "19 Prozent Mehrwertsteuer",
+        "7 Prozent Mehrwertsteuer",
+        "Nullsteuersatz",
+        "Photovoltaik Mehrwertsteuer",
+        "Solaranlage ohne Mehrwertsteuer",
+        "Restaurant Mehrwertsteuer",
+        "Hotelübernachtung Mehrwertsteuer",
+        "Bücher Mehrwertsteuer"
+      ]
+    },
+    {
+      "id": "UStG-12#abs2",
+      "dokumentId": "UStG-12",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 12 Abs. 2 UStG",
+      "titel": "Steuersätze",
+      "ueberschrift": null,
+      "text": "(2) Die Steuer ermäßigt sich auf sieben Prozent für die folgenden Umsätze:\n1. die Lieferungen, die Einfuhr und der innergemeinschaftliche Erwerb der in Anlage 2 bezeichneten Gegenstände;\n2. die Vermietung der in Anlage 2 bezeichneten Gegenstände mit Ausnahme der in der Nummer 49 Buchstabe f, den Nummern 53 und 54 bezeichneten Gegenstände;\n3. die Aufzucht und das Halten von Vieh, die Anzucht von Pflanzen und die Teilnahme an Leistungsprüfungen für Tiere;\n4. die Leistungen, die unmittelbar der Vatertierhaltung, der Förderung der Tierzucht, der künstlichen Tierbesamung oder der Leistungs- und Qualitätsprüfung in der Tierzucht und in der Milchwirtschaft dienen;\n5. (weggefallen);\n6. die Leistungen aus der Tätigkeit als Zahntechniker sowie die in § 4 Nr. 14 Buchstabe a Satz 2 bezeichneten Leistungen der Zahnärzte;\n7. a) die Eintrittsberechtigung für Theater, Konzerte und Museen, sowie die den Theatervorführungen und Konzerten vergleichbaren Darbietungen ausübender Künstler\nb) die Überlassung von Filmen zur Auswertung und Vorführung sowie die Filmvorführungen, soweit die Filme nach § 6 Abs. 3 Nr. 1 bis 5 des Gesetzes zum Schutze der Jugend in der Öffentlichkeit oder nach § 14 Abs. 2 Nr. 1 bis 5 des Jugendschutzgesetzes vom 23. Juli 2002 (BGBl. I S. 2730, 2003 I S. 476) in der jeweils geltenden Fassung gekennzeichnet sind oder vor dem 1. Januar 1970 erstaufgeführt wurden,\nc) die Einräumung, Übertragung und Wahrnehmung von Rechten, die sich aus dem Urheberrechtsgesetz ergeben,\nd) die Zirkusvorführungen, die Leistungen aus der Tätigkeit als Schausteller sowie die unmittelbar mit dem Betrieb der zoologischen Gärten verbundenen Umsätze;\n8. a) die Leistungen der Körperschaften, die ausschließlich und unmittelbar gemeinnützige, mildtätige oder kirchliche Zwecke verfolgen (§§ 51 bis 68 der Abgabenordnung). Das gilt nicht für Leistungen, die im Rahmen eines wirtschaftlichen Geschäftsbetriebs ausgeführt werden. Für Leistungen, die im Rahmen eines in den §§ 66 bis 68 der Abgabenordnung bezeichneten Zweckbetriebs ausgeführt werden, gilt Satz 1 nur, wenn der Zweckbetrieb nicht in erster Linie der Erzielung zusätzlicher Einnahmen durch die Ausführung von Umsätzen dient, die in unmittelbarem Wettbewerb mit dem allgemeinen Steuersatz unterliegenden Leistungen anderer Unternehmer ausgeführt werden, oder wenn die Körperschaft mit diesen Leistungen ihrer in den §§ 66 bis 68 der Abgabenordnung bezeichneten Zweckbetriebe ihre steuerbegünstigten satzungsgemäßen Zwecke selbst verwirklicht. Körperschaften verwirklichen mit ihren in den §§ 66 bis 68 der Abgabenordnung bezeichneten Zweckbetrieben ihre steuerbegünstigten satzungsgemäßen Zwecke selbst, wenn die Leistungsempfänger oder an der Leistungserbringung beteiligte Personen vom steuerbegünstigten Zweck der Einrichtung erfasst werden,\nb) die Leistungen der nichtrechtsfähigen Personenvereinigungen und Gemeinschaften der in Buchstabe a Satz 1 bezeichneten Körperschaften, wenn diese Leistungen, falls die Körperschaften sie anteilig selbst ausführten, insgesamt nach Buchstabe a ermäßigt besteuert würden;\n9. die unmittelbar mit dem Betrieb der Schwimmbäder verbundenen Umsätze sowie die Verabreichung von Heilbädern. Das Gleiche gilt für die Bereitstellung von Kureinrichtungen, soweit als Entgelt eine Kurtaxe zu entrichten ist;\n10. die Beförderungen von Personen\na) im Schienenbahnverkehr,\nb) im Verkehr mit Oberleitungsomnibussen, im genehmigten Linienverkehr mit Kraftfahrzeugen, im Verkehr mit Taxen, mit Drahtseilbahnen und sonstigen mechanischen Aufstiegshilfen aller Art und im genehmigten Linienverkehr mit Schiffen sowie die Beförderungen im Fährverkehr\naa) innerhalb einer Gemeinde oder\nbb) wenn die Beförderungsstrecke nicht mehr als 50 Kilometer beträgt;\n11. die Vermietung von Wohn- und Schlafräumen, die ein Unternehmer zur kurzfristigen Beherbergung von Fremden bereithält, sowie die kurzfristige Vermietung von Campingflächen. Satz 1 gilt nicht für Leistungen, die nicht unmittelbar der Vermietung dienen, auch wenn diese Leistungen mit dem Entgelt für die Vermietung abgegolten sind;\n12. (weggefallen)\n13. (weggefallen)\n14. die Überlassung der in Nummer 49 Buchstabe a bis e und Nummer 50 der Anlage 2 bezeichneten Erzeugnisse in elektronischer Form, unabhängig davon, ob das Erzeugnis auch auf einem physischen Träger angeboten wird, mit Ausnahme der Veröffentlichungen, die vollständig oder im Wesentlichen aus Videoinhalten oder hörbarer Musik bestehen. Ebenfalls ausgenommen sind Erzeugnisse, für die Beschränkungen als jugendgefährdende Trägermedien oder Hinweispflichten nach § 15 Absatz 1 bis 3 und 6 des Jugendschutzgesetzes in der jeweils geltenden Fassung bestehen, sowie Veröffentlichungen, die vollständig oder im Wesentlichen Werbezwecken, einschließlich Reisewerbung, dienen. Begünstigt ist auch die Bereitstellung eines Zugangs zu Datenbanken, die eine Vielzahl von elektronischen Büchern, Zeitungen oder Zeitschriften oder Teile von diesen enthalten;\n15. die Restaurant- und Verpflegungsdienstleistungen, mit Ausnahme der Abgabe von Getränken.\n-----\n*) § 12 Abs. 2 Nr. 10: Gilt gem. § 28 Abs. 4 idF d. Art. 8 Nr. 9 G v. 20.12.2007 I 3150 bis zum 31. Dezember 2011 in folgender Fassung:\n\"10. a) die Beförderungen von Personen mit Schiffen,\nb) die Beförderungen von Personen im Schienenbahnverkehr, im Verkehr mit Oberleitungsomnibussen, im genehmigten Linienverkehr mit Kraftfahrzeugen, im Verkehr mit Taxen, mit Drahtseilbahnen und sonstigen mechanischen Aufstiegshilfen aller Art und die Beförderungen im Fährverkehr\naa) innerhalb einer Gemeinde oder\nbb) wenn die Beförderungsstrecke nicht mehr als 50 Kilometer beträgt.\"",
+      "zeichen": [
+        141,
+        5770
+      ],
+      "sichtbarkeit": "public",
+      "hash": "1c97cc63038b370b",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html#:~:text=%282%29,Steuer%20erm%C3%A4%C3%9Figt%20sich",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Mehrwertsteuersatz",
+        "Umsatzsteuersatz",
+        "Steuersatz",
+        "ermäßigter Steuersatz",
+        "19 Prozent Mehrwertsteuer",
+        "7 Prozent Mehrwertsteuer",
+        "Nullsteuersatz",
+        "Photovoltaik Mehrwertsteuer",
+        "Solaranlage ohne Mehrwertsteuer",
+        "Restaurant Mehrwertsteuer",
+        "Hotelübernachtung Mehrwertsteuer",
+        "Bücher Mehrwertsteuer"
+      ]
+    },
+    {
+      "id": "UStG-12#abs3",
+      "dokumentId": "UStG-12",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 12 Abs. 3 UStG",
+      "titel": "Steuersätze",
+      "ueberschrift": null,
+      "text": "(3) Die Steuer ermäßigt sich auf 0 Prozent für die folgenden Umsätze:\n1. die Lieferungen von Solarmodulen an den Betreiber einer Photovoltaikanlage, einschließlich der für den Betrieb einer Photovoltaikanlage wesentlichen Komponenten und der Speicher, die dazu dienen, den mit Solarmodulen erzeugten Strom zu speichern, wenn die Photovoltaikanlage auf oder in der Nähe von Privatwohnungen, Wohnungen sowie öffentlichen und anderen Gebäuden, die für dem Gemeinwohl dienende Tätigkeiten genutzt werden, installiert wird. Die Voraussetzungen des Satzes 1 gelten als erfüllt, wenn die installierte Bruttoleistung der Photovoltaikanlage laut Marktstammdatenregister nicht mehr als 30 Kilowatt (peak) beträgt oder betragen wird;\n2. den innergemeinschaftlichen Erwerb der in Nummer 1 bezeichneten Gegenstände, die die Voraussetzungen der Nummer 1 erfüllen;\n3. die Einfuhr der in Nummer 1 bezeichneten Gegenstände, die die Voraussetzungen der Nummer 1 erfüllen;\n4. die Installation von Photovoltaikanlagen sowie der Speicher, die dazu dienen, den mit Solarmodulen erzeugten Strom zu speichern, wenn die Lieferung der installierten Komponenten die Voraussetzungen der Nummer 1 erfüllt.",
+      "zeichen": [
+        5772,
+        6948
+      ],
+      "sichtbarkeit": "public",
+      "hash": "e0806fc962969248",
+      "saetze": [],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__12.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__12.html#:~:text=%283%29,Steuer%20erm%C3%A4%C3%9Figt%20sich",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "Mehrwertsteuersatz",
+        "Umsatzsteuersatz",
+        "Steuersatz",
+        "ermäßigter Steuersatz",
+        "19 Prozent Mehrwertsteuer",
+        "7 Prozent Mehrwertsteuer",
+        "Nullsteuersatz",
+        "Photovoltaik Mehrwertsteuer",
+        "Solaranlage ohne Mehrwertsteuer",
+        "Restaurant Mehrwertsteuer",
+        "Hotelübernachtung Mehrwertsteuer",
+        "Bücher Mehrwertsteuer"
+      ]
+    },
+    {
       "id": "UStG-13b#abs1",
       "dokumentId": "UStG-13b",
       "abschnitt": "abs1",
@@ -12358,6 +14042,182 @@
         "Verzicht auf Kleinunternehmerregelung",
         "Option zur Regelbesteuerung",
         "muss ich Umsatzsteuer zahlen"
+      ]
+    },
+    {
+      "id": "UStG-19a#abs1",
+      "dokumentId": "UStG-19a",
+      "abschnitt": "abs1",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19a Abs. 1 UStG",
+      "titel": "Besonderes Meldeverfahren für die Anwendung der Steuerbefreiung in einem anderen Mitgliedstaat",
+      "ueberschrift": null,
+      "text": "(1) ¹Beabsichtigt ein im Inland oder in den in § 1 Absatz 3 bezeichneten Gebieten ansässiger Unternehmer, die Steuerbefreiung für Kleinunternehmer in einem anderen Mitgliedstaat in Anspruch zu nehmen, muss er an dem besonderen Meldeverfahren für Kleinunternehmer teilnehmen. ²Das Bundeszentralamt für Steuern erteilt für die Teilnahme an dem besonderen Meldeverfahren eine Kleinunternehmer-Identifikationsnummer. ³Die Teilnahme am besonderen Meldeverfahren setzt weiter voraus, dass\n1. der Unternehmer nach amtlich vorgeschriebenem Datensatz über die amtlich bestimmte Schnittstelle beim Bundeszentralamt für Steuern die Teilnahme am besonderen Meldeverfahren beantragt,\n2. der nach Artikel 288 der Richtlinie 2006/112/EG in der jeweils geltenden Fassung ermittelte Jahresumsatz des Unternehmers im Gemeinschaftsgebiet im vorangegangenen Kalenderjahr 100 000 Euro nicht überschritten hat und im laufenden Kalenderjahr nicht überschreitet,\n3. der Unternehmer die Voraussetzungen zur Inanspruchnahme der Steuerbefreiung für Kleinunternehmer des Mitgliedstaates, der die Steuerbefreiung gewährt, erfüllt und\n4. der Unternehmer in keinem anderen Mitgliedstaat zur Anwendung der Steuerbefreiung für Kleinunternehmer registriert ist.\n⁴Änderungen der im Antrag nach Satz 3 Nummer 1 gemachten Angaben hat der Unternehmer unverzüglich dem Bundeszentralamt für Steuern nach dem in Satz 3 Nummer 1 amtlich vorgeschriebenen Datensatz mitzuteilen.",
+      "zeichen": [
+        0,
+        1434
+      ],
+      "sichtbarkeit": "public",
+      "hash": "76fa0bc942ed663c",
+      "saetze": [
+        [
+          4,
+          274
+        ],
+        [
+          275,
+          412
+        ],
+        [
+          413,
+          1227
+        ],
+        [
+          1228,
+          1434
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html#:~:text=%281%29,ein%20im%20Inland",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "EU-Kleinunternehmerregelung",
+        "Kleinunternehmer im EU-Ausland",
+        "Kleinunternehmer in anderen EU-Ländern",
+        "Kleinunternehmerregelung Ausland",
+        "Kleinunternehmer-Identifikationsnummer",
+        "KU-Nummer",
+        "Umsatzmeldung",
+        "Bundeszentralamt für Steuern Kleinunternehmer",
+        "100.000 Euro EU-Umsatz"
+      ]
+    },
+    {
+      "id": "UStG-19a#abs2",
+      "dokumentId": "UStG-19a",
+      "abschnitt": "abs2",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19a Abs. 2 UStG",
+      "titel": "Besonderes Meldeverfahren für die Anwendung der Steuerbefreiung in einem anderen Mitgliedstaat",
+      "ueberschrift": null,
+      "text": "(2) ¹Beabsichtigt der Unternehmer, die Steuerbefreiung für Kleinunternehmer in einem anderen Mitgliedstaat nicht mehr in Anspruch zu nehmen, hat er dies nach amtlich vorgeschriebenem Datensatz über die amtlich bestimmte Schnittstelle dem Bundeszentralamt für Steuern zu erklären. ²§ 19 Absatz 5 Satz 2 und 3 gilt entsprechend.",
+      "zeichen": [
+        1436,
+        1762
+      ],
+      "sichtbarkeit": "public",
+      "hash": "3b6c8b53225c870e",
+      "saetze": [
+        [
+          4,
+          279
+        ],
+        [
+          280,
+          326
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html#:~:text=%282%29,der%20Unternehmer%2C%20die",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "EU-Kleinunternehmerregelung",
+        "Kleinunternehmer im EU-Ausland",
+        "Kleinunternehmer in anderen EU-Ländern",
+        "Kleinunternehmerregelung Ausland",
+        "Kleinunternehmer-Identifikationsnummer",
+        "KU-Nummer",
+        "Umsatzmeldung",
+        "Bundeszentralamt für Steuern Kleinunternehmer",
+        "100.000 Euro EU-Umsatz"
+      ]
+    },
+    {
+      "id": "UStG-19a#abs3",
+      "dokumentId": "UStG-19a",
+      "abschnitt": "abs3",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19a Abs. 3 UStG",
+      "titel": "Besonderes Meldeverfahren für die Anwendung der Steuerbefreiung in einem anderen Mitgliedstaat",
+      "ueberschrift": null,
+      "text": "(3) ¹Der Unternehmer hat für jedes Kalendervierteljahr eine Umsatzmeldung abzugeben. ²Der Unternehmer hat die Umsatzmeldung nach Satz 1 innerhalb eines Monats nach Ablauf des Kalendervierteljahres dem Bundeszentralamt für Steuern nach amtlich vorgeschriebenem Datensatz über die amtlich bestimmte Schnittstelle zu übermitteln. ³Auf die Umsatzmeldung sind mit Ausnahme von § 152 der Abgabenordnung ergänzend die für Steuererklärungen geltenden Vorschriften der Abgabenordnung entsprechend anzuwenden.",
+      "zeichen": [
+        1764,
+        2263
+      ],
+      "sichtbarkeit": "public",
+      "hash": "4bd91e4a4d112331",
+      "saetze": [
+        [
+          4,
+          84
+        ],
+        [
+          85,
+          326
+        ],
+        [
+          327,
+          499
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html#:~:text=%283%29,Unternehmer%20hat%20f%C3%BCr",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "EU-Kleinunternehmerregelung",
+        "Kleinunternehmer im EU-Ausland",
+        "Kleinunternehmer in anderen EU-Ländern",
+        "Kleinunternehmerregelung Ausland",
+        "Kleinunternehmer-Identifikationsnummer",
+        "KU-Nummer",
+        "Umsatzmeldung",
+        "Bundeszentralamt für Steuern Kleinunternehmer",
+        "100.000 Euro EU-Umsatz"
+      ]
+    },
+    {
+      "id": "UStG-19a#abs4",
+      "dokumentId": "UStG-19a",
+      "abschnitt": "abs4",
+      "tier": "gesetz",
+      "werk": "Umsatzsteuergesetz (UStG)",
+      "fundstelle": "§ 19a Abs. 4 UStG",
+      "titel": "Besonderes Meldeverfahren für die Anwendung der Steuerbefreiung in einem anderen Mitgliedstaat",
+      "ueberschrift": null,
+      "text": "(4) ¹Überschreitet der nach Absatz 1 Satz 3 Nummer 2 ermittelte Jahresumsatz im Gemeinschaftsgebiet 100 000 Euro, hat der Unternehmer dies binnen 15 Werktagen nach amtlich vorgeschriebenem Datensatz über die amtlich bestimmte Schnittstelle dem Bundeszentralamt für Steuern anzuzeigen. ²Mit Überschreiten endet die Teilnahme am besonderen Meldeverfahren.",
+      "zeichen": [
+        2265,
+        2618
+      ],
+      "sichtbarkeit": "public",
+      "hash": "044311131831b217",
+      "saetze": [
+        [
+          4,
+          284
+        ],
+        [
+          285,
+          353
+        ]
+      ],
+      "quelle": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html",
+      "url": "https://www.gesetze-im-internet.de/ustg_1980/__19a.html#:~:text=%284%29,der%20nach%20Absatz",
+      "stand": "Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). Text abgerufen am 06.12.2026 von gesetze-im-internet.de",
+      "aliase": [
+        "EU-Kleinunternehmerregelung",
+        "Kleinunternehmer im EU-Ausland",
+        "Kleinunternehmer in anderen EU-Ländern",
+        "Kleinunternehmerregelung Ausland",
+        "Kleinunternehmer-Identifikationsnummer",
+        "KU-Nummer",
+        "Umsatzmeldung",
+        "Bundeszentralamt für Steuern Kleinunternehmer",
+        "100.000 Euro EU-Umsatz"
       ]
     }
   ]

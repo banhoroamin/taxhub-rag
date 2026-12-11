@@ -98,13 +98,20 @@ with the corpus expansion and the GoBD were reviewed by the owner on a sheet sho
 next to the passages it cites. The 11 cases added or changed with the E-Rechnung letters were
 reviewed the same way.
 
-Current baseline (BM25 over structural chunks, 20 documents and 428 sections, 84 graded
-questions, [full report](eval/reports/2026-12-06-retrieval-bm25-ts-satz.md)):
+Current baseline (BM25 over structural chunks, 30 documents and 474 sections, 98 graded
+questions, all reviewed, [full report](eval/reports/2026-12-11-retrieval-bm25-ts-labels-147.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.690** | 0.929 | **0.808** | 0.832 |
-| Random ranking | 0.055 | 0.163 | — | — |
+| BM25 (current) | **0.714** | 0.918 | **0.818** | 0.843 |
+| Random ranking | 0.039 | 0.115 | — | — |
+
+The corpus reached 30 sources with ten statutes: tax rates, the EU Kleinunternehmer procedure,
+depreciation, deadlines, retention, objections, and the StBerG sections that say who may give
+tax advice (the law behind the refusal path). On the 84 earlier questions the new documents
+cost two first places net (Hit@1 0.690 → 0.667), the pattern of every expansion so far. The
+fourteen new questions all find their document first, but that row is optimistic: the same
+session wrote their aliases. The right Absatz is first for only 4 of them.
 
 Every statute now carries its sentence numbers ("§ 19 Abs. 3 ¹Ein … ²Der Verzicht"), so a
 passage can be cited as "Satz 2" (ADR 0010). Where the source prints none, hand-written rules

@@ -194,14 +194,14 @@ vector store down → BM25 only).
 
 ## Corpus
 
-13 statutes (public domain under § 5 UrhG), 3 BMF-Schreiben, plus 4 synthetic firm-handbook documents **clearly
+23 statutes (public domain under § 5 UrhG), 3 BMF-Schreiben, plus 4 synthetic firm-handbook documents **clearly
 labelled as synthetic** in data and UI. § 19, § 13b UStG, § 257 HGB, § 149 AO were taken from
 dejure.org and verified by hand. Every statute carries its sentence numbers as superscripts
 glued to the first word ("(3) ¹Ein … ²Der Verzicht", ADR 0010): printed by the source where it
 prints them, written by the importer's rules (`rag/ingest/sentences.py`) elsewhere. Chunks stay
 Absätze and list their sentences (`saetze`); numbers that do not run 1, 2, 3 fail ingestion.
-§§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG are imported from
-gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
+§§ 12, 14, 14a, 15, 18, 19a UStG, §§ 108, 109, 147, 152, 233a, 355 AO, §§ 4, 6, 7, 7g EStG and
+§§ 2, 3, 57 StBerG are imported from gesetze-im-internet.de (ADR 0008): `make import-sources` re-fetches them, keeps hand-written
 aliases, and never touches the four dejure files. A new statute goes into
 `services/rag/domains/steuer/import-sources.sh`, then gets its aliases by hand. The BMF-Schreiben
 (tier `verwaltungsanweisung`, chunked by margin number: `GoBD#rz121`, "GoBD Rz. 121") come
