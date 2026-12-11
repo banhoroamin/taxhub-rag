@@ -99,12 +99,12 @@ next to the passages it cites. The 11 cases added or changed with the E-Rechnung
 reviewed the same way.
 
 Current baseline (BM25 over structural chunks, 30 documents and 474 sections, 98 graded
-questions, 14 of them not yet reviewed, [full report](eval/reports/2026-12-06-retrieval-bm25-ts-corpus-30.md)):
+questions, all reviewed, [full report](eval/reports/2026-12-11-retrieval-bm25-ts-labels-147.md)):
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.714** | 0.918 | **0.818** | 0.842 |
-| Random ranking | 0.037 | 0.110 | — | — |
+| BM25 (current) | **0.714** | 0.918 | **0.818** | 0.843 |
+| Random ranking | 0.039 | 0.115 | — | — |
 
 The corpus reached 30 sources with ten statutes: tax rates, the EU Kleinunternehmer procedure,
 depreciation, deadlines, retention, objections, and the StBerG sections that say who may give
