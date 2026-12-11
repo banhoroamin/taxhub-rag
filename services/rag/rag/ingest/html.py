@@ -18,9 +18,12 @@ import re
 from html.parser import HTMLParser
 
 from rag.domain import HtmlLayout
+from rag.ingest.sentences import SUPERSCRIPT
 
 _LINE = "\n"
 _PARAGRAPH = "\n\n"
+_INDENT = "\x01"
+"""Placeholder for the indentation of a line that continues a list item (see ``_assemble``)."""
 
 # Elements after which text continues on a new line.
 _BLOCKS = frozenset(
@@ -36,6 +39,11 @@ class _Extractor(HTMLParser):
         self.root_class = root_class
         self.paragraph_class = layout.paragraph_class if layout else None
         self.skip_classes = frozenset(layout.skip_classes) if layout else frozenset()
+        self.sentence_class = layout.sentence_class if layout else None
+        self.open: list[str] = []
+        """Tags open inside the root, innermost last."""
+        self.number_depth = 0
+        """Depth of an open sentence-number element (0 = none)."""
         self.pieces: list[str] = []
         self.depth = 0
         """Open elements inside the root (0 = not inside it)."""
@@ -64,6 +72,10 @@ class _Extractor(HTMLParser):
         if tag in _VOID:
             return
         self.depth += 1
+        self.open.append(tag)
+        if self.sentence_class in classes and not self.skip_depth:
+            self.number_depth = self.depth
+            return
         if self.skip_depth or classes & self.skip_classes:
             self.skip_depth = self.skip_depth or self.depth
             return
@@ -78,7 +90,11 @@ class _Extractor(HTMLParser):
     def handle_endtag(self, tag: str) -> None:
         if self.depth == 0 or tag in _VOID:
             return
-        if self.skip_depth == self.depth:
+        if self.open:
+            self.open.pop()
+        if self.number_depth == self.depth:
+            self.number_depth = 0
+        elif self.skip_depth == self.depth:
             self.skip_depth = 0
         elif not self.skip_depth:
             if tag == "dt":
@@ -94,9 +110,22 @@ class _Extractor(HTMLParser):
         if self.depth and not self.skip_depth:
             # Source line breaks inside running text are layout, not structure.
             text = re.sub(r"\s+", " ", data.replace("\xa0", " "))
+            if self.number_depth:
+                text = text.strip().translate(SUPERSCRIPT)
+            if text.strip() and not self.glue and self._continues_item():
+                self.pieces.append(_INDENT)
             self.pieces.append(text)
             if text.strip():
                 self.glue = False
+
+    def _continues_item(self) -> bool:
+        """Text on a new line inside a list item (<dd>), after a list nested in it: it belongs to
+        the item, and is indented under it as in Markdown."""
+        inner = next((t for t in reversed(self.open) if t in ("dd", "dt")), None)
+        if inner != "dd":
+            return False
+        last = next((p for p in reversed(self.pieces) if p.strip() or p in (_LINE, _PARAGRAPH)), "")
+        return last in (_LINE, _PARAGRAPH)
 
 
 def _assemble(pieces: list[str]) -> str:
@@ -118,6 +147,8 @@ def _assemble(pieces: list[str]) -> str:
     text = "".join(out)
     text = re.sub(r"[ \t]+", " ", text)
     text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(f"{_INDENT}+ *", "   ", text)
+    text = re.sub("([⁰¹²³⁴⁵⁶⁷⁸⁹]+) +", r"\1", text)  # a sentence number is glued to its sentence
     return text.strip()
 
 

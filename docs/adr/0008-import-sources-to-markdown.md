@@ -45,6 +45,8 @@ corpus file; the Markdown file is the corpus, and the HTML page is where it came
   `stand` says which version the text is and when it was fetched.
 - Statutes imported from gesetze-im-internet.de have no sentence numbers (dropped as `Rec`); the
   four statutes taken earlier from dejure.org keep them glued to the first word ("1Ein").
+  Superseded by [ADR 0010](0010-sentence-numbers-in-the-corpus.md): every statute now carries
+  them as superscripts ("¹Ein").
   Sentence-level structure (`Satz`) is a separate Phase 1 task and will treat both.
 - The PDF reader follows the same rule and came with the first BMF-Schreiben (GoBD). Raw files
   and their descriptions now live in a drop-box, `sources/` ([ADR 0009](0009-drop-box-and-consolidated-guidance.md)).

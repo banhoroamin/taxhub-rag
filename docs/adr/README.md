@@ -18,5 +18,6 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0007](0007-generic-core-and-domain-packs.md) | A domain-agnostic RAG core, with tax law as the first domain pack | D7 | Accepted |
 | [0008](0008-import-sources-to-markdown.md) | Official sources are imported into Markdown, not parsed at index time | Phase 1 | Accepted |
 | [0009](0009-drop-box-and-consolidated-guidance.md) | A drop-box for raw sources; amended guidance imported as a consolidated version | Phase 1 | Accepted |
+| [0010](0010-sentence-numbers-in-the-corpus.md) | Sentence numbers are written into the corpus as superscripts | Phase 1 | Accepted |
 
 New record: copy the structure of an existing one, take the next number, add a row here.

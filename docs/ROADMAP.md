@@ -211,7 +211,11 @@ Exit criteria:
       same size; fixed windows find the right document more often at every size from 400 to 1,400
       characters, Hit@1 up to 0.811 against 0.743, cause open after two rejected hypotheses;
       parent-child reaches span 0.730 with 8.7× the context. The app keeps structural chunks.
-      Sections are Absätze; `Satz` markers are not split yet and still reach the tokenizer)
+      Sections are Absätze. Sentences are structure inside them (ADR 0010): every statute
+      carries superscript numbers ("¹Ein … ²Der"), printed by the source or written by the
+      importer's rules (66 of 67 Absätze agree with dejure.org, the difference is dejure's), and
+      every chunk lists its sentences: `eval/reports/2026-12-06-retrieval-bm25-ts-satz.md`,
+      Hit@1 0.679 → 0.690, span Recall@5 0.609 → 0.597)
 - [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
       (every chunk has a section-level `fundstelle`, "§ 19 Abs. 3 UStG"; the URL is still the
       page of the whole §, and handbook sections have none)
@@ -224,7 +228,8 @@ Exit criteria:
       ingest; visibility defaults and citation format join the pack with their own tasks)
 
 Pitfalls: superscript sentence numbers ("1Ein von…") must become structure, not noise in the
-tokenizer. Do not split a numbered list from the sentence that introduces it.
+tokenizer (done, ADR 0010: "¹Ein", read back as each chunk's sentences). Do not split a numbered
+list from the sentence that introduces it.
 
 ---
 

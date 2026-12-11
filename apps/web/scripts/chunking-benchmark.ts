@@ -84,7 +84,7 @@ function dokumente(): Dokument[] {
 /** A passage made of document text: the document's fields, its own id and text. */
 function passage(doc: Dokument, id: string, text: string, sichtbarkeit: Chunk["sichtbarkeit"]): Chunk {
   const erster = doc.abschnitte[0];
-  return { ...erster, id, abschnitt: id.split("#")[1] ?? null, fundstelle: doc.fundstelle, ueberschrift: null, text, sichtbarkeit };
+  return { ...erster, id, abschnitt: id.split("#")[1] ?? null, fundstelle: doc.fundstelle, ueberschrift: null, text, sichtbarkeit, saetze: [] };
 }
 
 function sichtbarkeitVon(abschnitte: Chunk[]): Chunk["sichtbarkeit"] {

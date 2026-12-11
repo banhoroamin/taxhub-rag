@@ -54,6 +54,18 @@ def test_skipped_classes_leave_no_trace() -> None:
     assert "2Children" not in html_to_text(PAGE, LAYOUT)
 
 
+def test_sentence_numbers_become_superscripts_and_item_text_is_indented() -> None:
+    layout = HtmlLayout(content_class="rules", paragraph_class="rule", sentence_class="num")
+    page = """<div class="rules"><div class="rule">(1) <sup class="num">1</sup> Members may
+      borrow: <dl><dt>1.</dt><dd><div>books,<dl><dt>a)</dt><dd><div>new ones,</div></dd></dl>
+      <sup class="num">2</sup>Old ones too.</div></dd></dl>
+      <sup class="num">2</sup>Loans run three weeks.</div></div>"""
+    assert html_to_text(page, layout) == (
+        "(1) ¹Members may borrow:\n1. books,\na) new ones,\n"
+        "   ²Old ones too.\n²Loans run three weeks."
+    )
+
+
 def test_only_the_first_content_element_counts() -> None:
     # On statute pages a footnote block reuses the content class; it is not statute text.
     assert "editorial" not in html_to_text(PAGE, LAYOUT)

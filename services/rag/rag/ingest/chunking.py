@@ -22,6 +22,7 @@ from dataclasses import dataclass
 from rag.domain import DomainPack
 from rag.ingest.document import Document
 from rag.ingest.markdown import CorpusError
+from rag.ingest.sentences import spans
 
 PREAMBLE = "intro"
 """Section id of text that comes before a document's first marker."""
@@ -54,6 +55,9 @@ class Chunk:
     visibility: str
     """ADR 0006: decided per section, so a client can see a public section of an internal
     document and never the internal one next to it."""
+    sentences: tuple[tuple[int, int], ...] = ()
+    """Where Satz 1, 2, 3 ... sit in ``text`` (start, end), read from their numbers ("¹Ein ...
+    ²Der"). Empty when the section has one sentence, or its tier is not counted by sentence."""
 
     @property
     def content_hash(self) -> str:
@@ -69,7 +73,16 @@ def _chunk(
     citation: str,
     heading: str | None,
     span: tuple[int, int],
+    pack: DomainPack,
 ) -> Chunk:
+    text = doc.text[span[0] : span[1]]
+    sentences: list[tuple[int, int]] = []
+    if pack.sentences and doc.tier in pack.sentences.tiers:
+        try:
+            sentences = spans(text)
+        except ValueError as error:
+            # A wrong number would be a wrong citation ("Satz 3" for what is Satz 4).
+            raise CorpusError(f"{doc.path.name}, section {section}: {error}") from None
     return Chunk(
         id=f"{doc.id}#{section}" if section else doc.id,
         document_id=doc.id,
@@ -82,9 +95,10 @@ def _chunk(
         source_url=doc.source_url,
         version=doc.version,
         aliases=doc.aliases,
-        text=doc.text[span[0] : span[1]],
+        text=text,
         char_span=span,
         visibility=doc.visibility_of(label),
+        sentences=tuple(sentences),
     )
 
 
@@ -104,12 +118,12 @@ def chunk_document(doc: Document, pack: DomainPack) -> list[Chunk]:
             # internal while its author believes part of it is public. Say so instead.
             raise CorpusError(f"{doc.path.name}: public sections listed, but no section markers")
         whole = _span(doc.text, 0, len(doc.text))
-        return [_chunk(doc, None, None, doc.citation, None, whole)]
+        return [_chunk(doc, None, None, doc.citation, None, whole, pack)]
 
     chunks: list[Chunk] = []
     preamble = _span(doc.text, 0, starts[0].start())
     if preamble[1] > preamble[0]:
-        chunks.append(_chunk(doc, PREAMBLE, None, doc.citation, None, preamble))
+        chunks.append(_chunk(doc, PREAMBLE, None, doc.citation, None, preamble, pack))
 
     for i, match in enumerate(starts):
         label = match.group("n")
@@ -123,7 +137,7 @@ def chunk_document(doc: Document, pack: DomainPack) -> list[Chunk]:
             )
         heading = match.groupdict().get("heading")
         heading = heading.strip() if heading else None
-        chunks.append(_chunk(doc, marker.section_id(label), label, citation, heading, span))
+        chunks.append(_chunk(doc, marker.section_id(label), label, citation, heading, span, pack))
 
     ids = [c.id for c in chunks]
     duplicates = sorted({i for i in ids if ids.count(i) > 1})

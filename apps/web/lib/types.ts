@@ -37,6 +37,9 @@ export interface Chunk {
   sichtbarkeit: Sichtbarkeit;
   /** First 16 hex chars of sha256(text): changes whenever the text changes. */
   hash: string;
+  /** [start, end) of Satz 1, 2, 3 … in `text`, from the numbers before each sentence ("¹Ein …
+   *  ²Der …"); empty when the section has one sentence or its tier is not counted by sentence. */
+  saetze: [number, number][];
   /** Canonical public URL the citation links to. */
   quelle: string;
   /** Retrieval-time date of the source snapshot (ISO). */

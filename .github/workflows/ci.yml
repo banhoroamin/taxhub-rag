@@ -22,6 +22,7 @@ jobs:
       - run: npm run ingest
       - run: npx tsc --noEmit
       - run: npm run test:german
+      - run: npm run test:retrieval  # the demo questions keep their documents
 
   rag:
     runs-on: ubuntu-latest

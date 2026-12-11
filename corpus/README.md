@@ -43,7 +43,7 @@ stand: Fassung aufgrund des Jahressteuergesetzes 2024, in Kraft seit 01.01.2025
 aliase: Kleinunternehmerregelung | Umsatzgrenze | muss ich Umsatzsteuer zahlen
 ---
 
-(1) 1Ein von einem im Inland … ← verbatim source text from here down
+(1) ¹Ein von einem im Inland … ← verbatim source text from here down
 ```
 
 | Field | Required | Purpose |

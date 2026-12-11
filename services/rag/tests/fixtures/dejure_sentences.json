@@ -1,0 +1,294 @@
+{
+ "_source": "Sentence starts (first two words) of every Absatz dejure.org numbers, fetched 2026-12-06 from https://dejure.org/gesetze/<law>/<paragraph>.html. An Absatz not listed has one sentence.",
+ "documents": {
+  "UStG-14": {
+   "1": [
+    "Rechnung ist",
+    "Eine Rechnung",
+    "Eine elektronische",
+    "Eine sonstige",
+    "Die Übermittlung",
+    "Das strukturierte"
+   ],
+   "2": [
+    "Führt der",
+    "In den",
+    "Ein im",
+    "§ 14a",
+    "Unbeschadet der",
+    "Die Gutschrift",
+    "Eine Rechnung"
+   ],
+   "3": [
+    "Die Echtheit",
+    "Echtheit der",
+    "Unversehrtheit des",
+    "Jeder Unternehmer",
+    "Dies kann",
+    "Unbeschadet anderer"
+   ],
+   "4": [
+    "Eine Rechnung",
+    "In den",
+    "Unternehmer, die",
+    "Die Berichtigung"
+   ],
+   "5": [
+    "Vereinnahmt der",
+    "Wird eine"
+   ],
+   "6": [
+    "Das Bundesministerium",
+    "Das Bundesministerium"
+   ],
+   "7": [
+    "Führt der",
+    "Satz 1",
+    "Nimmt der"
+   ]
+  },
+  "UStG-14a": {
+   "1": [
+    "Hat der",
+    "Führt der",
+    "In dieser",
+    "Wird eine"
+   ],
+   "2": [
+    "Führt der",
+    "Satz 1"
+   ],
+   "3": [
+    "Führt der",
+    "In der",
+    "Satz 1",
+    "Satz 2"
+   ],
+   "4": [
+    "Eine Rechnung",
+    "Das gilt"
+   ],
+   "5": [
+    "Führt der",
+    "Die Vorschrift"
+   ],
+   "6": [
+    "In den",
+    "In den"
+   ],
+   "7": [
+    "Wird in",
+    "Dabei sind",
+    "Die Vorschrift"
+   ]
+  },
+  "UStG-15": {
+   "1": [
+    "Der Unternehmer",
+    "Nicht als"
+   ],
+   "1a": [
+    "Nicht abziehbar",
+    "Dies gilt"
+   ],
+   "1b": [
+    "Verwendet der",
+    "Bei Berechtigungen,"
+   ],
+   "2": [
+    "Vom Vorsteuerabzug",
+    "Gegenstände oder"
+   ],
+   "4": [
+    "Verwendet der",
+    "Der Unternehmer",
+    "Eine Ermittlung",
+    "Für Grundstücke",
+    "In den"
+   ]
+  },
+  "UStG-18": {
+   "1": [
+    "Der Unternehmer",
+    "Auf Antrag",
+    "§ 16",
+    "Die Vorauszahlung"
+   ],
+   "2": [
+    "Voranmeldungszeitraum ist",
+    "Beträgt die",
+    "Beträgt die",
+    "Nimmt der",
+    "Daneben ist",
+    "Für die"
+   ],
+   "2a": [
+    "Der Unternehmer",
+    "In diesem",
+    "Die Ausübung",
+    "Absatz 2"
+   ],
+   "3": [
+    "Der Unternehmer",
+    "In den",
+    "Auf Antrag"
+   ],
+   "4": [
+    "Berechnet der",
+    "Setzt das",
+    "Die Fälligkeit"
+   ],
+   "4a": [
+    "Voranmeldungen (Absätze",
+    "Voranmeldungen sind",
+    "Die Anwendung"
+   ],
+   "4c": [
+    "Ein nicht",
+    "Die Steuer",
+    "Die Ausübung",
+    "Das Wahlrecht",
+    "Der Widerruf",
+    "Kommt der",
+    "Der Ausschluss"
+   ],
+   "4e": [
+    "Ein im",
+    "Die Steuererklärung",
+    "Satz 2",
+    "Die Steuer",
+    "Die Ausübung",
+    "Das Wahlrecht",
+    "Der Widerruf",
+    "Kommt der",
+    "Der Ausschluss",
+    "Die Steuererklärung",
+    "Die Entrichtung",
+    "§ 240"
+   ],
+   "4f": [
+    "Soweit Organisationseinheiten",
+    "In den",
+    "§ 2",
+    "Die Organisationseinheiten",
+    "Einer Organisationseinheit",
+    "Die in",
+    "Wahlrechte, deren",
+    "Die Gebietskörperschaft"
+   ],
+   "4g": [
+    "Die oberste",
+    "Die oberste",
+    "Die Senatsverwaltung"
+   ],
+   "5a": [
+    "In den",
+    "Bei Verwendung",
+    "Gibt der",
+    "Die Steuer"
+   ],
+   "5b": [
+    "In den",
+    "Die bei"
+   ],
+   "6": [
+    "Zur Vermeidung",
+    "Dabei kann"
+   ],
+   "7": [
+    "Zur Vereinfachung",
+    "Das gilt"
+   ],
+   "9": [
+    "Zur Vereinfachung",
+    "Dabei kann",
+    "Von der",
+    "Sind die",
+    "Einem Unternehmer,",
+    "Einem Unternehmer,",
+    "Von der",
+    "Die Sätze",
+    "Die Sätze"
+   ],
+   "11": [
+    "Die für",
+    "Sie sind"
+   ]
+  },
+  "AO-152": {
+   "1": [
+    "Gegen denjenigen,",
+    "Von der"
+   ],
+   "4": [
+    "Sind mehrere",
+    "Wird der",
+    "In Fällen"
+   ],
+   "5": [
+    "Der Verspätungszuschlag",
+    "Für Steuererklärungen,",
+    "Wurde ein"
+   ],
+   "6": [
+    "Für Erklärungen",
+    "Der Verspätungszuschlag"
+   ],
+   "8": [
+    "Absatz 5",
+    "In diesen"
+   ],
+   "9": [
+    "Bei Nichtabgabe",
+    "Gleiches gilt"
+   ],
+   "11": [
+    "Die Festsetzung",
+    "In den"
+   ],
+   "12": [
+    "Wird die",
+    "Wird die",
+    "Ein Verlustrücktrag"
+   ],
+   "13": [
+    "Die Absätze",
+    "Für die"
+   ]
+  },
+  "AO-233a": {
+   "1": [
+    "Führt die",
+    "Dies gilt"
+   ],
+   "2": [
+    "Der Zinslauf",
+    "Er beginnt",
+    "Er endet"
+   ],
+   "3": [
+    "Maßgebend für",
+    "Bei der",
+    "Ein Unterschiedsbetrag",
+    "Besteht der"
+   ],
+   "5": [
+    "Wird die",
+    "Maßgebend für",
+    "Dem sich",
+    "Im Übrigen"
+   ],
+   "7": [
+    "Bei Anwendung",
+    "Ergibt sich",
+    "Dies gilt"
+   ],
+   "8": [
+    "Zinsen auf",
+    "Absatz 3",
+    "Soweit Nachzahlungszinsen",
+    "Die §§"
+   ]
+  }
+ }
+}
