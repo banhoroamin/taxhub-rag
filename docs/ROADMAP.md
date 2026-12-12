@@ -191,7 +191,10 @@ Tasks:
    nothing for lexical retrieval; it matters for embeddings (chunking comparison report).
 
 Exit criteria:
-- [ ] Corpus of 30–50 sources (17 so far: 9 statutes imported from gesetze-im-internet.de,
+- [x] Corpus of 30–50 sources (30: §§ 12, 19a UStG, § 7 EStG, §§ 108, 109, 147, 355 AO, §§ 2, 3,
+      57 StBerG, `eval/reports/2026-12-06-retrieval-bm25-ts-corpus-30.md`: the 84 earlier cases
+      Hit@1 0.690 → 0.667 from new distractors, the 14 new cases first at document level, 4 of
+      14 at Absatz level. Earlier steps — 17: 9 statutes imported from gesetze-im-internet.de,
       `eval/reports/2026-12-05-retrieval-bm25-ts-corpus-17.md`: on the 56 unchanged cases Hit@1
       0.786 → 0.750 from new distractors; two tokenizer defects found, stopwords with umlauts and
       amounts split on the thousands dot, fixed and measured in
@@ -216,9 +219,11 @@ Exit criteria:
       importer's rules (66 of 67 Absätze agree with dejure.org, the difference is dejure's), and
       every chunk lists its sentences: `eval/reports/2026-12-06-retrieval-bm25-ts-satz.md`,
       Hit@1 0.679 → 0.690, span Recall@5 0.609 → 0.597)
-- [ ] Every chunk in the index resolves to a clickable `fundstelle` + URL
-      (every chunk has a section-level `fundstelle`, "§ 19 Abs. 3 UStG"; the URL is still the
-      page of the whole §, and handbook sections have none)
+- [x] Every chunk in the index resolves to a clickable `fundstelle` + URL
+      (ADR 0011: dejure.org anchors, `#Abs3`; text fragments on gesetze-im-internet.de, which
+      has no anchors, checked against the 95 official Absätze; PDF pages for the BMF letters,
+      checked against the 280 margin numbers of the original PDFs. Firm handbook sections have
+      no URL by design: internal, and synthetic)
 - [ ] Re-running ingestion with no changes touches 0 embeddings
 - [x] Every chunk has a `visibility`, every golden case an `audience`
       (firm handbook labelled per section, 72 cases with `audience`, 6 `leak` cases; each chunk

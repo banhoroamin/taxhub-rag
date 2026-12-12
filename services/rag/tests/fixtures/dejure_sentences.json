@@ -1,6 +1,202 @@
 {
- "_source": "Sentence starts (first two words) of every Absatz dejure.org numbers, fetched 2026-12-06 from https://dejure.org/gesetze/<law>/<paragraph>.html. An Absatz not listed has one sentence.",
+ "_source": "Sentence starts (first two words) of every Absatz dejure.org numbers, fetched 2026-12-06 (the ten statutes added for the 30-source corpus the same day) from https://dejure.org/gesetze/<law>/<paragraph>.html. An Absatz not listed has one sentence.",
  "documents": {
+  "AO-108": {},
+  "AO-109": {
+   "1": [
+    "Fristen zur",
+    "Sind solche"
+   ],
+   "2": [
+    "Absatz 1",
+    "Bei Steuerpflichtigen,",
+    "Das Verschulden"
+   ]
+  },
+  "AO-147": {
+   "3": [
+    "Die in",
+    "Kürzere Aufbewahrungsfristen",
+    "Bei empfangenen",
+    "Für abgesandte",
+    "Die Aufbewahrungsfrist"
+   ],
+   "6": [
+    "Sind die",
+    "Teilt der",
+    "Die Kosten",
+    "In den",
+    "Sofern noch"
+   ],
+   "7": [
+    "Die Verarbeitung",
+    "Die Finanzbehörde"
+   ]
+  },
+  "AO-152": {
+   "1": [
+    "Gegen denjenigen,",
+    "Von der"
+   ],
+   "4": [
+    "Sind mehrere",
+    "Wird der",
+    "In Fällen"
+   ],
+   "5": [
+    "Der Verspätungszuschlag",
+    "Für Steuererklärungen,",
+    "Wurde ein"
+   ],
+   "6": [
+    "Für Erklärungen",
+    "Der Verspätungszuschlag"
+   ],
+   "8": [
+    "Absatz 5",
+    "In diesen"
+   ],
+   "9": [
+    "Bei Nichtabgabe",
+    "Gleiches gilt"
+   ],
+   "11": [
+    "Die Festsetzung",
+    "In den"
+   ],
+   "12": [
+    "Wird die",
+    "Wird die",
+    "Ein Verlustrücktrag"
+   ],
+   "13": [
+    "Die Absätze",
+    "Für die"
+   ]
+  },
+  "AO-233a": {
+   "1": [
+    "Führt die",
+    "Dies gilt"
+   ],
+   "2": [
+    "Der Zinslauf",
+    "Er beginnt",
+    "Er endet"
+   ],
+   "3": [
+    "Maßgebend für",
+    "Bei der",
+    "Ein Unterschiedsbetrag",
+    "Besteht der"
+   ],
+   "5": [
+    "Wird die",
+    "Maßgebend für",
+    "Dem sich",
+    "Im Übrigen"
+   ],
+   "7": [
+    "Bei Anwendung",
+    "Ergibt sich",
+    "Dies gilt"
+   ],
+   "8": [
+    "Zinsen auf",
+    "Absatz 3",
+    "Soweit Nachzahlungszinsen",
+    "Die §§"
+   ]
+  },
+  "AO-355": {
+   "1": [
+    "Der Einspruch",
+    "Ein Einspruch"
+   ]
+  },
+  "EStG-7": {
+   "1": [
+    "Bei Wirtschaftsgütern,",
+    "Die Absetzung",
+    "Als betriebsgewöhnliche",
+    "Im Jahr",
+    "Bei Wirtschaftsgütern,",
+    "Bei beweglichen",
+    "Absetzungen für"
+   ],
+   "2": [
+    "Bei beweglichen",
+    "Die Absetzung",
+    "Absatz 1",
+    "Bei Wirtschaftsgütern,"
+   ],
+   "2a": [
+    "Bei Elektrofahrzeugen",
+    "Satz 1",
+    "Absatz 1"
+   ],
+   "3": [
+    "Der Übergang",
+    "In diesem",
+    "Der Übergang"
+   ],
+   "4": [
+    "Bei Gebäuden",
+    "Beträgt die",
+    "Absatz 1",
+    "Bei Gebäuden"
+   ],
+   "5": [
+    "Bei Gebäuden,",
+    "Im Fall",
+    "Absatz 1"
+   ],
+   "5a": [
+    "Bei Gebäuden,",
+    "Als Beginn",
+    "Sollten landesrechtlich",
+    "Die Absetzung",
+    "Absatz 1",
+    "Bei Gebäuden,",
+    "Der Übergang",
+    "Die weitere"
+   ]
+  },
+  "StBerG-2": {
+   "1": [
+    "Die Hilfeleistung",
+    "Dies gilt"
+   ],
+   "3": [
+    "Nicht als",
+    "Satz 1"
+   ]
+  },
+  "StBerG-3": {
+   "": [
+    "Zur geschäftsmäßigen",
+    "Gesellschaften nach"
+   ]
+  },
+  "StBerG-57": {
+   "1": [
+    "Steuerberater und",
+    "Die Verschwiegenheitspflicht",
+    "Sie gilt"
+   ],
+   "1c": [
+    "Die Absätze",
+    "Ein Tätigkeitsverbot",
+    "Die Sätze",
+    "Ein Tätigkeitsverbot",
+    "Soweit es"
+   ],
+   "2": [
+    "Steuerberater und",
+    "Sie haben"
+   ]
+  },
+  "UStG-12": {},
   "UStG-14": {
    "1": [
     "Rechnung ist",
@@ -215,79 +411,25 @@
     "Sie sind"
    ]
   },
-  "AO-152": {
+  "UStG-19a": {
    "1": [
-    "Gegen denjenigen,",
-    "Von der"
-   ],
-   "4": [
-    "Sind mehrere",
-    "Wird der",
-    "In Fällen"
-   ],
-   "5": [
-    "Der Verspätungszuschlag",
-    "Für Steuererklärungen,",
-    "Wurde ein"
-   ],
-   "6": [
-    "Für Erklärungen",
-    "Der Verspätungszuschlag"
-   ],
-   "8": [
-    "Absatz 5",
-    "In diesen"
-   ],
-   "9": [
-    "Bei Nichtabgabe",
-    "Gleiches gilt"
-   ],
-   "11": [
-    "Die Festsetzung",
-    "In den"
-   ],
-   "12": [
-    "Wird die",
-    "Wird die",
-    "Ein Verlustrücktrag"
-   ],
-   "13": [
-    "Die Absätze",
-    "Für die"
-   ]
-  },
-  "AO-233a": {
-   "1": [
-    "Führt die",
-    "Dies gilt"
+    "Beabsichtigt ein",
+    "Das Bundeszentralamt",
+    "Die Teilnahme",
+    "Änderungen der"
    ],
    "2": [
-    "Der Zinslauf",
-    "Er beginnt",
-    "Er endet"
+    "Beabsichtigt der",
+    "§ 19"
    ],
    "3": [
-    "Maßgebend für",
-    "Bei der",
-    "Ein Unterschiedsbetrag",
-    "Besteht der"
+    "Der Unternehmer",
+    "Der Unternehmer",
+    "Auf die"
    ],
-   "5": [
-    "Wird die",
-    "Maßgebend für",
-    "Dem sich",
-    "Im Übrigen"
-   ],
-   "7": [
-    "Bei Anwendung",
-    "Ergibt sich",
-    "Dies gilt"
-   ],
-   "8": [
-    "Zinsen auf",
-    "Absatz 3",
-    "Soweit Nachzahlungszinsen",
-    "Die §§"
+   "4": [
+    "Überschreitet der",
+    "Mit Überschreiten"
    ]
   }
  }

@@ -79,8 +79,9 @@ of thing a VC checks whether you've thought about.
 ## Imported so far (2026-12-05)
 
 §§ 14, 14a, 15, 18 UStG, §§ 152, 233a AO, §§ 4, 6, 7g EStG, from gesetze-im-internet.de, by
-`make import-sources` (list: `services/rag/domains/steuer/import-sources.sh`, ADR 0008). Still
-open from the lists above: § 19a UStG, §§ 1–3, 57 StBerG, AEAO/UStAE extracts, § 27 Abs. 38 UStG.
+`make import-sources` (list: `services/rag/domains/steuer/import-sources.sh`, ADR 0008). Added
+2026-12-06 (corpus to 30): §§ 12, 19a UStG, § 7 EStG, §§ 108, 109, 147, 355 AO, §§ 2, 3, 57
+StBerG. Still open from the lists above: § 1 StBerG, AEAO/UStAE extracts, § 27 Abs. 38 UStG.
 The GoBD and the BMF-Schreiben on the E-Rechnung came through the drop-box (ADR 0009); q058
 (*ab wann E-Rechnungen?*) is answerable since.
 

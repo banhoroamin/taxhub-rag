@@ -44,7 +44,8 @@ def load_documents(pack: DomainPack) -> dict[str, Document]:
     return {
         d.id: Document(
             source=d,
-            spans={c.section: c.text for c in chunk_document(d, pack) if c.section is not None},
+            # A document that is one chunk is cited by its id alone ("StBerG-3"): section "".
+            spans={c.section or "": c.text for c in chunk_document(d, pack)},
         )
         for d in read_corpus(pack)
     }
@@ -77,7 +78,9 @@ def _render_case(case: Case, documents: dict[str, Document]) -> str:
         and doc.source.visibility_of(span.partition("#")[2] or None) != PUBLIC
     }
     uncited_docs = [
-        d for d in case.expected_docs if not any(s.startswith(d + "#") for s in case.expected_spans)
+        d
+        for d in case.expected_docs
+        if not any(s == d or s.startswith(d + "#") for s in case.expected_spans)
     ]
     passages = [text for _, text in cited if text]
 

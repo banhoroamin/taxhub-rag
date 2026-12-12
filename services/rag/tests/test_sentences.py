@@ -153,5 +153,7 @@ def test_numbering_matches_dejure() -> None:
         checked += 1
         if ours != theirs:
             wrong.append(chunk_id)
-    assert checked == 67  # every Absatz of the six statutes whose numbers the importer wrote
+    # Every Absatz of the 16 statutes checked: the six of the first import (67 Absätze) and the
+    # ten added for the 30-source corpus (47, all equal).
+    assert checked == 114
     assert set(wrong) == DEJURE_DIFFERS

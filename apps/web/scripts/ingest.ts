@@ -19,6 +19,7 @@
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync, existsSync, statSync } from "node:fs";
 import { join, extname, basename } from "node:path";
+import { abschnittslink, seitenLesen, type Abschnittsstelle } from "../lib/abschnittslink";
 import { saetze, SATZ_TIERS } from "../lib/saetze";
 import type { Chunk, Corpus, Sichtbarkeit, Tier } from "../lib/types";
 import { KORPUS_JSON, KORPUS_QUELLEN } from "./pfade";
@@ -156,6 +157,8 @@ interface Kopfdaten {
   stand: string;
   aliase: string[];
   oeffentlich: string[];
+  /** PDF page where a section starts ("seiten: 1=3 | 5=4"). */
+  seiten: [string, number][];
 }
 
 function pruefen(doc: Rohdokument): Kopfdaten {
@@ -190,6 +193,7 @@ function pruefen(doc: Rohdokument): Kopfdaten {
     stand: kopf.stand ?? "ohne Angabe",
     aliase: liste(kopf.aliase),
     oeffentlich,
+    seiten: seitenLesen(kopf.seiten ?? "", datei),
   };
 }
 
@@ -206,7 +210,8 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
     label: string | null,
     fundstelle: string,
     ueberschrift: string | null,
-    [start, ende]: [number, number]
+    [start, ende]: [number, number],
+    stelle: Abschnittsstelle | null
   ): Chunk => {
     const text = doc.text.slice(start, ende);
     let saetzeImText: [number, number][] = [];
@@ -234,6 +239,7 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
       hash: createHash("sha256").update(text, "utf8").digest("hex").slice(0, 16),
       saetze: saetzeImText,
       quelle: k.quelle,
+      url: abschnittslink({ datei: doc.datei, quelle: k.quelle, text: doc.text, seiten: k.seiten }, stelle),
       stand: k.stand,
       aliase: k.aliase,
     };
@@ -245,12 +251,14 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
     if (k.oeffentlich.length > 0) {
       throw new Error(`${doc.datei}: öffentliche Abschnitte angegeben, aber keine Abschnittsmarken gefunden.`);
     }
-    return [chunk(null, null, k.fundstelle, null, ohneRand(doc.text, 0, doc.text.length))];
+    return [chunk(null, null, k.fundstelle, null, ohneRand(doc.text, 0, doc.text.length), null)];
   }
 
   const chunks: Chunk[] = [];
   const vorspann = ohneRand(doc.text, 0, anfaenge[0].index!);
-  if (vorspann[1] > vorspann[0]) chunks.push(chunk("intro", null, k.fundstelle, null, vorspann));
+  if (vorspann[1] > vorspann[0]) chunks.push(chunk("intro", null, k.fundstelle, null, vorspann, null));
+
+  const reihenfolge = anfaenge.map((m) => m.groups!.n);
 
   anfaenge.forEach((m, i) => {
     const label = m.groups!.n;
@@ -260,7 +268,15 @@ function zerteilen(doc: Rohdokument, k: Kopfdaten): Chunk[] {
       throw new Error(`${doc.datei}: Fundstelle "${k.fundstelle}" passt nicht zum Abschnittsschema von tier ${k.tier}.`);
     }
     const ueberschrift = m.groups!.heading?.trim() || null;
-    chunks.push(chunk(marker.id(label), label, fundstelle, ueberschrift, ohneRand(doc.text, m.index!, ende)));
+    const eroeffnung = m[0];
+    const stelle: Abschnittsstelle = {
+      label,
+      labelText: eroeffnung.trim(),
+      labelBei: m.index! + eroeffnung.length - eroeffnung.trimStart().length,
+      rest: doc.text.slice(m.index! + eroeffnung.length, ende),
+      reihenfolge,
+    };
+    chunks.push(chunk(marker.id(label), label, fundstelle, ueberschrift, ohneRand(doc.text, m.index!, ende), stelle));
   });
 
   const ids = chunks.map((c) => c.id);

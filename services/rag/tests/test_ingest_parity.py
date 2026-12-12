@@ -48,3 +48,4 @@ def test_python_chunks_match_typescript_ingest() -> None:
         assert chunk.visibility == expected["sichtbarkeit"], chunk.id
         assert chunk.content_hash == expected["hash"], chunk.id
         assert [list(s) for s in chunk.sentences] == expected["saetze"], chunk.id
+        assert chunk.url == expected["url"], chunk.id

@@ -36,6 +36,7 @@ DOCUMENT_FIELDS = (
     "version",
     "aliases",
     "public_sections",
+    "pages",
 )
 REQUIRED_FIELDS = ("id", "tier", "work", "citation", "title", "source_url")
 
@@ -105,6 +106,23 @@ class HtmlLayout:
 
 
 @dataclass(frozen=True)
+class LinkRule:
+    """How a section of a document from one site is linked to (``[[links]]`` in pack.toml).
+
+    A document links to its source URL. A section links deeper where the site allows it: an
+    anchor the page has (``"Abs{n}"`` → ``#Abs3``), or a text fragment (``#:~:text=``) that the
+    browser scrolls to and highlights, for pages without anchors (:mod:`rag.ingest.links`).
+    """
+
+    host: str
+    """The source URL's host this rule is for: ``dejure.org``."""
+    anchor: str | None = None
+    """Template of the page's anchor for section ``{n}``."""
+    text_fragment: bool = False
+    """Link to the section's first words instead of an anchor."""
+
+
+@dataclass(frozen=True)
 class SentenceRules:
     """How sentences are counted in the pack's paragraphs (``[chunking.sentences]``).
 
@@ -156,6 +174,7 @@ class DomainPack:
     html_layout: HtmlLayout | None = None
     pdf_layout: PdfLayout | None = None
     sentences: SentenceRules | None = None
+    links: tuple[LinkRule, ...] = ()
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -215,6 +234,27 @@ def _markers(
             raise PackError(f"{key}: template refers to an unknown field ({error})") from None
         markers.append(marker)
     return tuple(markers)
+
+
+def _links(raw: list[dict[str, Any]], path: Path) -> tuple[LinkRule, ...]:
+    rules: list[LinkRule] = []
+    for i, entry in enumerate(raw):
+        key = f"{path}: links[{i}]"
+        if set(entry) - {"host", "anchor", "text_fragment"} or "host" not in entry:
+            raise PackError(f"{key}: a rule has a host and an anchor or text_fragment")
+        rule = LinkRule(
+            host=entry["host"],
+            anchor=entry.get("anchor"),
+            text_fragment=bool(entry.get("text_fragment", False)),
+        )
+        if (rule.anchor is None) == (not rule.text_fragment):
+            raise PackError(f"{key}: give either anchor or text_fragment = true")
+        if rule.anchor is not None and "{n}" not in rule.anchor:
+            raise PackError(f"{key}.anchor needs {{n}}, the section's label")
+        if any(r.host == rule.host for r in rules):
+            raise PackError(f"{key}: a second rule for {rule.host}")
+        rules.append(rule)
+    return tuple(rules)
 
 
 def _html_layout(raw: dict[str, Any] | None, path: Path) -> HtmlLayout | None:
@@ -325,6 +365,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         html_layout=_html_layout(imports.get("html"), path),
         pdf_layout=_pdf_layout(imports.get("pdf"), path),
         sentences=_sentence_rules(raw.get("chunking", {}).get("sentences"), tiers, path),
+        links=_links(raw.get("links", []), path),
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
     )
 

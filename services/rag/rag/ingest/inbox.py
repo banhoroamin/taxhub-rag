@@ -44,7 +44,7 @@ from rag.ingest.amend import AmendmentError, apply, parse
 from rag.ingest.html import decode, html_to_text
 from rag.ingest.importer import import_source
 from rag.ingest.markdown import CorpusError
-from rag.ingest.pdf import pdf_to_text
+from rag.ingest.pdf import PdfText, read_pdf
 
 _DOCUMENT_KEYS = ("id", "tier", "work", "citation", "title", "source_url", "version", "aliases")
 _SOURCE_KEYS = ("file", "sha256", "start", "end")
@@ -54,16 +54,29 @@ class InboxError(ValueError):
     pass
 
 
-def _text(pack: DomainPack, raw_file: Path, source: dict[str, Any]) -> str:
+def _text(pack: DomainPack, raw_file: Path, source: dict[str, Any]) -> PdfText:
+    """The text of the raw file and, for a PDF, the page of each numbered paragraph."""
     if raw_file.suffix.lower() == ".pdf":
         if pack.pdf_layout is None:
             raise InboxError(f"pack {pack.name} has no [import.pdf] layout")
-        return pdf_to_text(raw_file, pack.pdf_layout, source.get("start"), source.get("end"))
+        return read_pdf(raw_file, pack.pdf_layout, source.get("start"), source.get("end"))
     if raw_file.suffix.lower() in (".html", ".htm"):
         if pack.html_layout is None:
             raise InboxError(f"pack {pack.name} has no [import.html] layout")
-        return html_to_text(decode(raw_file.read_bytes()), pack.html_layout)
+        return PdfText(html_to_text(decode(raw_file.read_bytes()), pack.html_layout), {})
     raise InboxError(f"{raw_file.name}: no reader for {raw_file.suffix!r} files")
+
+
+def page_starts(pages: dict[str, int], separator: str) -> str:
+    """ "1=3 | 5=4": the paragraphs that open a new page, with the page. A paragraph a later letter
+    inserted ("6a") is not in the original PDF; it shares the page of the one before it."""
+    entries: list[str] = []
+    last = 0
+    for label, page in pages.items():
+        if page != last:
+            entries.append(f"{label}={page}")
+            last = page
+    return f" {separator} ".join(entries)
 
 
 def import_description(pack: DomainPack, path: Path, target_dir: Path | None = None) -> Path | None:
@@ -95,7 +108,8 @@ def import_description(pack: DomainPack, path: Path, target_dir: Path | None = N
                 "sha256."
             )
 
-    text = _text(pack, raw_file, source)
+    read = _text(pack, raw_file, source)
+    text = read.text
     amendments = parse(raw)
     if amendments.letters:
         headings = pack.pdf_layout.heading_patterns if pack.pdf_layout else ()
@@ -105,6 +119,8 @@ def import_description(pack: DomainPack, path: Path, target_dir: Path | None = N
     if "aliases" in document:
         separator = f" {pack.alias_separator} "
         fields["aliases"] = separator.join(document["aliases"])
+    if read.pages:
+        fields["pages"] = page_starts(read.pages, pack.alias_separator)
     return import_source(pack, text, fields, target_dir, keep_fields=False)
 
 

@@ -66,6 +66,18 @@ def test_sentence_numbers_become_superscripts_and_item_text_is_indented() -> Non
     )
 
 
+def test_a_table_row_is_one_line_with_its_cells_apart() -> None:
+    page = (
+        '<div class="rules"><div class="rule">(1) Fines:<table><tr><td>&#8211;</td>'
+        "<td>in the first<br/>3 weeks</td><td>one coin,</td></tr><tr><td>&#8211;</td>"
+        "<td>after that</td><td><br/>two coins.</td></tr></table></div></div>"
+    )
+    dash = "\u2013"  # the en dash the page writes as &#8211;
+    assert html_to_text(page, LAYOUT) == (
+        f"(1) Fines:\n{dash} in the first 3 weeks one coin,\n{dash} after that two coins."
+    )
+
+
 def test_only_the_first_content_element_counts() -> None:
     # On statute pages a footnote block reuses the content class; it is not statute text.
     assert "editorial" not in html_to_text(PAGE, LAYOUT)

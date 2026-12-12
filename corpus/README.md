@@ -53,8 +53,9 @@ aliase: Kleinunternehmerregelung | Umsatzgrenze | muss ich Umsatzsteuer zahlen
 | `werk` | yes | Full name of the source work |
 | `fundstelle` | yes | The citation itself, e.g. `§ 19 UStG` |
 | `titel` | yes | Human title of the provision |
-| `quelle` | yes | Public URL, or `intern` for firm documents |
+| `quelle` | yes | Public URL, or `intern` for firm documents (no link). Each section links deeper where the source allows: an anchor (dejure.org), a text fragment (gesetze-im-internet.de), a PDF page (ADR 0011) |
 | `stand` | no | Version/date. Strongly recommended — this is what lets a citation say *which version* of the law it is. |
+| `seiten` | no | Written by the PDF import, never by hand: the page of the source PDF where a margin number starts, `1=3 \| 5=4` (Rz. 1–4 on page 3). A citation opens the PDF there |
 | `aliase` | no | **The highest-leverage field.** Pipe-separated colloquial terms a client would actually use. |
 
 ### Why `aliase` matters more than it looks

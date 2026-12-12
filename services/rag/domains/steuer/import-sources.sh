@@ -15,12 +15,14 @@ cd "$(dirname "$0")/../.."   # services/rag
 
 BASE=https://www.gesetze-im-internet.de
 FETCHED="Text abgerufen am 05.12.2026 von gesetze-im-internet.de"
+FETCHED_2="Text abgerufen am 06.12.2026 von gesetze-im-internet.de"
 USTG="Umsatzsteuergesetz (UStG)"
 USTG_STAND="Gesetz zuletzt geändert durch Art. 5 G v. 29.6.2026 (BGBl. I Nr. 197). $FETCHED"
 AO="Abgabenordnung (AO)"
 AO_STAND="Gesetz zuletzt geändert durch Art. 6 G v. 22.10.2026 (BGBl. I Nr. 320). $FETCHED"
 ESTG="Einkommensteuergesetz (EStG)"
 ESTG_STAND="Gesetz zuletzt geändert durch Art. 1 G v. 15.10.2026 (BGBl. I Nr. 307). $FETCHED"
+STBERG="Steuerberatungsgesetz (StBerG)"
 
 statute() {  # statute <id> <url path> <work> <citation> <version>
   uv run python -m rag.ingest.importer html "$BASE/$2" \
@@ -37,3 +39,15 @@ statute AO-233a   ao_1977/__233a.html   "$AO"   "§ 233a AO"   "$AO_STAND"
 statute EStG-4    estg/__4.html         "$ESTG" "§ 4 EStG"    "$ESTG_STAND"
 statute EStG-6    estg/__6.html         "$ESTG" "§ 6 EStG"    "$ESTG_STAND"
 statute EStG-7g   estg/__7g.html        "$ESTG" "§ 7g EStG"   "$ESTG_STAND"
+
+# Added 2026-12-06 (corpus to 30 sources): same versions of UStG, AO and EStG as above.
+statute UStG-12   ustg_1980/__12.html   "$USTG" "§ 12 UStG"   "${USTG_STAND/$FETCHED/$FETCHED_2}"
+statute UStG-19a  ustg_1980/__19a.html  "$USTG" "§ 19a UStG"  "${USTG_STAND/$FETCHED/$FETCHED_2}"
+statute EStG-7    estg/__7.html         "$ESTG" "§ 7 EStG"    "${ESTG_STAND/$FETCHED/$FETCHED_2}"
+statute AO-108    ao_1977/__108.html    "$AO"   "§ 108 AO"    "${AO_STAND/$FETCHED/$FETCHED_2}"
+statute AO-109    ao_1977/__109.html    "$AO"   "§ 109 AO"    "${AO_STAND/$FETCHED/$FETCHED_2}"
+statute AO-147    ao_1977/__147.html    "$AO"   "§ 147 AO"    "${AO_STAND/$FETCHED/$FETCHED_2}"
+statute AO-355    ao_1977/__355.html    "$AO"   "§ 355 AO"    "${AO_STAND/$FETCHED/$FETCHED_2}"
+statute StBerG-2  stberg/__2.html       "$STBERG" "§ 2 StBerG"  "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). $FETCHED_2"
+statute StBerG-3  stberg/__3.html       "$STBERG" "§ 3 StBerG"  "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). $FETCHED_2"
+statute StBerG-57 stberg/__57.html      "$STBERG" "§ 57 StBerG" "Gesetz zuletzt geändert durch Art. 1 G v. 29.6.2026 (BGBl. I Nr. 197). $FETCHED_2"

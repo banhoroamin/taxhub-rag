@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
 from rag.domain import PdfLayout
@@ -37,6 +38,9 @@ from rag.domain import PdfLayout
 # A hyphen at a line end followed by one of these words is a shortened compound ("Ein- und
 # Ausgaben"), not a word broken in two.
 _CONJUNCTIONS = frozenset({"und", "oder", "bzw", "sowie", "bis"})
+
+# Opens the line that marks where a page starts (a private-use character: no PDF text uses it).
+_PAGE = "\ue000"
 
 
 def extract_pages(path: Path) -> list[str]:
@@ -46,18 +50,20 @@ def extract_pages(path: Path) -> list[str]:
     return [page.extract_text() or "" for page in PdfReader(path).pages]
 
 
-def _body(text: str, start: str | None, end: str | None) -> str:
+def _body(text: str, start: str | None, end: str | None) -> tuple[int, int]:
+    """Where the body sits in ``text``: [begin, end)."""
+    begin, stop = 0, len(text)
     if start is not None:
         found = re.search(start, text, re.MULTILINE)
         if found is None:
             raise ValueError(f"start pattern {start!r} not found in the PDF text")
-        text = text[found.start() :]
+        begin = found.start()
     if end is not None:
-        found = re.search(end, text, re.MULTILINE)
+        found = re.search(end, text[begin:], re.MULTILINE)
         if found is None:
             raise ValueError(f"end pattern {end!r} not found in the PDF text")
-        text = text[: found.start()]
-    return text
+        stop = begin + found.start()
+    return begin, stop
 
 
 def _join(previous: str, line: str) -> str:
@@ -78,24 +84,47 @@ def _repair_umlauts(text: str) -> str:
     return unicodedata.normalize("NFC", text)
 
 
-def pages_to_text(
+@dataclass(frozen=True)
+class PdfText:
+    text: str
+    pages: dict[str, int]
+    """Numbered paragraph → the page (1, 2, 3 ... as the PDF counts them, not as printed) its
+    number stands on, so a citation can open the PDF there (``#page=12``)."""
+
+
+def _page_line(n: int) -> str:
+    """A line of its own that says where page ``n`` starts. No layout pattern can match it, and
+    it is dropped before the blocks are built."""
+    return f"{_PAGE}{n}"
+
+
+def read_pages(
     pages: list[str], layout: PdfLayout, start: str | None = None, end: str | None = None
-) -> str:
-    """Corpus text from the extracted pages (see the module docstring for the steps)."""
-    text = _repair_umlauts("\n".join(pages))
+) -> PdfText:
+    """Corpus text from the extracted pages (see the module docstring for the steps), and the
+    page of every numbered paragraph."""
+    text = "\n".join(f"{_page_line(i)}\n{page}" for i, page in enumerate(pages, start=1))
+    text = _repair_umlauts(text)
     for pattern in layout.strip_patterns:
         text = re.sub(pattern, "", text, flags=re.MULTILINE)
-    text = _body(text, start, end)
+    begin, stop = _body(text, start, end)
+    before = re.findall(rf"^{_PAGE}(\d+)$", text[:begin], re.MULTILINE)
+    page = int(before[-1]) if before else 1
 
     starts = (*layout.heading_patterns, *layout.block_patterns)
     blocks: list[str] = []
+    numbered: dict[str, int] = {}
     next_number = 1
-    for raw in text.split("\n"):
+    for raw in text[begin:stop].split("\n"):
+        if raw.startswith(_PAGE):
+            page = int(raw[len(_PAGE) :])
+            continue
         line = re.sub(r"\s+", " ", raw).strip()
         if not line:
             continue
         number = re.match(r"(\d{1,3}) \S", line)
         if layout.numbered_paragraphs and number and int(number.group(1)) == next_number:
+            numbered[str(next_number)] = page
             next_number += 1
             blocks.append(line)
         elif any(re.match(p, line) for p in starts) or not blocks:
@@ -104,10 +133,16 @@ def pages_to_text(
             blocks[-1] = _join(blocks[-1], line)
     if layout.numbered_paragraphs and next_number == 1:
         raise ValueError("no numbered paragraph found: is the start pattern right?")
-    return "\n".join(blocks)
+    return PdfText("\n".join(blocks), numbered)
 
 
-def pdf_to_text(
-    path: Path, layout: PdfLayout, start: str | None = None, end: str | None = None
+def pages_to_text(
+    pages: list[str], layout: PdfLayout, start: str | None = None, end: str | None = None
 ) -> str:
-    return pages_to_text(extract_pages(path), layout, start, end)
+    return read_pages(pages, layout, start, end).text
+
+
+def read_pdf(
+    path: Path, layout: PdfLayout, start: str | None = None, end: str | None = None
+) -> PdfText:
+    return read_pages(extract_pages(path), layout, start, end)

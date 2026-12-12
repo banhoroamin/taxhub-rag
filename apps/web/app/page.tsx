@@ -313,9 +313,9 @@ export default function Seite() {
                           <pre className="max-h-72 overflow-auto whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-ink-soft">
                             {z.text}
                           </pre>
-                          {z.quelle !== "intern" && (
+                          {z.url && (
                             <a
-                              href={z.quelle}
+                              href={z.url}
                               target="_blank"
                               rel="noreferrer"
                               className="mt-2 inline-block text-xs text-akzent underline"

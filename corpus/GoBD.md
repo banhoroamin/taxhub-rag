@@ -6,6 +6,7 @@ fundstelle: GoBD
 titel: Grundsätze zur ordnungsmäßigen Führung und Aufbewahrung von Büchern, Aufzeichnungen und Unterlagen in elektronischer Form sowie zum Datenzugriff (GoBD)
 quelle: https://www.lfst.bayern.de/fileadmin/RESSOURCEN/INFORMATIONEN/Steuerinfos/Weitere_Themen/Aussenpruefung/2019-11-28-GoBD-1.pdf
 stand: Nichtamtliche Lesefassung, Stand 14.07.2025: BMF-Schreiben vom 28.11.2019 (BStBl I S. 1269), geändert durch BMF-Schreiben vom 11.03.2024 (BStBl I S. 374) und vom 14.07.2025. Ohne Inhaltsverzeichnis und ohne Anlage (Ergänzende Informationen zur Datenüberlassung).
+seiten: 1=4 | 6=5 | 9=6 | 14=7 | 20=8 | 24=9 | 30=10 | 38=11 | 41=12 | 47=13 | 51=14 | 56=15 | 60=16 | 65=17 | 73=18 | 77=19 | 78=20 | 80=21 | 83=22 | 87=23 | 92=24 | 95=25 | 101=26 | 107=27 | 112=28 | 119=29 | 122=30 | 127=31 | 130=32 | 134=33 | 136=34 | 140=35 | 143=36 | 152=37 | 157=38 | 162=39 | 166=40 | 173=41 | 177=42 | 183=43
 ---
 1. Allgemeines
 1 Die betrieblichen Abläufe in den Unternehmen werden ganz oder teilweise unter Einsatz von Informations- und Kommunikations-Technik abgebildet.

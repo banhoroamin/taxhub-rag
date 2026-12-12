@@ -44,6 +44,7 @@ _HEADER_ORDER = (
     "version",
     "aliases",
     "public_sections",
+    "pages",
 )
 
 

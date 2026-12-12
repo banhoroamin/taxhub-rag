@@ -40,8 +40,11 @@ export interface Chunk {
   /** [start, end) of Satz 1, 2, 3 … in `text`, from the numbers before each sentence ("¹Ein …
    *  ²Der …"); empty when the section has one sentence or its tier is not counted by sentence. */
   saetze: [number, number][];
-  /** Canonical public URL the citation links to. */
+  /** The source document's URL, or "intern". */
   quelle: string;
+  /** Where the citation links to: this section in its source ("…#Abs3", a text fragment,
+   *  "…pdf#page=12"); null for a source that is not a web address (lib/abschnittslink.ts). */
+  url: string | null;
   /** Retrieval-time date of the source snapshot (ISO). */
   stand: string;
   /** Colloquial terms a Mandant would actually use. Indexed alongside the text
@@ -86,7 +89,8 @@ export interface Zitat {
   tier: Tier;
   titel: string;
   text: string;
-  quelle: string;
+  /** Link to the section in its source, null for an internal document. */
+  url: string | null;
 }
 
 export interface DraftResponse {

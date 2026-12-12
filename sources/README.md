@@ -18,6 +18,8 @@ sources/
      here disappears from the corpus file on the next import.
    - `[source]`: `file`, and for a PDF `start` / `end`, two regular expressions where the body
      starts and stops (cover page and table of contents go). `sha256` pins the file you checked.
+     The PDF import also writes `seiten`: the page of each margin number in this PDF, so a
+     citation opens it there (ADR 0011). `source_url` must be the same PDF.
 3. Run `make ingest` from the repository root. It imports every description whose raw file is
    here, then rebuilds the index. A description without its raw file is skipped: the committed
    corpus file stays as it is.
