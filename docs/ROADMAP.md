@@ -243,7 +243,8 @@ list from the sentence that introduces it.
 **Goal:** retrieval that finds colloquial paraphrases *and* exact references, proven by numbers.
 
 Tasks:
-1. **Port the German tokenizer** to Python with a parity test: same tokens as `apps/web/lib/german.ts` on all
+1. [x] **Port the German tokenizer** to Python with a parity test (`tests/test_tokenizer_parity.py`,
+   1,588 texts: golden questions, everything BM25 indexes, edge cases; the BM25 index follows): same tokens as `apps/web/lib/german.ts` on all
    golden questions, and the cases of `apps/web/scripts/test-german.ts` (amounts, reference
    words, folded stopwords).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
