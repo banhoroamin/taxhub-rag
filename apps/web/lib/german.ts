@@ -5,7 +5,7 @@
  *  vector store, nothing that can be flaky during a live demo.
  *
  *  The exported vocabulary (FALTUNG, STOPWORTER_LISTE, SUFFIX_STUFEN, BAUSTEINE, FUGEN, GESETZE,
- *  BEZUGSWOERTER) is mirrored by hand in services/rag/domains/steuer/pack.toml ([tokenizer]), and
+ *  ABSATZ_KUERZEL, BEZUGSWOERTER) is mirrored by hand in services/rag/domains/steuer/pack.toml ([tokenizer]), and
  *  the rules in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
  *  `npm run export:tokens`: the Python parity test fails if they drift apart.
  */
@@ -115,13 +115,15 @@ export function zerlegen(wort: string): string[] {
 
 /** Laws recognised right after a paragraph number. */
 export const GESETZE = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"];
+/** May stand between the paragraph and its law: "§ 19 Abs. 3 UStG". The stop is optional. */
+export const ABSATZ_KUERZEL = "abs";
 
 /** Paragraph references ("§ 19 UStG", "para 19 ustg") become atomic tokens so an
  *  exact citation lookup always outranks a fuzzy topical match. */
 export function paragraphen(text: string): string[] {
   const out: string[] = [];
   const re = new RegExp(
-    String.raw`§+\s*(\d+[a-z]?)\s*(?:abs\.?\s*(\d+))?\s*(${oder(GESETZE)})?`,
+    String.raw`§+\s*(\d+[a-z]?)\s*(?:${maskieren(ABSATZ_KUERZEL)}\.?\s*(\d+))?\s*(${oder(GESETZE)})?`,
     "gi",
   );
   let m: RegExpExecArray | null;

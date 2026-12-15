@@ -1,0 +1,163 @@
+"""Lexical tokenizer: text → the words BM25 compares.
+
+BM25 only sees whether two tokens are equal, so everything that makes two spellings of one thing
+equal happens here: folding letters ("ä" → "ae"), cutting endings ("Rechnungen" → "rechn"),
+splitting compounds, joining amounts ("25 000" → "25000") and turning a paragraph reference into a
+token of its own ("§ 19 UStG" → ``para:19:ustg``).
+
+This is a port of ``apps/web/lib/german.ts``, function by function, and it must return the same
+tokens: the app ranks with one and the Python service with the other. The words come from the pack
+(``[tokenizer]`` in pack.toml); this module holds only the algorithm.
+
+JavaScript's and Python's regular expressions differ in ways that would change tokens silently:
+
+- Python's ``\\d`` also matches digits of other scripts, so digits are written ``[0-9]``.
+- Python's ``\\s`` matches a slightly different set of characters, hence ``JS_SPACE``.
+- Ignoring case, Python lets ``[a-z]`` match the long s and the Kelvin sign, unless ``re.ASCII``
+  is set.
+"""
+
+from __future__ import annotations
+
+import re
+
+from rag.domain import TokenizerRules
+
+# The characters of JavaScript's \s, no-break spaces included: printed law writes "25 000" and
+# "§ 19" with them. A character class, to be used inside a pattern.
+JS_SPACE = r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]"
+
+# Compound splitting. A wrong split adds misleading tokens, so it is only trusted when the known
+# parts cover most of a long word.
+MIN_COMPOUND_LENGTH = 10
+MIN_PART_LENGTH = 4
+MAX_REST_LENGTH = 3  # a rest this short is an ending, not another part
+MAX_ROUNDS = 8
+MIN_COVERAGE = 0.7
+
+_NOT_A_WORD = re.compile(r"[^a-z0-9]+")
+_NUMBER = re.compile(r"[0-9]+")
+_JS_SPACE = re.compile(JS_SPACE)
+# One to three digits, then groups of exactly three: "40.000", "1 000 000".
+_AMOUNT = re.compile(r"(?<![0-9])([0-9]{1,3})((?:[.\u00a0\u202f ][0-9]{3}(?![0-9]))+)")
+
+
+def _alternatives(words: tuple[str, ...]) -> str:
+    return "|".join(re.escape(word) for word in words)
+
+
+class Tokenizer:
+    """Cuts text into tokens with one pack's vocabulary."""
+
+    def __init__(self, rules: TokenizerRules) -> None:
+        self._rules = rules
+        # Checked against folded words, so the list is folded too: "für" must match "fuer".
+        self._stopwords = frozenset(self.fold(word) for word in rules.stopwords)
+        self._suffixes = [
+            (step.longer_than, re.compile(f"(?:{_alternatives(step.endings)})$"))
+            for step in rules.suffixes
+        ]
+        # Longest first; sorting is stable, so equally long parts keep the pack's order.
+        self._parts = sorted(
+            (part for part in rules.compounds if len(part) >= MIN_PART_LENGTH),
+            key=len,
+            reverse=True,
+        )
+        subsection = (
+            rf"(?:{re.escape(rules.subsection_abbreviation)}\.?{JS_SPACE}*[0-9]+)?{JS_SPACE}*"
+            if rules.subsection_abbreviation
+            else ""
+        )
+        self._reference = re.compile(
+            rf"§+{JS_SPACE}*([0-9]+[a-z]?){JS_SPACE}*{subsection}"
+            rf"({_alternatives(rules.law_abbreviations)})?",
+            re.IGNORECASE | re.ASCII,
+        )
+
+    def fold(self, text: str) -> str:
+        """Lower-case, with the pack's special letters written out."""
+        text = text.lower()
+        for letter, replacement in self._rules.folding:
+            text = text.replace(letter, replacement)
+        return text
+
+    def stem(self, word: str) -> str:
+        """Cut endings so that inflected forms meet: each step removes at most one."""
+        for longer_than, ending in self._suffixes:
+            if len(word) > longer_than:
+                word = ending.sub("", word, count=1)
+        return word
+
+    def split_compound(self, word: str) -> list[str]:
+        """The known nouns a compound is built from, or ``[]`` if they do not explain the word.
+
+        Greedy: at each position the longest known part wins. Linking letters between two parts
+        ("Aufbewahrung-s-frist") are skipped.
+        """
+        if len(word) < MIN_COMPOUND_LENGTH:
+            return []
+        parts: list[str] = []
+        rest = word
+        for _ in range(MAX_ROUNDS):
+            if len(rest) <= MAX_REST_LENGTH:
+                break
+            if part := next((p for p in self._parts if rest.startswith(p)), None):
+                parts.append(part)
+                rest = rest[len(part) :]
+                continue
+            link = next((m for m in self._rules.linking_morphemes if rest.startswith(m)), None)
+            if not link or not parts:
+                break
+            rest = rest[len(link) :]
+        coverage = (len(word) - len(rest)) / len(word)
+        return parts if len(parts) >= 2 and coverage > MIN_COVERAGE else []
+
+    def references(self, text: str) -> list[str]:
+        """Paragraph references as exact tokens, so that looking up a citation beats a topic."""
+        tokens: list[str] = []
+        for match in self._reference.finditer(text):
+            number, law = match.group(1).lower(), match.group(2)
+            tokens.append(f"para:{number}")
+            if law:
+                tokens.append(f"para:{number}:{law.lower()}")
+        return tokens
+
+    def join_amounts(self, text: str) -> str:
+        """Write amounts without separators: "40.000" and "25 000" → "40000" and "25000".
+
+        A number right after a reference word is not the start of an amount: "absatz 2 200 000
+        euro" is Absatz 2 and 200 000 euro. TypeScript says so with a lookbehind, which Python only
+        allows for alternatives of equal length; here the text before the match is checked. After a
+        blocked match the search resumes one character later, as a failed lookbehind would.
+        """
+        joined: list[str] = []
+        copied = position = 0
+        while match := _AMOUNT.search(text, position):
+            if self._is_reference(text, match.start()):
+                position = match.start() + 1
+                continue
+            joined += [text[copied : match.start()], match.group(1)]
+            joined.append(re.sub(r"[^0-9]", "", match.group(2)))
+            copied = position = match.end()
+        return "".join(joined) + text[copied:]
+
+    def _is_reference(self, text: str, start: int) -> bool:
+        """Whether a reference word and one space stand right before ``start``."""
+        return (
+            start > 0
+            and _JS_SPACE.match(text, start - 1) is not None
+            and text.endswith(self._rules.amount_blockers, 0, start - 1)
+        )
+
+    def tokenize(self, text: str) -> list[str]:
+        """References first, then every word that carries meaning, stemmed, with its parts."""
+        tokens = self.references(text)
+        for word in _NOT_A_WORD.split(self.join_amounts(self.fold(text))):
+            if len(word) < 2 or word in self._stopwords:
+                continue
+            if _NUMBER.fullmatch(word):
+                tokens.append(word)
+                continue
+            tokens.append(self.stem(word))
+            tokens += [self.stem(part) for part in self.split_compound(word)]
+        return tokens

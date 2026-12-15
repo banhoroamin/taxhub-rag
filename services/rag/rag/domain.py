@@ -173,6 +173,8 @@ class TokenizerRules:
     """Letters between two parts of a compound: the "s" of "Aufbewahrungsfrist"."""
     law_abbreviations: tuple[str, ...] = ()
     """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
+    subsection_abbreviation: str = ""
+    """May stand between a paragraph and its law, with or without a stop: "§ 19 Abs. 3 UStG"."""
     amount_blockers: tuple[str, ...] = ()
     """A number after one of these words is a reference, not the start of an amount."""
 
@@ -336,7 +338,7 @@ def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules |
     if raw is None:
         return None
     words = ("stopwords", "compounds", "linking_morphemes", "law_abbreviations", "amount_blockers")
-    known = {"folding", "suffixes", *words}
+    known = {"folding", "suffixes", "subsection_abbreviation", *words}
     if set(raw) - known:
         raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
     folding = raw.get("folding", [])
@@ -348,6 +350,7 @@ def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules |
     return TokenizerRules(
         folding=tuple((letter, replacement) for letter, replacement in folding),
         suffixes=tuple(SuffixStep(s["longer_than"], tuple(s["endings"])) for s in steps),
+        subsection_abbreviation=raw.get("subsection_abbreviation", ""),
         **{key: tuple(raw.get(key, ())) for key in words},
     )
 

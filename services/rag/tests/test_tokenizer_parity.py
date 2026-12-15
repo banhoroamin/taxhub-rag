@@ -16,6 +16,7 @@ from typing import Any
 import pytest
 
 from rag.domain import PackError, load_pack
+from rag.retrieval.tokenizer import Tokenizer
 
 SERVICE = Path(__file__).resolve().parents[1]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -40,7 +41,22 @@ def test_pack_vocabulary_matches_typescript(ts: dict[str, Any]) -> None:
     assert list(rules.compounds) == expected["compounds"]
     assert list(rules.linking_morphemes) == expected["linking_morphemes"]
     assert list(rules.law_abbreviations) == expected["law_abbreviations"]
+    assert rules.subsection_abbreviation == expected["subsection_abbreviation"]
     assert list(rules.amount_blockers) == expected["amount_blockers"]
+
+
+def test_python_tokens_match_typescript(ts: dict[str, Any]) -> None:
+    rules = load_pack(SERVICE / "domains" / "steuer").tokenizer
+    assert rules is not None
+    tokenizer = Tokenizer(rules)
+
+    differing = [
+        (entry["source"], tokens, entry["tokens"])
+        for entry in ts["texts"]
+        if (tokens := " ".join(tokenizer.tokenize(entry["text"]))) != entry["tokens"]
+    ]
+    assert len(ts["texts"]) > 1000, "the fixture covers the corpus"
+    assert not differing, f"{len(differing)} texts differ, first (Python, TS): {differing[:3]}"
 
 
 def _minimal_pack_with(tmp_path: Path, extra_toml: str) -> Path:

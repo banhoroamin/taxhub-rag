@@ -155,6 +155,8 @@ compounds = [
 linking_morphemes = ["es", "en", "s", "n"]
 # "§ 19 UStG" becomes one token, para:19:ustg, next to para:19.
 law_abbreviations = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"]
+# May stand between the two, with or without its stop: "§ 19 Abs. 3 UStG".
+subsection_abbreviation = "abs"
 # "Absatz 2 200 000 Euro" is Absatz 2 and 200 000 Euro, not 2 200 000. Folded, with their stop.
 amount_blockers = ["absatz", "abs.", "satz", "nummer", "nr.", "buchstabe"]
 

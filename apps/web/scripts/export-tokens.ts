@@ -8,7 +8,8 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  BAUSTEINE, BEZUGSWOERTER, FALTUNG, FUGEN, GESETZE, STOPWORTER_LISTE, SUFFIX_STUFEN, tokenisieren,
+  ABSATZ_KUERZEL, BAUSTEINE, BEZUGSWOERTER, FALTUNG, FUGEN, GESETZE, STOPWORTER_LISTE,
+  SUFFIX_STUFEN, tokenisieren,
 } from "../lib/german";
 import type { Corpus } from "../lib/types";
 import { GOLDEN_SET, KORPUS_JSON, TOKENS_FIXTURE } from "./pfade";
@@ -22,11 +23,11 @@ const EXTRA = [
   "29.6.2026", "abschnitt 2.2", "0,25 prozent", "20 km", "§ 13 1234",
   "¹Gesamtumsatz ist", "Gesamtumsatz ist", "verzichtet. ²Der Verzicht", "verzichtet. Der Verzicht",
   "überschritten hat. ²In den 25 000 Euro",
-  "25 000 Euro", "25 000 Euro", "§ 19 UStG", "§﻿19 UStG", "Absatz 2 200 000 Euro",
+  "25\u00a0000 Euro", "25\u202f000 Euro", "§\u00a019 UStG", "§\ufeff19 UStG", "Absatz\u00a02 200 000 Euro",
   "§ 19\u001cUStG", "§ 19\u0085UStG",  // whitespace for Python's \s, not for JavaScript's
   "§§ 13b Abs. 2 ustg", "§ 19 Abs. 3 UStG", "§ 13B USTG", "§ 4 KStG und § 7 GewStG",
-  "Kleinunternehmer", "§ 19K", "§ 5 EſtG", "ſteuer", "STRASSE und Straẞe",
-  "§ ٣ UStG", "٣ Euro", "¹²³", "", "   ", "§", "\n\t",
+  "\u212aleinunternehmer", "§ 19\u212a", "§ 5 E\u017ftG", "\u017fteuer", "STRASSE und Stra\u1e9ee",
+  "§ \u0663 UStG", "\u0663 Euro", "¹²³", "", "   ", "§", "\n\t",
   "Umsatzsteuervoranmeldungsfrist", "Aufbewahrungsfristen", "Kleinunternehmerregelung",
   "Absatz 2 200 000 Euro und 30 000 Euro", "1 000 00 Euro", "1234 567 Euro",
 ];
@@ -55,6 +56,7 @@ const vokabular = {
   compounds: BAUSTEINE,
   linking_morphemes: FUGEN,
   law_abbreviations: GESETZE,
+  subsection_abbreviation: ABSATZ_KUERZEL,
   amount_blockers: BEZUGSWOERTER,
 };
 
