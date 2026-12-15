@@ -7,7 +7,8 @@ from __future__ import annotations
 
 import pytest
 
-from rag.domain import DOMAINS_DIR, SuffixStep, TokenizerRules, load_pack
+from rag.domain import DOMAINS_DIR, TokenizerRules, load_pack
+from rag.lang import GERMAN, Language, SuffixStep
 from rag.retrieval.tokenizer import Tokenizer
 
 
@@ -76,7 +77,11 @@ def test_text_without_words_gives_no_tokens(tok: Tokenizer, text: str) -> None:
 
 
 def test_the_vocabulary_comes_from_the_rules() -> None:
-    rules = TokenizerRules(stopwords=("the",), suffixes=(SuffixStep(3, ("s",)),))
-    assert Tokenizer(rules).tokenize("The rules of § 5, 1 000 times") == [
-        "para:5", "rule", "of", "1000", "time",
-    ]  # fmt: skip
+    english = Language(stopwords=("the",), suffixes=(SuffixStep(3, ("s",)),))
+    tokens = Tokenizer(TokenizerRules(language=english)).tokenize("The rules of § 5, 1 000 times")
+    assert tokens == ["para:5", "rule", "of", "1000", "time"]
+
+
+def test_german_works_without_any_domain_vocabulary() -> None:
+    tokens = Tokenizer(TokenizerRules(language=GERMAN)).tokenize("Die Prüfungen für Ärzte")
+    assert tokens == ["pruef", "aerz"]

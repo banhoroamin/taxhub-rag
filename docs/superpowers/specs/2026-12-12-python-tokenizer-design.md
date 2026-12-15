@@ -3,6 +3,9 @@
 - Date: 2026-12-12
 - Roadmap: Phase 2, task 1 (first of two PRs; the BM25 index follows in its own PR)
 - Branch: `phase-2/tokenizer`
+- Amended 2026-12-16: general German (folding, stopwords, suffixes, linking morphemes) is in
+  `rag/lang/de.py`, not in the pack, as ADR 0007 point 4 already decided. The pack names its
+  language and keeps the tax words. Where the text below says otherwise, this line wins.
 
 ## Intent
 

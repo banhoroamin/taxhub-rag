@@ -28,18 +28,19 @@ def ts() -> dict[str, Any]:
     return data
 
 
-def test_pack_vocabulary_matches_typescript(ts: dict[str, Any]) -> None:
+def test_vocabulary_matches_typescript(ts: dict[str, Any]) -> None:
     rules = load_pack(SERVICE / "domains" / "steuer").tokenizer
     assert rules is not None
     expected = ts["vocabulary"]
 
-    assert [list(pair) for pair in rules.folding] == expected["folding"]
-    assert list(rules.stopwords) == expected["stopwords"]
+    assert [list(pair) for pair in rules.language.folding] == expected["folding"]
+    assert list(rules.language.stopwords) == expected["stopwords"]
     assert [
-        {"longer_than": step.longer_than, "endings": list(step.endings)} for step in rules.suffixes
+        {"longer_than": step.longer_than, "endings": list(step.endings)}
+        for step in rules.language.suffixes
     ] == expected["suffixes"]
     assert list(rules.compounds) == expected["compounds"]
-    assert list(rules.linking_morphemes) == expected["linking_morphemes"]
+    assert list(rules.language.linking_morphemes) == expected["linking_morphemes"]
     assert list(rules.law_abbreviations) == expected["law_abbreviations"]
     assert rules.subsection_abbreviation == expected["subsection_abbreviation"]
     assert list(rules.amount_blockers) == expected["amount_blockers"]
@@ -74,9 +75,9 @@ def test_a_pack_without_tokenizer_has_none() -> None:
 @pytest.mark.parametrize(
     "toml",
     [
-        "\n[tokenizer]\nstemmer = []\n",
-        "\n[[tokenizer.suffixes]]\nlonger_then = 3\nendings = ['s']\n",
-        "\n[tokenizer]\nfolding = [['a']]\n",
+        "\n[tokenizer]\nlanguage = 'de'\nstemmer = []\n",
+        "\n[tokenizer]\ncompounds = []\n",  # no language
+        "\n[tokenizer]\nlanguage = 'xx'\n",
     ],
 )
 def test_a_malformed_tokenizer_table_is_rejected(tmp_path: Path, toml: str) -> None:

@@ -74,9 +74,9 @@ flowchart LR
 apps/web/                 Next.js UI (German), calls the RAG service
 services/rag/             Python 3.12, FastAPI, uv, pytest
   rag/                    domain-agnostic core (ADR 0007): never imports domains/
-  rag/lang/               text analyzers per language (de.py: German tokenizer)
+  rag/lang/               word lists and rules per language (de.py: German)
   rag/ingest/             parsers, chunker, hashing, incremental index
-  rag/retrieval/          bm25.py, dense.py, hybrid.py, rerank.py, graph.py
+  rag/retrieval/          tokenizer.py, bm25.py, dense.py, hybrid.py, rerank.py, graph.py
   rag/generation/         prompts, structured outputs, streaming, tools
   rag/grounding/          citation validation, claim verification
   rag/api/                FastAPI routes (/ask, /chat, /draft, /health)

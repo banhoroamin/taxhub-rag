@@ -20,6 +20,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from rag.lang import LANGUAGES, Language
+
 SERVICE_ROOT = Path(__file__).resolve().parents[1]
 DOMAINS_DIR = SERVICE_ROOT / "domains"
 DEFAULT_DOMAIN = "steuer"
@@ -144,33 +146,17 @@ class SentenceRules:
 
 
 @dataclass(frozen=True)
-class SuffixStep:
-    """One stemming step (``[[tokenizer.suffixes]]``): one ending is cut from a long enough word."""
-
-    longer_than: int
-    """Only words with more characters than this are cut, so short words stay recognisable."""
-    endings: tuple[str, ...]
-
-
-@dataclass(frozen=True)
 class TokenizerRules:
-    """The vocabulary of lexical retrieval (``[tokenizer]``).
+    """The pack's vocabulary for lexical retrieval (``[tokenizer]``).
 
-    How text is cut into tokens is generic (:mod:`rag.retrieval.tokenizer`); which letters are
-    folded, which words carry no meaning and which nouns form compounds belongs to the pack's
-    language and domain. Order matters in every list but the stopwords.
+    How text is cut into tokens is generic (:mod:`rag.retrieval.tokenizer`), and spelling, endings
+    and stopwords come from the language (:mod:`rag.lang`). What is left is the domain's: the nouns
+    its compounds are built from and how it refers to its sources.
     """
 
-    folding: tuple[tuple[str, str], ...] = ()
-    """Letter → replacement, applied to lower-cased text: "ä" → "ae"."""
-    stopwords: tuple[str, ...] = ()
-    """Words without meaning for a search, as written; the tokenizer folds them."""
-    suffixes: tuple[SuffixStep, ...] = ()
-    """Stemming steps, applied one after the other."""
+    language: Language
     compounds: tuple[str, ...] = ()
     """Nouns (folded) that long compounds are built from."""
-    linking_morphemes: tuple[str, ...] = ()
-    """Letters between two parts of a compound: the "s" of "Aufbewahrungsfrist"."""
     law_abbreviations: tuple[str, ...] = ()
     """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
     subsection_abbreviation: str = ""
@@ -337,19 +323,15 @@ def _sentence_rules(
 def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules | None:
     if raw is None:
         return None
-    words = ("stopwords", "compounds", "linking_morphemes", "law_abbreviations", "amount_blockers")
-    known = {"folding", "suffixes", "subsection_abbreviation", *words}
+    words = ("compounds", "law_abbreviations", "amount_blockers")
+    known = {"language", "subsection_abbreviation", *words}
     if set(raw) - known:
         raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
-    folding = raw.get("folding", [])
-    if any(len(pair) != 2 for pair in folding):
-        raise PackError(f"{path}: tokenizer.folding is a list of [letter, replacement] pairs")
-    steps = raw.get("suffixes", [])
-    if any(set(step) != {"longer_than", "endings"} for step in steps):
-        raise PackError(f"{path}: every tokenizer.suffixes step needs longer_than and endings")
+    language = LANGUAGES.get(raw.get("language", ""))
+    if language is None:
+        raise PackError(f"{path}: tokenizer.language must be one of {sorted(LANGUAGES)}")
     return TokenizerRules(
-        folding=tuple((letter, replacement) for letter, replacement in folding),
-        suffixes=tuple(SuffixStep(s["longer_than"], tuple(s["endings"])) for s in steps),
+        language=language,
         subsection_abbreviation=raw.get("subsection_abbreviation", ""),
         **{key: tuple(raw.get(key, ())) for key in words},
     )

@@ -76,10 +76,11 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           amendments engine and drop-box (inbox.py, ADR 0009)
                           sentence numbers (sentences.py, ADR 0010), section links
                           (links.py: anchor, text fragment or PDF page, ADR 0011)
+  rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
   rag/retrieval/          tokenizer.py, the port of lib/german.ts (parity-tested; BM25 is next)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
-                          visibility defaults, section markers, tokenizer word lists
+                          visibility defaults, section markers, tax words of the tokenizer
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
@@ -95,8 +96,9 @@ retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib
 `split_compound()` in `services/rag/rag/retrieval/tokenizer.py`.
 
 **Two tokenizers, one behaviour.** The app ranks with `lib/german.ts`, the Python service with
-`rag/retrieval/tokenizer.py`; the word lists are constants in the first and `[tokenizer]` in
-`pack.toml` for the second, mirrored by hand. After any change run
+`rag/retrieval/tokenizer.py`; the word lists are constants in the first; for the second, general
+German is in `rag/lang/de.py` and tax words in `[tokenizer]` of `pack.toml` (ADR 0007, point 4),
+mirrored by hand. After any change run
 `npm --prefix apps/web run export:tokens` and commit `tests/fixtures/tokens-ts.json`:
 `tests/test_tokenizer_parity.py` compares the lists and the tokens of every indexed text exactly,
 and CI fails on a stale fixture. A corpus or golden-set change makes it stale too. Python's `\s`,

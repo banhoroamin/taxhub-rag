@@ -104,36 +104,11 @@ anchor = "Abs{n}"
 host = "www.gesetze-im-internet.de"
 text_fragment = true
 
-# Lexical retrieval: how German tax text becomes the tokens BM25 compares. The algorithm is
-# rag/retrieval/tokenizer.py; these are its words. Mirrored by hand from apps/web/lib/german.ts:
-# tests/test_tokenizer_parity.py fails if the two drift apart.
+# Lexical retrieval: the tax words of the tokenizer (rag/retrieval/tokenizer.py). General German
+# (umlauts, endings, stopwords) is in rag/lang/de.py. Both are mirrored by hand from
+# apps/web/lib/german.ts: tests/test_tokenizer_parity.py fails if they drift apart.
 [tokenizer]
-# Applied to lower-cased text, so "Umsatzsteuererklärung" and "Umsatzsteuererklaerung" match.
-folding = [["ä", "ae"], ["ö", "oe"], ["ü", "ue"], ["ß", "ss"]]
-# Words that say nothing about the topic, including how clients open a message ("Hallo", "bitte").
-stopwords = [
-  "aber", "alle", "allem", "allen", "aller", "alles", "als", "also", "am", "an", "ander",
-  "andere", "anderem", "anderen", "anderer", "anderes", "auch", "auf", "aus", "bei", "bin",
-  "bis", "bist", "da", "damit", "dann", "der", "den", "des", "dem", "die", "das", "dass",
-  "dasselbe", "dazu", "dein", "deine", "denn", "derselbe", "dich", "dir", "du", "dies", "diese",
-  "diesem", "diesen", "dieser", "dieses", "doch", "dort", "durch", "ein", "eine", "einem",
-  "einen", "einer", "eines", "einig", "einige", "einigem", "einigen", "er", "ihn", "ihm", "es",
-  "etwas", "euer", "eure", "fur", "für", "gegen", "gewesen", "hab", "habe", "haben", "hat",
-  "hatte", "hatten", "hier", "hin", "hinter", "ich", "mich", "mir", "ihr", "ihre", "ihrem",
-  "ihren", "ihrer", "ihres", "euch", "im", "in", "indem", "ins", "ist", "jede", "jedem",
-  "jeden", "jeder", "jedes", "jene", "jenem", "jenen", "jener", "jenes", "jetzt", "kann",
-  "kein", "keine", "keinem", "keinen", "keiner", "keines", "konnen", "können", "konnte",
-  "könnte", "machen", "man", "manche", "manchem", "manchen", "mancher", "manches", "mein",
-  "meine", "mit", "muss", "musste", "nach", "nicht", "nichts", "noch", "nun", "nur", "ob",
-  "oder", "ohne", "sehr", "sein", "seine", "seinem", "seinen", "seiner", "seines", "selbst",
-  "sich", "sie", "sind", "so", "solche", "solchem", "solchen", "solcher", "solches", "soll",
-  "sollte", "sondern", "sonst", "uber", "über", "um", "und", "uns", "unse", "unsere", "unter",
-  "viel", "vom", "von", "vor", "wahrend", "während", "war", "waren", "warst", "was", "weg",
-  "weil", "weiter", "welche", "welchem", "welchen", "welcher", "welches", "wenn", "werde",
-  "werden", "wie", "wieder", "will", "wir", "wird", "wirst", "wo", "wollen", "wollte", "wurde",
-  "würde", "wurden", "zu", "zum", "zur", "zwar", "zwischen", "bzw", "ggf", "etc", "bitte",
-  "frage", "hallo", "guten", "tag", "danke",
-]
+language = "de"
 # Nouns that compounds are built from ("Umsatzsteuervoranmeldungsfrist"), folded.
 compounds = [
   "umsatzsteuer", "einkommensteuer", "koerperschaftsteuer", "gewerbesteuer", "lohnsteuer",
@@ -151,36 +126,12 @@ compounds = [
   "haftung", "pruefung", "betriebspruefung", "kasse", "onboarding", "vollmacht", "unterlagen",
   "checkliste", "termin", "telefon", "email",
 ]
-# Between two parts of a compound ("Aufbewahrung-s-frist"), tried in this order.
-linking_morphemes = ["es", "en", "s", "n"]
 # "§ 19 UStG" becomes one token, para:19:ustg, next to para:19.
 law_abbreviations = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"]
 # May stand between the two, with or without its stop: "§ 19 Abs. 3 UStG".
 subsection_abbreviation = "abs"
 # "Absatz 2 200 000 Euro" is Absatz 2 and 200 000 Euro, not 2 200 000. Folded, with their stop.
 amount_blockers = ["absatz", "abs.", "satz", "nummer", "nr.", "buchstabe"]
-
-# Light stemming: each step cuts at most one ending, from words longer than longer_than. Not
-# linguistically complete on purpose: aggressive stemming destroys legal terms of art.
-[[tokenizer.suffixes]]
-longer_than = 7
-endings = ["ungen", "heiten", "keiten", "schaften"]
-
-[[tokenizer.suffixes]]
-longer_than = 6
-endings = ["ung", "heit", "keit", "nis", "erin", "innen"]
-
-[[tokenizer.suffixes]]
-longer_than = 5
-endings = ["ern", "est", "end", "isch"]
-
-[[tokenizer.suffixes]]
-longer_than = 4
-endings = ["en", "er", "es", "em", "et", "st", "te", "nd", "ie"]
-
-[[tokenizer.suffixes]]
-longer_than = 3
-endings = ["e", "n", "s", "t", "r"]
 
 # The drop-box: sources/<id>.toml describes one document and names its raw file (PDF, HTML),
 # which stays out of git. `make ingest` imports every description whose raw file is present.

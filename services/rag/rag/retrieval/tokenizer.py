@@ -6,8 +6,9 @@ splitting compounds, joining amounts ("25 000" → "25000") and turning a paragr
 token of its own ("§ 19 UStG" → ``para:19:ustg``).
 
 This is a port of ``apps/web/lib/german.ts``, function by function, and it must return the same
-tokens: the app ranks with one and the Python service with the other. The words come from the pack
-(``[tokenizer]`` in pack.toml); this module holds only the algorithm.
+tokens: the app ranks with one and the Python service with the other. The words come from the
+language (:mod:`rag.lang`) and the pack (``[tokenizer]`` in pack.toml); this module holds only the
+algorithm.
 
 JavaScript's and Python's regular expressions differ in ways that would change tokens silently:
 
@@ -47,17 +48,17 @@ def _alternatives(words: tuple[str, ...]) -> str:
 
 
 class Tokenizer:
-    """Cuts text into tokens with one pack's vocabulary."""
+    """Cuts text into tokens with one language's and one pack's vocabulary."""
 
     def __init__(self, rules: TokenizerRules) -> None:
         self._rules = rules
         # Checked against folded words, so the list is folded too: "für" must match "fuer".
-        self._stopwords = frozenset(self.fold(word) for word in rules.stopwords)
+        self._stopwords = frozenset(self.fold(word) for word in rules.language.stopwords)
         self._suffixes = [
             (step.longer_than, re.compile(f"(?:{_alternatives(step.endings)})$"))
-            for step in rules.suffixes
+            for step in rules.language.suffixes
         ]
-        # Longest first; sorting is stable, so equally long parts keep the pack's order.
+        # Longest first.
         self._parts = sorted(
             (part for part in rules.compounds if len(part) >= MIN_PART_LENGTH),
             key=len,
@@ -75,9 +76,9 @@ class Tokenizer:
         )
 
     def fold(self, text: str) -> str:
-        """Lower-case, with the pack's special letters written out."""
+        """Lower-case, with the language's special letters written out."""
         text = text.lower()
-        for letter, replacement in self._rules.folding:
+        for letter, replacement in self._rules.language.folding:
             text = text.replace(letter, replacement)
         return text
 
@@ -105,7 +106,8 @@ class Tokenizer:
                 parts.append(part)
                 rest = rest[len(part) :]
                 continue
-            link = next((m for m in self._rules.linking_morphemes if rest.startswith(m)), None)
+            links = self._rules.language.linking_morphemes
+            link = next((m for m in links if rest.startswith(m)), None)
             if not link or not parts:
                 break
             rest = rest[len(link) :]

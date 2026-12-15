@@ -4,9 +4,10 @@
  *  and know exactly why a given chunk was retrieved. No embeddings vendor, no
  *  vector store, nothing that can be flaky during a live demo.
  *
- *  The exported vocabulary (FALTUNG, STOPWORTER_LISTE, SUFFIX_STUFEN, BAUSTEINE, FUGEN, GESETZE,
- *  ABSATZ_KUERZEL, BEZUGSWOERTER) is mirrored by hand in services/rag/domains/steuer/pack.toml ([tokenizer]), and
- *  the rules in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
+ *  The exported vocabulary is mirrored by hand in the Python service: general German (FALTUNG,
+ *  STOPWORTER_LISTE, SUFFIX_STUFEN, FUGEN) in services/rag/rag/lang/de.py, tax words (BAUSTEINE,
+ *  GESETZE, ABSATZ_KUERZEL, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
+ *  in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
  *  `npm run export:tokens`: the Python parity test fails if they drift apart.
  */
 
