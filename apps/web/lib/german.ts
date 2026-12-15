@@ -3,11 +3,19 @@
  *  Deliberately dependency-free and deterministic: a reviewer can read this file
  *  and know exactly why a given chunk was retrieved. No embeddings vendor, no
  *  vector store, nothing that can be flaky during a live demo.
+ *
+ *  The exported vocabulary (FALTUNG, STOPWORTER_LISTE, SUFFIX_STUFEN, BAUSTEINE, FUGEN, GESETZE,
+ *  BEZUGSWOERTER) is mirrored by hand in services/rag/domains/steuer/pack.toml ([tokenizer]), and
+ *  the rules in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
+ *  `npm run export:tokens`: the Python parity test fails if they drift apart.
  */
+
+const maskieren = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const oder = (woerter: string[]) => woerter.map(maskieren).join("|");
 
 // Checked against folded words (see tokenisieren), so the list is folded too: "für" must match
 // "fuer", the form it has after falten(). Unfolded, every umlaut stopword counted as content.
-const STOPWORTER_LISTE = [
+export const STOPWORTER_LISTE = [
   "aber","alle","allem","allen","aller","alles","als","also","am","an","ander","andere","anderem",
   "anderen","anderer","anderes","auch","auf","aus","bei","bin","bis","bist","da","damit","dann",
   "der","den","des","dem","die","das","dass","dasselbe","dazu","dein","deine","denn","derselbe",
@@ -27,37 +35,48 @@ const STOPWORTER_LISTE = [
   "zum","zur","zwar","zwischen","bzw","ggf","etc","bitte","frage","hallo","guten","tag","danke",
 ];
 
+export const FALTUNG: [string, string][] = [["ä", "ae"], ["ö", "oe"], ["ü", "ue"], ["ß", "ss"]];
+
 /** Umlaut + eszett folding so "Umsatzsteuererklärung" and "Umsatzsteuererklaerung" match. */
 export function falten(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
+  return FALTUNG.reduce((t, [von, nach]) => t.replaceAll(von, nach), s.toLowerCase());
 }
 
 const STOPWORTER = new Set(STOPWORTER_LISTE.map(falten));
+
+/** Applied in order, each step at most once and only to words longer than `laengerAls`. */
+export const SUFFIX_STUFEN: { laengerAls: number; endungen: string[] }[] = [
+  { laengerAls: 7, endungen: ["ungen", "heiten", "keiten", "schaften"] },
+  { laengerAls: 6, endungen: ["ung", "heit", "keit", "nis", "erin", "innen"] },
+  { laengerAls: 5, endungen: ["ern", "est", "end", "isch"] },
+  { laengerAls: 4, endungen: ["en", "er", "es", "em", "et", "st", "te", "nd", "ie"] },
+  { laengerAls: 3, endungen: ["e", "n", "s", "t", "r"] },
+];
+const STUFEN = SUFFIX_STUFEN.map(({ laengerAls, endungen }) => ({
+  laengerAls,
+  muster: new RegExp(`(${oder(endungen)})$`),
+}));
 
 /** Light German suffix stripper. Not linguistically complete on purpose —
  *  aggressive stemming destroys legal terms of art. */
 export function stamm(w: string): string {
   let s = w;
-  if (s.length > 7) s = s.replace(/(ungen|heiten|keiten|schaften)$/,"");
-  if (s.length > 6) s = s.replace(/(ung|heit|keit|nis|erin|innen)$/,"");
-  if (s.length > 5) s = s.replace(/(ern|est|end|isch)$/,"");
-  if (s.length > 4) s = s.replace(/(en|er|es|em|et|st|te|nd|ie)$/,"");
-  if (s.length > 3) s = s.replace(/(e|n|s|t|r)$/,"");
+  for (const { laengerAls, muster } of STUFEN) {
+    if (s.length > laengerAls) s = s.replace(muster, "");
+  }
   return s;
 }
 
 /** Domain lexicon used to split German compounds. Tax German stacks nouns
  *  endlessly ("Umsatzsteuervoranmeldungsfrist"); without splitting, lexical
  *  retrieval simply fails on the most important queries. */
-const BAUSTEINE = [
+export const BAUSTEINE = [
   "umsatzsteuer","einkommensteuer","koerperschaftsteuer","gewerbesteuer","lohnsteuer",
   "vorsteuer","steuer","voranmeldung","anmeldung","erklaerung","bescheid","frist","fristen",
   "verlaengerung","zuschlag","verspaetung","zins","zinsen","abschreibung","absetzung",
   "investition","investitionsabzugsbetrag","betrag","rechnung","rechnungen","angabe","angaben",
   "kleinunternehmer","regelung","grenze","umsatz","gewinn","ermittlung","einnahmen",
-  "ueberschuss","rechnung","bilanz","buchfuehrung","beleg","belege","aufbewahrung",
+  "ueberschuss","bilanz","buchfuehrung","beleg","belege","aufbewahrung",
   "aufbewahrungsfrist","verfahren","dokumentation","gobd","mandant","mandanten","kanzlei",
   "berater","steuerberater","honorar","gebuehr","verguetung","wirtschaftsgut","gueter",
   "geringwertig","anschaffung","herstellung","kosten","betriebsausgabe","betriebsausgaben",
@@ -66,6 +85,9 @@ const BAUSTEINE = [
   "meldung","korrektur","berichtigung","haftung","pruefung","betriebspruefung","kasse",
   "onboarding","vollmacht","unterlagen","checkliste","termin","telefon","email",
 ];
+
+/** Linking morphemes between the parts of a compound ("Aufbewahrung-s-frist"), tried in order. */
+export const FUGEN = ["es", "en", "s", "n"];
 
 /** Greedy longest-match compound splitter. Returns [] when nothing is found. */
 export function zerlegen(wort: string): string[] {
@@ -79,7 +101,7 @@ export function zerlegen(wort: string): string[] {
       .sort((a, b) => b.length - a.length)[0];
     if (!treffer) {
       // Try skipping a linking morpheme ("s", "n", "es", "en").
-      const sprung = ["es","en","s","n"].find((l) => rest.startsWith(l));
+      const sprung = FUGEN.find((l) => rest.startsWith(l));
       if (sprung && teile.length > 0) { rest = rest.slice(sprung.length); continue; }
       break;
     }
@@ -91,11 +113,17 @@ export function zerlegen(wort: string): string[] {
   return teile.length >= 2 && verbraucht / wort.length > 0.7 ? teile : [];
 }
 
+/** Laws recognised right after a paragraph number. */
+export const GESETZE = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"];
+
 /** Paragraph references ("§ 19 UStG", "para 19 ustg") become atomic tokens so an
  *  exact citation lookup always outranks a fuzzy topical match. */
 export function paragraphen(text: string): string[] {
   const out: string[] = [];
-  const re = /§+\s*(\d+[a-z]?)\s*(?:abs\.?\s*(\d+))?\s*(estg|ustg|ao|hgb|gewstg|kstg)?/gi;
+  const re = new RegExp(
+    String.raw`§+\s*(\d+[a-z]?)\s*(?:abs\.?\s*(\d+))?\s*(${oder(GESETZE)})?`,
+    "gi",
+  );
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
     const [, nr, , gesetz] = m;
@@ -105,6 +133,9 @@ export function paragraphen(text: string): string[] {
   return out;
 }
 
+/** A number right after one of these words is a reference, not the start of an amount. */
+export const BEZUGSWOERTER = ["absatz", "abs.", "satz", "nummer", "nr.", "buchstabe"];
+
 /** Amounts written with thousands separators become one number: "40.000" (how clients type
  *  it) and "25 000" (how statutes print it) both give "40000" / "25000", like the alias
  *  "25000 Euro Grenze". Split, they gave "40" and "000", and "000" matched every amount over a
@@ -113,7 +144,10 @@ export function paragraphen(text: string): string[] {
  *  A group is joined only if it has exactly three digits. A number right after a reference word
  *  is a reference, not the start of an amount: "Absatz 2 200 000 Euro" (§ 7g EStG) is Absatz 2
  *  and 200 000 Euro, not 2 200 000. Dates ("29.6.2026") have no three-digit group. */
-const BETRAG = /(?<!(?:absatz|abs\.|satz|nummer|nr\.|buchstabe)\s)(?<!\d)(\d{1,3})((?:[.\u00a0\u202f ]\d{3}(?!\d))+)/g;
+const BETRAG = new RegExp(
+  String.raw`(?<!(?:${oder(BEZUGSWOERTER)})\s)(?<!\d)(\d{1,3})((?:[.\u00a0\u202f ]\d{3}(?!\d))+)`,
+  "g",
+);
 
 export function betraegeZusammenfassen(text: string): string {
   return text.replace(BETRAG, (_, kopf: string, gruppen: string) => kopf + gruppen.replace(/\D/g, ""));
