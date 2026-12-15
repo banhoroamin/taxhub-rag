@@ -1586,8 +1586,10 @@
 {"source":"extra:48","text":"Umsatzsteuervoranmeldungsfrist","tokens":"umsatzsteuervoranmeldungsfri umsatzsteu voranmeld fri"},
 {"source":"extra:49","text":"Aufbewahrungsfristen","tokens":"aufbewahrungsfris"},
 {"source":"extra:50","text":"Kleinunternehmerregelung","tokens":"kleinunternehmerregel kleinunternehm regel"},
-{"source":"extra:51","text":"Absatz 2 200 000 Euro und 30 000 Euro","tokens":"absatz 200000 euro 30000 euro"},
-{"source":"extra:52","text":"1 000 00 Euro","tokens":"1000 00 euro"},
-{"source":"extra:53","text":"1234 567 Euro","tokens":"1234 567 euro"}
+{"source":"extra:51","text":"Steuerzins","tokens":"steuerzin steu zin"},
+{"source":"extra:52","text":"steuersteuersteuersteuersteuersteuersteuersteuersteuer","tokens":"steuersteuersteuersteuersteuersteuersteuersteuersteu steu steu steu steu steu steu steu steu"},
+{"source":"extra:53","text":"Absatz 2 200 000 Euro und 30 000 Euro","tokens":"absatz 200000 euro 30000 euro"},
+{"source":"extra:54","text":"1 000 00 Euro","tokens":"1000 00 euro"},
+{"source":"extra:55","text":"1234 567 Euro","tokens":"1234 567 euro"}
 ]
 }

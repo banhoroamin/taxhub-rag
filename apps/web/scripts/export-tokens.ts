@@ -29,6 +29,9 @@ const EXTRA = [
   "\u212aleinunternehmer", "§ 19\u212a", "§ 5 E\u017ftG", "\u017fteuer", "STRASSE und Stra\u1e9ee",
   "§ \u0663 UStG", "\u0663 Euro", "¹²³", "", "   ", "§", "\n\t",
   "Umsatzsteuervoranmeldungsfrist", "Aufbewahrungsfristen", "Kleinunternehmerregelung",
+  // The limits of the compound splitter: the shortest rest that is still split, and nine parts,
+  // one more than it has rounds for.
+  "Steuerzins", "steuer".repeat(9),
   "Absatz 2 200 000 Euro und 30 000 Euro", "1 000 00 Euro", "1234 567 Euro",
 ];
 
