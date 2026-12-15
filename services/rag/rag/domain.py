@@ -144,6 +144,40 @@ class SentenceRules:
 
 
 @dataclass(frozen=True)
+class SuffixStep:
+    """One stemming step (``[[tokenizer.suffixes]]``): one ending is cut from a long enough word."""
+
+    longer_than: int
+    """Only words with more characters than this are cut, so short words stay recognisable."""
+    endings: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class TokenizerRules:
+    """The vocabulary of lexical retrieval (``[tokenizer]``).
+
+    How text is cut into tokens is generic (:mod:`rag.retrieval.tokenizer`); which letters are
+    folded, which words carry no meaning and which nouns form compounds belongs to the pack's
+    language and domain. Order matters in every list but the stopwords.
+    """
+
+    folding: tuple[tuple[str, str], ...] = ()
+    """Letter → replacement, applied to lower-cased text: "ä" → "ae"."""
+    stopwords: tuple[str, ...] = ()
+    """Words without meaning for a search, as written; the tokenizer folds them."""
+    suffixes: tuple[SuffixStep, ...] = ()
+    """Stemming steps, applied one after the other."""
+    compounds: tuple[str, ...] = ()
+    """Nouns (folded) that long compounds are built from."""
+    linking_morphemes: tuple[str, ...] = ()
+    """Letters between two parts of a compound: the "s" of "Aufbewahrungsfrist"."""
+    law_abbreviations: tuple[str, ...] = ()
+    """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
+    amount_blockers: tuple[str, ...] = ()
+    """A number after one of these words is a reference, not the start of an amount."""
+
+
+@dataclass(frozen=True)
 class PdfLayout:
     """How the pack's PDF sources are laid out (``[import.pdf]`` in pack.toml)."""
 
@@ -175,6 +209,7 @@ class DomainPack:
     pdf_layout: PdfLayout | None = None
     sentences: SentenceRules | None = None
     links: tuple[LinkRule, ...] = ()
+    tokenizer: TokenizerRules | None = None
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -297,6 +332,26 @@ def _sentence_rules(
     return rules
 
 
+def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules | None:
+    if raw is None:
+        return None
+    words = ("stopwords", "compounds", "linking_morphemes", "law_abbreviations", "amount_blockers")
+    known = {"folding", "suffixes", *words}
+    if set(raw) - known:
+        raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
+    folding = raw.get("folding", [])
+    if any(len(pair) != 2 for pair in folding):
+        raise PackError(f"{path}: tokenizer.folding is a list of [letter, replacement] pairs")
+    steps = raw.get("suffixes", [])
+    if any(set(step) != {"longer_than", "endings"} for step in steps):
+        raise PackError(f"{path}: every tokenizer.suffixes step needs longer_than and endings")
+    return TokenizerRules(
+        folding=tuple((letter, replacement) for letter, replacement in folding),
+        suffixes=tuple(SuffixStep(s["longer_than"], tuple(s["endings"])) for s in steps),
+        **{key: tuple(raw.get(key, ())) for key in words},
+    )
+
+
 def _pdf_layout(raw: dict[str, Any] | None, path: Path) -> PdfLayout | None:
     if raw is None:
         return None
@@ -366,6 +421,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         pdf_layout=_pdf_layout(imports.get("pdf"), path),
         sentences=_sentence_rules(raw.get("chunking", {}).get("sentences"), tiers, path),
         links=_links(raw.get("links", []), path),
+        tokenizer=_tokenizer_rules(raw.get("tokenizer"), path),
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
     )
 
