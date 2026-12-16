@@ -67,6 +67,7 @@ apps/web/                 Next.js app (own package.json, .env.local lives here)
   scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
   scripts/ingest.ts       corpus/*.md → sections → apps/web/data/corpus.json, with validation
   scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
+  scripts/export-tokens.ts    tokenizer word lists and tokens → the Python parity fixture
 services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
   rag/ingest/             Document model, Markdown reader, structural chunker
@@ -75,9 +76,11 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           amendments engine and drop-box (inbox.py, ADR 0009)
                           sentence numbers (sentences.py, ADR 0010), section links
                           (links.py: anchor, text fragment or PDF page, ADR 0011)
+  rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
+  rag/retrieval/          tokenizer.py, the port of lib/german.ts (parity-tested; BM25 is next)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
-                          visibility defaults, section markers
+                          visibility defaults, section markers, tax words of the tokenizer
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
@@ -89,13 +92,22 @@ docs/                     ROADMAP.md, adr/
 ## Things that will bite you
 
 **German tokenises badly.** Compound nouns ("Umsatzsteuervoranmeldungsfrist") break lexical
-retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for; it must
-be ported to Python with a parity test, not rewritten from scratch.
+retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for, and
+`split_compound()` in `services/rag/rag/retrieval/tokenizer.py`.
+
+**Two tokenizers, one behaviour.** The app ranks with `lib/german.ts`, the Python service with
+`rag/retrieval/tokenizer.py`; the word lists are constants in the first; for the second, general
+German is in `rag/lang/de.py` and tax words in `[tokenizer]` of `pack.toml` (ADR 0007, point 4),
+mirrored by hand. After any change run
+`npm --prefix apps/web run export:tokens` and commit `tests/fixtures/tokens-ts.json`:
+`tests/test_tokenizer_parity.py` compares the lists and the tokens of every indexed text exactly,
+and CI fails on a stale fixture. A corpus or golden-set change makes it stale too. Python's `\s`,
+`\d` and case folding differ from JavaScript's; the module docstring says how.
 
 **Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
 "25 000" into "40000"/"25000", except after a reference word ("Absatz 2 200 000 Euro" is Absatz 2
 and 200000). The stopword list is folded like the words it is checked against. Both rules are in
-`npm run test:german` (CI); the Python port must pass the same cases. Matching words cannot tell
+`npm run test:german` (CI) and, case for case, in `tests/test_tokenizer.py`. Matching words cannot tell
 that 22 000 is below 25 000: threshold questions are a known BM25 weakness, measured in
 `eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`.
 

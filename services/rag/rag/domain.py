@@ -20,6 +20,8 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
+from rag.lang import LANGUAGES, Language
+
 SERVICE_ROOT = Path(__file__).resolve().parents[1]
 DOMAINS_DIR = SERVICE_ROOT / "domains"
 DEFAULT_DOMAIN = "steuer"
@@ -144,6 +146,26 @@ class SentenceRules:
 
 
 @dataclass(frozen=True)
+class TokenizerRules:
+    """The pack's vocabulary for lexical retrieval (``[tokenizer]``).
+
+    How text is cut into tokens is generic (:mod:`rag.retrieval.tokenizer`), and spelling, endings
+    and stopwords come from the language (:mod:`rag.lang`). What is left is the domain's: the nouns
+    its compounds are built from and how it refers to its sources.
+    """
+
+    language: Language
+    compounds: tuple[str, ...] = ()
+    """Nouns (folded) that long compounds are built from."""
+    law_abbreviations: tuple[str, ...] = ()
+    """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
+    subsection_abbreviation: str = ""
+    """May stand between a paragraph and its law, with or without a stop: "§ 19 Abs. 3 UStG"."""
+    amount_blockers: tuple[str, ...] = ()
+    """A number after one of these words is a reference, not the start of an amount."""
+
+
+@dataclass(frozen=True)
 class PdfLayout:
     """How the pack's PDF sources are laid out (``[import.pdf]`` in pack.toml)."""
 
@@ -175,6 +197,7 @@ class DomainPack:
     pdf_layout: PdfLayout | None = None
     sentences: SentenceRules | None = None
     links: tuple[LinkRule, ...] = ()
+    tokenizer: TokenizerRules | None = None
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -297,6 +320,23 @@ def _sentence_rules(
     return rules
 
 
+def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules | None:
+    if raw is None:
+        return None
+    words = ("compounds", "law_abbreviations", "amount_blockers")
+    known = {"language", "subsection_abbreviation", *words}
+    if set(raw) - known:
+        raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
+    language = LANGUAGES.get(raw.get("language", ""))
+    if language is None:
+        raise PackError(f"{path}: tokenizer.language must be one of {sorted(LANGUAGES)}")
+    return TokenizerRules(
+        language=language,
+        subsection_abbreviation=raw.get("subsection_abbreviation", ""),
+        **{key: tuple(raw.get(key, ())) for key in words},
+    )
+
+
 def _pdf_layout(raw: dict[str, Any] | None, path: Path) -> PdfLayout | None:
     if raw is None:
         return None
@@ -366,6 +406,7 @@ def load_pack(pack_dir: Path) -> DomainPack:
         pdf_layout=_pdf_layout(imports.get("pdf"), path),
         sentences=_sentence_rules(raw.get("chunking", {}).get("sentences"), tiers, path),
         links=_links(raw.get("links", []), path),
+        tokenizer=_tokenizer_rules(raw.get("tokenizer"), path),
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
     )
 

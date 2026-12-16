@@ -74,9 +74,9 @@ flowchart LR
 apps/web/                 Next.js UI (German), calls the RAG service
 services/rag/             Python 3.12, FastAPI, uv, pytest
   rag/                    domain-agnostic core (ADR 0007): never imports domains/
-  rag/lang/               text analyzers per language (de.py: German tokenizer)
+  rag/lang/               word lists and rules per language (de.py: German)
   rag/ingest/             parsers, chunker, hashing, incremental index
-  rag/retrieval/          bm25.py, dense.py, hybrid.py, rerank.py, graph.py
+  rag/retrieval/          tokenizer.py, bm25.py, dense.py, hybrid.py, rerank.py, graph.py
   rag/generation/         prompts, structured outputs, streaming, tools
   rag/grounding/          citation validation, claim verification
   rag/api/                FastAPI routes (/ask, /chat, /draft, /health)
@@ -243,7 +243,8 @@ list from the sentence that introduces it.
 **Goal:** retrieval that finds colloquial paraphrases *and* exact references, proven by numbers.
 
 Tasks:
-1. **Port the German tokenizer** to Python with a parity test: same tokens as `apps/web/lib/german.ts` on all
+1. [x] **Port the German tokenizer** to Python with a parity test (`tests/test_tokenizer_parity.py`,
+   1,590 texts: golden questions, everything BM25 indexes, edge cases; the BM25 index follows): same tokens as `apps/web/lib/german.ts` on all
    golden questions, and the cases of `apps/web/scripts/test-german.ts` (amounts, reference
    words, folded stopwords).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters

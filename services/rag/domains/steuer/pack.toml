@@ -104,6 +104,35 @@ anchor = "Abs{n}"
 host = "www.gesetze-im-internet.de"
 text_fragment = true
 
+# Lexical retrieval: the tax words of the tokenizer (rag/retrieval/tokenizer.py). General German
+# (umlauts, endings, stopwords) is in rag/lang/de.py. Both are mirrored by hand from
+# apps/web/lib/german.ts: tests/test_tokenizer_parity.py fails if they drift apart.
+[tokenizer]
+language = "de"
+# Nouns that compounds are built from ("Umsatzsteuervoranmeldungsfrist"), folded.
+compounds = [
+  "umsatzsteuer", "einkommensteuer", "koerperschaftsteuer", "gewerbesteuer", "lohnsteuer",
+  "vorsteuer", "steuer", "voranmeldung", "anmeldung", "erklaerung", "bescheid", "frist",
+  "fristen", "verlaengerung", "zuschlag", "verspaetung", "zins", "zinsen", "abschreibung",
+  "absetzung", "investition", "investitionsabzugsbetrag", "betrag", "rechnung", "rechnungen",
+  "angabe", "angaben", "kleinunternehmer", "regelung", "grenze", "umsatz", "gewinn",
+  "ermittlung", "einnahmen", "ueberschuss", "bilanz", "buchfuehrung", "beleg", "belege",
+  "aufbewahrung", "aufbewahrungsfrist", "verfahren", "dokumentation", "gobd", "mandant",
+  "mandanten", "kanzlei", "berater", "steuerberater", "honorar", "gebuehr", "verguetung",
+  "wirtschaftsgut", "gueter", "geringwertig", "anschaffung", "herstellung", "kosten",
+  "betriebsausgabe", "betriebsausgaben", "bewirtung", "geschenk", "geschenke", "reverse",
+  "charge", "leistung", "leistungen", "unternehmer", "existenzgruendung", "gruendung", "anlage",
+  "vermoegen", "abgabe", "abgabefrist", "pflicht", "meldung", "korrektur", "berichtigung",
+  "haftung", "pruefung", "betriebspruefung", "kasse", "onboarding", "vollmacht", "unterlagen",
+  "checkliste", "termin", "telefon", "email",
+]
+# "§ 19 UStG" becomes one token, para:19:ustg, next to para:19.
+law_abbreviations = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"]
+# May stand between the two, with or without its stop: "§ 19 Abs. 3 UStG".
+subsection_abbreviation = "abs"
+# "Absatz 2 200 000 Euro" is Absatz 2 and 200 000 Euro, not 2 200 000. Folded, with their stop.
+amount_blockers = ["absatz", "abs.", "satz", "nummer", "nr.", "buchstabe"]
+
 # The drop-box: sources/<id>.toml describes one document and names its raw file (PDF, HTML),
 # which stays out of git. `make ingest` imports every description whose raw file is present.
 [import]
