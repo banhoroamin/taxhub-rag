@@ -39,8 +39,11 @@ def build_index(pack: DomainPack) -> tuple[BM25Index, list[Chunk]]:
 
 
 def corpus_fingerprint(chunks: Sequence[Chunk]) -> str:
-    """Changes when a chunk is added, removed or edited, and only then."""
-    content = "\n".join(f"{chunk.id} {chunk.content_hash}" for chunk in chunks)
+    """Changes with anything that can change a ranking: the chunks, the fields BM25 reads, and who
+    may see them."""
+    content = json.dumps(
+        [[c.id, c.text, c.title, c.citation, c.work, c.aliases, c.visibility] for c in chunks]
+    )
     return hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
 
 

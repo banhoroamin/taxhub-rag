@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+from typing import Any
+
 import pytest
 
 from rag.domain import DOMAINS_DIR, load_pack
 from rag.eval.dataset import load_cases
 from rag.eval.retrieval import evaluate, is_filtered
-from rag.eval.run_bm25 import bm25_run, build_index
+from rag.eval.run_bm25 import bm25_run, build_index, corpus_fingerprint
 
 PACK = load_pack(DOMAINS_DIR / "steuer")
 
@@ -33,3 +36,23 @@ def test_a_run_searches_each_case_as_its_audience(by_audience: bool) -> None:
 
     assert exposed("client") is not by_audience
     assert exposed("staff")  # the filter must not take the handbook from the staff
+
+
+@pytest.mark.parametrize(
+    "edit",
+    [
+        {"text": "x"},
+        {"title": "x"},
+        {"citation": "x"},
+        {"work": "x"},
+        {"aliases": ("x",)},
+        {"visibility": "internal"},
+    ],
+)
+def test_the_fingerprint_changes_with_everything_that_changes_a_ranking(
+    edit: dict[str, Any],
+) -> None:
+    _, chunks = build_index(PACK)
+    edited = [replace(chunks[0], **edit), *chunks[1:]]
+    assert corpus_fingerprint(edited) != corpus_fingerprint(chunks)
+    assert corpus_fingerprint(list(chunks)) == corpus_fingerprint(chunks)

@@ -243,12 +243,12 @@ list from the sentence that introduces it.
 **Goal:** retrieval that finds colloquial paraphrases *and* exact references, proven by numbers.
 
 Tasks:
-1. [x] **Port the German tokenizer** to Python with a parity test (`tests/test_tokenizer_parity.py`,
-   1,590 texts: golden questions, everything BM25 indexes, edge cases), then the BM25 index with it
-   (`tests/test_bm25_parity.py`: same top 25 on all golden questions;
-   `eval/reports/2026-12-19-retrieval-bm25-py.md`): same tokens as `apps/web/lib/german.ts` on all
-   golden questions, and the cases of `apps/web/scripts/test-german.ts` (amounts, reference
-   words, folded stopwords).
+1. [x] **Port the German tokenizer** to Python with a parity test: same tokens as
+   `apps/web/lib/german.ts` on all golden questions and everything BM25 indexes, and the cases of
+   `apps/web/scripts/test-german.ts` (amounts, reference words, folded stopwords)
+   (`tests/test_tokenizer_parity.py`, 1,590 texts). Then the BM25 index with it: same top 25 as the
+   app on all golden questions (`tests/test_bm25_parity.py`,
+   `eval/reports/2026-12-19-retrieval-bm25-py.md`).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
    (`tier`, `stand`, `visibility`). The visibility filter runs *before* ranking in every leg,
    BM25 and graph expansion included.

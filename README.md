@@ -103,8 +103,8 @@ questions, all reviewed, [full report](eval/reports/2026-12-11-retrieval-bm25-ts
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.714** | 0.918 | **0.818** | 0.843 |
-| BM25 in Python, filtered by audience | 0.735 | 0.918 | 0.830 | 0.852 |
+| BM25 in the app | 0.714 | 0.918 | 0.818 | 0.843 |
+| BM25 in Python, filtered by audience | **0.735** | 0.918 | **0.830** | 0.852 |
 | Random ranking | 0.039 | 0.115 | — | — |
 
 The Python service now has its own BM25

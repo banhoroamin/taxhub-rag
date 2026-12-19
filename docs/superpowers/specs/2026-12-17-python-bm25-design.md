@@ -3,6 +3,9 @@
 - Date: 2026-12-17
 - Roadmap: Phase 2, task 1 (second of two PRs; the tokenizer was the first)
 - Branch: `phase-2/bm25`
+- Corrected after review, 2026-12-19: the cost of approach 1 was understated here. Internal
+  documents can also change the order of public passages, not only their scores. Measured in
+  `eval/reports/2026-12-19-retrieval-bm25-py.md`.
 
 ## Intent
 

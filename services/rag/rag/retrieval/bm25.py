@@ -80,7 +80,8 @@ class BM25Index:
         ``visible`` is what the caller may see (``rag.domain.VISIBLE_TO``). It has no default, so it
         cannot be forgotten, and a hidden chunk is skipped before it is scored (ADR 0006): it takes
         no place in the ranking and never leaves the index. Word statistics do come from all
-        chunks, so that a passage scores the same for every audience.
+        chunks, so a passage scores the same for every audience. The price: hidden chunks have a
+        small influence on how rare a word is, and so on the order of the visible ones.
         """
         if unknown := visible - set(VISIBILITIES):
             raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
@@ -104,8 +105,8 @@ class BM25Index:
                 continue
             length = entry.length / self._average_length
             points = idf * (tf * (K1 + 1) / (tf + K1 * (1 - B + B * length)))
-            # Added one by one, not with sum(): since Python 3.12 that corrects rounding errors,
-            # JavaScript does not, and the last digit decides between near-equal scores.
+            # Added one by one, as in TypeScript. sum() corrects rounding errors since Python 3.12,
+            # so it could order two nearly equal scores differently.
             score += points
             terms[token] = terms.get(token, 0.0) + points
         return Hit(entry.chunk, score, terms)

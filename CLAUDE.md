@@ -155,8 +155,9 @@ pattern without `#` silently strips every valid citation as "invented". The mode
 sections, not documents: a bare `[UStG-19]` is not in the candidate set and is stripped.
 
 **Visibility fails closed** (ADR 0006). `BM25Index.search()` has no default for `visible`: every
-retriever must be told what the caller may see, and filters before scoring. The app's TypeScript
-index does not filter yet. Every tier needs a default in `pack.toml`; firm documents
+retriever must be told what the caller may see, and filters before scoring. Word statistics
+come from the whole index, so internal chunks slightly influence the order of public ones (measured,
+`eval/reports/2026-12-19-retrieval-bm25-py.md`). The app's TypeScript index does not filter yet. Every tier needs a default in `pack.toml`; firm documents
 are internal except sections listed in `oeffentliche_abschnitte`. A listed section that does not
 exist in the text is an ingestion error. Client golden cases may only expect public passages
 (`test_client_cases_expect_only_public_passages`).

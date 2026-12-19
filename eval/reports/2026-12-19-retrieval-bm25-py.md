@@ -2,7 +2,7 @@
 
 - Date: 2026-12-19
 - System: Python BM25 (rag/retrieval/bm25.py), port of the app's, each case searched as its audience
-- Corpus version: 9251cc44cd43 (30 documents, 474 sections)
+- Corpus version: d7ea9e2aefad (30 documents, 474 sections)
 - Cases: 98 graded (with relevant documents), 12 refusal cases (no relevant documents, not graded here)
 - Relevance: document level in the tables, section level in the span rows. Unreviewed cases: 0
 
@@ -16,8 +16,15 @@
 >    to second. No case gets worse. 10 of 475 chunks are internal, so the gain is small by nature:
 >    the filter is access control, not a ranking improvement.
 >
-> The app still runs the unfiltered TypeScript index. The paragraph-level score does not move (span
-> Hit@1 0.337): finding the right Absatz stays the weak point of BM25.
+> *What one shared index costs.* Word rarity and average length are computed over all chunks, the 10
+> internal ones included. No internal text, id or citation reaches a client, but those chunks do
+> influence which public passages they get. Compared with an index of public chunks only, on the 100
+> client cases: the first chunk differs in 2 (q010, q041), the 12 candidates in 12 (by one or two
+> passages), and Hit@1 is 0.739 instead of 0.750 (one case, q010). The owner chose one index
+> so that a passage scores the same for every audience.
+>
+> The app still runs the unfiltered TypeScript index. The right paragraph is first as rarely as before
+> (span Hit@1 0.337): finding the right Absatz stays the weak point of BM25.
 
 ## Overall
 
