@@ -65,6 +65,35 @@ def test_a_reference_becomes_an_exact_token(tok: Tokenizer) -> None:
     assert tok.references("§§ 13B und § 149") == ["para:13b", "para:149"]
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "§ 19 UStG",
+        "§ 19 Abs. 3 UStG",
+        "§ 19 Absatz 3 UStG",
+        "§ 19 absatz 3 ustg",
+        "§ 19 Abs. 2a UStG",
+        "§ 19 Abs. 3 Satz 1 Nr. 2 UStG",
+        "§ 19 Absatz 3 Satz 1 Nummer 2 UStG",
+    ],
+)
+def test_every_way_to_cite_a_law_gives_the_same_token(tok: Tokenizer, text: str) -> None:
+    assert tok.references(text) == ["para:19", "para:19:ustg"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "§ 19 Absatz 3",
+        "§ 19 Absatz UStG",  # a subdivision without its number
+        "§ 19 gilt nach dem UStG",
+        "§ 19 Absatz 3 und das UStG",
+    ],
+)
+def test_a_law_further_away_is_not_part_of_the_reference(tok: Tokenizer, text: str) -> None:
+    assert tok.references(text) == ["para:19"]
+
+
 def test_a_compound_is_split_into_its_parts(tok: Tokenizer) -> None:
     parts = tok.split_compound("umsatzsteuervoranmeldungsfrist")
     assert parts == ["umsatzsteuer", "voranmeldung", "frist"]

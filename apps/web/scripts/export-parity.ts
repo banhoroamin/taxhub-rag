@@ -11,7 +11,7 @@
 
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  ABSATZ_KUERZEL, BAUSTEINE, BEZUGSWOERTER, FALTUNG, FUGEN, GESETZE, STOPWORTER_LISTE,
+  BAUSTEINE, BEZUGSWOERTER, FALTUNG, FUGEN, GESETZE, GLIEDERUNG, STOPWORTER_LISTE,
   SUFFIX_STUFEN, tokenisieren,
 } from "../lib/german";
 import { BM25Index } from "../lib/bm25";
@@ -30,6 +30,9 @@ const EXTRA = [
   "25\u00a0000 Euro", "25\u202f000 Euro", "§\u00a019 UStG", "§\ufeff19 UStG", "Absatz\u00a02 200 000 Euro",
   "§ 19\u001cUStG", "§ 19\u0085UStG",  // whitespace for Python's \s, not for JavaScript's
   "§§ 13b Abs. 2 ustg", "§ 19 Abs. 3 UStG", "§ 13B USTG", "§ 4 KStG und § 7 GewStG",
+  "§ 19 Absatz 3 UStG", "§ 233a Abs. 2a AO", "§ 14 Absatz 1 Satz 6 Nummer 1 UStG",
+  "§ 26a Abs.2 Nr.1 UStG", "§ 4 Abs. 2AO", "§ 19 Absatz UStG", "§ 19 Ab\u017fatz 3 UStG",
+  "§ 19\u00a0Absatz\u00a03 UStG", "§ 14 Absatz 4 und 14a UStG",
   "\u212aleinunternehmer", "§ 19\u212a", "§ 5 E\u017ftG", "\u017fteuer", "STRASSE und Stra\u1e9ee",
   "§ \u0663 UStG", "\u0663 Euro", "¹²³", "", "   ", "§", "\n\t",
   "Umsatzsteuervoranmeldungsfrist", "Aufbewahrungsfristen", "Kleinunternehmerregelung",
@@ -63,7 +66,7 @@ const vokabular = {
   compounds: BAUSTEINE,
   linking_morphemes: FUGEN,
   law_abbreviations: GESETZE,
-  subsection_abbreviation: ABSATZ_KUERZEL,
+  subdivisions: GLIEDERUNG,
   amount_blockers: BEZUGSWOERTER,
 };
 

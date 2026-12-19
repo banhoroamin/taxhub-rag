@@ -6,7 +6,7 @@
  *
  *  The exported vocabulary is mirrored by hand in the Python service: general German (FALTUNG,
  *  STOPWORTER_LISTE, SUFFIX_STUFEN, FUGEN) in services/rag/rag/lang/de.py, tax words (BAUSTEINE,
- *  GESETZE, ABSATZ_KUERZEL, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
+ *  GESETZE, GLIEDERUNG, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
  *  in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
  *  `npm run export:parity`: the Python parity test fails if they drift apart.
  */
@@ -116,20 +116,21 @@ export function zerlegen(wort: string): string[] {
 
 /** Laws recognised right after a paragraph number. */
 export const GESETZE = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"];
-/** May stand between the paragraph and its law: "§ 19 Abs. 3 UStG". The stop is optional. */
-export const ABSATZ_KUERZEL = "abs";
+/** With their number, these may stand between a paragraph and its law, in any combination:
+ *  "§ 14 Absatz 1 Satz 8 UStG", "§ 26a Abs. 2 Nr. 1 UStG". A stop after the word is optional. */
+export const GLIEDERUNG = ["absatz", "abs", "satz", "nummer", "nr"];
 
 /** Paragraph references ("§ 19 UStG", "para 19 ustg") become atomic tokens so an
  *  exact citation lookup always outranks a fuzzy topical match. */
 export function paragraphen(text: string): string[] {
   const out: string[] = [];
   const re = new RegExp(
-    String.raw`§+\s*(\d+[a-z]?)\s*(?:${maskieren(ABSATZ_KUERZEL)}\.?\s*(\d+))?\s*(${oder(GESETZE)})?`,
+    String.raw`§+\s*(\d+[a-z]?)\s*(?:(?:${oder(GLIEDERUNG)})\.?\s*\d+[a-z]?\s*)*(${oder(GESETZE)})?`,
     "gi",
   );
   let m: RegExpExecArray | null;
   while ((m = re.exec(text)) !== null) {
-    const [, nr, , gesetz] = m;
+    const [, nr, gesetz] = m;
     out.push(`para:${nr.toLowerCase()}`);
     if (gesetz) out.push(`para:${nr.toLowerCase()}:${gesetz.toLowerCase()}`);
   }
