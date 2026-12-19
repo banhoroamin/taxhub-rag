@@ -1,6 +1,6 @@
 """Score a retrieval run against the golden dataset and write a markdown report.
 
-A *run* is a JSON file produced by any retriever (TypeScript BM25 today, Python retrievers later):
+A *run* is a JSON file produced by any retriever (the app's TypeScript BM25, the Python retrievers):
 
     {"system": "bm25-ts", "description": "...", "corpus_version": "2026-12-03",
      "results": {"q001": [{"id": "UStG-19", "score": 3.2}, ...], ...}}
@@ -18,6 +18,8 @@ them, so their length, visibility and the sections they contain can be measured:
 A passage then counts as a span hit when it *contains* an expected section: the model would read
 the paragraph the answer rests on. Read span numbers together with ``chars``: a passage that
 covers more sections hits more often and costs more context.
+
+A run with ``"audience_filter": true`` searched each case as its audience (ADR 0006).
 
 Usage:
     python -m rag.eval.retrieval RUN.json [--baseline RUN.json] [--dataset ...] [--corpus ...]
@@ -149,6 +151,11 @@ def evaluate(cases: list[Case], run: dict[str, Any]) -> tuple[list[Scored], list
     return graded, refusals
 
 
+def is_filtered(run: dict[str, Any]) -> bool:
+    """Was each case searched as its audience, so that a client never sees an internal passage?"""
+    return bool(run.get("audience_filter", False))
+
+
 def is_sectioned(run: dict[str, Any]) -> bool:
     """Does the run return sections ("UStG-19#abs3") or declared passages, rather than whole
     documents only?"""
@@ -185,9 +192,8 @@ def headline(
     - document level: is the right source found at all (comparable across chunkings);
     - section level: is the right paragraph found (None for a document-level run);
     - context: how much text the model has to read for it;
-    - exposure: how often a client question pulls an internal passage into the candidates. The
-      retriever does not filter by audience yet (ADR 0006, Phase 4); this is what the filter will
-      have to remove.
+    - exposure: how often a client question pulls an internal passage into the candidates. Zero
+      for a run that filters by audience (ADR 0006).
     """
     doc = aggregate(graded)
     with_spans = [r for r in graded if r.case.expected_spans]
@@ -338,8 +344,14 @@ def render_report(
         "## By audience",
         "",
         "ADR 0006. Client cases are labelled with public passages only; staff cases may expect "
-        "internal ones. The retriever does not filter by visibility yet, so an internal passage "
-        "ranked first for a client case counts as a miss here.",
+        "internal ones. "
+        + (
+            "Each case was searched as its audience: for a client case, only public passages "
+            "compete."
+            if is_filtered(run)
+            else "This run does not filter by visibility, so an internal passage ranked first for "
+            "a client case counts as a miss here."
+        ),
         "",
         _table(dict(sorted(by_audience.items()))),
         "",
@@ -378,9 +390,8 @@ def _headline_section(
         f"- `chars` is the passage text in the top k, averaged over graded cases; the app sends "
         f"the top {APP_CANDIDATES} to the model.",
         "- `exposed` is the share of client cases (graded and refusal) with at least one internal "
-        "passage in the top k. Nothing filters by audience yet (ADR 0006): this is what the "
-        "Phase 4 filter has to bring to zero. A whole document counts as internal if any of its "
-        "sections is.",
+        "passage in the top k. It must be zero for a run that filters by audience (ADR 0006). A "
+        "whole document counts as internal if any of its sections is.",
         "",
     ]
 

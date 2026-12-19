@@ -54,7 +54,10 @@ jobs:
           npm --prefix apps/web ci
           npm --prefix apps/web run ingest
           npm --prefix apps/web run eval:export
-          cd services/rag && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json \
+          cd services/rag && uv run python -m rag.eval.run_bm25
+          uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json \
+            --baseline ../../eval/runs/bm25-ts.json \
+            --baseline ../../eval/runs/bm25-py-unfiltered.json \
             --out-dir "$RUNNER_TEMP/reports"
       - uses: actions/upload-artifact@v4
         with:

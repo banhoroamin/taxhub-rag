@@ -67,7 +67,7 @@ apps/web/                 Next.js app (own package.json, .env.local lives here)
   scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
   scripts/ingest.ts       corpus/*.md → sections → apps/web/data/corpus.json, with validation
   scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
-  scripts/export-tokens.ts    tokenizer word lists and tokens → the Python parity fixture
+  scripts/export-parity.ts    tokens and rankings of the TypeScript code → Python parity fixtures
 services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/domain.py           loads a domain pack (pack.toml) as data; the core never imports one
   rag/ingest/             Document model, Markdown reader, structural chunker
@@ -77,7 +77,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           sentence numbers (sentences.py, ADR 0010), section links
                           (links.py: anchor, text fragment or PDF page, ADR 0011)
   rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
-  rag/retrieval/          tokenizer.py, the port of lib/german.ts (parity-tested; BM25 is next)
+  rag/retrieval/          tokenizer.py and bm25.py, ports of lib/german.ts and lib/bm25.ts
+                          (parity-tested); bm25.py also filters by visibility, explains scores
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer
@@ -95,13 +96,15 @@ docs/                     ROADMAP.md, adr/
 retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for, and
 `split_compound()` in `services/rag/rag/retrieval/tokenizer.py`.
 
-**Two tokenizers, one behaviour.** The app ranks with `lib/german.ts`, the Python service with
+**Two tokenizers, two BM25, one behaviour.** The app ranks with `lib/german.ts`, the Python service with
 `rag/retrieval/tokenizer.py`; the word lists are constants in the first; for the second, general
 German is in `rag/lang/de.py` and tax words in `[tokenizer]` of `pack.toml` (ADR 0007, point 4),
 mirrored by hand. After any change run
-`npm --prefix apps/web run export:tokens` and commit `tests/fixtures/tokens-ts.json`:
+`npm --prefix apps/web run export:parity` and commit both files in `tests/fixtures/`:
 `tests/test_tokenizer_parity.py` compares the lists and the tokens of every indexed text exactly,
-and CI fails on a stale fixture. A corpus or golden-set change makes it stale too. Python's `\s`,
+`tests/test_bm25_parity.py` compares the top 25 of every golden question, and CI fails on a stale
+fixture. A corpus or golden-set change makes them stale too. Scores are added in a loop, not with
+`sum()`, which rounds differently from JavaScript. Python's `\s`,
 `\d` and case folding differ from JavaScript's; the module docstring says how.
 
 **Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
@@ -151,7 +154,9 @@ inline as `[ID]`; the pattern that extracts them is `ZITAT_ID` in `apps/web/lib/
 pattern without `#` silently strips every valid citation as "invented". The model sees and cites
 sections, not documents: a bare `[UStG-19]` is not in the candidate set and is stripped.
 
-**Visibility fails closed** (ADR 0006). Every tier needs a default in `pack.toml`; firm documents
+**Visibility fails closed** (ADR 0006). `BM25Index.search()` has no default for `visible`: every
+retriever must be told what the caller may see, and filters before scoring. The app's TypeScript
+index does not filter yet. Every tier needs a default in `pack.toml`; firm documents
 are internal except sections listed in `oeffentliche_abschnitte`. A listed section that does not
 exist in the text is an ingestion error. Client golden cases may only expect public passages
 (`test_client_cases_expect_only_public_passages`).
@@ -180,7 +185,7 @@ make ingest             # sources/ → corpus/ (skipped without raw files), then
 make check-key          # diagnose the API key without printing it
 make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
-make eval-retrieval     # golden-set retrieval eval → eval/reports/ (needs uv)
+make eval-retrieval     # Python BM25, filtered, next to the app's → eval/reports/ (needs uv)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

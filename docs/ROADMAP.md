@@ -244,7 +244,9 @@ list from the sentence that introduces it.
 
 Tasks:
 1. [x] **Port the German tokenizer** to Python with a parity test (`tests/test_tokenizer_parity.py`,
-   1,590 texts: golden questions, everything BM25 indexes, edge cases; the BM25 index follows): same tokens as `apps/web/lib/german.ts` on all
+   1,590 texts: golden questions, everything BM25 indexes, edge cases), then the BM25 index with it
+   (`tests/test_bm25_parity.py`: same top 25 on all golden questions;
+   `eval/reports/2026-12-19-retrieval-bm25-py.md`): same tokens as `apps/web/lib/german.ts` on all
    golden questions, and the cases of `apps/web/scripts/test-german.ts` (amounts, reference
    words, folded stopwords).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
@@ -278,7 +280,8 @@ Exit criteria:
       on Recall@5, MRR, nDCG@10, p50/p95 latency
 - [ ] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
-- [ ] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg)
+- [ ] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg;
+      done for BM25: `test_a_client_never_gets_an_internal_passage`)
 
 You learn: embedding models, ANN index trade-offs, fusion, cross-encoders vs bi-encoders, query
 transformation, graph-augmented retrieval.

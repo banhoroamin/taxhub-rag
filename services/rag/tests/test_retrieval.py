@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 
 from rag.eval.dataset import Case
-from rag.eval.retrieval import evaluate, headline, load_passages, span_metrics, with_run_passages
+from rag.eval.retrieval import (
+    evaluate,
+    headline,
+    load_passages,
+    render_report,
+    span_metrics,
+    with_run_passages,
+)
 
 CORPUS = {
     "chunks": [
@@ -106,3 +113,16 @@ def test_a_section_run_scores_as_before(tmp_path: Path) -> None:
         "MRR": 1.0,
     }
     assert span_metrics(case, ["BOOK#1.1", "LAW#abs1"], corpus)["MRR"] == 0.5
+
+
+@pytest.mark.parametrize("filtered", [True, False])
+def test_the_report_says_whether_the_run_filters_by_audience(
+    tmp_path: Path, filtered: bool
+) -> None:
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps(CORPUS), encoding="utf-8")
+    cases = [_case("q1", "client", ("LAW#abs2",)), _case("q2", "client", ())]
+    run = _run({"q1": ["LAW#abs1"], "q2": []}) | {"audience_filter": filtered}
+    report = render_report(run, *evaluate(cases, run), load_passages(path))
+    assert ("does not filter" in report) is not filtered
+    assert ("searched as its audience" in report) is filtered

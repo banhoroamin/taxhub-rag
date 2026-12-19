@@ -28,11 +28,15 @@ check-key:
 check-corpus:
 	cd $(RAG) && uv run python -m rag.ingest
 
-# Export the app's current BM25 rankings and score them against the golden dataset.
+# Score BM25 against the golden dataset: the Python index, each case searched as its audience, next
+# to the app's TypeScript index and to the Python one without the audience filter.
 eval-retrieval:
 	npm --prefix $(WEB) run -s ingest
 	npm --prefix $(WEB) run -s eval:export
-	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/bm25-ts.json \
+		--baseline ../../eval/runs/bm25-py-unfiltered.json
 
 # Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
 # side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed
