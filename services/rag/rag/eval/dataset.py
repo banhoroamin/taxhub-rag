@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from rag.domain import PUBLIC
+from rag.domain import PUBLIC, VISIBLE_TO
 from rag.ingest.document import Document
 
 CASE_TYPES = {
@@ -24,7 +24,7 @@ CASE_TYPES = {
 }
 BEHAVIOURS = {"answer", "correct_premise", "refuse"}
 REGISTERS = {"colloquial", "formal"}
-AUDIENCES = {"client", "staff"}
+AUDIENCES = set(VISIBLE_TO)
 
 
 @dataclass(frozen=True)

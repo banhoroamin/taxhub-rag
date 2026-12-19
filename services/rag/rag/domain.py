@@ -49,6 +49,12 @@ PUBLIC = "public"
 INTERNAL = "internal"
 VISIBILITIES = (PUBLIC, INTERNAL)
 
+# What each audience may retrieve. The audience comes from the authenticated session (from the case
+# in an evaluation), never from the question.
+VISIBLE_TO: Mapping[str, frozenset[str]] = MappingProxyType(
+    {"client": frozenset({PUBLIC}), "staff": frozenset({PUBLIC, INTERNAL})}
+)
+
 
 class PackError(ValueError):
     pass

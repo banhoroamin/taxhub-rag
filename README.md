@@ -103,8 +103,15 @@ questions, all reviewed, [full report](eval/reports/2026-12-11-retrieval-bm25-ts
 
 | | Hit@1 | Hit@3 | MRR | nDCG@10 |
 |---|---|---|---|---|
-| BM25 (current) | **0.714** | 0.918 | **0.818** | 0.843 |
+| BM25 in the app | 0.714 | 0.918 | 0.818 | 0.843 |
+| BM25 in Python, filtered by audience | **0.735** | 0.918 | **0.830** | 0.852 |
 | Random ranking | 0.039 | 0.115 | — | — |
+
+The Python service now has its own BM25
+([report](eval/reports/2026-12-19-retrieval-bm25-py.md)). Unfiltered, it ranks every golden question
+exactly as the app does. Searching each question as its audience removes internal firm passages from
+client results: 25% of client questions had one among the 12 candidates, now none. The app switches
+over when the service replaces its TypeScript index.
 
 The corpus reached 30 sources with ten statutes: tax rates, the EU Kleinunternehmer procedure,
 depreciation, deadlines, retention, objections, and the StBerG sections that say who may give

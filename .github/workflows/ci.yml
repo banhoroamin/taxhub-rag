@@ -23,9 +23,9 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run test:german
       - run: npm run test:retrieval  # the demo questions keep their documents
-      # The Python tokenizer is tested against this file: it must match the code that wrote it.
-      - run: npm run export:tokens
-      - run: git diff --exit-code ../../services/rag/tests/fixtures/tokens-ts.json
+      # The Python ports are tested against these files: they must match the code that wrote them.
+      - run: npm run export:parity
+      - run: git diff --exit-code ../../services/rag/tests/fixtures/
 
   rag:
     runs-on: ubuntu-latest
@@ -54,7 +54,10 @@ jobs:
           npm --prefix apps/web ci
           npm --prefix apps/web run ingest
           npm --prefix apps/web run eval:export
-          cd services/rag && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-ts.json \
+          cd services/rag && uv run python -m rag.eval.run_bm25
+          uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json \
+            --baseline ../../eval/runs/bm25-ts.json \
+            --baseline ../../eval/runs/bm25-py-unfiltered.json \
             --out-dir "$RUNNER_TEMP/reports"
       - uses: actions/upload-artifact@v4
         with:

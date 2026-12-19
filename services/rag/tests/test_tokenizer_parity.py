@@ -2,7 +2,7 @@
 
 ``fixtures/tokens-ts.json`` is what the TypeScript tokenizer holds and produces: its word lists, and
 the tokens of every golden question, of every string BM25 indexes, and of edge cases where the two
-languages' regular expressions differ. ``npm run export:tokens`` writes it and CI checks that it is
+languages' regular expressions differ. ``npm run export:parity`` writes it and CI checks that it is
 current. One token of difference changes a BM25 score, so there is no tolerance.
 """
 
