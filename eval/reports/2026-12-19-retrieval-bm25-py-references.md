@@ -24,7 +24,9 @@
 > | § 19 Absatz 3 Satz 1 UStG | 107 | 107 | 154 |
 >
 > - *The cost.* With "Abs.", § 147 AO loses first place for its seven Absätze, to GoBD Rz. 159, which
->   cites it and is now recognised as doing so. It stays among the 12 passages the model reads.
+>   cites it and is now recognised as doing so. The law stays among the 12 passages the model reads,
+>   but the exact Absatz is among them 152 times instead of 157. The other three spellings gain
+>   there: 145 → 153, 147 → 152 and 142 → 152.
 > - *Not caused by this change, but found here.* § 14 UStG is never among those 12 for its seven
 >   Absätze, before or after, in any spelling: the E-Rechnung letters cite it so often that they fill
 >   the list. The right Absatz is first for only 43 to 47 of 168. The number after "Abs." is not part
