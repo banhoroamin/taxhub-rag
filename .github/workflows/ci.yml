@@ -23,9 +23,9 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run test:german
       - run: npm run test:retrieval  # the demo questions keep their documents
-      # The Python tokenizer is tested against this file: it must match the code that wrote it.
-      - run: npm run export:tokens
-      - run: git diff --exit-code ../../services/rag/tests/fixtures/tokens-ts.json
+      # The Python ports are tested against these files: they must match the code that wrote them.
+      - run: npm run export:parity
+      - run: git diff --exit-code ../../services/rag/tests/fixtures/
 
   rag:
     runs-on: ubuntu-latest

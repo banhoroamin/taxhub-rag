@@ -1,9 +1,12 @@
-/** Export the tokenizer's vocabulary and its output, the reference for the Python port.
+/** Export what the TypeScript tokenizer and BM25 produce, the reference for their Python ports.
  *
- *  Writes services/rag/tests/fixtures/tokens-ts.json, which is committed. The Python parity test
- *  (tests/test_tokenizer_parity.py) compares the pack's word lists and the tokens of every text
- *  here with its own, exactly. CI regenerates the file and fails if it is out of date.
- *  Run: npm run export:tokens, after `npm run ingest`.
+ *  Writes two committed files into services/rag/tests/fixtures/:
+ *  - tokens-ts.json: the tokenizer's word lists, and the tokens of every text BM25 sees
+ *    (tests/test_tokenizer_parity.py);
+ *  - rankings-ts.json: the best chunks for every golden question, with unrounded scores
+ *    (tests/test_bm25_parity.py).
+ *  CI regenerates both and fails if one is out of date: after a change to the corpus, the golden
+ *  set, the tokenizer or BM25, run `npm run export:parity` and commit them.
  */
 
 import { readFileSync, writeFileSync } from "node:fs";
@@ -11,8 +14,9 @@ import {
   ABSATZ_KUERZEL, BAUSTEINE, BEZUGSWOERTER, FALTUNG, FUGEN, GESETZE, STOPWORTER_LISTE,
   SUFFIX_STUFEN, tokenisieren,
 } from "../lib/german";
+import { BM25Index } from "../lib/bm25";
 import type { Corpus } from "../lib/types";
-import { GOLDEN_SET, KORPUS_JSON, TOKENS_FIXTURE } from "./pfade";
+import { GOLDEN_SET, KORPUS_JSON, RANKINGS_FIXTURE, TOKENS_FIXTURE } from "./pfade";
 
 /** Not in the corpus or the golden set, but where JavaScript and Python regexes differ, plus the
  *  strings of scripts/test-german.ts. Escapes, not characters, for what an editor would hide. */
@@ -71,3 +75,16 @@ writeFileSync(
   `{\n"vocabulary": ${JSON.stringify(vokabular)},\n"texts": [\n${zeilen.join(",\n")}\n]\n}\n`,
 );
 console.log(`tokens-ts.json: ${eingaben.length} Texte exportiert.`);
+
+// Unrounded: two scores that only look equal after rounding must keep their order in both.
+const TOP = 25;
+const index = new BM25Index(korpus.chunks);
+const rankings = fragen.map((f) => {
+  const treffer = index.suchen(f.question, TOP).map((t) => [t.chunk.id, t.score]);
+  return `${JSON.stringify(f.id)}: ${JSON.stringify(treffer)}`;
+});
+writeFileSync(
+  RANKINGS_FIXTURE,
+  `{\n"top": ${TOP},\n"rankings": {\n${rankings.join(",\n")}\n}\n}\n`,
+);
+console.log(`rankings-ts.json: ${fragen.length} Fragen exportiert.`);

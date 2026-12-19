@@ -13,7 +13,7 @@
     "prebuild": "npm run ingest",
     "eval:chunking": "esbuild scripts/chunking-benchmark.ts --bundle --platform=node --format=esm --outfile=.c.mjs --log-level=error && node .c.mjs && rm -f .c.mjs",
     "eval:export": "esbuild scripts/export-rankings.ts --bundle --platform=node --format=esm --outfile=.e.mjs --log-level=error && node .e.mjs && rm -f .e.mjs",
-    "export:tokens": "esbuild scripts/export-tokens.ts --bundle --platform=node --format=esm --outfile=.x.mjs --log-level=error && node .x.mjs && rm -f .x.mjs",
+    "export:parity": "esbuild scripts/export-parity.ts --bundle --platform=node --format=esm --outfile=.x.mjs --log-level=error && node .x.mjs && rm -f .x.mjs",
     "check-key": "esbuild scripts/check-key.ts --bundle --platform=node --format=esm --outfile=.k.mjs --log-level=error && node .k.mjs; s=$?; rm -f .k.mjs; exit $s"
   },
   "dependencies": {

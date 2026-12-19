@@ -24,7 +24,7 @@ export const KORPUS_QUELLEN = join(REPO_ROOT, "corpus");
 export const KORPUS_JSON = join(WEB_ROOT, "data", "corpus.json");
 export const GOLDEN_SET = join(REPO_ROOT, "eval", "datasets", "golden.jsonl");
 export const EVAL_RUNS = join(REPO_ROOT, "eval", "runs");
-/** Tokens of every indexed text, the reference the Python tokenizer is tested against. */
-export const TOKENS_FIXTURE = join(
-  REPO_ROOT, "services", "rag", "tests", "fixtures", "tokens-ts.json",
-);
+/** References the Python ports are tested against, written by scripts/export-parity.ts. */
+const FIXTURES = join(REPO_ROOT, "services", "rag", "tests", "fixtures");
+export const TOKENS_FIXTURE = join(FIXTURES, "tokens-ts.json");
+export const RANKINGS_FIXTURE = join(FIXTURES, "rankings-ts.json");

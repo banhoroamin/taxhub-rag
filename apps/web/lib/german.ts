@@ -8,7 +8,7 @@
  *  STOPWORTER_LISTE, SUFFIX_STUFEN, FUGEN) in services/rag/rag/lang/de.py, tax words (BAUSTEINE,
  *  GESETZE, ABSATZ_KUERZEL, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
  *  in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
- *  `npm run export:tokens`: the Python parity test fails if they drift apart.
+ *  `npm run export:parity`: the Python parity test fails if they drift apart.
  */
 
 const maskieren = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
