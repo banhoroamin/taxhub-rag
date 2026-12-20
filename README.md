@@ -173,7 +173,10 @@ How to read it:
   cause is still open. The app keeps structural chunks; "find with windows, cite with sections"
   goes to Phase 2 as a candidate.
 - The typical first-place miss is a colloquial phrasing with no word in common with the statute
-  (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close.
+  (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close. First
+  measurement: alone, it finds the right paragraph first far more often than BM25 (0.602 against
+  0.347), but not for this example
+  ([report](eval/reports/2026-12-20-retrieval-dense-text.md)).
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
   question would also refuse 50% of answerable ones. Coverage is judged by the model over the
   retrieved candidates, then verified server-side.

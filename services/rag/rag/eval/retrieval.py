@@ -258,6 +258,35 @@ def _table(groups: dict[str, list[Scored]]) -> str:
     return "\n".join(lines)
 
 
+def comparison_by_type(columns: dict[str, list[Scored]]) -> str:
+    """Every run on every type of question, so that a gain on one cannot hide a loss on another."""
+    by_type: dict[str, dict[str, list[Scored]]] = defaultdict(lambda: defaultdict(list))
+    for name, rows in columns.items():
+        for row in rows:
+            by_type[row.case.type][name].append(row)
+    names = [f"{name} {metric}" for name in columns for metric in ("Hit@1", "MRR")]
+    lines = ["| Type | n | " + " | ".join(names) + " |", "|---" * (len(names) + 2) + "|"]
+    for kind, runs in sorted(by_type.items()):
+        size = len(next(iter(runs.values())))
+        scores = [aggregate(runs[name]) for name in columns]
+        cells = [f"{score[metric]:.3f}" for score in scores for metric in ("Hit@1", "MRR")]
+        lines.append(f"| {kind} | {size} | " + " | ".join(cells) + " |")
+    return "\n".join(lines)
+
+
+def first_place_differences(a: tuple[str, list[Scored]], b: tuple[str, list[Scored]]) -> str:
+    """The questions only one of two runs puts a right document first for. Many on both sides mean
+    that the two find different things, and that combining them can help."""
+
+    def only(one: tuple[str, list[Scored]], other: tuple[str, list[Scored]]) -> str:
+        found = {row.case.id for row in other[1] if row.metrics["Hit@1"]}
+        rows = [r for r in one[1] if r.metrics["Hit@1"] and r.case.id not in found]
+        lines = [f"- {r.case.id} ({r.case.type}): {r.case.question}" for r in rows]
+        return "\n".join([f"Only `{one[0]}` ({len(rows)}):", "", *(lines or ["- none"])])
+
+    return only(a, b) + "\n\n" + only(b, a)
+
+
 def threshold_analysis(graded: list[Scored], refusals: list[Scored]) -> str:
     """Show why a raw-score refusal threshold does not work (see CLAUDE.md, refusal gate)."""
     if not refusals or not graded:
@@ -335,6 +364,7 @@ def render_report(
         "",
         _table(dict(sorted(by_type.items()))),
         "",
+        *_comparison_section(run, graded, baselines or []),
         "## By register",
         "",
         "`colloquial` = how a Mandant phrases it; `formal` = statute vocabulary.",
@@ -367,6 +397,26 @@ def render_report(
         "",
     ]
     return "\n".join(parts)
+
+
+def _comparison_section(
+    run: dict[str, Any],
+    graded: list[Scored],
+    baselines: list[tuple[dict[str, Any], list[Scored], list[Scored]]],
+) -> list[str]:
+    if not baselines:
+        return []
+    runs = [(base["system"], rows) for base, rows, _ in baselines] + [(run["system"], graded)]
+    return [
+        "## Compared with the baselines",
+        "",
+        comparison_by_type({f"`{name}`": rows for name, rows in runs}),
+        "",
+        "A right document first for one of the two runs only:",
+        "",
+        first_place_differences(runs[0], runs[-1]),
+        "",
+    ]
 
 
 def _headline_section(

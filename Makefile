@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus eval-retrieval eval-chunking review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chunking review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -28,6 +28,11 @@ check-key:
 check-corpus:
 	cd $(RAG) && uv run python -m rag.ingest
 
+# Compute the vectors of new or changed texts (corpus and golden questions) on the machine named by
+# TAXHUB_COMPUTE_HOST, an ssh name or "local". Commit the result: CI fails when it is out of date.
+embed:
+	cd $(RAG) && uv run python -m rag.embed
+
 # Score BM25 against the golden dataset: the Python index, each case searched as its audience, next
 # to the app's TypeScript index and to the Python one without the audience filter.
 eval-retrieval:
@@ -37,6 +42,16 @@ eval-retrieval:
 	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json \
 		--baseline ../../eval/runs/bm25-ts.json \
 		--baseline ../../eval/runs/bm25-py-unfiltered.json
+
+# Dense retrieval next to BM25, on the stored vectors (no model needed). The first baseline is the one
+# the report compares question by question.
+eval-dense:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.run_dense
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/dense-text.json \
+		--baseline ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/dense-header.json
 
 # Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
 # side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed

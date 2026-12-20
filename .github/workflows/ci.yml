@@ -59,6 +59,12 @@ jobs:
             --baseline ../../eval/runs/bm25-ts.json \
             --baseline ../../eval/runs/bm25-py-unfiltered.json \
             --out-dir "$RUNNER_TEMP/reports"
+          # From the committed vectors: no model is downloaded.
+          uv run python -m rag.eval.run_dense
+          uv run python -m rag.eval.retrieval ../../eval/runs/dense-text.json \
+            --baseline ../../eval/runs/bm25-py.json \
+            --baseline ../../eval/runs/dense-header.json \
+            --out-dir "$RUNNER_TEMP/reports"
       - uses: actions/upload-artifact@v4
         with:
           name: retrieval-report

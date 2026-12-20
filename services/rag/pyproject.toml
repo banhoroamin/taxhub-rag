@@ -5,6 +5,7 @@ description = "Retrieval, generation and evaluation core for TaxHub"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "numpy>=2.5",
     "pypdf>=7.2.0",
 ]
 
@@ -32,6 +33,11 @@ select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 [tool.mypy]
 strict = true
 python_version = "3.12"
+
+# Only the embedding worker uses these, on another machine (rag/embed/worker.py).
+[[tool.mypy.overrides]]
+module = ["torch.*", "huggingface_hub.*", "sentence_transformers.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

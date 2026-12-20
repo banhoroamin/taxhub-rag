@@ -1,0 +1,48 @@
+"""Bring the vectors in line with the corpus and the golden questions (``make embed``).
+
+Usage:
+    TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.embed
+
+The host is only needed when a text is new or has changed.
+"""
+
+from __future__ import annotations
+
+import os
+
+from rag.domain import DomainPack, active_pack
+from rag.embed.inputs import needed_texts
+from rag.embed.store import StoreError, Vector
+from rag.embed.update import UpdateError, compute_on, update
+from rag.eval.dataset import load_cases
+from rag.ingest.chunking import chunk_corpus
+from rag.ingest.markdown import read_corpus
+
+HOST_VARIABLE = "TAXHUB_COMPUTE_HOST"
+
+
+def run(pack: DomainPack, host: str | None) -> None:
+    if pack.embeddings_dir is None:
+        raise SystemExit(f"pack {pack.name} has no [embeddings]")
+    chunks = chunk_corpus(read_corpus(pack), pack)
+    needed = needed_texts(chunks, [case.question for case in load_cases(pack.golden_set)])
+
+    def compute(texts: dict[str, str]) -> dict[str, Vector]:
+        if not host:
+            raise SystemExit(
+                f"{len(texts)} texts need a vector. Set {HOST_VARIABLE} to the ssh name of the "
+                "compute machine, or to local to use this one (downloads PyTorch and a model of "
+                "2.3 GB the first time)."
+            )
+        print(f"{len(texts)} texts to embed on {host}", flush=True)
+        return dict(compute_on(host)(texts))
+
+    try:
+        added, removed = update(pack.embeddings_dir, needed, compute)
+    except (StoreError, UpdateError) as error:
+        raise SystemExit(f"{error}. The stored vectors were not changed.") from None
+    print(f"{len(needed)} vectors needed: {added} added, {removed} removed")
+
+
+if __name__ == "__main__":
+    run(active_pack(), os.environ.get(HOST_VARIABLE))
