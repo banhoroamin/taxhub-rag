@@ -224,7 +224,8 @@ Exit criteria:
       has no anchors, checked against the 95 official Absätze; PDF pages for the BMF letters,
       checked against the 280 margin numbers of the original PDFs. Firm handbook sections have
       no URL by design: internal, and synthetic)
-- [ ] Re-running ingestion with no changes touches 0 embeddings
+- [x] Re-running ingestion with no changes touches 0 embeddings
+      (`make embed`: vectors are found by a hash of model, revision and text, ADR 0012)
 - [x] Every chunk has a `visibility`, every golden case an `audience`
       (firm handbook labelled per section, 72 cases with `audience`, 6 `leak` cases; each chunk
       carries its section's visibility in Python and in `corpus.json`)
@@ -251,7 +252,11 @@ Tasks:
    `eval/reports/2026-12-19-retrieval-bm25-py.md`).
 2. **Dense retrieval:** bge-m3 embeddings in Chroma, cosine similarity, metadata filters
    (`tier`, `stand`, `visibility`). The visibility filter runs *before* ranking in every leg,
-   BM25 and graph expansion included.
+   BM25 and graph expansion included. *Done:* the embeddings and an exact, filtered search
+   (`rag/retrieval/dense.py`), measured alone in
+   `eval/reports/2026-12-20-retrieval-dense-text.md`: document Hit@1 0.714 against 0.735 for
+   BM25, span Hit@1 0.602 against 0.347, and different questions found. *Next:* Chroma, checked
+   against the exact search.
 3. **FAISS benchmark script:** IndexFlatIP vs HNSW vs IVF on the same embeddings — recall vs latency
    vs memory. Short write-up in the report.
 4. **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
@@ -265,9 +270,11 @@ Tasks:
    ingestion with the existing `paragraphen()` regex, store them as edges, and pull in one hop of
    referenced chunks when they exist in the corpus. A lightweight GraphRAG built from domain
    structure, not LLM-extracted entities.
-8. **Contextual chunk headers for embeddings** (moved from Phase 1, task 8): the embedded text of
+8. [x] **Contextual chunk headers for embeddings** (moved from Phase 1, task 8): the embedded text of
    "(3) Der Unternehmer kann …" says neither which statute nor which topic; prepend the citation
-   and title, measured with and without.
+   and title, measured with and without. *Measured:* not
+   kept on its own (document MRR 0.819 → 0.811), better Recall@5 (0.934 → 0.969); measured again
+   in the hybrid.
 9. **Find with windows, cite with sections** (candidate from the chunking comparison): rank
    documents with fixed windows, return their structural sections. +0.068 document Hit@1 with
    BM25, but no arrangement of the sections beat the structural index on every row. Measure it again

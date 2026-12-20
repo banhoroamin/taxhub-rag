@@ -78,10 +78,14 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (links.py: anchor, text fragment or PDF page, ADR 0011)
   rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
   rag/retrieval/          tokenizer.py and bm25.py, ports of lib/german.ts and lib/bm25.ts
-                          (parity-tested); bm25.py also filters by visibility, explains scores
+                          (parity-tested); bm25.py also filters by visibility, explains scores;
+                          dense.py: exact cosine search over stored vectors
+  rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
+                          the model, runs alone on the compute machine, ADR 0012)
   rag/eval/               golden-set validation, metrics, reports
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
-                          visibility defaults, section markers, tax words of the tokenizer
+                          visibility defaults, section markers, tax words of the tokenizer,
+                          embeddings/ (generated vectors, committed)
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
@@ -113,6 +117,13 @@ their numbers may stand between the paragraph and its law, and the number after 
 (`section_words`) goes into the token. Lists and ranges ("§§ 14, 14a", "Absatz 3 und 4") give only
 their first number. The golden set hardly cites laws: check changes with
 `python -m rag.eval.probe_references` (`eval/reports/2026-12-20-retrieval-bm25-py-absatz-token.md`).
+
+**Vectors are committed, and go stale.** Changing a corpus text, title or citation, or a golden
+question, needs new vectors: run `make embed` with `TAXHUB_COMPUTE_HOST` set and commit
+`services/rag/domains/steuer/embeddings/`. `tests/test_embeddings_current.py` fails otherwise. Only
+new texts are computed. `worker.py` runs without this repository: it must not import `rag`, and its
+key formula is a copy of the one in `rag/embed/inputs.py` (a test compares them). Aliases are not
+embedded, on purpose (alias retirement experiment). No machine name belongs in the code.
 
 **Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
 "25 000" into "40000"/"25000", except after a reference word ("Absatz 2 200 000 Euro" is Absatz 2
@@ -194,6 +205,8 @@ make check-key          # diagnose the API key without printing it
 make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # Python BM25, filtered, next to the app's → eval/reports/ (needs uv)
+make embed              # vectors of new texts, on TAXHUB_COMPUTE_HOST (ssh name or "local")
+make eval-dense         # dense retrieval next to BM25, from the committed vectors
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
