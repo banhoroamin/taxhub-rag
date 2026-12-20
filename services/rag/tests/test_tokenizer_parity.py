@@ -42,7 +42,7 @@ def test_vocabulary_matches_typescript(ts: dict[str, Any]) -> None:
     assert list(rules.compounds) == expected["compounds"]
     assert list(rules.language.linking_morphemes) == expected["linking_morphemes"]
     assert list(rules.law_abbreviations) == expected["law_abbreviations"]
-    assert rules.subsection_abbreviation == expected["subsection_abbreviation"]
+    assert list(rules.subdivisions) == expected["subdivisions"]
     assert list(rules.amount_blockers) == expected["amount_blockers"]
 
 

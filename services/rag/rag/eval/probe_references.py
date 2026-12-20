@@ -1,0 +1,49 @@
+"""Does asking for a paragraph by its number find it, however the reference is written?
+
+The golden set only writes "§ 19 Abs. 2 UStG"; people and authorities also write "Absatz" and add
+"Satz 1". This probe asks "Was regelt <citation>?" for every Absatz of every statute, in four
+spellings, as a client, and prints how often the right document and the right Absatz come first, and
+how often they are among the 12 passages the app sends to the model.
+The questions are generated, not real ones: use it to compare two versions of the tokenizer, never
+as a measure of quality.
+
+Usage:
+    python -m rag.eval.probe_references
+"""
+
+from __future__ import annotations
+
+import re
+
+from rag.domain import VISIBLE_TO, active_pack
+from rag.eval.run_bm25 import build_index
+
+_ABSATZ = re.compile(r"Abs\. (\d+[a-z]?)")
+CANDIDATES = 12
+SPELLINGS = {
+    "Abs. 3": r"Abs. \1",
+    "Absatz 3": r"Absatz \1",
+    "Abs. 3 Satz 1": r"Abs. \1 Satz 1",
+    "Absatz 3 Satz 1": r"Absatz \1 Satz 1",
+}
+
+
+def main() -> None:
+    index, chunks = build_index(active_pack())
+    asked = [chunk for chunk in chunks if _ABSATZ.search(chunk.citation)]
+    print("| Spelling | n | document first | Absatz first | document in 12 | Absatz in 12 |")
+    print("|---|---|---|---|---|---|")
+    for spelling, pattern in SPELLINGS.items():
+        counts = [0, 0, 0, 0]
+        for chunk in asked:
+            question = f"Was regelt {_ABSATZ.sub(pattern, chunk.citation)}?"
+            hits = index.search(question, VISIBLE_TO["client"], CANDIDATES)
+            documents = [hit.chunk.document_id == chunk.document_id for hit in hits]
+            sections = [hit.chunk.id == chunk.id for hit in hits]
+            for i, found in enumerate((documents[:1], sections[:1], documents, sections)):
+                counts[i] += any(found)
+        print(f"| {spelling} | {len(asked)} | " + " | ".join(map(str, counts)) + " |")
+
+
+if __name__ == "__main__":
+    main()

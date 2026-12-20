@@ -128,8 +128,8 @@ compounds = [
 ]
 # "§ 19 UStG" becomes one token, para:19:ustg, next to para:19.
 law_abbreviations = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"]
-# May stand between the two, with or without its stop: "§ 19 Abs. 3 UStG".
-subsection_abbreviation = "abs"
+# With their number, these may stand between the two: "§ 14 Absatz 1 Satz 8 UStG".
+subdivisions = ["absatz", "abs", "satz", "nummer", "nr"]
 # "Absatz 2 200 000 Euro" is Absatz 2 and 200 000 Euro, not 2 200 000. Folded, with their stop.
 amount_blockers = ["absatz", "abs.", "satz", "nummer", "nr.", "buchstabe"]
 

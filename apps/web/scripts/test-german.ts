@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { betraegeZusammenfassen, falten, tokenisieren } from "../lib/german";
+import { betraegeZusammenfassen, falten, paragraphen, tokenisieren } from "../lib/german";
 
 const faelle: [string, () => void][] = [
   ["stopwords with umlauts are dropped after folding", () => {
@@ -37,6 +37,21 @@ const faelle: [string, () => void][] = [
     assert.equal(betraegeZusammenfassen("0,25 prozent"), "0,25 prozent");
     assert.equal(betraegeZusammenfassen("20 km"), "20 km");
     assert.equal(betraegeZusammenfassen("§ 13 1234"), "§ 13 1234");
+  }],
+  ["every way to cite a law gives the same token", () => {
+    for (const text of [
+      "§ 19 UStG", "§ 19 Abs. 3 UStG", "§ 19 Absatz 3 UStG", "§ 19 absatz 3 ustg",
+      "§ 19 Abs. 2a UStG", "§ 19 Abs. 3 Satz 1 Nr. 2 UStG", "§ 19 Absatz 3 Satz 1 Nummer 2 UStG",
+    ]) {
+      assert.deepEqual(paragraphen(text), ["para:19", "para:19:ustg"], text);
+    }
+  }],
+  ["a law further away is not part of the reference", () => {
+    for (const text of [
+      "§ 19 Absatz 3", "§ 19 Absatz UStG", "§ 19 gilt nach dem UStG", "§ 19 Absatz 3 und das UStG",
+    ]) {
+      assert.deepEqual(paragraphen(text), ["para:19"], text);
+    }
   }],
   ["a sentence number is a separator, not part of the word", () => {
     // The corpus writes "¹Gesamtumsatz ist ..."; the dejure copies used to say "1Gesamtumsatz",

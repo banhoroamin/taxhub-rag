@@ -64,13 +64,14 @@ class Tokenizer:
             key=len,
             reverse=True,
         )
-        subsection = (
-            rf"(?:{re.escape(rules.subsection_abbreviation)}\.?{JS_SPACE}*[0-9]+)?{JS_SPACE}*"
-            if rules.subsection_abbreviation
+        # "Absatz 1 Satz 8 ": any number of them, each a word, an optional stop and a number.
+        subdivisions = (
+            rf"(?:(?:{_alternatives(rules.subdivisions)})\.?{JS_SPACE}*[0-9]+[a-z]?{JS_SPACE}*)*"
+            if rules.subdivisions
             else ""
         )
         self._reference = re.compile(
-            rf"§+{JS_SPACE}*([0-9]+[a-z]?){JS_SPACE}*{subsection}"
+            rf"§+{JS_SPACE}*([0-9]+[a-z]?){JS_SPACE}*{subdivisions}"
             rf"({_alternatives(rules.law_abbreviations)})?",
             re.IGNORECASE | re.ASCII,
         )

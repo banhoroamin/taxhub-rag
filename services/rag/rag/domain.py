@@ -165,8 +165,8 @@ class TokenizerRules:
     """Nouns (folded) that long compounds are built from."""
     law_abbreviations: tuple[str, ...] = ()
     """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
-    subsection_abbreviation: str = ""
-    """May stand between a paragraph and its law, with or without a stop: "§ 19 Abs. 3 UStG"."""
+    subdivisions: tuple[str, ...] = ()
+    """Words that, with a number, may stand between a paragraph and its law: "§ 19 Abs. 3 UStG"."""
     amount_blockers: tuple[str, ...] = ()
     """A number after one of these words is a reference, not the start of an amount."""
 
@@ -329,8 +329,8 @@ def _sentence_rules(
 def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules | None:
     if raw is None:
         return None
-    words = ("compounds", "law_abbreviations", "amount_blockers")
-    known = {"language", "subsection_abbreviation", *words}
+    words = ("compounds", "law_abbreviations", "subdivisions", "amount_blockers")
+    known = {"language", *words}
     if set(raw) - known:
         raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
     language = LANGUAGES.get(raw.get("language", ""))
@@ -338,7 +338,6 @@ def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules |
         raise PackError(f"{path}: tokenizer.language must be one of {sorted(LANGUAGES)}")
     return TokenizerRules(
         language=language,
-        subsection_abbreviation=raw.get("subsection_abbreviation", ""),
         **{key: tuple(raw.get(key, ())) for key in words},
     )
 
