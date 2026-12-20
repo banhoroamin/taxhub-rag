@@ -3,7 +3,7 @@
 BM25 only sees whether two tokens are equal, so everything that makes two spellings of one thing
 equal happens here: folding letters ("ä" → "ae"), cutting endings ("Rechnungen" → "rechn"),
 splitting compounds, joining amounts ("25 000" → "25000") and turning a paragraph reference into a
-token of its own ("§ 19 UStG" → ``para:19:ustg``).
+token of its own ("§ 19 UStG" → ``para:19:ustg``, "§ 19 Abs. 3 UStG" → also ``para:19:ustg:3``).
 
 This is a port of ``apps/web/lib/german.ts``, function by function, and it must return the same
 tokens: the app ranks with one and the Python service with the other. The words come from the
@@ -42,6 +42,9 @@ _JS_SPACE = re.compile(JS_SPACE)
 # One to three digits, then groups of exactly three: "40.000", "1 000 000".
 _AMOUNT = re.compile(r"(?<![0-9])([0-9]{1,3})((?:[.\u00a0\u202f ][0-9]{3}(?![0-9]))+)")
 
+# "19", "13b". A letter counts only if no other follows: "Abs. 2AO" is Absatz 2 of the AO.
+_REFERENCE_NUMBER = r"[0-9]+(?:[a-z](?![a-z]))?"
+
 
 def _alternatives(words: tuple[str, ...]) -> str:
     return "|".join(re.escape(word) for word in words)
@@ -66,14 +69,23 @@ class Tokenizer:
         )
         # "Absatz 1 Satz 8 ": any number of them, each a word, an optional stop and a number.
         subdivisions = (
-            rf"(?:(?:{_alternatives(rules.subdivisions)})\.?{JS_SPACE}*[0-9]+[a-z]?{JS_SPACE}*)*"
+            rf"(?:(?:{_alternatives(rules.subdivisions)})\.?{JS_SPACE}*{_REFERENCE_NUMBER}"
+            rf"{JS_SPACE}*)*"
             if rules.subdivisions
             else ""
         )
         self._reference = re.compile(
-            rf"§+{JS_SPACE}*([0-9]+[a-z]?){JS_SPACE}*{subdivisions}"
+            rf"§+{JS_SPACE}*({_REFERENCE_NUMBER}){JS_SPACE}*({subdivisions})"
             rf"({_alternatives(rules.law_abbreviations)})?",
             re.IGNORECASE | re.ASCII,
+        )
+        self._section = (
+            re.compile(
+                rf"(?:{_alternatives(rules.section_words)})\.?{JS_SPACE}*({_REFERENCE_NUMBER})",
+                re.IGNORECASE | re.ASCII,
+            )
+            if rules.section_words
+            else None
         )
 
     def fold(self, text: str) -> str:
@@ -116,13 +128,21 @@ class Tokenizer:
         return parts if len(parts) >= 2 and coverage > MIN_COVERAGE else []
 
     def references(self, text: str) -> list[str]:
-        """Paragraph references as exact tokens, so that looking up a citation beats a topic."""
+        """Paragraph references as exact tokens, so that looking up a citation beats a topic.
+
+        "§ 19 Abs. 3 UStG" gives four, from vague to exact: ``para:19``, ``para:19:ustg``,
+        ``para:19:3`` and ``para:19:ustg:3``. The third is for a reference that leaves its law out,
+        as statutes do when they cite themselves ("§ 15 Absatz 4a").
+        """
         tokens: list[str] = []
         for match in self._reference.finditer(text):
-            number, law = match.group(1).lower(), match.group(2)
-            tokens.append(f"para:{number}")
+            number, subdivisions, law = match.groups()
+            targets = [f"para:{number.lower()}"]
             if law:
-                tokens.append(f"para:{number}:{law.lower()}")
+                targets.append(f"{targets[0]}:{law.lower()}")
+            tokens += targets
+            if self._section and (section := self._section.search(subdivisions)):
+                tokens += [f"{target}:{section.group(1).lower()}" for target in targets]
         return tokens
 
     def join_amounts(self, text: str) -> str:

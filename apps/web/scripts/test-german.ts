@@ -38,20 +38,35 @@ const faelle: [string, () => void][] = [
     assert.equal(betraegeZusammenfassen("20 km"), "20 km");
     assert.equal(betraegeZusammenfassen("§ 13 1234"), "§ 13 1234");
   }],
-  ["every way to cite a law gives the same token", () => {
+  ["every way to cite an Absatz gives the same tokens", () => {
     for (const text of [
-      "§ 19 UStG", "§ 19 Abs. 3 UStG", "§ 19 Absatz 3 UStG", "§ 19 absatz 3 ustg",
-      "§ 19 Abs. 2a UStG", "§ 19 Abs. 3 Satz 1 Nr. 2 UStG", "§ 19 Absatz 3 Satz 1 Nummer 2 UStG",
+      "§ 19 Abs. 3 UStG", "§ 19 Absatz 3 UStG", "§ 19 absatz 3 ustg",
+      "§ 19 Abs. 3 Satz 1 Nr. 2 UStG", "§ 19 Absatz 3 Satz 1 Nummer 2 UStG",
     ]) {
-      assert.deepEqual(paragraphen(text), ["para:19", "para:19:ustg"], text);
+      assert.deepEqual(
+        paragraphen(text), ["para:19", "para:19:ustg", "para:19:3", "para:19:ustg:3"], text,
+      );
     }
+    assert.deepEqual(paragraphen("§ 19 UStG"), ["para:19", "para:19:ustg"]);
+  }],
+  ["Absätze are told apart, and a Satz or Nummer is not an Absatz", () => {
+    assert.ok(paragraphen("§ 19 Abs. 2a UStG").includes("para:19:2a"));
+    assert.ok(!paragraphen("§ 19 Abs. 2a UStG").includes("para:19:2"));
+    assert.deepEqual(paragraphen("§ 5 Satz 2 AO"), ["para:5", "para:5:ao"]);
+    assert.deepEqual(paragraphen("§ 5 Nr. 2 AO"), ["para:5", "para:5:ao"]);
   }],
   ["a law further away is not part of the reference", () => {
-    for (const text of [
-      "§ 19 Absatz 3", "§ 19 Absatz UStG", "§ 19 gilt nach dem UStG", "§ 19 Absatz 3 und das UStG",
-    ]) {
+    for (const text of ["§ 19 Absatz 3", "§ 19 Absatz 3 und das UStG", "§ 19 Abs. 3 gilt nach dem UStG"]) {
+      assert.deepEqual(paragraphen(text), ["para:19", "para:19:3"], text);
+    }
+    for (const text of ["§ 19 Absatz UStG", "§ 19 gilt nach dem UStG"]) {
       assert.deepEqual(paragraphen(text), ["para:19"], text);
     }
+  }],
+  ["the first letter of the next word is not part of a number", () => {
+    assert.deepEqual(paragraphen("§ 4 Abs. 2AO"), ["para:4", "para:4:ao", "para:4:2", "para:4:ao:2"]);
+    assert.deepEqual(paragraphen("§ 4 Abs. 2und 3"), ["para:4", "para:4:2"]);
+    assert.deepEqual(paragraphen("§19UStG"), ["para:19", "para:19:ustg"]);
   }],
   ["a sentence number is a separator, not part of the word", () => {
     // The corpus writes "¹Gesamtumsatz ist ..."; the dejure copies used to say "1Gesamtumsatz",

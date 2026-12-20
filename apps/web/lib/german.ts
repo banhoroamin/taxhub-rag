@@ -6,7 +6,7 @@
  *
  *  The exported vocabulary is mirrored by hand in the Python service: general German (FALTUNG,
  *  STOPWORTER_LISTE, SUFFIX_STUFEN, FUGEN) in services/rag/rag/lang/de.py, tax words (BAUSTEINE,
- *  GESETZE, GLIEDERUNG, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
+ *  GESETZE, GLIEDERUNG, ABSATZWOERTER, BEZUGSWOERTER) in services/rag/domains/steuer/pack.toml. The rules are
  *  in services/rag/rag/retrieval/tokenizer.py. Change one, change the other, then run
  *  `npm run export:parity`: the Python parity test fails if they drift apart.
  */
@@ -119,20 +119,31 @@ export const GESETZE = ["estg", "ustg", "ao", "hgb", "gewstg", "kstg"];
 /** With their number, these may stand between a paragraph and its law, in any combination:
  *  "§ 14 Absatz 1 Satz 8 UStG", "§ 26a Abs. 2 Nr. 1 UStG". A stop after the word is optional. */
 export const GLIEDERUNG = ["absatz", "abs", "satz", "nummer", "nr"];
+/** Those of GLIEDERUNG whose number goes into the token: the corpus is cut into Absätze. */
+export const ABSATZWOERTER = ["absatz", "abs"];
+
+/** "19", "13b". A letter counts only if no other follows: "Abs. 2AO" is Absatz 2 of the AO. */
+const NUMMER = String.raw`\d+(?:[a-z](?![a-z]))?`;
+const VERWEIS = new RegExp(
+  String.raw`§+\s*(${NUMMER})\s*((?:(?:${oder(GLIEDERUNG)})\.?\s*${NUMMER}\s*)*)(${oder(GESETZE)})?`,
+  "gi",
+);
+const ABSATZ = new RegExp(String.raw`(?:${oder(ABSATZWOERTER)})\.?\s*(${NUMMER})`, "i");
 
 /** Paragraph references ("§ 19 UStG", "para 19 ustg") become atomic tokens so an
- *  exact citation lookup always outranks a fuzzy topical match. */
+ *  exact citation lookup always outranks a fuzzy topical match.
+ *
+ *  "§ 19 Abs. 3 UStG" gives four, from vague to exact: para:19, para:19:ustg, para:19:3 and
+ *  para:19:ustg:3. The third is for a reference that leaves its law out, as statutes do when they
+ *  cite themselves ("§ 15 Absatz 4a"). */
 export function paragraphen(text: string): string[] {
   const out: string[] = [];
-  const re = new RegExp(
-    String.raw`§+\s*(\d+[a-z]?)\s*(?:(?:${oder(GLIEDERUNG)})\.?\s*\d+[a-z]?\s*)*(${oder(GESETZE)})?`,
-    "gi",
-  );
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text)) !== null) {
-    const [, nr, gesetz] = m;
-    out.push(`para:${nr.toLowerCase()}`);
-    if (gesetz) out.push(`para:${nr.toLowerCase()}:${gesetz.toLowerCase()}`);
+  for (const [, nr, gliederung, gesetz] of text.matchAll(VERWEIS)) {
+    const ziele = [`para:${nr.toLowerCase()}`];
+    if (gesetz) ziele.push(`${ziele[0]}:${gesetz.toLowerCase()}`);
+    out.push(...ziele);
+    const absatz = ABSATZ.exec(gliederung)?.[1].toLowerCase();
+    if (absatz) out.push(...ziele.map((ziel) => `${ziel}:${absatz}`));
   }
   return out;
 }

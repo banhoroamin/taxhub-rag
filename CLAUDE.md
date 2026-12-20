@@ -107,11 +107,12 @@ fixture. A corpus or golden-set change makes them stale too. Scores are added in
 `sum()`, which rounds differently from JavaScript. Python's `\s`,
 `\d` and case folding differ from JavaScript's; the module docstring says how.
 
-**References are exact tokens.** "§ 14 Absatz 1 Satz 8 UStG" gives `para:14` and `para:14:ustg`: any
-chain of `GLIEDERUNG` words (`subdivisions` in `pack.toml`) with their numbers may stand between the
-paragraph and its law. The Absatz number itself is in no token yet, so BM25 cannot tell Abs. 3 from
-Abs. 4. The golden set hardly cites laws: check changes with `python -m rag.eval.probe_references`
-(`eval/reports/2026-12-19-retrieval-bm25-py-references.md`).
+**References are exact tokens.** "§ 14 Absatz 1 Satz 8 UStG" gives `para:14`, `para:14:ustg`,
+`para:14:1` and `para:14:ustg:1`: any chain of `GLIEDERUNG` words (`subdivisions` in `pack.toml`) with
+their numbers may stand between the paragraph and its law, and the number after an `ABSATZWOERTER` word
+(`section_words`) goes into the token. Lists and ranges ("§§ 14, 14a", "Absatz 3 und 4") give only
+their first number. The golden set hardly cites laws: check changes with
+`python -m rag.eval.probe_references` (`eval/reports/2026-12-20-retrieval-bm25-py-absatz-token.md`).
 
 **Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
 "25 000" into "40000"/"25000", except after a reference word ("Absatz 2 200 000 Euro" is Absatz 2
