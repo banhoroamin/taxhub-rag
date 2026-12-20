@@ -132,6 +132,7 @@ class FakeShell:
     def __init__(self, home: Path, fail_at: str | None = None) -> None:
         self.home, self.fail_at = home, fail_at
         self.programs: list[str] = []
+        self.commands: list[list[str]] = []
         self.request: dict[str, Any] = {}
 
     def _path(self, raw: str) -> Path:
@@ -144,6 +145,7 @@ class FakeShell:
 
     def __call__(self, command: list[str], **_: Any) -> subprocess.CompletedProcess[str]:
         self.programs.append(command[0])
+        self.commands.append(command)
         if len(self.programs) - 1 == {"copy": 0, "run": 1, "fetch": 2}.get(self.fail_at or "", -1):
             return subprocess.CompletedProcess(command, 255)
         if command[0] == "scp":
@@ -229,3 +231,11 @@ def test_a_store_of_another_model_is_not_overwritten(tmp_path: Path) -> None:
     index.write_text(index.read_text().replace("bge-m3", "other"))
     with pytest.raises(ValueError, match="other"):
         update(tmp_path, needed("b"), FakeModel())
+
+
+def test_a_sleeping_machine_is_given_up_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    shell = FakeShell(tmp_path)
+    monkeypatch.setattr(subprocess, "run", shell)
+    compute_on("box")(needed("a"))
+    for command in shell.commands:
+        assert "ConnectTimeout=15" in command and "ServerAliveInterval=15" in command

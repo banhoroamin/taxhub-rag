@@ -2,8 +2,10 @@
 
 An embedding model has turned every chunk into a vector, a list of 1,024 numbers that can be read
 as a direction in space (:mod:`rag.embed`). Texts with similar meaning point in similar directions,
-even when they share no word: "Smartphones" and "Mobilfunkgeräte". The closeness of two directions
-is their *cosine similarity*:
+even when they share few words. How well this works is measured, not assumed: the golden question
+about "Smartphones" still does not put the statute on "Mobilfunkgeräte" first.
+
+The closeness of two directions is their *cosine similarity*:
 
     cosine(a, b) = (a1*b1 + a2*b2 + ...) / (length of a * length of b)
 

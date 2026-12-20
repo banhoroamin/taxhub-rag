@@ -1,0 +1,2 @@
+# Generated: never merged line by line. The keys belong to the rows of vectors.npy next to them.
+services/rag/domains/*/embeddings/index.json -merge

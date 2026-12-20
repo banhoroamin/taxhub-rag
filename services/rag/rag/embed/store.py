@@ -2,8 +2,9 @@
 
 - ``vectors.npy``: one row per vector, as 16-bit floats. Half the size of 32-bit ones, and the
   rounding is far smaller than the differences between two texts.
-- ``index.json``: the key of each row, the model, and the hash of ``vectors.npy``, so that two
-  files from different runs (a bad merge) are an error and not a wrong ranking.
+- ``index.json``: the key of each row, the model, and a hash of the keys and ``vectors.npy``
+  together, so that keys and rows from different runs (a bad merge) are an error and not a wrong
+  ranking.
 """
 
 from __future__ import annotations
@@ -11,7 +12,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 import numpy as np
@@ -28,6 +29,11 @@ INDEX = "index.json"
 
 class StoreError(ValueError):
     pass
+
+
+def _fingerprint(keys: Sequence[str], content: bytes) -> str:
+    """Covers the keys too: git can merge their lines while the rows stay those of one branch."""
+    return hashlib.sha256("\n".join(keys).encode("utf-8") + b"\n\n" + content).hexdigest()
 
 
 def load_store(directory: Path) -> dict[str, Vector]:
@@ -47,8 +53,11 @@ def load_store(directory: Path) -> dict[str, Vector]:
                 "To switch models, delete the folder and compute every vector again"
             )
     content = vectors_path.read_bytes()
-    if hashlib.sha256(content).hexdigest() != index["vectors_sha256"]:
-        raise StoreError(f"{VECTORS} and {INDEX} in {directory} do not belong together")
+    if _fingerprint(index["keys"], content) != index["sha256"]:
+        raise StoreError(
+            f"{VECTORS} and {INDEX} in {directory} do not belong together. After a merge, take "
+            "both files from one side, then run `make embed`"
+        )
 
     # allow_pickle=False: a .npy file could otherwise run code when it is read.
     rows = np.load(io.BytesIO(content), allow_pickle=False).astype(np.float32)
@@ -69,7 +78,7 @@ def save_store(directory: Path, vectors: Vectors) -> None:
     index = {
         "model": MODEL,
         "revision": REVISION,
-        "vectors_sha256": hashlib.sha256(content).hexdigest(),
+        "sha256": _fingerprint(keys, content),
         "keys": keys,
     }
     directory.mkdir(parents=True, exist_ok=True)

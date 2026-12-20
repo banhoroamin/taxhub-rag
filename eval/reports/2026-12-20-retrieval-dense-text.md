@@ -23,8 +23,12 @@ BM25, so they point to the document without telling its sections apart.
 
 **Where dense loses is where the literature says it would.** Exact references: "Was regelt § 149
 Abs. 4 AO?" and "Was regelt § 19a UStG?" are first with BM25 and not with dense (2 of only 4 cases).
-False premises with a number or a date: 0.600 against 1.000 on 10 cases, among them demo question 2
-(22,000 Euro). BM25 stays (ADR 0003).
+False premises: 0.600 against 1.000 on 10 cases; the four misses all turn on an amount, a period or
+a day, among them demo question 2 (22,000 Euro). BM25 stays (ADR 0003).
+
+**The example this work started from is not solved.** "Smartphones" in the question, "Mobilfunkgeräte"
+in § 13b UStG (q027): the statute is second with BM25, sixth with `dense-text`, fourth with
+`dense-header`. The same for reverse charge on building cleaning (q026): second, eighth, fifth.
 
 **The header is not kept.** The rule was fixed before measuring: document MRR must rise and span MRR
 must not fall. Both fell slightly (0.819 to 0.811, 0.698 to 0.690). On the other side it finds more

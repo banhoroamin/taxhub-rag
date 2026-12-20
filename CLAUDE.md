@@ -121,7 +121,8 @@ their first number. The golden set hardly cites laws: check changes with
 **Vectors are committed, and go stale.** Changing a corpus text, title or citation, or a golden
 question, needs new vectors: run `make embed` with `TAXHUB_COMPUTE_HOST` set and commit
 `services/rag/domains/steuer/embeddings/`. `tests/test_embeddings_current.py` fails otherwise. Only
-new texts are computed. `worker.py` runs without this repository: it must not import `rag`, and its
+new texts are computed. After a merge conflict there, take both files from one side and run it
+again. `worker.py` runs without this repository: it must not import `rag`, and its
 key formula is a copy of the one in `rag/embed/inputs.py` (a test compares them). Aliases are not
 embedded, on purpose (alias retirement experiment). No machine name belongs in the code.
 

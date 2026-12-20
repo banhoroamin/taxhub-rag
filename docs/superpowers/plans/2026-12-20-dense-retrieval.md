@@ -90,7 +90,7 @@ existing format, so the model is never needed to measure.
 - [ ] **Step 3: Implement.** `key`: first 32 hex characters of the SHA-256 of
   `json.dumps([model, revision, text])`. `vectors.npy`: `float16`, rows sorted by key, loaded with
   `allow_pickle=False` and scaled back to length 1. `index.json`: `model`, `revision`,
-  `vectors_sha256`, `keys`. Each file is written under a temporary name, then renamed. An unknown
+  `sha256` (of keys and vectors), `keys`. Each file is written under a temporary name, then renamed. An unknown
   key in `[embeddings]` is a `PackError`, as in the other pack sections.
 - [ ] **Step 4: Run the tests** — Expected: pass. Then all checks of Global Constraints.
 - [ ] **Step 5: Commit** "Embeddings: texts, keys and vector store".
@@ -202,7 +202,7 @@ existing format, so the model is never needed to measure.
   real corpus: no client case of either run has an internal chunk. Run — Expected: FAIL, no store.
 - [ ] **Step 2: Prepare the compute machine** (approved by the owner with the spec). Check free space
   (stop under 15 GB), install uv for the current user, check `uv --version` in a new SSH session.
-- [ ] **Step 3: Run** `TAXHUB_COMPUTE_HOST=msi make embed` — Expected: 1,060 vectors added (fewer
+- [ ] **Step 3: Run** `TAXHUB_COMPUTE_HOST=<ssh name> make embed` — Expected: 1,060 vectors added (fewer
   only if texts repeat), device `cuda`.
 - [ ] **Step 4: Run it again** — Expected: 0 added, 0 removed, no connection made.
 - [ ] **Step 5: Check the vectors mean something**, before any score: "Kleinunternehmer" questions

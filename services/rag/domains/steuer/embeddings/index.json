@@ -1,7 +1,7 @@
 {
  "model": "BAAI/bge-m3",
  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
- "vectors_sha256": "3e1b1c0e20d2d75a3774d748bf5d32218c140b283d316b4e605e5f678321c2ae",
+ "sha256": "236b2104984a5b6752b7d51dd452dadc2150c1cf9e3606515c9f6f783a19e942",
  "keys": [
   "00a2ea872ae9eb8b8493b5d1a73aeaa7",
   "00b1f738ef338a6fb47bdd8feede5b89",

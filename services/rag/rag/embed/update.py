@@ -26,6 +26,8 @@ LOCAL = "local"
 WORKER = Path(__file__).with_name("worker.py")
 REMOTE_DIR = "taxhub-embed"
 """Folder in the home directory of the compute machine."""
+SSH_OPTIONS = ["-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=15"]
+"""Give up on a machine that is asleep or has gone, instead of waiting for it without end."""
 
 
 class UpdateError(RuntimeError):
@@ -86,9 +88,12 @@ def compute_on(host: str) -> Compute:
             else:
                 (folder / WORKER.name).write_bytes(WORKER.read_bytes())
                 there = [f"{REMOTE_DIR}/{n}" for n in (WORKER.name, request.name, answer.name)]
-                _run(f"copy the texts to {host}", ["scp", "-q", "-r", str(folder), f"{host}:."])
-                _run(f"run the worker on {host}", ["ssh", host, *worker, *there])
-                fetch = ["scp", "-q", f"{host}:{there[-1]}", str(answer)]
+                _run(
+                    f"copy the texts to {host}",
+                    ["scp", *SSH_OPTIONS, "-q", "-r", str(folder), f"{host}:."],
+                )
+                _run(f"run the worker on {host}", ["ssh", *SSH_OPTIONS, host, *worker, *there])
+                fetch = ["scp", *SSH_OPTIONS, "-q", f"{host}:{there[-1]}", str(answer)]
                 _run(f"fetch the vectors from {host}", fetch)
             return _read_answer(answer)
 

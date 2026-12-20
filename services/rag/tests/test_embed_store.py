@@ -117,3 +117,14 @@ def test_loading_and_saving_again_changes_no_number(tmp_path: Path) -> None:
     before = (tmp_path / "vectors.npy").read_bytes()
     save_store(tmp_path, load_store(tmp_path))
     assert (tmp_path / "vectors.npy").read_bytes() == before
+
+
+def test_keys_merged_from_another_branch_are_rejected(tmp_path: Path) -> None:
+    """Git can merge the key list line by line while keeping one side's vectors: as many keys as
+    rows, and most rows under the wrong key."""
+    save_store(tmp_path, unit_vectors("b", "c", "d"))
+    path = tmp_path / "index.json"
+    index = json.loads(path.read_text())
+    path.write_text(json.dumps(index | {"keys": ["a", "b", "d"]}))
+    with pytest.raises(StoreError, match=r"do not belong together.*make embed"):
+        load_store(tmp_path)

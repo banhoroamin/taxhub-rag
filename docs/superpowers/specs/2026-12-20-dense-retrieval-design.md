@@ -72,7 +72,7 @@ model and its revision. The path is a setting of the domain pack. Generated: nev
 3. copies the vectors back, checks them (every key present, 1,024 finite numbers, length 1), adds
    them and removes keys nothing uses any more. The file is replaced only if all checks pass.
 
-The host is a setting, `TAXHUB_COMPUTE_HOST=msi`. The value `local` runs the same worker on the
+The host is a setting, `TAXHUB_COMPUTE_HOST=<ssh name>`. The value `local` runs the same worker on the
 current machine, on the GPU if there is one, else on the CPU. Without a value, step 2 stops and says
 so: a 2.3 GB download must not start by surprise. No address or machine name is in the code.
 
