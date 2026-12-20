@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-chunking review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chunking review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -42,6 +42,16 @@ eval-retrieval:
 	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json \
 		--baseline ../../eval/runs/bm25-ts.json \
 		--baseline ../../eval/runs/bm25-py-unfiltered.json
+
+# Dense retrieval next to BM25, on the stored vectors (no model needed). The first baseline is the one
+# the report compares question by question.
+eval-dense:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.run_dense
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/dense-header.json \
+		--baseline ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/dense-text.json
 
 # Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
 # side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed

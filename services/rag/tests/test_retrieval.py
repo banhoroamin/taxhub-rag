@@ -1,13 +1,16 @@
 """The eval's section-level, context and exposure numbers, on a hand-made index."""
 
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from rag.eval.dataset import Case
 from rag.eval.retrieval import (
+    comparison_by_type,
     evaluate,
+    first_place_differences,
     headline,
     load_passages,
     render_report,
@@ -126,3 +129,45 @@ def test_the_report_says_whether_the_run_filters_by_audience(
     report = render_report(run, *evaluate(cases, run), load_passages(path))
     assert ("does not filter" in report) is not filtered
     assert ("searched as its audience" in report) is filtered
+
+
+def test_runs_are_compared_by_question_type() -> None:
+    cases = [_case("q1", "client", ("LAW#abs1",)), _case("q2", "client", ("LAW#abs1",))]
+    cases[1] = replace(cases[1], type="multi_hop")
+    good, _ = evaluate(cases, _run({"q1": ["LAW#abs1"], "q2": ["LAW#abs1"]}))
+    mixed, _ = evaluate(cases, _run({"q1": ["BOOK#1.2", "LAW#abs1"], "q2": ["LAW#abs1"]}))
+    table = comparison_by_type({"good": good, "mixed": mixed}).splitlines()
+    assert table[0] == "| Type | n | good Hit@1 | good MRR | mixed Hit@1 | mixed MRR |"
+    assert table[2:] == [
+        "| answerable | 1 | 1.000 | 1.000 | 0.000 | 0.500 |",
+        "| multi_hop | 1 | 1.000 | 1.000 | 1.000 | 1.000 |",
+    ]
+
+
+def test_the_cases_only_one_run_puts_first_are_listed() -> None:
+    cases = [
+        replace(_case(f"q{i}", "client", ("LAW#abs1",)), question=f"Question {i}?")
+        for i in (1, 2, 3, 4)
+    ]
+    right, wrong = ["LAW#abs1"], ["BOOK#1.2", "LAW#abs1"]
+    a, _ = evaluate(cases, _run({"q1": right, "q2": wrong, "q3": right, "q4": wrong}))
+    b, _ = evaluate(cases, _run({"q1": wrong, "q2": right, "q3": right, "q4": wrong}))
+    text = first_place_differences(("a", a), ("b", b))
+    only_a, only_b = text.split("Only `b`")
+    assert "Only `a`" in only_a and "Question 1?" in only_a and "Question 2?" not in only_a
+    assert "Question 2?" in only_b and "Question 1?" not in only_b
+    assert "Question 3?" not in text and "Question 4?" not in text
+
+
+def test_comparisons_appear_only_with_a_baseline(tmp_path: Path) -> None:
+    path = tmp_path / "corpus.json"
+    path.write_text(json.dumps(CORPUS), encoding="utf-8")
+    cases = [_case("q1", "client", ("LAW#abs2",))]
+    run = _run({"q1": ["LAW#abs1"]})
+    scored = evaluate(cases, run)
+    corpus = load_passages(path)
+    alone = render_report(run, *scored, corpus)
+    compared = render_report(run, *scored, corpus, [(run | {"system": "base"}, *scored)])
+    heading = "## Compared with the baselines"
+    assert heading not in alone
+    assert heading in compared and "`base` Hit@1" in compared
