@@ -43,6 +43,7 @@ def test_vocabulary_matches_typescript(ts: dict[str, Any]) -> None:
     assert list(rules.language.linking_morphemes) == expected["linking_morphemes"]
     assert list(rules.law_abbreviations) == expected["law_abbreviations"]
     assert list(rules.subdivisions) == expected["subdivisions"]
+    assert list(rules.section_words) == expected["section_words"]
     assert list(rules.amount_blockers) == expected["amount_blockers"]
 
 
@@ -78,6 +79,8 @@ def test_a_pack_without_tokenizer_has_none() -> None:
         "\n[tokenizer]\nlanguage = 'de'\nstemmer = []\n",
         "\n[tokenizer]\ncompounds = []\n",  # no language
         "\n[tokenizer]\nlanguage = 'xx'\n",
+        # A section word the reference never reads would silently do nothing.
+        "\n[tokenizer]\nlanguage = 'de'\nsubdivisions = ['satz']\nsection_words = ['absatz']\n",
     ],
 )
 def test_a_malformed_tokenizer_table_is_rejected(tmp_path: Path, toml: str) -> None:

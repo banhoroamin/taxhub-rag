@@ -167,6 +167,9 @@ class TokenizerRules:
     """Laws recognised after a paragraph number: "§ 19 UStG" → ``para:19:ustg``."""
     subdivisions: tuple[str, ...] = ()
     """Words that, with a number, may stand between a paragraph and its law: "§ 19 Abs. 3 UStG"."""
+    section_words: tuple[str, ...] = ()
+    """The subdivisions the corpus is cut into. Their number goes into the token: "§ 19 Abs. 3" →
+    ``para:19:3``."""
     amount_blockers: tuple[str, ...] = ()
     """A number after one of these words is a reference, not the start of an amount."""
 
@@ -329,13 +332,15 @@ def _sentence_rules(
 def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules | None:
     if raw is None:
         return None
-    words = ("compounds", "law_abbreviations", "subdivisions", "amount_blockers")
+    words = ("compounds", "law_abbreviations", "subdivisions", "section_words", "amount_blockers")
     known = {"language", *words}
     if set(raw) - known:
         raise PackError(f"{path}: unknown keys in tokenizer: {sorted(set(raw) - known)}")
     language = LANGUAGES.get(raw.get("language", ""))
     if language is None:
         raise PackError(f"{path}: tokenizer.language must be one of {sorted(LANGUAGES)}")
+    if extra := set(raw.get("section_words", ())) - set(raw.get("subdivisions", ())):
+        raise PackError(f"{path}: tokenizer.section_words not in subdivisions: {sorted(extra)}")
     return TokenizerRules(
         language=language,
         **{key: tuple(raw.get(key, ())) for key in words},

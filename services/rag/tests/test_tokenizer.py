@@ -61,37 +61,54 @@ def test_an_amount_after_a_blocked_one_is_still_joined(tok: Tokenizer) -> None:
 
 
 def test_a_reference_becomes_an_exact_token(tok: Tokenizer) -> None:
-    assert tok.references("§ 19 Abs. 3 UStG") == ["para:19", "para:19:ustg"]
+    assert tok.references("§ 19 UStG") == ["para:19", "para:19:ustg"]
     assert tok.references("§§ 13B und § 149") == ["para:13b", "para:149"]
 
 
 @pytest.mark.parametrize(
     "text",
     [
-        "§ 19 UStG",
         "§ 19 Abs. 3 UStG",
         "§ 19 Absatz 3 UStG",
         "§ 19 absatz 3 ustg",
-        "§ 19 Abs. 2a UStG",
         "§ 19 Abs. 3 Satz 1 Nr. 2 UStG",
         "§ 19 Absatz 3 Satz 1 Nummer 2 UStG",
     ],
 )
-def test_every_way_to_cite_a_law_gives_the_same_token(tok: Tokenizer, text: str) -> None:
-    assert tok.references(text) == ["para:19", "para:19:ustg"]
+def test_every_way_to_cite_an_absatz_gives_the_same_tokens(tok: Tokenizer, text: str) -> None:
+    assert tok.references(text) == ["para:19", "para:19:ustg", "para:19:3", "para:19:ustg:3"]
+
+
+def test_absaetze_of_one_paragraph_are_told_apart(tok: Tokenizer) -> None:
+    assert "para:19:2a" in tok.references("§ 19 Abs. 2a UStG")
+    assert "para:19:2" not in tok.references("§ 19 Abs. 2a UStG")
+
+
+def test_a_satz_or_nummer_is_not_an_absatz(tok: Tokenizer) -> None:
+    assert tok.references("§ 5 Satz 2 AO") == ["para:5", "para:5:ao"]
+    assert tok.references("§ 5 Nr. 2 AO") == ["para:5", "para:5:ao"]
 
 
 @pytest.mark.parametrize(
     "text",
-    [
-        "§ 19 Absatz 3",
-        "§ 19 Absatz UStG",  # a subdivision without its number
-        "§ 19 gilt nach dem UStG",
-        "§ 19 Absatz 3 und das UStG",
-    ],
+    ["§ 19 Absatz 3", "§ 19 Absatz 3 und das UStG", "§ 19 Abs. 3 gilt nach dem UStG"],
+)
+def test_an_absatz_without_its_law_keeps_its_number(tok: Tokenizer, text: str) -> None:
+    assert tok.references(text) == ["para:19", "para:19:3"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["§ 19 Absatz UStG", "§ 19 gilt nach dem UStG"],  # the first: "Absatz" without its number
 )
 def test_a_law_further_away_is_not_part_of_the_reference(tok: Tokenizer, text: str) -> None:
     assert tok.references(text) == ["para:19"]
+
+
+def test_the_first_letter_of_the_next_word_is_not_part_of_a_number(tok: Tokenizer) -> None:
+    assert tok.references("§ 4 Abs. 2AO") == ["para:4", "para:4:ao", "para:4:2", "para:4:ao:2"]
+    assert tok.references("§ 4 Abs. 2und 3") == ["para:4", "para:4:2"]
+    assert tok.references("§19UStG") == ["para:19", "para:19:ustg"]
 
 
 def test_a_compound_is_split_into_its_parts(tok: Tokenizer) -> None:

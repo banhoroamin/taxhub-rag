@@ -1,9 +1,9 @@
 """Does asking for a paragraph by its number find it, however the reference is written?
 
-The golden set only writes "§ 19 Abs. 2 UStG"; people and authorities also write "Absatz" and add
-"Satz 1". This probe asks "Was regelt <citation>?" for every Absatz of every statute, in four
-spellings, as a client, and prints how often the right document and the right Absatz come first, and
-how often they are among the 12 passages the app sends to the model.
+The golden set only writes "§ 19 Abs. 2 UStG"; people and authorities also write "Absatz", add
+"Satz 1" or leave the law out. This probe asks "Was regelt <citation>?" for every Absatz of every
+statute, in five spellings, as a client, and prints how often the right document and the right
+Absatz come first, and how often they are among the 12 passages the app sends to the model.
 The questions are generated, not real ones: use it to compare two versions of the tokenizer, never
 as a measure of quality.
 
@@ -18,13 +18,14 @@ import re
 from rag.domain import VISIBLE_TO, active_pack
 from rag.eval.run_bm25 import build_index
 
-_ABSATZ = re.compile(r"Abs\. (\d+[a-z]?)")
+_ABSATZ = re.compile(r"Abs\. (\d+[a-z]?)( \S+)$")
 CANDIDATES = 12
 SPELLINGS = {
-    "Abs. 3": r"Abs. \1",
-    "Absatz 3": r"Absatz \1",
-    "Abs. 3 Satz 1": r"Abs. \1 Satz 1",
-    "Absatz 3 Satz 1": r"Absatz \1 Satz 1",
+    "Abs. 3": r"Abs. \1\2",
+    "Absatz 3": r"Absatz \1\2",
+    "Abs. 3 Satz 1": r"Abs. \1 Satz 1\2",
+    "Absatz 3 Satz 1": r"Absatz \1 Satz 1\2",
+    "Abs. 3, no law": r"Abs. \1",
 }
 
 
