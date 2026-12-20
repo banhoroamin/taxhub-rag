@@ -49,9 +49,9 @@ eval-dense:
 	npm --prefix $(WEB) run -s ingest
 	cd $(RAG) && uv run python -m rag.eval.run_bm25
 	cd $(RAG) && uv run python -m rag.eval.run_dense
-	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/dense-header.json \
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/bm25-py.json \
-		--baseline ../../eval/runs/dense-text.json
+		--baseline ../../eval/runs/dense-header.json
 
 # Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
 # side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed
