@@ -109,3 +109,11 @@ def test_the_pack_says_where_vectors_are_kept(tmp_path: Path) -> None:
     (tmp_path / "pack.toml").write_text(toml + '\n[embeddings]\nfolder = "vectors"\n')
     with pytest.raises(PackError, match="embeddings"):
         load_pack(tmp_path)
+
+
+def test_loading_and_saving_again_changes_no_number(tmp_path: Path) -> None:
+    """Otherwise every update would rewrite, and slowly wear down, the vectors it keeps."""
+    save_store(tmp_path, unit_vectors(*(f"k{i:03}" for i in range(200))))
+    before = (tmp_path / "vectors.npy").read_bytes()
+    save_store(tmp_path, load_store(tmp_path))
+    assert (tmp_path / "vectors.npy").read_bytes() == before

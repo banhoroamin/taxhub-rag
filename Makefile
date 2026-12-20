@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus eval-retrieval eval-chunking review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-chunking review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -27,6 +27,11 @@ check-key:
 # Validate the corpus with the Python reader (RAG_DOMAIN selects the pack, default steuer).
 check-corpus:
 	cd $(RAG) && uv run python -m rag.ingest
+
+# Compute the vectors of new or changed texts (corpus and golden questions) on the machine named by
+# TAXHUB_COMPUTE_HOST, an ssh name or "local". Commit the result: CI fails when it is out of date.
+embed:
+	cd $(RAG) && uv run python -m rag.embed
 
 # Score BM25 against the golden dataset: the Python index, each case searched as its audience, next
 # to the app's TypeScript index and to the Python one without the audience filter.

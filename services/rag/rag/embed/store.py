@@ -42,7 +42,10 @@ def load_store(directory: Path) -> dict[str, Vector]:
     index = json.loads(index_path.read_text(encoding="utf-8"))
     for field, expected in (("model", MODEL), ("revision", REVISION)):
         if index[field] != expected:
-            raise StoreError(f"{index_path}: {field} is {index[field]}, expected {expected}")
+            raise StoreError(
+                f"{index_path}: {field} is {index[field]}, expected {expected}. "
+                "To switch models, delete the folder and compute every vector again"
+            )
     content = vectors_path.read_bytes()
     if hashlib.sha256(content).hexdigest() != index["vectors_sha256"]:
         raise StoreError(f"{VECTORS} and {INDEX} in {directory} do not belong together")
