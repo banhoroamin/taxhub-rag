@@ -12,7 +12,7 @@ from numpy.typing import NDArray
 from rag.domain import INTERNAL, PUBLIC, load_pack
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
-from rag.retrieval.dense import DenseHit, DenseIndex
+from rag.retrieval.dense import DenseHit, DenseIndex, VectorSearch
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
 EVERYTHING = {PUBLIC, INTERNAL}
@@ -93,3 +93,7 @@ def test_vectors_that_cannot_be_compared_are_an_error() -> None:
         index(A).search(vec(0, 0), EVERYTHING)
     with pytest.raises(ValueError, match="3 numbers"):
         index(A).search(vec(1, 0, 0), EVERYTHING)
+
+
+def test_exact_index_is_a_vector_search() -> None:
+    assert isinstance(index(A, B), VectorSearch)

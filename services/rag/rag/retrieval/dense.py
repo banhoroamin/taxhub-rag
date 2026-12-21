@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence, Set
 from dataclasses import dataclass
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -38,6 +39,20 @@ class DenseHit:
     chunk: Chunk
     score: float
     """Cosine similarity with the question, from -1 to 1. Not comparable with a BM25 score."""
+
+
+@runtime_checkable
+class VectorSearch(Protocol):
+    """What every dense store offers, so the rest of the code does not know which one it uses.
+
+    The exact search below and Chroma (:mod:`rag.retrieval.chroma`) both satisfy it, and a later
+    decision can swap the store without touching its callers (ADR 0005). ``visible`` has no
+    default here either (ADR 0006).
+    """
+
+    def search(
+        self, question: NDArray[np.float32], visible: Set[str], top: int = 25
+    ) -> list[DenseHit]: ...
 
 
 def _unit(rows: NDArray[np.float32]) -> NDArray[np.float32]:
