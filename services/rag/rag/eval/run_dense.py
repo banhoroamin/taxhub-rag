@@ -28,7 +28,7 @@ from rag.eval.dataset import Case, load_cases
 from rag.eval.run_bm25 import corpus_fingerprint
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
-from rag.retrieval.chroma import ChromaIndex
+from rag.retrieval.chroma import SEARCH_EF, ChromaIndex
 from rag.retrieval.dense import DenseIndex, VectorSearch
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -36,7 +36,7 @@ TOP = 25
 CHROMA_DIR = REPO_ROOT / "services" / "rag" / ".cache" / "chroma"
 
 EXACT = "exact cosine search (rag/retrieval/dense.py)"
-CHROMA = f"Chroma {chromadb.__version__}, HNSW with its default settings (rag/retrieval/chroma.py)"
+CHROMA = f"Chroma {chromadb.__version__}, HNSW ef_search={SEARCH_EF} (rag/retrieval/chroma.py)"
 DESCRIPTIONS = {"text": "section text alone", "header": "citation and title before the text"}
 
 
