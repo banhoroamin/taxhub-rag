@@ -34,6 +34,11 @@ from rag.ingest.chunking import Chunk
 from rag.retrieval.dense import DenseHit, _unit, check_query
 
 SPACE = "cosine"
+SEARCH_EF = 400
+"""How many candidates the HNSW walk keeps while it searches (``ef_search``). Chroma's default,
+100, missed true neighbours in the top 25 of several golden questions, differently from one build
+to the next; 400 missed none (``eval/reports/2026-12-21-dense-chroma-vs-exact.md``). At 475
+sections that is close to visiting them all: re-measure when the corpus grows."""
 
 
 def _metadata(chunk: Chunk) -> dict[str, str]:
@@ -47,16 +52,24 @@ def _metadata(chunk: Chunk) -> dict[str, str]:
     return {name: value for name, value in fields.items() if value is not None}
 
 
-def index_fingerprint(chunks: Sequence[Chunk], vectors: NDArray[np.float32]) -> str:
-    """Changes with anything stored in the collection: ids, metadata and vectors."""
-    digest = hashlib.sha256(json.dumps([[c.id, _metadata(c)] for c in chunks]).encode("utf-8"))
+def index_fingerprint(
+    chunks: Sequence[Chunk], vectors: NDArray[np.float32], search_ef: int = SEARCH_EF
+) -> str:
+    """Changes with anything stored in the collection: ids, metadata, vectors and settings."""
+    stored = [SPACE, search_ef, [[c.id, _metadata(c)] for c in chunks]]
+    digest = hashlib.sha256(json.dumps(stored).encode("utf-8"))
     digest.update(np.ascontiguousarray(vectors, dtype=np.float32).tobytes())
     return digest.hexdigest()[:16]
 
 
 class ChromaIndex:
     def __init__(
-        self, directory: Path, name: str, chunks: Sequence[Chunk], vectors: NDArray[np.float32]
+        self,
+        directory: Path,
+        name: str,
+        chunks: Sequence[Chunk],
+        vectors: NDArray[np.float32],
+        search_ef: int = SEARCH_EF,
     ) -> None:
         """Opens collection ``name`` in ``directory``, rebuilding it unless it holds exactly these
         chunks and vectors. ``rebuilt`` says whether it was."""
@@ -67,7 +80,7 @@ class ChromaIndex:
         self._client = chromadb.PersistentClient(
             path=str(directory), settings=Settings(anonymized_telemetry=False)
         )
-        fingerprint = index_fingerprint(chunks, vectors)
+        fingerprint = index_fingerprint(chunks, vectors, search_ef)
         names = {collection.name for collection in self._client.list_collections()}
         if name in names:
             existing = self._client.get_collection(name)
@@ -79,7 +92,11 @@ class ChromaIndex:
             self._client.delete_collection(name)
         self._collection = self._client.create_collection(
             name,
-            metadata={"hnsw:space": SPACE, "fingerprint": fingerprint},
+            metadata={
+                "hnsw:space": SPACE,
+                "hnsw:search_ef": search_ef,
+                "fingerprint": fingerprint,
+            },
             embedding_function=None,
         )
         unit = _unit(vectors)

@@ -14,7 +14,7 @@ from numpy.typing import NDArray
 from rag.domain import INTERNAL, PUBLIC, load_pack
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
-from rag.retrieval.chroma import ChromaIndex
+from rag.retrieval.chroma import SEARCH_EF, ChromaIndex
 from rag.retrieval.dense import DenseHit, DenseIndex, VectorSearch
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
@@ -125,3 +125,12 @@ def test_telemetry_is_off(tmp_path: Path) -> None:
 
 def test_chroma_index_is_a_vector_search(tmp_path: Path) -> None:
     assert isinstance(ChromaIndex(tmp_path, "sections", alternating(), vectors(40)), VectorSearch)
+
+
+def test_search_breadth_is_set_and_a_change_rebuilds(tmp_path: Path) -> None:
+    sections, rows = alternating(), vectors(40)
+    index = ChromaIndex(tmp_path, "sections", sections, rows)
+    hnsw = index._collection.configuration["hnsw"]
+    assert hnsw is not None
+    assert hnsw["ef_search"] == SEARCH_EF
+    assert ChromaIndex(tmp_path, "sections", sections, rows, search_ef=50).rebuilt is True
