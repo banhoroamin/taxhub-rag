@@ -55,6 +55,14 @@ class VectorSearch(Protocol):
     ) -> list[DenseHit]: ...
 
 
+def check_query(question: NDArray[np.float32], visible: Set[str], dimensions: int) -> None:
+    """The checks every store makes before searching, with the same messages."""
+    if unknown := visible - set(VISIBILITIES):
+        raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
+    if question.shape != (dimensions,):
+        raise ValueError(f"the question has {question.size} numbers, chunks {dimensions}")
+
+
 def _unit(rows: NDArray[np.float32]) -> NDArray[np.float32]:
     lengths = np.linalg.norm(rows, axis=-1, keepdims=True)
     if not np.all(lengths > 0):
@@ -81,12 +89,7 @@ class DenseIndex:
         A similarity depends on the question and one chunk only, so unlike in BM25 they have no
         influence at all on the order of the others.
         """
-        if unknown := visible - set(VISIBILITIES):
-            raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
-        if question.shape != self._vectors.shape[1:]:
-            raise ValueError(
-                f"the question has {question.size} numbers, chunks {self._vectors.shape[1]}"
-            )
+        check_query(question, visible, self._vectors.shape[1])
         rows = [i for i, chunk in enumerate(self._chunks) if chunk.visibility in visible]
         if not rows:
             return []
