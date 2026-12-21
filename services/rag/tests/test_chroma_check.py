@@ -12,7 +12,7 @@ import pytest
 from numpy.typing import NDArray
 
 from rag.domain import INTERNAL, PUBLIC, load_pack
-from rag.eval.chroma_check import agreement, sweep, time_queries
+from rag.eval.chroma_check import Agreement, agreement, disagreements, sweep, time_queries
 from rag.ingest.chunking import chunk_corpus
 from rag.ingest.markdown import read_corpus
 from rag.retrieval.dense import DenseHit, DenseIndex
@@ -75,3 +75,11 @@ def test_sweep_counts_differences_per_build() -> None:
     for row in rows_out:
         assert row.differing == (0, 0)  # 40 vectors: any walk finds them all
         assert row.median_ms > 0
+
+
+def test_disagreements_name_each_variant_whose_deepest_top_differs() -> None:
+    same = {25: Agreement(110, 110, 110, ())}
+    shuffled = {25: Agreement(110, 110, 108, ())}
+    missing = {1: Agreement(110, 110, 110, ()), 25: Agreement(110, 109, 109, ("q019",))}
+    assert disagreements({"text": same, "header": shuffled}) == []
+    assert disagreements({"text": missing, "header": same}) == ["text: q019 at top 25"]

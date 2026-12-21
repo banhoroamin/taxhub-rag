@@ -8,7 +8,9 @@ audience, this compares the two top lists at several depths:
 - *same order*: and in the same order. Two passages with equal scores may swap without anything
   being wrong, which is why both are counted.
 
-It also times both stores on the same questions. At a few hundred passages both are expected to
+It fails when Chroma's top list misses a passage the exact search returns, so CI notices when a
+corpus change or a Chroma upgrade makes ``SEARCH_EF`` too small. It also times both stores on the
+same questions. At a few hundred passages both are expected to
 take about a millisecond, the case ADR 0005 predicted; the numbers say whether that holds.
 
 Usage:
@@ -79,6 +81,20 @@ def agreement(
                 differing.append(case)
         rows[k] = Agreement(len(results), same_set, same_order, tuple(differing))
     return rows
+
+
+def disagreements(by_variant: Mapping[str, Mapping[int, Agreement]]) -> list[str]:
+    """Variants whose deepest top list misses a passage the exact search returns.
+
+    Order alone is not counted: equal scores may swap. A missing passage is a neighbour HNSW did
+    not find, and fails the check.
+    """
+    out = []
+    for variant, rows in by_variant.items():
+        k = max(rows)
+        if missed := rows[k].differing:
+            out.append(f"{variant}: {', '.join(missed)} at top {k}")
+    return out
 
 
 def time_queries(index: VectorSearch, queries: Sequence[Query], top: int) -> tuple[float, float]:
@@ -265,6 +281,8 @@ def main(argv: list[str] | None = None) -> None:
     out = args.out_dir / f"{date.today().isoformat()}-dense-chroma-vs-exact.md"
     out.write_text(render(checks, len(chunks), hnsw), encoding="utf-8")
     print(out)
+    if failed := disagreements({c.variant: c.agreement for c in checks}):
+        raise SystemExit("Chroma misses passages the exact search finds: " + "; ".join(failed))
 
 
 if __name__ == "__main__":
