@@ -1,6 +1,6 @@
 # 0005. Chroma in the app, FAISS as a benchmark
 
-- Status: Accepted, to be confirmed by the Phase 2 benchmark
+- Status: Accepted, to be confirmed by the Phase 2 benchmark. How Chroma runs: [ADR 0013](0013-embedded-chroma-rebuilt-from-committed-vectors.md)
 - Date: 2026-12-03
 - Roadmap: D3
 

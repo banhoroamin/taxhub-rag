@@ -21,5 +21,6 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0010](0010-sentence-numbers-in-the-corpus.md) | Sentence numbers are written into the corpus as superscripts | Phase 1 | Accepted |
 | [0011](0011-section-links.md) | A citation links to its section: anchor, text fragment or PDF page | Phase 1 | Accepted |
 | [0012](0012-vectors-computed-elsewhere-and-committed.md) | Vectors are computed on a separate machine and committed | Phase 2 | Accepted |
+| [0013](0013-embedded-chroma-rebuilt-from-committed-vectors.md) | Chroma runs embedded and is rebuilt from the committed vectors | Phase 2 | Accepted |
 
 New record: copy the structure of an existing one, take the next number, add a row here.

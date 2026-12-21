@@ -177,6 +177,10 @@ How to read it:
   measurement: alone, it finds the right paragraph first far more often than BM25 (0.602 against
   0.347), but not for this example
   ([report](eval/reports/2026-12-20-retrieval-dense-text.md)).
+- **An approximate vector store, measured against an exact one:** Chroma's HNSW search missed true
+  neighbours in the top 25 at its default setting, even on 475 sections, and returns exactly what
+  the exact search does once `ef_search` is 400. At this size it is slower, not faster
+  ([report](eval/reports/2026-12-21-dense-chroma-vs-exact.md)).
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
   question would also refuse 50% of answerable ones. Coverage is judged by the model over the
   retrieved candidates, then verified server-side.
