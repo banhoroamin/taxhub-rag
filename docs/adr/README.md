@@ -22,5 +22,6 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0011](0011-section-links.md) | A citation links to its section: anchor, text fragment or PDF page | Phase 1 | Accepted |
 | [0012](0012-vectors-computed-elsewhere-and-committed.md) | Vectors are computed on a separate machine and committed | Phase 2 | Accepted |
 | [0013](0013-embedded-chroma-rebuilt-from-committed-vectors.md) | Chroma runs embedded and is rebuilt from the committed vectors | Phase 2 | Accepted |
+| [0014](0014-score-fusion-with-a-reference-rule.md) | BM25 and dense retrieval are fused by score, and a cited paragraph comes first | Phase 2, D4 | Accepted, to be measured again with the reranker |
 
 New record: copy the structure of an existing one, take the next number, add a row here.

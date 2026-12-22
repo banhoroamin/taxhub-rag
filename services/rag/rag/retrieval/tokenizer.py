@@ -28,6 +28,9 @@ from rag.domain import TokenizerRules
 # "§ 19" with them. A character class, to be used inside a pattern.
 JS_SPACE = r"[\t\n\v\f\r \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff]"
 
+REFERENCE = "para:"
+"""How every token of a paragraph reference starts. No word can: words have no colon."""
+
 # Compound splitting. A wrong split adds misleading tokens, so it is only trusted when the known
 # parts cover most of a long word.
 MIN_COMPOUND_LENGTH = 10
@@ -137,7 +140,7 @@ class Tokenizer:
         tokens: list[str] = []
         for match in self._reference.finditer(text):
             number, subdivisions, law = match.groups()
-            targets = [f"para:{number.lower()}"]
+            targets = [f"{REFERENCE}{number.lower()}"]
             if law:
                 targets.append(f"{targets[0]}:{law.lower()}")
             tokens += targets

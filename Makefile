@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-hybrid eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -64,6 +64,19 @@ eval-chroma:
 		--baseline ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/bm25-py.json
 	cd $(RAG) && uv run python -m rag.eval.chroma_check
+
+# BM25 and dense retrieval fused in four ways, one of them picked by a rule fixed in advance
+# (rag/eval/fusion_check.py). No model needed: the vectors are committed.
+eval-hybrid:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.run_dense
+	cd $(RAG) && uv run python -m rag.eval.run_hybrid
+	cd $(RAG) && uv run python -m rag.eval.fusion_check
+	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/hybrid-scores-text-cited.json \
+		--baseline ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/dense-text.json \
+		--baseline ../../eval/runs/hybrid-scores-header-cited.json
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
 # see services/rag/domains/steuer/benchmark_laws.py.

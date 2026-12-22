@@ -81,12 +81,14 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (parity-tested); bm25.py also filters by visibility, explains scores;
                           dense.py: exact cosine search over stored vectors, and VectorSearch,
                           the interface every dense store satisfies; chroma.py: the same search
-                          through embedded Chroma (ADR 0013)
+                          through embedded Chroma (ADR 0013); hybrid.py: BM25 and dense fused
+                          (ADR 0014)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
-                          FAISS index types (development dependency, never used by the app)
+                          FAISS index types (development dependency, never used by the app);
+                          fusion_check.py picks the fusion method by a rule fixed in advance
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
                           embeddings/ (generated vectors, committed); benchmark_laws.py: laws
@@ -123,8 +125,17 @@ their numbers may stand between the paragraph and its law, and the number after 
 their first number. The golden set hardly cites laws: check changes with
 `python -m rag.eval.probe_references` (`eval/reports/2026-12-20-retrieval-bm25-py-absatz-token.md`).
 
-**Vectors are committed, and go stale.** Changing a corpus text, title or citation, or a golden
-question, needs new vectors: run `make embed` with `TAXHUB_COMPUTE_HOST` set and commit
+**Fusion alone loses exact references** (ADR 0014). Dense retrieval on section text finds a
+paragraph asked for by its number once in 168, and drags every fusion down; one candidate passed all
+4 `exact_ref` golden cases and still found only 120 of the paragraphs, BM25 160. `citing()` in
+`rag/retrieval/hybrid.py` puts a passage first that matches the same `para:` tokens as BM25's best
+one; if several of its document do ("§ 19 UStG" without an Absatz), fusion chooses among them.
+Check any change to ranking with `python -m rag.eval.fusion_check`, not the golden set alone. A fused
+score is relative to its question: never compare it between questions, never use it as a threshold.
+
+**Vectors are committed, and go stale.** Changing a corpus text, title or citation, a golden question,
+or adding an Absatz (its reference question in `rag/eval/probe_references.py`), needs new vectors:
+run `make embed` with `TAXHUB_COMPUTE_HOST` set and commit
 `services/rag/domains/steuer/embeddings/`. `tests/test_embeddings_current.py` fails otherwise. Only
 new texts are computed. After a merge conflict there, take both files from one side and run it
 again. `worker.py` runs without this repository: it must not import `rag`, and its
@@ -226,6 +237,7 @@ make embed              # vectors of new texts, on TAXHUB_COMPUTE_HOST (ssh name
 make eval-dense         # dense retrieval next to BM25, from the committed vectors
 make eval-chroma        # the same through Chroma, checked against exact search and timed
 make benchmark-indexes  # FAISS Flat, HNSW, IVF on 50,000 passages (fetch and embed them first)
+make eval-hybrid        # BM25 and dense fused, candidates judged by a fixed rule
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

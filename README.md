@@ -181,6 +181,10 @@ How to read it:
   neighbours in the top 25 at its default setting, even on 475 sections, and returns exactly what
   the exact search does once `ef_search` is 400. At this size it is slower, not faster
   ([report](eval/reports/2026-12-21-dense-chroma-vs-exact.md)).
+- **Hybrid retrieval beats both of its halves:** the right document comes first for 82 of 98
+  questions (BM25 72, dense 70), the right paragraph for 65 (34 and 59). Fusion alone lost exact
+  references, which 168 generated questions showed more clearly than the 4 of the golden set, so a
+  passage that matches a cited paragraph now comes first ([report](eval/reports/2026-12-22-hybrid-fusion.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25
