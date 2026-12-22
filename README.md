@@ -185,6 +185,10 @@ How to read it:
   questions (BM25 72, dense 70), the right paragraph for 65 (34 and 59). Fusion alone lost exact
   references, which 168 generated questions showed more clearly than the 4 of the golden set, so a
   passage that matches a cited paragraph now comes first ([report](eval/reports/2026-12-22-hybrid-fusion.md)).
+- **A reranker helps, but not on its own:** a local model that reads question and passage together
+  was no better than the hybrid when it decided alone. Averaged with the hybrid's score, it puts the
+  right paragraph first for 74 of 98 questions instead of 65, at a third of a second per question on
+  a laptop graphics card ([report](eval/reports/2026-12-22-reranker.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25

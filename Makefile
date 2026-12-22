@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-hybrid eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -32,6 +32,11 @@ check-corpus:
 # TAXHUB_COMPUTE_HOST, an ssh name or "local". Commit the result: CI fails when it is out of date.
 embed:
 	cd $(RAG) && uv run python -m rag.embed
+
+# Compute the reranker's missing scores, on the same machine. Run `make embed` first: the passages to
+# score are the best ones of the hybrid, so any change to corpus, tokenizer or fusion needs this too.
+rerank:
+	cd $(RAG) && uv run python -m rag.rerank
 
 # Score BM25 against the golden dataset: the Python index, each case searched as its audience, next
 # to the app's TypeScript index and to the Python one without the audience filter.
@@ -77,6 +82,21 @@ eval-hybrid:
 		--baseline ../../eval/runs/bm25-py.json \
 		--baseline ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/hybrid-scores-header-cited.json
+
+# The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
+# (rag/eval/rerank_check.py). No model needed: the scores are committed.
+eval-rerank:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.run_dense
+	cd $(RAG) && uv run python -m rag.eval.run_hybrid
+	cd $(RAG) && uv run python -m rag.eval.run_rerank
+	cd $(RAG) && uv run python -m rag.eval.rerank_check
+	cd $(RAG) && uv run python -m rag.eval.retrieval \
+		../../eval/runs/rerank-header-header-averaged-cited.json \
+		--baseline ../../eval/runs/hybrid-scores-text-cited.json \
+		--baseline ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/dense-text.json
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
 # see services/rag/domains/steuer/benchmark_laws.py.

@@ -1,2 +1,4 @@
 # Generated: never merged line by line. The keys belong to the rows of vectors.npy next to them.
 services/rag/domains/*/embeddings/index.json -merge
+# Generated too: after a conflict, take one side and run `make rerank`.
+services/rag/domains/*/rerank/scores.json -merge

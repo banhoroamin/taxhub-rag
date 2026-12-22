@@ -12,12 +12,13 @@ from typing import Any
 import numpy as np
 import pytest
 
+from rag.compute import ComputeError
 from rag.domain import DomainPack, load_pack
 from rag.embed import worker
 from rag.embed.__main__ import run
 from rag.embed.inputs import DIMENSIONS, key
 from rag.embed.store import Vector, load_store, save_store
-from rag.embed.update import UpdateError, compute_on, update
+from rag.embed.update import compute_on, update
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
 
@@ -109,7 +110,7 @@ def test_a_bad_answer_leaves_the_store_untouched(
         spoil(answer)
         return answer
 
-    with pytest.raises(UpdateError):
+    with pytest.raises(ComputeError):
         update(tmp_path, needed("b", "c"), compute)
     assert files(tmp_path) == before
 
@@ -119,9 +120,9 @@ def test_a_failed_computation_leaves_the_store_untouched(tmp_path: Path) -> None
     before = files(tmp_path)
 
     def compute(texts: dict[str, str]) -> Mapping[str, Vector]:
-        raise UpdateError("connection lost")
+        raise ComputeError("connection lost")
 
-    with pytest.raises(UpdateError, match="connection lost"):
+    with pytest.raises(ComputeError, match="connection lost"):
         update(tmp_path, needed("b"), compute)
     assert files(tmp_path) == before
 
@@ -182,7 +183,7 @@ def test_a_failing_step_is_named(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, step: str
 ) -> None:
     monkeypatch.setattr(subprocess, "run", FakeShell(tmp_path, fail_at=step))
-    with pytest.raises(UpdateError, match=step):
+    with pytest.raises(ComputeError, match=step):
         compute_on("box")(needed("a"))
 
 

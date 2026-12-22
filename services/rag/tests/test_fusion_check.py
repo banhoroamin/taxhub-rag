@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import replace
 
-from rag.eval.fusion_check import Result, choose
+from rag.eval.fusion_check import choose
+from rag.eval.measure import Result
 
 BM25 = Result("bm25", exact_ref=4, probe_documents=162, probe_sections=160, paragraphs=34, mrr=0.5)
 SIMPLE = Result("simple", 4, 162, 160, paragraphs=60, mrr=0.7)

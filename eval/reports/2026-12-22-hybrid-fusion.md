@@ -81,5 +81,7 @@ What this does not say:
 - The section-named questions are an approximation: BM25 reads the added reference, dense retrieval
   has the vector of the original question. The column was added after the rule and is not part of
   it.
+- Later the same day these questions got vectors of their own, for the reranker (ADR 0015): the chosen
+  fusion then finds 49 instead of 50. The table above still shows the approximation.
 - The tables come from `make eval-hybrid`; this reading is written by hand and must be kept when they
   are produced again.

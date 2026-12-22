@@ -12,21 +12,24 @@ from __future__ import annotations
 import os
 from collections.abc import Sequence
 
+from rag.compute import HOST_VARIABLE, ComputeError
 from rag.domain import DomainPack, active_pack
 from rag.embed.inputs import needed_texts
 from rag.embed.store import StoreError, Vector
-from rag.embed.update import UpdateError, compute_on, update
+from rag.embed.update import compute_on, update
 from rag.eval.dataset import load_cases
-from rag.eval.probe_references import probe_questions
+from rag.eval.probe_references import name_sections, probe_questions
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
 
-HOST_VARIABLE = "TAXHUB_COMPUTE_HOST"
-
 
 def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
-    golden = [case.question for case in load_cases(pack.golden_set)]
-    return golden + [question for _, question in probe_questions(chunks)]
+    cases = load_cases(pack.golden_set)
+    return [
+        *(case.question for case in cases),
+        *(question for _, question in probe_questions(chunks)),
+        *(question for _, question in name_sections(cases, chunks)),
+    ]
 
 
 def run(pack: DomainPack, host: str | None) -> None:
@@ -47,7 +50,7 @@ def run(pack: DomainPack, host: str | None) -> None:
 
     try:
         added, removed = update(pack.embeddings_dir, needed, compute)
-    except (StoreError, UpdateError) as error:
+    except (StoreError, ComputeError) as error:
         raise SystemExit(f"{error}. The stored vectors were not changed.") from None
     print(f"{len(needed)} vectors needed: {added} added, {removed} removed")
 

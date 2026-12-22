@@ -78,7 +78,7 @@ def rrf(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
 
 
 def scores(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
-    return _fuse(lexical, dense, _stretched)
+    return _fuse(lexical, dense, _stretched_scores)
 
 
 def citing(fuse: Fuse) -> Fuse:
@@ -95,13 +95,13 @@ def citing(fuse: Fuse) -> Fuse:
 
     def fuse_citing(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
         hits = fuse(lexical, dense)
-        if not lexical or not (wanted := _references(lexical[0])):
+        if not lexical or not (wanted := references(lexical[0])):
             return hits
         document = lexical[0].chunk.document_id
         alike = {
             hit.chunk.id
             for hit in lexical
-            if hit.chunk.document_id == document and _references(hit) == wanted
+            if hit.chunk.document_id == document and references(hit) == wanted
         }
         first = next(hit for hit in hits if hit.chunk.id in alike)
         rest = (hit for hit in hits if hit is not first)
@@ -110,7 +110,8 @@ def citing(fuse: Fuse) -> Fuse:
     return fuse_citing
 
 
-def _references(hit: Hit) -> set[str]:
+def references(hit: Hit) -> set[str]:
+    """The paragraph references of the question that a passage matched."""
     return {term for term in hit.terms if term.startswith(REFERENCE)}
 
 
@@ -118,14 +119,18 @@ def _reciprocal_ranks(hits: Sequence[Hit | DenseHit]) -> list[float]:
     return [1 / (K + rank) for rank in range(1, len(hits) + 1)]
 
 
-def _stretched(hits: Sequence[Hit | DenseHit]) -> list[float]:
-    if not hits:
+def stretched(values: Sequence[float]) -> list[float]:
+    """``values`` on a scale from 0 for the lowest to ``WEIGHT`` for the highest."""
+    if not values:
         return []
-    highest = max(hit.score for hit in hits)
-    lowest = min(hit.score for hit in hits)
+    highest, lowest = max(values), min(values)
     if highest == lowest:  # nothing tells them apart: all are the best
-        return [WEIGHT] * len(hits)
-    return [WEIGHT * (hit.score - lowest) / (highest - lowest) for hit in hits]
+        return [WEIGHT] * len(values)
+    return [WEIGHT * (value - lowest) / (highest - lowest) for value in values]
+
+
+def _stretched_scores(hits: Sequence[Hit | DenseHit]) -> list[float]:
+    return stretched([hit.score for hit in hits])
 
 
 def _fuse(
