@@ -1,4 +1,5 @@
-"""Bring the vectors in line with the corpus and the golden questions (``make embed``).
+"""Bring the vectors in line with the corpus, the golden questions and the reference probe
+(``make embed``).
 
 Usage:
     TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.embed
@@ -9,23 +10,30 @@ The host is only needed when a text is new or has changed.
 from __future__ import annotations
 
 import os
+from collections.abc import Sequence
 
 from rag.domain import DomainPack, active_pack
 from rag.embed.inputs import needed_texts
 from rag.embed.store import StoreError, Vector
 from rag.embed.update import UpdateError, compute_on, update
 from rag.eval.dataset import load_cases
-from rag.ingest.chunking import chunk_corpus
+from rag.eval.probe_references import probe_questions
+from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
 
 HOST_VARIABLE = "TAXHUB_COMPUTE_HOST"
+
+
+def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
+    golden = [case.question for case in load_cases(pack.golden_set)]
+    return golden + [question for _, question in probe_questions(chunks)]
 
 
 def run(pack: DomainPack, host: str | None) -> None:
     if pack.embeddings_dir is None:
         raise SystemExit(f"pack {pack.name} has no [embeddings]")
     chunks = chunk_corpus(read_corpus(pack), pack)
-    needed = needed_texts(chunks, [case.question for case in load_cases(pack.golden_set)])
+    needed = needed_texts(chunks, needed_questions(pack, chunks))
 
     def compute(texts: dict[str, str]) -> dict[str, Vector]:
         if not host:

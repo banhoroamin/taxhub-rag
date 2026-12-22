@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from rag.domain import DOMAINS_DIR, load_pack
+from rag.embed.__main__ import needed_questions
 from rag.embed.inputs import VARIANTS, needed_texts
 from rag.embed.store import load_store
 from rag.eval.dataset import load_cases
@@ -19,7 +20,7 @@ CASES = load_cases(PACK.golden_set)
 
 def test_every_text_has_its_vector_and_no_vector_is_left_over() -> None:
     assert PACK.embeddings_dir is not None
-    needed = needed_texts(CHUNKS, [case.question for case in CASES]).keys()
+    needed = needed_texts(CHUNKS, needed_questions(PACK, CHUNKS)).keys()
     stored = load_store(PACK.embeddings_dir).keys()
     assert needed == stored, (
         f"{len(needed - stored)} vectors missing, {len(stored - needed)} left over: "

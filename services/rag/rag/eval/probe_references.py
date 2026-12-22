@@ -4,8 +4,9 @@ The golden set only writes "§ 19 Abs. 2 UStG"; people and authorities also writ
 "Satz 1" or leave the law out. This probe asks "Was regelt <citation>?" for every Absatz of every
 statute, in five spellings, as a client, and prints how often the right document and the right
 Absatz come first, and how often they are among the 12 passages the app sends to the model.
-The questions are generated, not real ones: use it to compare two versions of the tokenizer, never
-as a measure of quality.
+The questions are generated, not real ones: use it to compare two versions of the tokenizer or two
+retrievers, never as a measure of quality. The first spelling also has committed vectors, so that
+``rag.eval.fusion_check`` can ask it of dense and hybrid retrieval.
 
 Usage:
     python -m rag.eval.probe_references
@@ -14,9 +15,11 @@ Usage:
 from __future__ import annotations
 
 import re
+from collections.abc import Sequence
 
 from rag.domain import VISIBLE_TO, active_pack
 from rag.eval.run_bm25 import build_index
+from rag.ingest.chunking import Chunk
 
 _ABSATZ = re.compile(r"Abs\. (\d+[a-z]?)( \S+)$")
 CANDIDATES = 12
@@ -29,15 +32,25 @@ SPELLINGS = {
 }
 
 
+def probe_questions(
+    chunks: Sequence[Chunk], pattern: str = SPELLINGS["Abs. 3"]
+) -> list[tuple[Chunk, str]]:
+    """Every Absatz of every statute, and the question that asks for it."""
+    return [
+        (chunk, f"Was regelt {_ABSATZ.sub(pattern, chunk.citation)}?")
+        for chunk in chunks
+        if _ABSATZ.search(chunk.citation)
+    ]
+
+
 def main() -> None:
     index, chunks = build_index(active_pack())
-    asked = [chunk for chunk in chunks if _ABSATZ.search(chunk.citation)]
     print("| Spelling | n | document first | Absatz first | document in 12 | Absatz in 12 |")
     print("|---|---|---|---|---|---|")
     for spelling, pattern in SPELLINGS.items():
         counts = [0, 0, 0, 0]
-        for chunk in asked:
-            question = f"Was regelt {_ABSATZ.sub(pattern, chunk.citation)}?"
+        asked = probe_questions(chunks, pattern)
+        for chunk, question in asked:
             hits = index.search(question, VISIBLE_TO["client"], CANDIDATES)
             documents = [hit.chunk.document_id == chunk.document_id for hit in hits]
             sections = [hit.chunk.id == chunk.id for hit in hits]
