@@ -255,8 +255,10 @@ Tasks:
    BM25 and graph expansion included. *Done:* the embeddings and an exact, filtered search
    (`rag/retrieval/dense.py`), measured alone in
    `eval/reports/2026-12-20-retrieval-dense-text.md`: document Hit@1 0.714 against 0.735 for
-   BM25, span Hit@1 0.602 against 0.347, and different questions found. *Next:* Chroma, checked
-   against the exact search.
+   BM25, span Hit@1 0.602 against 0.347, and different questions found. *Done:* Chroma, embedded
+   and rebuilt from the committed vectors (ADR 0013), with the same 25 passages in the same order as
+   the exact search for every golden question once `ef_search` is 400; Chroma's default, 100,
+   missed true neighbours (`eval/reports/2026-12-21-dense-chroma-vs-exact.md`).
 3. **FAISS benchmark script:** IndexFlatIP vs HNSW vs IVF on the same embeddings — recall vs latency
    vs memory. Short write-up in the report.
 4. **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
@@ -409,6 +411,9 @@ Tasks:
 4. **Deploy:** web on Vercel, RAG service on Fly.io / Render / a small VM (the embedding and rerank
    models need RAM — document the sizing). Rate limiting and a cost ceiling on the public demo.
 5. **Fallback chain preserved:** LLM down → extractive mode; vector store down → BM25 only. Tested.
+6. **Chroma as a server** (ADR 0013, option kept from Phase 2): the service talks to it with the thin
+   `chromadb-client` instead of embedding it, which also lifts the Python 3.12 pin. The
+   `VectorSearch` interface keeps the callers unchanged.
 
 Exit criteria:
 - [ ] Public URL at the top of the README

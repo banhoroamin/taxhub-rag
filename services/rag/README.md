@@ -3,8 +3,9 @@
 Python core for TaxHub: retrieval, generation and evaluation. See [`docs/ROADMAP.md`](../../docs/ROADMAP.md).
 
 Today: the evaluation harness (`rag/eval/`), domain packs (`rag/domain.py`, ADR 0007) and the
-ingestion (`rag/ingest/`: source files → validated documents → chunks), BM25 and exact dense search
-(`rag/retrieval/`), and the embeddings (`rag/embed/`, ADR 0012).
+ingestion (`rag/ingest/`: source files → validated documents → chunks), BM25, exact dense search and
+Chroma (`rag/retrieval/`, ADR 0013), and the embeddings (`rag/embed/`, ADR 0012). Python is pinned
+to 3.12: Chroma needs `onnxruntime`, which has no wheel for 3.15 yet.
 
 ```bash
 uv sync                                   # install
@@ -15,6 +16,8 @@ uv run python -m rag.eval.run_bm25        # rank the golden questions → eval/r
 uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json
 uv run python -m rag.embed                # vectors of new texts (needs TAXHUB_COMPUTE_HOST)
 uv run python -m rag.eval.run_dense       # dense retrieval, from the committed vectors
+uv run python -m rag.eval.run_dense --store chroma   # the same through Chroma (.cache/chroma/)
+uv run python -m rag.eval.chroma_check    # Chroma against exact search, and timing
 ```
 
 From the repository root, `make eval-retrieval` scores this BM25 next to the app's

@@ -79,10 +79,13 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
   rag/retrieval/          tokenizer.py and bm25.py, ports of lib/german.ts and lib/bm25.ts
                           (parity-tested); bm25.py also filters by visibility, explains scores;
-                          dense.py: exact cosine search over stored vectors
+                          dense.py: exact cosine search over stored vectors, and VectorSearch,
+                          the interface every dense store satisfies; chroma.py: the same search
+                          through embedded Chroma (ADR 0013)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
-  rag/eval/               golden-set validation, metrics, reports
+  rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
+                          Chroma with the exact search and times both
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
                           embeddings/ (generated vectors, committed)
@@ -125,6 +128,15 @@ new texts are computed. After a merge conflict there, take both files from one s
 again. `worker.py` runs without this repository: it must not import `rag`, and its
 key formula is a copy of the one in `rag/embed/inputs.py` (a test compares them). Aliases are not
 embedded, on purpose (alias retirement experiment). No machine name belongs in the code.
+
+**Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
+is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
+settings) or its record count differs; delete it freely. Its HNSW search can miss true neighbours:
+at Chroma's default `ef_search` (100) it did, differently on every build, so `SEARCH_EF` in
+`rag/retrieval/chroma.py` is 400. Re-measure with `python -m rag.eval.chroma_check` when the corpus
+grows. Telemetry is off in code. Chroma 1.x needs `onnxruntime`, which has no Python 3.15 wheel:
+the service is pinned to Python 3.12 (`services/rag/.python-version`, `requires-python <3.15`);
+unpinned, `uv` resolves Chroma 0.3 with PyTorch.
 
 **Amounts are one token.** `betraegeZusammenfassen()` in `lib/german.ts` joins "40.000" and
 "25 000" into "40000"/"25000", except after a reference word ("Absatz 2 200 000 Euro" is Absatz 2
@@ -208,6 +220,7 @@ npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # Python BM25, filtered, next to the app's → eval/reports/ (needs uv)
 make embed              # vectors of new texts, on TAXHUB_COMPUTE_HOST (ssh name or "local")
 make eval-dense         # dense retrieval next to BM25, from the committed vectors
+make eval-chroma        # the same through Chroma, checked against exact search and timed
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

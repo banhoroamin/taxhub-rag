@@ -22,6 +22,8 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+# Chroma, rebuilt from the committed vectors (ADR 0013)
+services/rag/.cache/
 
 # Eval run outputs are regenerated; reports are committed
 eval/runs/

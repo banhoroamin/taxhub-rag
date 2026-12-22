@@ -63,3 +63,15 @@ def test_a_missing_vector_says_what_to_run(text: str) -> None:
     del incomplete[key(text)]
     with pytest.raises(StoreError, match="make embed"):
         dense_run(CHUNKS, CASES, incomplete, "text")
+
+
+@pytest.mark.parametrize("variant", VARIANTS)
+def test_chroma_run_matches_exact_run(variant: str, tmp_path: Path) -> None:
+    exact = dense_run(CHUNKS, CASES, vectors(variant), variant)
+    chroma = dense_run(CHUNKS, CASES, vectors(variant), variant, chroma_dir=tmp_path)
+    assert chroma["system"] == f"dense-{variant}-chroma"
+    assert is_filtered(chroma)
+    for case in CASES:
+        assert [h["id"] for h in chroma["results"][case.id]] == [
+            h["id"] for h in exact["results"][case.id]
+        ]

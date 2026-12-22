@@ -25,6 +25,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence, Set
 from dataclasses import dataclass
+from typing import Protocol, runtime_checkable
 
 import numpy as np
 from numpy.typing import NDArray
@@ -38,6 +39,28 @@ class DenseHit:
     chunk: Chunk
     score: float
     """Cosine similarity with the question, from -1 to 1. Not comparable with a BM25 score."""
+
+
+@runtime_checkable
+class VectorSearch(Protocol):
+    """What every dense store offers, so the rest of the code does not know which one it uses.
+
+    The exact search below and Chroma (:mod:`rag.retrieval.chroma`) both satisfy it, and a later
+    decision can swap the store without touching its callers (ADR 0005). ``visible`` has no
+    default here either (ADR 0006).
+    """
+
+    def search(
+        self, question: NDArray[np.float32], visible: Set[str], top: int = 25
+    ) -> list[DenseHit]: ...
+
+
+def check_query(question: NDArray[np.float32], visible: Set[str], dimensions: int) -> None:
+    """The checks every store makes before searching, with the same messages."""
+    if unknown := visible - set(VISIBILITIES):
+        raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
+    if question.shape != (dimensions,):
+        raise ValueError(f"the question has {question.size} numbers, chunks {dimensions}")
 
 
 def _unit(rows: NDArray[np.float32]) -> NDArray[np.float32]:
@@ -66,12 +89,7 @@ class DenseIndex:
         A similarity depends on the question and one chunk only, so unlike in BM25 they have no
         influence at all on the order of the others.
         """
-        if unknown := visible - set(VISIBILITIES):
-            raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
-        if question.shape != self._vectors.shape[1:]:
-            raise ValueError(
-                f"the question has {question.size} numbers, chunks {self._vectors.shape[1]}"
-            )
+        check_query(question, visible, self._vectors.shape[1])
         rows = [i for i, chunk in enumerate(self._chunks) if chunk.visibility in visible]
         if not rows:
             return []
