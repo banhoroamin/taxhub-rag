@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Set
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -106,7 +107,46 @@ def test_a_cited_paragraph_comes_first(fuse: Fuse) -> None:
     assert ids(fuse(cited("para:19"), meaning))[0] == "other"
     plain, hits = fuse(cited("para:19"), meaning), citing(fuse)(cited("para:19"), meaning)
     assert ids(hits) == ["law", *(id for id in ids(plain) if id != "law")]
-    assert [hit.cited for hit in hits] == [True, False, False, False]
+    assert [hit.matches_reference for hit in hits] == [True, False, False, False]
+
+
+def law(id: str, document_id: str, score: float, *tokens: str) -> Hit:
+    section = replace(chunk(id), document_id=document_id)
+    return Hit(section, score, dict.fromkeys(tokens, 1.0))
+
+
+@BOTH
+def test_among_paragraphs_that_match_a_reference_alike_fusion_chooses(fuse: Fuse) -> None:
+    """ "§ 19 UStG" without an Absatz matches all of them: BM25 cannot tell which is meant."""
+    bm25_hits = [
+        law("19-1", "19", 9, "para:19", "a"),
+        law("19-2", "19", 8, "para:19", "b"),
+        law("20-1", "20", 7, "para:19"),
+        law("19-3", "19", 6, "c"),
+    ]
+    meaning = [DenseHit(hit.chunk, 0.9 - i / 10) for i, hit in enumerate(reversed(bm25_hits))]
+    # By meaning: 19-3, 20-1, 19-2, 19-1. Neither another document nor a paragraph without the
+    # reference may take the place.
+    assert ids(citing(fuse)(bm25_hits, meaning))[0] == best_of(fuse(bm25_hits, meaning))
+    # The meaning clearly prefers the second Absatz, although BM25 has it behind the first.
+    clear = [DenseHit(bm25_hits[1].chunk, 0.9), *dense(z=0.2), DenseHit(bm25_hits[0].chunk, 0.1)]
+    assert ids(citing(fuse)(bm25_hits, clear))[0] == "19-2"
+
+
+def best_of(hits: list[HybridHit]) -> str:
+    return next(id for id in ids(hits) if id in {"19-1", "19-2"})
+
+
+@BOTH
+def test_the_exact_absatz_beats_its_neighbours(fuse: Fuse) -> None:
+    bm25_hits = [
+        law("19-3", "19", 9, "para:19", "para:19:3"),
+        law("19-2", "19", 8.9, "para:19"),
+        law("x", "x", 1, "word"),
+    ]
+    meaning = [DenseHit(bm25_hits[1].chunk, 0.9), DenseHit(bm25_hits[2].chunk, 0.8)]
+    assert ids(fuse(bm25_hits, meaning))[0] == "19-2"
+    assert ids(citing(fuse)(bm25_hits, meaning))[0] == "19-3"
 
 
 @BOTH

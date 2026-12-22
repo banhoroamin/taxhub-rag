@@ -11,8 +11,8 @@
 *Written by hand. The tables below are generated.* The fusion chosen in
 `2026-12-22-hybrid-fusion.md`, which has the comparison of the candidates and the reasons.
 
-- Better than each leg on every row of the headline table except context: the top 12 hold more text
-  than BM25's and less than dense retrieval's.
+- Better than each leg on every quality row of the headline table, and no internal passage, like both.
+  Context is in between: the top 12 hold more text than BM25's and less than dense retrieval's.
 - No type of question loses against BM25: exact references and false premises stay at 1.000, where
   dense retrieval alone had 0.500 and 0.600.
 - The threshold section says 100% because a fused score is relative: the best passage of a question
@@ -34,8 +34,8 @@ The random row is the floor: on a small corpus, Hit@3 and Recall@5 are easy to r
 | Hit@1 | 0.735 | 0.714 | 0.816 | 0.837 |
 | MRR | 0.830 | 0.819 | 0.887 | 0.901 |
 | Recall@5 | 0.908 | 0.934 | 0.969 | 0.964 |
-| span Hit@1 | 0.347 | 0.602 | 0.633 | 0.663 |
-| span MRR | 0.494 | 0.698 | 0.758 | 0.768 |
+| span Hit@1 | 0.347 | 0.602 | 0.643 | 0.663 |
+| span MRR | 0.494 | 0.698 | 0.763 | 0.768 |
 | span Recall@5 | 0.637 | 0.738 | 0.842 | 0.813 |
 | chars in top 5 | 3,178 | 6,937 | 4,931 | 5,260 |
 | chars in top 12 | 8,608 | 15,300 | 11,813 | 12,374 |

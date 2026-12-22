@@ -43,6 +43,13 @@ def probe_questions(
     ]
 
 
+def section_named(question: str, expected: Chunk) -> str | None:
+    """The question with the paragraph it is about, but not the Absatz: "... (§ 19 UStG)"."""
+    if not _ABSATZ.search(expected.citation):
+        return None
+    return f"{question} ({' '.join(_ABSATZ.sub(r'\2', expected.citation).split())})"
+
+
 def main() -> None:
     index, chunks = build_index(active_pack())
     print("| Spelling | n | document first | Absatz first | document in 12 | Absatz in 12 |")

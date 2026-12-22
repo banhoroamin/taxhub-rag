@@ -2,7 +2,7 @@
 
 Writes ``hybrid-<candidate>`` to ``eval/runs/``: two ways to fuse BM25 with dense retrieval
 (:mod:`rag.retrieval.hybrid`), each on the two variants of what is embedded, and the same four with
-the rule that a cited paragraph comes first (``-cited``). Each case is searched
+the rule that a passage matching a cited paragraph comes first (``-cited``). Each case is searched
 as its audience (ADR 0006). ``rag.eval.fusion_check`` picks one by a rule fixed in advance.
 
 Usage:

@@ -23,7 +23,8 @@ passages the other misses (ADR 0003). Their scores cannot be added as they are: 
 Neither protects an exact reference: asked for "§ 19 Abs. 3 UStG", BM25 is sure and dense retrieval
 is not, and the sum of both can put another paragraph first (measured in
 ``eval/reports/2026-12-22-hybrid-fusion.md``). :func:`citing` adds one rule: when BM25's best
-passage matched a paragraph the question cites, it stays first. Fusion orders the rest.
+passage matched a paragraph reference of the question, a passage that matches it comes first. Fusion
+orders the rest.
 
 A passage only one leg found gets nothing from the other. Every hit keeps what each leg said about
 it, so an answer can still be traced to matched words and similarity.
@@ -64,7 +65,7 @@ class HybridHit:
     """Fused. Comparable within one search only."""
     lexical: Leg[Hit] | None
     dense: Leg[DenseHit] | None
-    cited: bool = False
+    matches_reference: bool = False
     """First because it matched a paragraph number in the question (:func:`citing`), whatever its
     score."""
 
@@ -81,21 +82,36 @@ def scores(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]
 
 
 def citing(fuse: Fuse) -> Fuse:
-    """``fuse``, but BM25's best passage comes first if it matched a reference of the question.
+    """``fuse``, but a passage that matches a paragraph reference of the question comes first.
 
-    The number alone is enough, as in BM25: "§ 19 EStG", a law outside the corpus, puts § 19 UStG
-    first. Whether a passage answers the question is judged later, by the model (ADR 0003).
+    BM25 says which reference: the one its best passage matched. Asked for "§ 19 Abs. 3 UStG", one
+    passage matches best. Asked for "§ 19 UStG", every Absatz of it matches alike and BM25 cannot
+    tell which is meant, so among those of the same document fusion chooses.
+
+    A match is a match of tokens, as in BM25: a letter that only mentions § 14 can match, and
+    "§ 19 EStG", a law outside the corpus, puts § 19 UStG first. Whether a passage answers the
+    question is judged later, by the model.
     """
 
-    def fuse_cited(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
+    def fuse_citing(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
         hits = fuse(lexical, dense)
-        if not lexical or not any(term.startswith(REFERENCE) for term in lexical[0].terms):
+        if not lexical or not (wanted := _references(lexical[0])):
             return hits
-        best = lexical[0].chunk.id
-        first = next(hit for hit in hits if hit.chunk.id == best)
-        return [replace(first, cited=True), *(hit for hit in hits if hit.chunk.id != best)]
+        document = lexical[0].chunk.document_id
+        alike = {
+            hit.chunk.id
+            for hit in lexical
+            if hit.chunk.document_id == document and _references(hit) == wanted
+        }
+        first = next(hit for hit in hits if hit.chunk.id in alike)
+        rest = (hit for hit in hits if hit is not first)
+        return [replace(first, matches_reference=True), *rest]
 
-    return fuse_cited
+    return fuse_citing
+
+
+def _references(hit: Hit) -> set[str]:
+    return {term for term in hit.terms if term.startswith(REFERENCE)}
 
 
 def _reciprocal_ranks(hits: Sequence[Hit | DenseHit]) -> list[float]:

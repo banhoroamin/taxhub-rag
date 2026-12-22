@@ -125,10 +125,11 @@ their numbers may stand between the paragraph and its law, and the number after 
 their first number. The golden set hardly cites laws: check changes with
 `python -m rag.eval.probe_references` (`eval/reports/2026-12-20-retrieval-bm25-py-absatz-token.md`).
 
-**Fusion alone loses exact references** (ADR 0014). Dense retrieval finds a paragraph asked for by
-its number once in 168, and drags every fusion down; one candidate passed all 4 `exact_ref` golden
-cases and still lost 40 of them. `citing()` in `rag/retrieval/hybrid.py` keeps BM25's best passage
-first when it matched a `para:` token.
+**Fusion alone loses exact references** (ADR 0014). Dense retrieval on section text finds a
+paragraph asked for by its number once in 168, and drags every fusion down; one candidate passed all
+4 `exact_ref` golden cases and still found only 120 of the paragraphs, BM25 160. `citing()` in
+`rag/retrieval/hybrid.py` puts a passage first that matches the same `para:` tokens as BM25's best
+one; if several of its document do ("§ 19 UStG" without an Absatz), fusion chooses among them.
 Check any change to ranking with `python -m rag.eval.fusion_check`, not the golden set alone. A fused
 score is relative to its question: never compare it between questions, never use it as a threshold.
 

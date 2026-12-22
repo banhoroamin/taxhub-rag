@@ -2,15 +2,16 @@
 
 The rule (docs/superpowers/specs/2026-12-22-hybrid-fusion-design.md):
 
-1. No loss on references. The right document is first for every ``exact_ref`` case of the golden
-   set, and on the 168 generated questions of ``rag.eval.probe_references`` the right document and
-   the right Absatz are first at least as often as with BM25.
+1. No loss on references. The right document is first for as many ``exact_ref`` cases of the golden
+   set as with BM25 (all of them today), and on the 168 generated questions of
+   ``rag.eval.probe_references`` the right document and the right Absatz are first at least as
+   often as with BM25.
 2. Among those left, from the simplest: a later candidate replaces the current choice only if it
    puts the right paragraph first for at least 3 more golden questions, without a lower mean
    reciprocal rank (MRR) of the paragraphs. Fewer is noise, and noise is no reason for complexity.
-3. If none is left, the same four are judged again with one more rule: a paragraph the question
-   cites comes first (:func:`rag.retrieval.hybrid.citing`). The probe then says little, because
-   BM25 decides its first places by construction; step 2 decides.
+3. If none is left, the same four are judged again with one more rule: a passage that matches a
+   paragraph the question cites comes first (:func:`rag.retrieval.hybrid.citing`). The probe then
+   says little, because BM25 decides its first places by construction; step 2 decides.
 4. If none is left even then, none is chosen.
 
 Usage:
@@ -32,7 +33,7 @@ from rag.embed.inputs import embedded_text
 from rag.embed.store import load_store
 from rag.eval.dataset import Case, load_cases
 from rag.eval.metrics import collapse_to_documents
-from rag.eval.probe_references import probe_questions
+from rag.eval.probe_references import probe_questions, section_named
 from rag.eval.retrieval import APP_CANDIDATES, score_case, span_metrics
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
@@ -44,8 +45,9 @@ REPO_ROOT = Path(__file__).resolve().parents[4]
 MARGIN = 3
 EXACT_REF = "exact_ref"
 
-type Search = Callable[[str, str], list[Chunk]]
-"""A question and an audience in, passages out, best first."""
+type Search = Callable[[str, str, str], list[Chunk]]
+"""Passages, best first, for the words BM25 reads, the question whose vector is used, and an
+audience. The first two are the same, except where a question is reworded and has no vector."""
 
 
 @dataclass(frozen=True)
@@ -93,16 +95,35 @@ def choose(results: Sequence[Result], bm25: Result) -> tuple[str | None, list[st
     return (chosen.name if chosen else None), reasons
 
 
+def name_sections(cases: Sequence[Case], chunks: Sequence[Chunk]) -> list[tuple[Case, str]]:
+    """The golden questions about a statute, each naming its section and not the Absatz.
+
+    An approximation: the reworded questions have no vector, so dense retrieval gets the original
+    one. Shown in the report, not used by the rule: it was added after the rule was written.
+    """
+    by_id = {chunk.id: chunk for chunk in chunks}
+    named = []
+    for case in cases:
+        if case.type != EXACT_REF:
+            texts = [section_named(case.question, by_id[span]) for span in case.expected_spans]
+            named += [(case, text) for text in texts if text][:1]
+    return named
+
+
 def measure(
-    name: str, search: Search, cases: Sequence[Case], probe: Sequence[tuple[Chunk, str]]
+    name: str,
+    search: Search,
+    cases: Sequence[Case],
+    probe: Sequence[tuple[Chunk, str]],
+    named: Sequence[tuple[Case, str]],
 ) -> tuple[Result, str]:
     """The numbers the rule needs, and the row of the report."""
     graded = [case for case in cases if case.has_relevant_docs]
-    found = {case.id: search(case.question, case.audience) for case in graded}
+    found = {case.id: search(case.question, case.question, case.audience) for case in graded}
     ids = {id: [chunk.id for chunk in chunks] for id, chunks in found.items()}
     documents = {c.id: score_case(c, collapse_to_documents(ids[c.id])) for c in graded}
     spans = [span_metrics(case, ids[case.id]) for case in graded if case.expected_spans]
-    first = [(wanted, search(question, "client")[0]) for wanted, question in probe]
+    first = [(wanted, search(question, question, "client")[0]) for wanted, question in probe]
     result = Result(
         name,
         exact_ref=int(sum(documents[c.id]["Hit@1"] for c in graded if c.type == EXACT_REF)),
@@ -111,12 +132,16 @@ def measure(
         paragraphs=int(sum(span["Hit@1"] for span in spans)),
         mrr=mean(span["MRR"] for span in spans),
     )
+    sections = sum(
+        search(text, case.question, case.audience)[0].id in case.expected_spans
+        for case, text in named
+    )
     chars = mean(sum(len(c.text) for c in found[case.id][:APP_CANDIDATES]) for case in graded)
     recall = mean(span["Recall@5"] for span in spans)
     row = (
         f"| `{name}` | {int(sum(m['Hit@1'] for m in documents.values()))} | {result.paragraphs} "
         f"| {result.mrr:.3f} | {recall:.3f} | {result.exact_ref} | {result.probe_documents} "
-        f"| {result.probe_sections} | {chars:,.0f} |"
+        f"| {result.probe_sections} | {sections} | {chars:,.0f} |"
     )
     return result, row
 
@@ -131,14 +156,16 @@ def main() -> None:
     if hidden := [chunk.id for chunk, _ in probe if chunk.visibility != PUBLIC]:
         raise SystemExit(f"the probe asks as a client for internal passages: {hidden[:5]}")
 
-    def bm25(question: str, audience: str) -> list[Chunk]:
-        return [hit.chunk for hit in lexical.search(question, VISIBLE_TO[audience])]
+    named = name_sections(cases, chunks)
+
+    def bm25(words: str, _: str, audience: str) -> list[Chunk]:
+        return [hit.chunk for hit in lexical.search(words, VISIBLE_TO[audience])]
 
     def dense(variant: str) -> Search:
         rows = [vector_of(vectors, embedded_text(c, variant), f"section {c.id}") for c in chunks]
         index = DenseIndex(chunks, np.array(rows))
 
-        def search(question: str, audience: str) -> list[Chunk]:
+        def search(_: str, question: str, audience: str) -> list[Chunk]:
             vector = vector_of(vectors, question, f"question {question!r}")
             return [hit.chunk for hit in index.search(vector, VISIBLE_TO[audience])]
 
@@ -147,18 +174,18 @@ def main() -> None:
     def hybrid(name: str) -> Search:
         index = hybrid_index(name, lexical, chunks, vectors)
 
-        def search(question: str, audience: str) -> list[Chunk]:
+        def search(words: str, question: str, audience: str) -> list[Chunk]:
             vector = vector_of(vectors, question, f"question {question!r}")
-            return [hit.chunk for hit in index.search(question, vector, VISIBLE_TO[audience])]
+            return [hit.chunk for hit in index.search(words, vector, VISIBLE_TO[audience])]
 
         return search
 
-    reference, row = measure("bm25", bm25, cases, probe)
+    reference, row = measure("bm25", bm25, cases, probe, named)
     rows = [row]
-    rows += [measure(f"dense-{v}", dense(v), cases, probe)[1] for v in ("text", "header")]
+    rows += [measure(f"dense-{v}", dense(v), cases, probe, named)[1] for v in ("text", "header")]
     choice, reasons = None, list[str]()
     for candidates in (PLAIN, CITED):
-        measured = [measure(name, hybrid(name), cases, probe) for name in candidates]
+        measured = [measure(name, hybrid(name), cases, probe, named) for name in candidates]
         rows += [row for _, row in measured]
         choice, said = choose([result for result, _ in measured], reference)
         reasons += said
@@ -175,10 +202,15 @@ def main() -> None:
         "its number. Counts are questions with the right one first. Produced by "
         "`make eval-hybrid`.",
         "",
+        f"Section named: {len(named)} golden questions about a statute with the paragraph added "
+        'and the Absatz left out ("... (§ 19 UStG)"). BM25 reads the addition, dense retrieval '
+        "gets the vector of the original question. Not part of the rule.",
+        "",
         f"| | Document (of {graded}) | Paragraph (of {graded}) | Paragraph MRR | "
         f"Paragraph Recall@5 | `exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "
-        f"Probe paragraph (of {len(probe)}) | Characters in top {APP_CANDIDATES} |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
+        f"Characters in top {APP_CANDIDATES} |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         *rows,
         "",
         "## The rule, applied",

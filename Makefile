@@ -75,7 +75,8 @@ eval-hybrid:
 	cd $(RAG) && uv run python -m rag.eval.fusion_check
 	cd $(RAG) && uv run python -m rag.eval.retrieval ../../eval/runs/hybrid-scores-text-cited.json \
 		--baseline ../../eval/runs/bm25-py.json \
-		--baseline ../../eval/runs/dense-text.json
+		--baseline ../../eval/runs/dense-text.json \
+		--baseline ../../eval/runs/hybrid-scores-header-cited.json
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
 # see services/rag/domains/steuer/benchmark_laws.py.
