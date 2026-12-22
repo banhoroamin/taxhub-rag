@@ -264,8 +264,11 @@ Tasks:
    (`eval/reports/2026-12-22-faiss-index-benchmark.md`): no gain at the size of the corpus; at
    50,000, HNSW takes 1.2 ms instead of 4.5 and returns at least 99.2% of the exact top 25.
    ADR 0005 confirmed.
-4. **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
-   the winner on the eval set.
+4. [x] **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
+   the winner on the eval set. *Measured* (`eval/reports/2026-12-22-hybrid-fusion.md`, ADR 0014):
+   every fusion lost exact references, so a cited paragraph now comes first. With that rule, score
+   fusion puts the right document first for 82 of 98 questions (BM25: 72) and the right paragraph
+   for 65 (BM25: 34). RRF is close behind (80 and 62).
 5. **Reranker:** local cross-encoder `BAAI/bge-reranker-v2-m3`, top-30 → top-6.
 6. **Query transformation** (each measured separately, keep only what helps):
    multi-query (3 reformulations), HyDE, colloquial-to-legal rewriting
