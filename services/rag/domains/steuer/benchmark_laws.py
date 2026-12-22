@@ -310,10 +310,11 @@ def run(cache: Path = CACHE, reports: Path = REPORTS) -> None:
     today = date.today().isoformat()
     about = (
         f"# FAISS indexes on German law: {today}\n\n"
-        f"{len(corpus)} sections of the corpus, then passages of federal laws, some of "
-        f"them also in the corpus (`eval/datasets/{MANIFEST.name}`), embedded with {MODEL}. "
-        f"{len(queries)} golden questions. Produced by `make benchmark-indexes`; the vectors are not in the repository "
-        "(`services/rag/domains/steuer/benchmark_laws.py` says how to compute them)."
+        f"{len(corpus)} sections of the corpus, then passages of federal laws, some of them also "
+        f"in the corpus (`eval/datasets/{MANIFEST.name}`), embedded with {MODEL}. "
+        f"{len(queries)} golden questions. Produced by `make benchmark-indexes`; the vectors are "
+        "not in the repository (`services/rag/domains/steuer/benchmark_laws.py` says how to "
+        "compute them)."
     )
     out = reports / f"{today}-faiss-index-benchmark.md"
     out.write_text(render(rows, about), encoding="utf-8")

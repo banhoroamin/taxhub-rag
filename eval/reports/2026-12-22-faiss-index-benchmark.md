@@ -86,9 +86,9 @@ What this does not say:
   them (49,855 passages), the lowest recall of the top 25 is 0.990 instead of 0.992 at `efSearch`
   400, and 0.972 instead of 0.976 at 200: the conclusions hold, the third decimal does not.
 - One laptop, one embedding model, 110 questions mostly about tax. Between two runs the recalls were
-  identical and the median times differed by at most 13%, on a machine with
-  little else to do (45% on one setting when other programs ran); the p95 times moved much more, up to
-  almost four times for IVF, and should not be compared closely.
+  identical and the median times differed by at most 13%, on a machine with little else to do (45%
+  on one setting when other programs ran). The p95 times moved much more, up to almost four times
+  for IVF, and should not be compared closely.
 - No visibility filter: FAISS was searched without one, and filtering changes the behaviour of an
   approximate index.
 - At 475 passages FAISS warns that it has too few of them to place the IVF groups well.
