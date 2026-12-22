@@ -5,21 +5,53 @@ runs on about 50,000 passages. They come from gesetze-im-internet.de, the offici
 (statutes are public domain, § 5 UrhG), and are benchmark material only: nothing here reaches
 ``corpus/`` or the application. Texts and vectors stay in a cache that git ignores; only the list of
 laws is committed, with a fingerprint of each file, because laws change.
+
+Usage, from ``services/rag``:
+    uv run python -m domains.steuer.benchmark_laws fetch   # download, cut into passages
+    TAXHUB_COMPUTE_HOST=<ssh name, or local> uv run python -m domains.steuer.benchmark_laws embed
+    uv run python -m domains.steuer.benchmark_laws run     # measure, write the report
 """
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import io
+import json
+import os
 import re
 import time
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import Counter
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass, field
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import asdict, dataclass, field
+from datetime import date
 from pathlib import Path
+
+import numpy as np
+from numpy.typing import NDArray
+
+from rag.domain import active_pack
+from rag.embed.__main__ import HOST_VARIABLE
+from rag.embed.inputs import MODEL, embedded_text, key
+from rag.embed.store import StoreError, load_store
+from rag.embed.update import UpdateError, compute_on, update
+from rag.eval.dataset import load_cases
+from rag.eval.index_benchmark import Row, benchmark, render
+from rag.ingest.chunking import chunk_corpus
+from rag.ingest.markdown import read_corpus
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+CACHE = REPO_ROOT / "services" / "rag" / ".cache" / "faiss-benchmark"
+MANIFEST = REPO_ROOT / "eval" / "datasets" / "faiss-benchmark-laws.json"
+REPORTS = REPO_ROOT / "eval" / "reports"
+
+TARGET = 50_000
+LIMIT_BYTES = 100_000_000
+LARGER_SIZES = (5_000, 50_000)
+"""Measured after the corpus alone. The corpus is part of each."""
 
 SITE = "https://www.gesetze-im-internet.de"
 CATALOGUE_URL = f"{SITE}/gii-toc.xml"
@@ -187,3 +219,98 @@ def collect(fetch: Fetch, cache: Path, target: int, limit_bytes: int) -> Collect
             fingerprint = hashlib.sha256(content).hexdigest()
             result.laws.append(LawEntry(name, fingerprint, len(kept)))
     return result
+
+
+def fetch(cache: Path = CACHE, manifest: Path = MANIFEST) -> None:
+    found = collect(fetch_url, cache, TARGET, LIMIT_BYTES)
+    _save(cache / "passages.json", json.dumps(found.texts, ensure_ascii=False).encode("utf-8"))
+    content = {
+        "source": CATALOGUE_URL,
+        "date": date.today().isoformat(),
+        "passages": len(found.texts),
+        "left_out": dict(sorted(found.left_out.items())),
+        "skipped": found.skipped,
+        "laws": [asdict(entry) for entry in found.laws],
+    }
+    text = json.dumps(content, indent=1, ensure_ascii=False) + "\n"
+    manifest.write_text(text, encoding="utf-8")
+    print(f"{len(found.texts)} passages from {len(found.laws)} laws; left out {found.left_out}")
+    for name, reason in found.skipped.items():
+        print(f"skipped {name}: {reason}")
+
+
+def _texts(cache: Path) -> list[str]:
+    path = cache / "passages.json"
+    if not path.is_file():
+        raise SystemExit("no passages yet: run `fetch` first")
+    texts: list[str] = json.loads(path.read_text(encoding="utf-8"))
+    return texts
+
+
+def embed(cache: Path = CACHE) -> None:
+    needed = {key(text): text for text in _texts(cache)}
+    host = os.environ.get(HOST_VARIABLE)
+    if not host:
+        raise SystemExit(f"set {HOST_VARIABLE} to the ssh name of the compute machine, or to local")
+    try:
+        added, removed = update(cache / "vectors", needed, compute_on(host))
+    except (StoreError, UpdateError) as error:
+        raise SystemExit(f"{error}. The passages are kept: run `embed` again.") from None
+    print(f"{len(needed)} vectors needed: {added} added, {removed} removed")
+
+
+def sizes(
+    corpus: NDArray[np.float32], laws: NDArray[np.float32], targets: Sequence[int], seed: int = 0
+) -> dict[int, NDArray[np.float32]]:
+    """Collections of the given sizes, each containing the smaller ones: the corpus, then laws.
+
+    The laws are shuffled first, always the same way. In the order they were collected, the first
+    5,000 passages would all come from one law.
+    """
+    order = np.random.default_rng(seed).permutation(len(laws))
+    everything = np.concatenate([corpus, laws[order]])
+    if max(targets) > len(everything):
+        raise ValueError(f"{max(targets)} passages asked for, only {len(everything)} there")
+    return {target: everything[:target] for target in targets}
+
+
+def run(cache: Path = CACHE, reports: Path = REPORTS) -> None:
+    pack = active_pack()
+    if pack.embeddings_dir is None:
+        raise SystemExit(f"pack {pack.name} has no [embeddings]")
+    chunks = chunk_corpus(read_corpus(pack), pack)
+    own, law_vectors = load_store(pack.embeddings_dir), load_store(cache / "vectors")
+    texts = _texts(cache)
+    if missing := sum(key(text) not in law_vectors for text in texts):
+        raise SystemExit(f"{missing} passages have no vector: run `embed` first")
+
+    corpus = np.array([own[key(embedded_text(chunk, "text"))] for chunk in chunks])
+    laws = np.array([law_vectors[key(text)] for text in texts])
+    questions = [case.question for case in load_cases(pack.golden_set)]
+    queries = np.array([own[key(question)] for question in questions])
+
+    rows: list[Row] = []
+    for size, vectors in sizes(corpus, laws, (len(corpus), *LARGER_SIZES)).items():
+        print(f"measuring {size} passages", flush=True)
+        rows += benchmark(vectors, queries)
+    today = date.today().isoformat()
+    about = (
+        f"# FAISS indexes on German law: {today}\n\n"
+        f"{len(corpus)} sections of the corpus, then passages of other federal laws "
+        f"(`eval/datasets/{MANIFEST.name}`), embedded with {MODEL}. {len(queries)} golden "
+        "questions. Produced by `make benchmark-indexes`; the vectors are not in the repository "
+        "(`services/rag/domains/steuer/benchmark_laws.py` says how to compute them)."
+    )
+    out = reports / f"{today}-faiss-index-benchmark.md"
+    out.write_text(render(rows, about), encoding="utf-8")
+    print(out)
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
+    parser.add_argument("command", choices=["fetch", "embed", "run"])
+    {"fetch": fetch, "embed": embed, "run": run}[parser.parse_args(argv).command]()
+
+
+if __name__ == "__main__":
+    main()

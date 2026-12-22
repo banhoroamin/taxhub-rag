@@ -6,16 +6,19 @@ import io
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from domains.steuer.benchmark_laws import (
     CATALOGUE_URL,
     MAJOR_LAWS,
     collect,
+    embed,
     law_order,
     law_url,
     passages,
     select,
+    sizes,
 )
 
 FILLER = "Dieser Satz macht den Absatz lang genug, damit er gezählt wird."
@@ -170,3 +173,36 @@ def test_a_site_that_is_down_stops_the_collection(tmp_path: Path) -> None:
     with pytest.raises(OSError, match="5 laws in a row"):
         collect(fetch, tmp_path, target=100, limit_bytes=ROOM)
     assert len(asked) == 1 + 5
+
+
+def test_sizes_are_nested_and_start_with_the_corpus() -> None:
+    corpus = np.arange(3, dtype=np.float32).reshape(3, 1)
+    laws = np.arange(10, 30, dtype=np.float32).reshape(20, 1)
+    by_size = sizes(corpus, laws, (3, 8, 20))
+    assert list(by_size) == [3, 8, 20]
+    assert by_size[3].tolist() == corpus.tolist()
+    assert by_size[8].tolist() == by_size[20][:8].tolist()
+    assert by_size[8][:3].tolist() == corpus.tolist()
+
+
+def test_laws_are_shuffled_the_same_way_every_time() -> None:
+    corpus, laws = np.zeros((1, 1), np.float32), np.arange(50, dtype=np.float32).reshape(50, 1)
+    first, second = (sizes(corpus, laws, (51,))[51] for _ in range(2))
+    assert first.tolist() == second.tolist()
+    assert first[1:].tolist() != laws.tolist()
+    assert sorted(first[1:].ravel()) == sorted(laws.ravel())
+
+
+def test_too_few_passages_for_a_size_is_an_error() -> None:
+    with pytest.raises(ValueError, match="only 3"):
+        sizes(np.zeros((1, 1), np.float32), np.zeros((2, 1), np.float32), (5,))
+
+
+def test_embed_without_a_host_says_what_to_set(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("TAXHUB_COMPUTE_HOST", raising=False)
+    (tmp_path / "passages.json").write_text('["ein Text"]', encoding="utf-8")
+    with pytest.raises(SystemExit, match="TAXHUB_COMPUTE_HOST"):
+        embed(tmp_path)
+    assert (tmp_path / "passages.json").is_file()

@@ -1,0 +1,2203 @@
+{
+ "source": "https://www.gesetze-im-internet.de/gii-toc.xml",
+ "date": "2026-12-22",
+ "passages": 50000,
+ "left_out": {
+  "duplicate": 793,
+  "long": 38,
+  "short": 1475
+ },
+ "skipped": {},
+ "laws": [
+  {
+   "name": "bgb",
+   "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+   "passages": 4869
+  },
+  {
+   "name": "hgb",
+   "sha256": "97330721e504aa218cc66ed09e4baa48da40ceca6fff4db3ac8d213f9288f8e5",
+   "passages": 1711
+  },
+  {
+   "name": "zpo",
+   "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+   "passages": 2316
+  },
+  {
+   "name": "stpo",
+   "sha256": "0ed16a56ec9a06a4d8159c1f75e16668ce2f0536e5e164ee17acef9feb10cbea",
+   "passages": 1714
+  },
+  {
+   "name": "estg",
+   "sha256": "246ef31437d454d9ccc6b14b50479beee664e535930b6457832447cefd03078a",
+   "passages": 975
+  },
+  {
+   "name": "ao_1977",
+   "sha256": "7b08b9f88162a47908bc528dc280c49a84b609da49d303cebd84605839eaad0b",
+   "passages": 1406
+  },
+  {
+   "name": "ustg_1980",
+   "sha256": "0091dab7ba12e7560cdf37174b4bd576551c5c9e0c4ab3650f26e104d1388b4c",
+   "passages": 440
+  },
+  {
+   "name": "kstg_1977",
+   "sha256": "b10bcc7fa5c9790a2b144a89ba2a511b60d911b555dc28b2bc13fa558e1b8485",
+   "passages": 202
+  },
+  {
+   "name": "gewstg",
+   "sha256": "3976a63c934cf7828d541c6e95a7ac240b28fb9669739ea66c509b867cb56108",
+   "passages": 87
+  },
+  {
+   "name": "erbstg_1974",
+   "sha256": "c8b12e8edb5b8693d93a434fc52894e9bdd29491d06081c1113faa6a11176651",
+   "passages": 187
+  },
+  {
+   "name": "grestg_1983",
+   "sha256": "167d134c7285fcd132c71ac207942caea2bedab1e528beed54b42c7325fd64c9",
+   "passages": 97
+  },
+  {
+   "name": "sgb_4",
+   "sha256": "d9d5ec9658fe6dfb06583ba067a40dfad8c19d5780bd422c2a4d30508d344397",
+   "passages": 701
+  },
+  {
+   "name": "sgb_5",
+   "sha256": "e4a09ce9480ba5a41f9ac23574bbfd4f22a3d26ca696950a32068c99672aa400",
+   "passages": 2971
+  },
+  {
+   "name": "sgb_6",
+   "sha256": "3cc549123107eea2f9a0c27b1dfbb0d06b3e67a90a03618ac126cb2acf0e733f",
+   "passages": 1287
+  },
+  {
+   "name": "sgb_11",
+   "sha256": "e40e4ebe9eeb08335ca0d21306a68f1c6534d7a690824e9f19c787e9e2d88f3b",
+   "passages": 889
+  },
+  {
+   "name": "aktg",
+   "sha256": "5a8a95c424cd7bd3408775675081d9a970ea8a5c9eaa3a00142d2d59e1b8a291",
+   "passages": 1127
+  },
+  {
+   "name": "gmbhg",
+   "sha256": "9d647d3d2b7d3ac9f832fc7ad979960f8b78438aad800268d9c9ba1ac15ad93f",
+   "passages": 298
+  },
+  {
+   "name": "inso",
+   "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+   "passages": 885
+  },
+  {
+   "name": "stgb",
+   "sha256": "c8322253e9dd1a60dec3ce95e80fc6730eb5bf2428845ad7a08f156a47e5727f",
+   "passages": 1273
+  },
+  {
+   "name": "stberg",
+   "sha256": "c4c7c0b76466db57c014cb6a6dbb6872ace0319b079486700158377d92d152d8",
+   "passages": 654
+  },
+  {
+   "name": "vag_2016",
+   "sha256": "4aa69b57c881b1834b58fe4aeeec91eb4923a20aafbbc4cd774c92722227e372",
+   "passages": 1271
+  },
+  {
+   "name": "kagb",
+   "sha256": "4157518584a8811fee7c9614ca53cba81ecd97e6d35a60aa74edeab4965b1b4e",
+   "passages": 1546
+  },
+  {
+   "name": "famfg",
+   "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+   "passages": 1261
+  },
+  {
+   "name": "arbgg",
+   "sha256": "505ae634de402bb2df6d656b933ffe74681f1e2c8037536bf09b04dd7ef23a22",
+   "passages": 352
+  },
+  {
+   "name": "bimschg",
+   "sha256": "ed71a737535c12a5f6709b81732c54f7eda5fd2187e7e04c8e943895a4d4b93a",
+   "passages": 440
+  },
+  {
+   "name": "aufenthg_2004",
+   "sha256": "b35c0a5c7cca92a57c745e103fdacb226c9506ef4850e9cabc017f60a6cff83e",
+   "passages": 913
+  },
+  {
+   "name": "estdv_1955",
+   "sha256": "0950ab4a3f95dcf69c3c4378b288bb2eed868d62fa978bfef858d6475767fb34",
+   "passages": 128
+  },
+  {
+   "name": "ustdv_1980",
+   "sha256": "a8a0f5164a27d95d7c3b054112b43d98870753644330068ecd8192f23437097e",
+   "passages": 121
+  },
+  {
+   "name": "astg",
+   "sha256": "71b198dfcae352e45a5e39c5fb1c4ec3729d9d2a919e38698ede1d34ea7ca7ba",
+   "passages": 92
+  },
+  {
+   "name": "umwstg_2006",
+   "sha256": "45adf16c47f65b3966aff5466fe363cb683c9b68bdead594a4cfcc03c440d185",
+   "passages": 104
+  },
+  {
+   "name": "fgo",
+   "sha256": "b069562f11ef6521306bacacb571773928d404139dfd352582931ce953d9533a",
+   "passages": 362
+  },
+  {
+   "name": "vwgo",
+   "sha256": "3dee2ecc48c09f677de95b67d95d14202ea7f0d8204d8059314b77da6cf55118",
+   "passages": 385
+  },
+  {
+   "name": "gg",
+   "sha256": "b0dbbb71c7d04ed323f16c1926d1826e640103a531458dd52892864b7705fc37",
+   "passages": 519
+  },
+  {
+   "name": "pbefg_45av_5",
+   "sha256": "ddbbcb0e0c73989e05805d31f8f11d51c09a3adc73168c97ca5f6122a1060391",
+   "passages": 3
+  },
+  {
+   "name": "vregv",
+   "sha256": "9f337338c9c1729b9bab32e495bf88d86f64d60dbfd1c5314dfaa6f44c5cefaa",
+   "passages": 32
+  },
+  {
+   "name": "flul_rmschutzverbg",
+   "sha256": "9603ddd76747ff5c75f37be0ed85a051bbcd906de9bb7da4ab2bb45f458c355c",
+   "passages": 4
+  },
+  {
+   "name": "egvertrg",
+   "sha256": "1d3dae21cd216fab530bfc78370f97bb1fb96404036448aab79a6d6b1cce84a3",
+   "passages": 5
+  },
+  {
+   "name": "hzvv_8",
+   "sha256": "ea606051978989d1dc300bd18ad1844fc9187b6264be3a946425fa8cfbbb7f0a",
+   "passages": 2
+  },
+  {
+   "name": "logmstrv",
+   "sha256": "536a585ae2792d7605fed2328b44a95cd12d2aa251ae925fe4eb646b4b7a7433",
+   "passages": 52
+  },
+  {
+   "name": "preisstatg",
+   "sha256": "92276f54bb88df43321a729d965fbd63cad13eb7fbb33757691510bde424abbd",
+   "passages": 37
+  },
+  {
+   "name": "ortedtdgstiftg",
+   "sha256": "e424b01ef24f9eedf2891a507fe6a600c4b00c8ca1fb23856e389c7d401f7bc8",
+   "passages": 36
+  },
+  {
+   "name": "bwhfv",
+   "sha256": "d0e6ce0834b33705f9b9b9f6e01e4004a85bef7f9b8d6630fd38cb5fbb676566",
+   "passages": 114
+  },
+  {
+   "name": "lotso_1987",
+   "sha256": "6f7d7f632d2aa34f56907f3981b7250e732fa986e01ddcb76804e9ae426463b0",
+   "passages": 27
+  },
+  {
+   "name": "prodsg2011v_12",
+   "sha256": "3711e3f9abe025d68fdcc2e8fbfb0484ffd71337471103aa5536d0dfaccab486",
+   "passages": 100
+  },
+  {
+   "name": "mpg",
+   "sha256": "053765e432f9a6f28517b453ccc7bc7032692faf6c64e61526654465121518d0",
+   "passages": 3
+  },
+  {
+   "name": "uiggebv",
+   "sha256": "a42a8ffa3c4a90fc7e013999cf223251b252b4d729fa455700a72c32f6fd9612",
+   "passages": 5
+  },
+  {
+   "name": "atg",
+   "sha256": "8b3a9a7d92ff3731f39f7de1da0f33f81917e3d07afa6c0a3655a5bc8cde9e15",
+   "passages": 274
+  },
+  {
+   "name": "erpb_rgschg",
+   "sha256": "cba2e5e1ffeb1f6e039b3cfb3c12da0b8c6ed2340c60f1f4d4f9d27b98e76ba3",
+   "passages": 2
+  },
+  {
+   "name": "jabschlwuv_2023",
+   "sha256": "225da25f2e4dab9c72abbf7d89f5ac6267bcf5b23d1e5631784a93bb208ce89c",
+   "passages": 13
+  },
+  {
+   "name": "zahntechausbv",
+   "sha256": "11c677b3bb9e9d16e89d5be72cb4dacc4767513c4da567a624ffc01515a4dbca",
+   "passages": 44
+  },
+  {
+   "name": "agrstatg",
+   "sha256": "8e8b85715ddecfaaf1315dd1407a8020b7602f75cfd2ccf9d99f3401933ed5cb",
+   "passages": 166
+  },
+  {
+   "name": "auslvzv_1995",
+   "sha256": "8912f2ff2a66d31288cec5949955a35d2f74984e7b954204024b66d97ae4d274",
+   "passages": 12
+  },
+  {
+   "name": "gewo_34cdv_ndv_3",
+   "sha256": "458527937d6ea40790ba0ef3f6a49d01c78f6f5ea1e6396326641487f5159cde",
+   "passages": 2
+  },
+  {
+   "name": "seearbg_119abs5v",
+   "sha256": "0de5025ed8978ea09f6642f6576408ba037178c8cea50f1acb850a22a575de8e",
+   "passages": 14
+  },
+  {
+   "name": "kdvg_2003",
+   "sha256": "92c765ad3e9001770bf007a4639139b5f6964bb32834a7d6d4c07f19122e9fac",
+   "passages": 35
+  },
+  {
+   "name": "iz_v",
+   "sha256": "854c3e9e5049f53b76d023d5417d0da92f3eabc90f688ac71b186171a6a67127",
+   "passages": 44
+  },
+  {
+   "name": "sgb_1",
+   "sha256": "4cc0fd9277d169acc4e0f847ca693429c57c0d21b8e6e90aa3fb88664f4cbeb2",
+   "passages": 164
+  },
+  {
+   "name": "bsi-kritisv",
+   "sha256": "28fb7035e9735095cba5b85154bcdd15b2e399af242f785470efe2115fd2262e",
+   "passages": 39
+  },
+  {
+   "name": "ewgrl371_91dv_1994",
+   "sha256": "d84dc34bba894e3e513e68770f5243849eb96bb809f1797a514ed1e3383d6f0d",
+   "passages": 3
+  },
+  {
+   "name": "cmrg",
+   "sha256": "33ca62d850ed9800410c4a3344403f076c6981df24dd855a12b27600ad683fdf",
+   "passages": 4
+  },
+  {
+   "name": "binschpersv",
+   "sha256": "1bc4a877a2a7555b541af22fa02184bbc7e338cf4e0cdb69c6e97e554349ca37",
+   "passages": 425
+  },
+  {
+   "name": "tiergesbu_g",
+   "sha256": "97b320a6221429b17a8f2d8b1f3f4e6c9db3fc4089c1bcd83e813ee4fa85911d",
+   "passages": 14
+  },
+  {
+   "name": "ehkostv_2007",
+   "sha256": "fd6ecdd090885d886a7e193bcf193db24687a5a47a06a9a48464a027a1cb1c26",
+   "passages": 4
+  },
+  {
+   "name": "psttg",
+   "sha256": "a236593c9d9c3935459ebe6d4b3f581f1f9c495dcd295b90221b5673746f6c2f",
+   "passages": 111
+  },
+  {
+   "name": "fzulg",
+   "sha256": "9ff2e7d78cadcf7aef18ddbcad29d5e6851de9e54de7031977329de22ea094ee",
+   "passages": 55
+  },
+  {
+   "name": "ausglfog_1965",
+   "sha256": "8a603578cc8140231756a7ba28d1c14adaef2968595338b193946c9274aaf9dc",
+   "passages": 27
+  },
+  {
+   "name": "sozsichabkzabk2_zvbgcheg",
+   "sha256": "b066f8ce93104bad81027bcbe94f19d252a904b0d24856f1df91f6e5e3c70e51",
+   "passages": 8
+  },
+  {
+   "name": "tfv",
+   "sha256": "e40f2444ce290b2e7cccee71752e88a0c5f1d8ad27c7761532222df937906854",
+   "passages": 129
+  },
+  {
+   "name": "aktgeg",
+   "sha256": "a583fac41107a9cb663cb8aa4df9e514898504cd52abf087c157f5bebc192e91",
+   "passages": 91
+  },
+  {
+   "name": "sozsichvorv",
+   "sha256": "93aa0b6a97ae25f5b46b2b94ac6dcd000daf0d8c58d16e6e9e90dc6f616c8304",
+   "passages": 9
+  },
+  {
+   "name": "madvdv",
+   "sha256": "772a3b5fb2790b4e8a2729b847887ea5d3e31508dc1741a2bb4a29108c564851",
+   "passages": 128
+  },
+  {
+   "name": "gr_ndstvtr3_nd_nw",
+   "sha256": "51fab1285942595ecd89901318a526b434d3d09b761ac8ba93f09adab9163492",
+   "passages": 7
+  },
+  {
+   "name": "amverkrv",
+   "sha256": "5d9418db93ac47b0cb31c9228b6463b714d0faaef7a2eb335014994102c1f25f",
+   "passages": 15
+  },
+  {
+   "name": "uerggdv_2",
+   "sha256": "ddcc8f611fa23122242b411002e0add1e813f3743524fdada774dab340dfe3a6",
+   "passages": 21
+  },
+  {
+   "name": "zuckartv_2003",
+   "sha256": "97b4ae26d30accb2ac898d8e0b1827793923ad9a55548fbdcdbb993fa426fd97",
+   "passages": 17
+  },
+  {
+   "name": "eurhi_bkvtrfrag",
+   "sha256": "d5d0ad99f29b80dfc71aee38593228a61844aa8828add94ef86bc9196de26dec",
+   "passages": 5
+  },
+  {
+   "name": "bfrbeihilfeano",
+   "sha256": "3842b47044d0abcc13fd1c8e5ec19ea40629d217001be3d28cad9dfefdbf5350",
+   "passages": 5
+  },
+  {
+   "name": "fahrpersstg",
+   "sha256": "a9ebb0324da85a4506411a4436eb14d021180d5484e279837d3e499c8fc60253",
+   "passages": 41
+  },
+  {
+   "name": "konsverbelv",
+   "sha256": "a88d24c2ee8e1b2277cd90e06bc3b90f1abb7634299740467bae8543963b5d66",
+   "passages": 6
+  },
+  {
+   "name": "halderlano",
+   "sha256": "a9681b05a7664ff84461726a401ae3c5b194110f7f38aa8e5904051c96c3d234",
+   "passages": 98
+  },
+  {
+   "name": "ewrabkag",
+   "sha256": "756ad2836314e0066037393a303c3c1e9d2c262f443e6e26f956d9c8d6eeead6",
+   "passages": 4
+  },
+  {
+   "name": "vsvgv",
+   "sha256": "d5accbe5180fe48411d99540fa64d0d9d7610d8f6c85ccfc1b1db18e15392723",
+   "passages": 168
+  },
+  {
+   "name": "ubregv",
+   "sha256": "a3d07a450d4374878d8e660c878974eecab719cfc88665da86c68d71d3b108a5",
+   "passages": 18
+  },
+  {
+   "name": "pfandbarwertv_2005",
+   "sha256": "2c39883caf8a69fdca08082ac64c0fd3a3ddd91934be397b269703b56a54a8ce",
+   "passages": 15
+  },
+  {
+   "name": "packmausbv",
+   "sha256": "2f351d848aff25b694fb92273fc5c3c81f85b10c5e042a05e55f0ff9bc9df6a8",
+   "passages": 23
+  },
+  {
+   "name": "bgrembg_2015",
+   "sha256": "9adc4b9c84e611d599fe3886cf49b12cf53b4a3d2226df5c923e2a68bca6f24f",
+   "passages": 12
+  },
+  {
+   "name": "dbag_sau",
+   "sha256": "e0150179b4a9a3b4f5709a69078a7cfdfe9a04037f7c5a021813b653d0ef44d2",
+   "passages": 4
+  },
+  {
+   "name": "drig",
+   "sha256": "2c997f528180a50e080dd8b210c6edfff9af8848b656f95b446a6e342a3e3736",
+   "passages": 250
+  },
+  {
+   "name": "gapinvekosg",
+   "sha256": "05b80659697e2e25f67e0549566910dab0acd1c7f53644550bb649b28c369259",
+   "passages": 41
+  },
+  {
+   "name": "gebav_3",
+   "sha256": "0a46c079a724882a38aeca193ea75d082301547798fe90f94c4be89f508fdb90",
+   "passages": 1
+  },
+  {
+   "name": "hstatg_1990",
+   "sha256": "7cbc4245fe9f7d7955f49bfd562e2321fdf641777bfac08e065f0eb4dc953646",
+   "passages": 40
+  },
+  {
+   "name": "estzustv",
+   "sha256": "8d1a9f5bf650e6a0b42f2307121545092ec77e6dd755bce27bb2d88cb4d688bd",
+   "passages": 3
+  },
+  {
+   "name": "lsthvdv",
+   "sha256": "e1ed924f546b9da9e3829be4ef3d277ac4da8931f675fa234460783ac427f955",
+   "passages": 22
+  },
+  {
+   "name": "rheinpatv_ndinkrv_1",
+   "sha256": "f1f320fb56e09e54849fa57d6cb24f75643d04458ffcb1147908ce933cb3e416",
+   "passages": 4
+  },
+  {
+   "name": "wastrrhein_bgv_2005",
+   "sha256": "d32146760c1c4b842796846c6145cab81e0aafda39cb57a373d312d576d32c7e",
+   "passages": 1
+  },
+  {
+   "name": "nvwv",
+   "sha256": "a4cac0afc31be4f9b6c0d1575e4cf447e2e7f565532070dac10a3d8f412cabb5",
+   "passages": 15
+  },
+  {
+   "name": "ksabg2026v",
+   "sha256": "256528e8e72ed137a25c492cc9c6c329165ff8d1e1219b5bcd70878105ea4793",
+   "passages": 3
+  },
+  {
+   "name": "kathilabkcheg",
+   "sha256": "63692c6e191ac41b91a2bed7583c82a3faa489f363862f15940c4c5b8117bc4c",
+   "passages": 5
+  },
+  {
+   "name": "agrarabsfdg",
+   "sha256": "0f0ddeea23657cbd379accb3fe42087da9b3df5c70793ceaafaa6b59b69f6cd7",
+   "passages": 9
+  },
+  {
+   "name": "amverkr_ndv_3",
+   "sha256": "0ccfcf63462e2bb465473ec3b88c3e4fb4bcdf1db7e900761a5eff6b1b7fe4d1",
+   "passages": 3
+  },
+  {
+   "name": "schverschrfrdw_g",
+   "sha256": "b226f8b8212051a4a677d9ed72662098bb9234750a96eb71bc7e6411359b066f",
+   "passages": 5
+  },
+  {
+   "name": "brennmstrprv",
+   "sha256": "24244b32057e4e0488b948376264ae7559fc7ab1f012ca2a0330338b410579a7",
+   "passages": 38
+  },
+  {
+   "name": "gsg",
+   "sha256": "153d8c7e70cc8de098b613533860bb9abb29edd51dc47f66496ac1560cdfbde8",
+   "passages": 26
+  },
+  {
+   "name": "saarglv",
+   "sha256": "9a94d33ebd210e8831bc0857f17015a9d841bf8d5e7c0bea4f51243cf97434b4",
+   "passages": 4
+  },
+  {
+   "name": "sanoaausbgv_2013",
+   "sha256": "a4d6b92881777dfb12abd69553fbf26bb91f73493ea44910c63d4e8bd97b7802",
+   "passages": 6
+  },
+  {
+   "name": "eughg",
+   "sha256": "51279d69a1cad5fd99a11512a9e367b5808e9a8592b3d9c2107352b4de51b827",
+   "passages": 4
+  },
+  {
+   "name": "intraums_bkg",
+   "sha256": "4ae21fe2e94d1981015fb5ec7e8d8d894acb2364aca8b284f8eb2fb8bbeb1700",
+   "passages": 4
+  },
+  {
+   "name": "terrbekgebefrverlg",
+   "sha256": "f5ed762acce5224c3964065a9bf37d407b0cebd3856f9071accb902c722c24fb",
+   "passages": 3
+  },
+  {
+   "name": "psychkvverbg",
+   "sha256": "d4296e446f98f77fc1f23a0dff21d624b2aee85338e952e2f629a7a95c4d8a81",
+   "passages": 3
+  },
+  {
+   "name": "grabfautvbgv",
+   "sha256": "a145431518708f0e5dad895670397c045787b0fa049d4dfc824999786780c669",
+   "passages": 4
+  },
+  {
+   "name": "saatbeihv_1993",
+   "sha256": "8a302068b6528a889154520bdff4ecac582ce232adf7d220476a3ceb02bbf80f",
+   "passages": 16
+  },
+  {
+   "name": "btmahv",
+   "sha256": "6ac290496b836ebe7dbcb6f388bb3140682808daffe9d6e95c42945d64180d54",
+   "passages": 46
+  },
+  {
+   "name": "h_rakausbv",
+   "sha256": "9e89c8381a07c82a1caebaaa49da850567f270090aa8009b5ad64c8ef30e06e3",
+   "passages": 44
+  },
+  {
+   "name": "b_ttchmstrv",
+   "sha256": "49f7b8ac43cfe2f4d1bdef2cdbdd9a579115bae298155a3b2364c1c3f872decf",
+   "passages": 35
+  },
+  {
+   "name": "sgb_3",
+   "sha256": "09049085aa7e4b4ede9ee3985f8a47eae13222e76eb52aa9b193466fd00c1ce8",
+   "passages": 984
+  },
+  {
+   "name": "rheimstgaufhg",
+   "sha256": "64840b35c6308292233c318c738fb58d29ec8b7fe1b156a4111745818f0922be",
+   "passages": 5
+  },
+  {
+   "name": "ggkostv_2013",
+   "sha256": "9f89d35c50069b2275c3c56a38aef256d5bddb01b7810cdbf5f67464ab2219e8",
+   "passages": 8
+  },
+  {
+   "name": "baustiftg",
+   "sha256": "05eb5e81155ffa89317245f74bb550a96cd37756b1c6f7011247d095671d04dd",
+   "passages": 36
+  },
+  {
+   "name": "filmf_frav",
+   "sha256": "1043cb0c31d9d218344fed1295ba5885ceef924efac1aa499e2ae7c25bf4b3b4",
+   "passages": 6
+  },
+  {
+   "name": "zrbg",
+   "sha256": "8e47bb53047aea3e72ac5853498653ba88918bf18a36b7b6a8d09be23cd7c208",
+   "passages": 16
+  },
+  {
+   "name": "antarktumwschprotag",
+   "sha256": "5f03b7e44b292b076836e075cca116018d6c9a888df46aec9accdd49004641d8",
+   "passages": 130
+  },
+  {
+   "name": "kwgvermv",
+   "sha256": "3f812c87fb4b0d34b8c4e7866f0c5d6b9fe385a692023ed5541177ecc7ab79c2",
+   "passages": 9
+  },
+  {
+   "name": "unsorgvorrv",
+   "sha256": "f6d79edfb1d2cf3bf96eb6c31599a993679a2cf13bd6c5a9e21b4d85fd6d28e8",
+   "passages": 5
+  },
+  {
+   "name": "go-medasv",
+   "sha256": "30e50b36ae52a77dfa8454ad88a976864e2dea8dc3daa79f89ccf1694127aaa7",
+   "passages": 2
+  },
+  {
+   "name": "urhg",
+   "sha256": "e95176f0e3c1b49f0c269ecdac2ecdd482e542a8d5d620251e1b1f67a94033e6",
+   "passages": 624
+  },
+  {
+   "name": "bfdg",
+   "sha256": "4c4f5de8bdda57f626b2aa65b90f78ce883d3f3814c29f04542ec962cdc065f3",
+   "passages": 46
+  },
+  {
+   "name": "euwaffkontr_bkg",
+   "sha256": "c48425033a4bc949de0df1f58a6b8b02ab4fe37a73a68a4acc43a6531bfc58cc",
+   "passages": 3
+  },
+  {
+   "name": "infogesstatg",
+   "sha256": "f94cde2d7e0ce16f456c4181c33501a37ec8fd54a5a85f43527a5da33eadf54b",
+   "passages": 8
+  },
+  {
+   "name": "winzausbsteignv",
+   "sha256": "3b29e1ba713aa5e002bd4cebc5e21e0b9864860909ed245a994f79ec1c856f82",
+   "passages": 8
+  },
+  {
+   "name": "zdvwahlv_2",
+   "sha256": "5210e96b64674a6e71dd48d5b7330695d4a0f242c95eb3a8b123b1775e0ddccd",
+   "passages": 30
+  },
+  {
+   "name": "bsv_1994",
+   "sha256": "352cf791b48632ec8d186d7b58aef0a314cf39f31659f396fca9d5c287ebfc7d",
+   "passages": 21
+  },
+  {
+   "name": "safleischwig",
+   "sha256": "342b272c9d5af42d92620cb9a32c079682d20b07084703b243bded0292adfe61",
+   "passages": 22
+  },
+  {
+   "name": "bmwsbbvawidvertrano",
+   "sha256": "95e4d2f359863299d5e1fa2954a6df86acce68ace2e91071679849dbe82b72bc",
+   "passages": 4
+  },
+  {
+   "name": "ekfv",
+   "sha256": "d966f587f0ce252c0464d4fab4a841f3ab0609d63c81d641f4b0c10db35f0608",
+   "passages": 37
+  },
+  {
+   "name": "ddrig",
+   "sha256": "e27c90144aa53c0395c14be605fabfe4dd3282ef3044a5e9d36146b3f9d75977",
+   "passages": 13
+  },
+  {
+   "name": "gassv",
+   "sha256": "909f12b1a161f5ed238aaff6a5d1f02f7185938d615c14e46ba721f90e422b72",
+   "passages": 21
+  },
+  {
+   "name": "stvunfstatg1990v",
+   "sha256": "29c37b52c519448279347aa99d2db427579bbd4eb70da05d98c4473c7a342874",
+   "passages": 2
+  },
+  {
+   "name": "biokraft-nachv_2021",
+   "sha256": "68ad86d4f99a4050f8adb1f862dff6f7298dc95fbb7e09b490c340f5a26e3d21",
+   "passages": 174
+  },
+  {
+   "name": "emog",
+   "sha256": "64683886e617b5dda80ae8eace9b181986de5ecb39c7239b81f083d6801ae781",
+   "passages": 17
+  },
+  {
+   "name": "rwbestv_2023",
+   "sha256": "f57e233567594d7f3e91db479508412eeb3096860ec41201d42de1429036ea93",
+   "passages": 10
+  },
+  {
+   "name": "maindonwasstrg_2",
+   "sha256": "2e464bcd81edabe8820a4b94b16f9db5de71008daa97aeb1ef112e207a27ed6f",
+   "passages": 5
+  },
+  {
+   "name": "indmetausbv_2007",
+   "sha256": "9a7052f655387e6c041b0a34c5d56fc7175bab3b5715059d7f7f640c93620b69",
+   "passages": 93
+  },
+  {
+   "name": "dbabkg_jersey_2015",
+   "sha256": "6130501b096d3b59d7664a8f5b7180f28fa5385987877e266fe54e2991fd4604",
+   "passages": 3
+  },
+  {
+   "name": "seestrov",
+   "sha256": "94657b7f52f6cff8bcbbec18a7293597b799ad60565f4b5aff8ed32affad4b8b",
+   "passages": 32
+  },
+  {
+   "name": "bwildschv",
+   "sha256": "204e1b34f2e2c488642d75b4d53bf01ce29f83325b220cc66b4a9965313459db",
+   "passages": 24
+  },
+  {
+   "name": "brphv",
+   "sha256": "42a122a29326e2363abc24ae8bb14a3b0df19ff89a28d3c734e58629b2036200",
+   "passages": 2
+  },
+  {
+   "name": "edlstfausbv_2025",
+   "sha256": "cfa92cfd3679ace2ccf1091026fea3406ab467d255667d7c26b941c5f8bb3fcc",
+   "passages": 29
+  },
+  {
+   "name": "wastrbav",
+   "sha256": "79f0701077311c58f5a440de9081f737908aa9ac966a2241a8846369597635f6",
+   "passages": 18
+  },
+  {
+   "name": "kapr_fbv",
+   "sha256": "f3aad91480c5729296fab13dce5fccf6a2c0f56df664f0a3d7080e3dcb2fe5dc",
+   "passages": 130
+  },
+  {
+   "name": "papindmeistprv_2005",
+   "sha256": "352176d04d7c65006c8b8d798a05ccfb7b1a6b040c6654b9980976ed603ba8ff",
+   "passages": 46
+  },
+  {
+   "name": "hweizsaatv_2015",
+   "sha256": "285ffae9e571dbf53e05c26afe10b6e2554554b1e3dbbe35eecf6252573dba46",
+   "passages": 3
+  },
+  {
+   "name": "rsvprophylaxev",
+   "sha256": "a9340e417f4e6c8635d96ac79546893fe344bbf5a7b46302f7fff912ac278198",
+   "passages": 2
+  },
+  {
+   "name": "eigv",
+   "sha256": "ff2532a090ba6428aedb05a63bd6a527090145f8ffad96bf668728ef00c33495",
+   "passages": 182
+  },
+  {
+   "name": "bbesg",
+   "sha256": "e81341ccd33f2b7f555dabaf0a3a6eff67114f6944889aae57bd323845b6c062",
+   "passages": 288
+  },
+  {
+   "name": "immobkfmausbv",
+   "sha256": "0bc2857d01deecacf3b5f56b4c8e85ca5547727457fc212d2c9b0f7ea5f54547",
+   "passages": 18
+  },
+  {
+   "name": "mpamiv",
+   "sha256": "31f62cb8efc8b2aa88d3e2828b9e7b89e6990693a03f5e29d818b2cabea0ae34",
+   "passages": 22
+  },
+  {
+   "name": "parkettlmstrv",
+   "sha256": "abf32df8403c66841f44e8f4d2f6db7eceb67017427f4fdb6c929a4f37d70cf7",
+   "passages": 25
+  },
+  {
+   "name": "wbozustano_2013",
+   "sha256": "8c152afc96fa3d04f501a935f5541b4de8019adf9155fce7d1d14f42694fdd17",
+   "passages": 4
+  },
+  {
+   "name": "vaaufsg_2018",
+   "sha256": "179c8b6b733da4f0c394d5df0cdaa4f2c74db2550aceb508f54e3348d49ffa55",
+   "passages": 9
+  },
+  {
+   "name": "rav_2003",
+   "sha256": "0469622d5d6cd63d8b737c8c3bcfc2bdf880e47fa5ccfebe8f6fe75bd1d7935a",
+   "passages": 8
+  },
+  {
+   "name": "zvfv_2022",
+   "sha256": "3861e2903d3b4af4f939dac8d6c7e4fe6aa49bfbf3fa36add7bff115574b6cd2",
+   "passages": 17
+  },
+  {
+   "name": "imf_ibrdbeitrabkg",
+   "sha256": "58fa285ebe6843c2bdcd66a9f23ee92683a020f5694a4636ad2e7de808b1f33a",
+   "passages": 5
+  },
+  {
+   "name": "oldenbg",
+   "sha256": "a28acbcb287df09e4db890e7272c32b2e319e5fc468d290787aac400a6ebffcd",
+   "passages": 1
+  },
+  {
+   "name": "konjausglrfrv_2",
+   "sha256": "44967f461dea690f0b2f0657f8ff72d762c794779494d4248f8248b0bc6c2359",
+   "passages": 2
+  },
+  {
+   "name": "endlsiuntv",
+   "sha256": "7ca46a59799e5a5563dd28eb05874b1adacdb51911500d08cc0e9f8a55ebf2d0",
+   "passages": 34
+  },
+  {
+   "name": "grenzav_2014",
+   "sha256": "7f3d7b2b10a73a9ad305a0fe4dae7886877dd7583f9a23d0e436384b19dadbbe",
+   "passages": 4
+  },
+  {
+   "name": "unibwleistbv",
+   "sha256": "9eb1d46eedd6f4b616e3c9e72c59e2e07571416f9b370bcd9903275e7bac6842",
+   "passages": 22
+  },
+  {
+   "name": "_appro_2002",
+   "sha256": "719104e5bbc76afca7e54e972728f1a7c6f3fae8e3560d3f3afd9430b9f4c7a7",
+   "passages": 212
+  },
+  {
+   "name": "rheinlotso",
+   "sha256": "40be5611c28199c704a5fc9effed71d49085e0c51f3731269068bff497722bd7",
+   "passages": 23
+  },
+  {
+   "name": "gtdfmeloaufklvdv",
+   "sha256": "7a79da81d128ccfdd8857059a98f0189c49e4d9f12d46bb9e46e0b46397af05c",
+   "passages": 183
+  },
+  {
+   "name": "bbfestv_2024",
+   "sha256": "9f1ab8e2cea03becb60641461251ebc19e52fb841ecae12bdbc99ba33bdc7113",
+   "passages": 3
+  },
+  {
+   "name": "bimschv_14",
+   "sha256": "1bb58a1b8003d0411bae7a048f96cdd6b4e7fb1803b235391a93c7ae67f8c688",
+   "passages": 5
+  },
+  {
+   "name": "binschprg",
+   "sha256": "d0421bb9361fe9662fb72cc82eaabf310cbd01be696c576ff70eee12d1851652",
+   "passages": 138
+  },
+  {
+   "name": "infoelekausbv",
+   "sha256": "1f619cce60d9c07fd0e3ad07690ba5ea51360c355c16d7f69118549a3e9bf148",
+   "passages": 27
+  },
+  {
+   "name": "rwbestv_2005",
+   "sha256": "2eda942204f2049cafec725ba91436fb45995e05e71413c4f736256db912c385",
+   "passages": 5
+  },
+  {
+   "name": "offshstabkg",
+   "sha256": "255cc16a1dce06e3d5cf9ac64051f391175d08abd9b4a2bb081e6d272e456af9",
+   "passages": 2
+  },
+  {
+   "name": "arbschg",
+   "sha256": "e77664995ad16591c28d6b6fba114cdc1597af792150055415c05c9ed24cfc66",
+   "passages": 78
+  },
+  {
+   "name": "_lg_2009",
+   "sha256": "dae4dc32a0f2118517def997663cee12c6b4d551a62809bf45490444f403508a",
+   "passages": 42
+  },
+  {
+   "name": "brkrfr_herkv",
+   "sha256": "6f78fe6a0c80df33e5fa283274673eb32131ab05223125d29465a8a61511bd25",
+   "passages": 23
+  },
+  {
+   "name": "orghbmstrv",
+   "sha256": "8c7fcf5d4e055c9414b98e9512f9e7115673ea9d1d7379c7986fd5ec1358342c",
+   "passages": 20
+  },
+  {
+   "name": "rifletikettg",
+   "sha256": "57f2bf8fe517f432f343924d3489902c9ba3d85a4e9a31071cf8d487e3e1d446",
+   "passages": 28
+  },
+  {
+   "name": "hknrg",
+   "sha256": "129ee15c83688d5f4584e316413a31a0a06eb8ee17bbf5b40af47908112594d8",
+   "passages": 22
+  },
+  {
+   "name": "rdeckinfv",
+   "sha256": "cb3148fcae61b8307112f90a8eb800754035a9ac0e533c8ba7dcaa09170ed434",
+   "passages": 14
+  },
+  {
+   "name": "grberichtvtrnld2g",
+   "sha256": "9a0321d7c32a005daea8dda55737ee049cef0f65404ddcdebb76165ddbddab2a",
+   "passages": 5
+  },
+  {
+   "name": "bfkeg",
+   "sha256": "03a3706bfaee25335471812e566f872ec47321c8e3558a4dd10471acb0bf87dd",
+   "passages": 10
+  },
+  {
+   "name": "finausglg2022dv_1",
+   "sha256": "1554c399bbd9f1aedcf226cb32d9f8e29b2ffd66308294857ac6e59e7982a4dc",
+   "passages": 5
+  },
+  {
+   "name": "satellit_bkg",
+   "sha256": "060bf668d2c8cd97ba5f486d4effa4d99a24995ec73bd0c36221c829baa4c604",
+   "passages": 8
+  },
+  {
+   "name": "bavbvo",
+   "sha256": "e1241d31803176f8164b509e23d8ad1e753eedcc272962215fb5648401d77d0b",
+   "passages": 11
+  },
+  {
+   "name": "abschlagsv",
+   "sha256": "1d2031e3ff389043bd20e52148c8fd47c5d593d1bac9aafd21e030bf8e87b342",
+   "passages": 3
+  },
+  {
+   "name": "mzg",
+   "sha256": "7af9f0897a9012b0e180932bdcae55d1ef69c5ea25dfc07bbeaf387a2d448f93",
+   "passages": 51
+  },
+  {
+   "name": "rtrabwg",
+   "sha256": "61ec689c23f2aeddcfe59ff3f97465ea1e0ebea4dbda717820b0742b74959fa7",
+   "passages": 69
+  },
+  {
+   "name": "aktuarv_2016",
+   "sha256": "46f3bca4f84a7fcb31a5f42924282ab872e358416987750a43f23ddcab32ddc1",
+   "passages": 32
+  },
+  {
+   "name": "atgv_2019",
+   "sha256": "9290e923cf6fe7802cbe1106003374974b1f29ffe8796b9ab1f8c29286cf2279",
+   "passages": 52
+  },
+  {
+   "name": "ordennachwv",
+   "sha256": "2afcf8b897803c77bbb2b7192023d09cfd012038a6e997079f466d2bd183cff9",
+   "passages": 46
+  },
+  {
+   "name": "insogeldfestv_2023",
+   "sha256": "a5c5005f28421a76d5fd16a42bff8ff1de3e4e9fd548fe7a337af69aac7f55cf",
+   "passages": 2
+  },
+  {
+   "name": "hzvv_7",
+   "sha256": "7a259f09bdd5284353ab58bdf497b811b7d005ae0a9a46514a6b5a833abab1da",
+   "passages": 3
+  },
+  {
+   "name": "dimrg",
+   "sha256": "1752213958aa55c3a5c657a53c700e4b1d01382808af0639199de0d792befda5",
+   "passages": 20
+  },
+  {
+   "name": "invzulg_2007",
+   "sha256": "f6ee32f6d62687de5bd94340bd8ab4a294514bd89692b7a56b0768814fc33799",
+   "passages": 37
+  },
+  {
+   "name": "rag_19",
+   "sha256": "76ee8778b74827aff5c78297f4f7769d916eedcdb5a10a9bec57b2851e13448c",
+   "passages": 36
+  },
+  {
+   "name": "geigbmstrv",
+   "sha256": "19d3ce61b7dd61d67095f499a63862dc188638662c820a9abac6e4212ab26a64",
+   "passages": 12
+  },
+  {
+   "name": "barchg_2017",
+   "sha256": "385dcc23b95c124ed8d991656c2ff344e1d7a256dbdb9dd91ac41a3c1d7c2af7",
+   "passages": 64
+  },
+  {
+   "name": "notrufv",
+   "sha256": "df64a639e72e0a32d174930455f59f4985ca92ada26fa1ccf8e7e659a9dcc1c0",
+   "passages": 21
+  },
+  {
+   "name": "windseev_3",
+   "sha256": "ed67453d4f4e94f8b00d0fea688965489cb1b5262612aad278ca4871a42bf39e",
+   "passages": 85
+  },
+  {
+   "name": "stepvg",
+   "sha256": "1e5221a113e462672c96fe19c8ec47305d24faa3f26bd57f8f6f52eba45f3df1",
+   "passages": 36
+  },
+  {
+   "name": "kvbevo",
+   "sha256": "38e15e0f29185716e4578149ecd66662c96fc105d96ae3f03c3c70893cb7bd7d",
+   "passages": 10
+  },
+  {
+   "name": "flaggrg",
+   "sha256": "725b1042f2d49d756e4427b2ada4a47a53ae004c7e15ed25cea7e556db226708",
+   "passages": 59
+  },
+  {
+   "name": "darlehensv_2022",
+   "sha256": "af7710c469991646a834fec634d1528c1896070c34f097161e91d01cc10ec5e1",
+   "passages": 26
+  },
+  {
+   "name": "svlfgg",
+   "sha256": "f3863510312b443a8ff3b352f07b79f4572ffd64ed34f9e26323817d12bb649f",
+   "passages": 22
+  },
+  {
+   "name": "af_gvorkhsv",
+   "sha256": "03c5eae409051e01059b1d36716509e5bc783f2a4f33ec65e4553686ffca42d9",
+   "passages": 5
+  },
+  {
+   "name": "abzuspolabkg",
+   "sha256": "f6552cd1095e7f226c5c9736d29d4e67090f3cfed9f7cf1b06913041ad620767",
+   "passages": 5
+  },
+  {
+   "name": "text_prodveredlausbv",
+   "sha256": "2c77908a74a159575ad35be921272ad9175111a0dd6c4e0e887c891f6a65082c",
+   "passages": 19
+  },
+  {
+   "name": "begdv_3",
+   "sha256": "f4ac1cb32f12903a07e8795581df03a24cd77801f469766530b053fc6979ee9d",
+   "passages": 109
+  },
+  {
+   "name": "tfg",
+   "sha256": "8c602b9688ebb0fd673fcff59ff30250e50b9f63238e47f071104833d44dac2b",
+   "passages": 87
+  },
+  {
+   "name": "blebeih_bertrano",
+   "sha256": "e3208bfbc77f15fb4f27667eb11318b615482f19a5461a4d56013aaa47da079f",
+   "passages": 5
+  },
+  {
+   "name": "stberfangeignv",
+   "sha256": "604f8a438cfeed9f05974db493a7b035622e99e2421fdf10847561f316ad0c9a",
+   "passages": 2
+  },
+  {
+   "name": "thwabrv",
+   "sha256": "e8a0416d02cb8c5ca5ecc4f00a6c58ce94c6455e11f4d879e866008d8a99ca20",
+   "passages": 12
+  },
+  {
+   "name": "mvschpano",
+   "sha256": "c5032009919af197b44607b44c7b6c0774be709c7e7d7da6cf3df7851c602813",
+   "passages": 2
+  },
+  {
+   "name": "sozsichabktung",
+   "sha256": "090d2c24f50ed730615c20575ec1fac262bac7073b88017bc0adfee8e66f3358",
+   "passages": 2
+  },
+  {
+   "name": "bkmbgebv",
+   "sha256": "2e234097c02399c7ea583052d1fb380714ee0c7da684476bdefe15a66fc9fbe0",
+   "passages": 8
+  },
+  {
+   "name": "versansprreglg",
+   "sha256": "59607218ddb9d1a6e18e15df56b7654d588f4eaa555eb1d81ebbee30fb753386",
+   "passages": 33
+  },
+  {
+   "name": "futtmkontrv",
+   "sha256": "13c3e14805a68f2f72bfe8c03364941e0fc12d5ca17c9f8dfed04f81881913d2",
+   "passages": 16
+  },
+  {
+   "name": "hdlregvfg",
+   "sha256": "784dcfb0eecafe9032f9bcddb4b8643111fbf74b39c409b9e8619c60f5d917a1",
+   "passages": 118
+  },
+  {
+   "name": "rheinschpersev",
+   "sha256": "0fe1b0a2aeba9412772175e8e9e6cbc6fa08c0cb3eb47c9f7698758e71c2b4a2",
+   "passages": 44
+  },
+  {
+   "name": "poliov",
+   "sha256": "c0590aea57db8629048303fd7d76614bde5029d4e6c15da59a2682759304a343",
+   "passages": 2
+  },
+  {
+   "name": "kulterhstudzvorrv",
+   "sha256": "5a8e23b40c02fbd4b7a5319be98452ca82348f49f3457f12b3a750609083eb71",
+   "passages": 5
+  },
+  {
+   "name": "rag_1983",
+   "sha256": "a159c0673a0b80b5407781d0420b52c0cabf36068fad4af2adf56b942882b8ba",
+   "passages": 9
+  },
+  {
+   "name": "aeg_1994",
+   "sha256": "119a548ebc4d575427b294827cf4b47bdf0947103bdcd2904fd13abc4bff4a31",
+   "passages": 301
+  },
+  {
+   "name": "sachenrberg",
+   "sha256": "92c17ecdc0b2f1ec1ff4c1538e4a73ad1fe509bc73d7dc0519219b0cff653d05",
+   "passages": 335
+  },
+  {
+   "name": "gartausbsteignv",
+   "sha256": "ebc77b0e9fb88f5caad2e06fdebb5208312242b52f759102ae201d7039c69c40",
+   "passages": 16
+  },
+  {
+   "name": "gpsgv_2",
+   "sha256": "d6d441e9e162eb15f8b1af1052660154c19f58a1b1abac017149c6e57025b592",
+   "passages": 70
+  },
+  {
+   "name": "zwvwv",
+   "sha256": "f78474b5752edb605e4b12ccd4ca653f907b7edf180437ef1182ec63559cf703",
+   "passages": 60
+  },
+  {
+   "name": "kredwgusafreistv",
+   "sha256": "8e3aeff44bf004da7aeea60dac1a457cff16d5981c2fae02c397abc9c40f2743",
+   "passages": 2
+  },
+  {
+   "name": "amrabg",
+   "sha256": "f20a5d0214d6611097309a798e8f7631627d9fefb4d9c2e3532831360be21661",
+   "passages": 6
+  },
+  {
+   "name": "finausglg2018dv_2",
+   "sha256": "94a92957d0c6c0e0174de6f3a40a25c895f68cb27deeb571867b0296e4880327",
+   "passages": 4
+  },
+  {
+   "name": "kfzabkgbrg",
+   "sha256": "80dfd322e6fb17900df85353ed3df649eb1ee2889bbdc3bfc5cf998d189004c1",
+   "passages": 7
+  },
+  {
+   "name": "konsverautv",
+   "sha256": "db16085afb6bf84561de4ade02a66d89e3de7ec1a40ac1a84dd86c9a3ddda2f7",
+   "passages": 8
+  },
+  {
+   "name": "hkrimdaprv",
+   "sha256": "f198f799949329b41c3cb000cc8336d4f57a375514a23f540f6e747dca1503b1",
+   "passages": 16
+  },
+  {
+   "name": "stabzveranlz_v",
+   "sha256": "539438184de756f5a321b4f85bfa4050ba27341bbd36408da0b7a94f6cdcefe9",
+   "passages": 3
+  },
+  {
+   "name": "konjv_3",
+   "sha256": "670efaebb7f5f6c785b22e4d92c4f2eb31248630806765b6a92db238aa4a2b2e",
+   "passages": 5
+  },
+  {
+   "name": "gbwiederhv",
+   "sha256": "6b01cb8eb719bf29cbd0eac785e4b195355784299515dd8d4ad06af9168a1e7d",
+   "passages": 30
+  },
+  {
+   "name": "rav_1993",
+   "sha256": "81f9c7a97d19f40dddf848d843786c79f1aa82f2ec75627e65824e4fb41e85e2",
+   "passages": 8
+  },
+  {
+   "name": "uergg_3",
+   "sha256": "0e4a2c2a5ca192cffd8c0c4a996cd0fbba236a525fccbe2947af8c469ec39895",
+   "passages": 12
+  },
+  {
+   "name": "bsimrfprv",
+   "sha256": "ebf934905324e4a9013947de45ee7499e1719b3d06fd7fcd83bb5297bdd07ee6",
+   "passages": 39
+  },
+  {
+   "name": "finausglg2015dv_2",
+   "sha256": "c88431d15eaca8da767492b8445c8b862f2af3446599f6d891684e760d92848d",
+   "passages": 4
+  },
+  {
+   "name": "dpmav_2004",
+   "sha256": "a78300c400690e1a712050be75c94d9788ce73b880e7d717875ece336a7ed060",
+   "passages": 89
+  },
+  {
+   "name": "aivblehrv",
+   "sha256": "ecacbd43344df6d16f48bce61b480bb22e933f3e115af98e7b0eb8923eae5a6b",
+   "passages": 29
+  },
+  {
+   "name": "altersverserhv",
+   "sha256": "b9934a96d55281bc933b43a1e1d66f8a8bc47cf2fc36145bada192402f104e2a",
+   "passages": 7
+  },
+  {
+   "name": "marktfofangausbv",
+   "sha256": "5900ce5ad9770a7130b05bd2af85c2db908e54281a8768c53896201044565793",
+   "passages": 11
+  },
+  {
+   "name": "bsv_1997",
+   "sha256": "dd556b5958322d512f945879a75505eb3416e59b6d49cdc0062f4a6a4a5dcbfe",
+   "passages": 7
+  },
+  {
+   "name": "bshg_76dv",
+   "sha256": "9c6562f233a64b1179de08af5b8e08494b29342c99de67990662b936dbbad7b5",
+   "passages": 33
+  },
+  {
+   "name": "behappbausbv",
+   "sha256": "01fb2a37aee677d8b20fa2e31e06eaed274d1701e8d1285d7631d0febb24932b",
+   "passages": 27
+  },
+  {
+   "name": "awg_2013",
+   "sha256": "e453778de3121f70fa9834f6dda41674dff1ce90aa4de19313d3a14eb17a80c9",
+   "passages": 200
+  },
+  {
+   "name": "anlgblnv",
+   "sha256": "f19fad7e003f8091ae6ebd11258b5f90d81018afde2219d7cfe2513aebed0e80",
+   "passages": 1
+  },
+  {
+   "name": "dechpolvtrug",
+   "sha256": "b1d08fba56546ad265d7deb0092e6b1467d9c5edcc488c88d03b564fa8cef2df",
+   "passages": 57
+  },
+  {
+   "name": "euv",
+   "sha256": "180a74f8c475c45f2b8802f3fddd517a324d1e9713be779282fc1e907c5da175",
+   "passages": 23
+  },
+  {
+   "name": "hochseeschg",
+   "sha256": "dff27f9891aee0d635b40c7d463b1e70fdbdf63c0eb364b855be264444ec41fb",
+   "passages": 67
+  },
+  {
+   "name": "kfzstfprv",
+   "sha256": "5a9ea6efd2000d2321d8f0dcda64b5839f1a89d8994fc376f0bdfbae6cd4a83a",
+   "passages": 45
+  },
+  {
+   "name": "spruchg",
+   "sha256": "a60f16afad21cc5db3847ec56a1ab83415cd3484b2b5440a9a1898377df76bc3",
+   "passages": 54
+  },
+  {
+   "name": "indbkgdv_1",
+   "sha256": "de38930f3b0379f6ab2c85507bb42bdb9440b538c874ccfcc94f66e883debdfb",
+   "passages": 5
+  },
+  {
+   "name": "persanpassg",
+   "sha256": "fd12bf0bdf04306a0c672b86f71551adf5fae91ea491401e9b42d3d99fb84725",
+   "passages": 12
+  },
+  {
+   "name": "wiprpr_fv",
+   "sha256": "fd553ab5a701e8ca2b62bb4d38f8e5c381b1237e6bd4a606e5c1a2a3f5e67d51",
+   "passages": 105
+  },
+  {
+   "name": "khkapsurv",
+   "sha256": "079cd9d4c6869669802d4495259c1487f78ac96d0b89b8f2d88590fcd3224d75",
+   "passages": 6
+  },
+  {
+   "name": "rsiedlgergg_1935",
+   "sha256": "8dbab1ee2149b4ee3d06c01e01b438937d9c69f13a958509d6dc2f6ed8aca199",
+   "passages": 21
+  },
+  {
+   "name": "wissbdvv",
+   "sha256": "7518e70a198f1bdcb227969a5d1ff17589642ef3e5b1488970bc8ad7bff5f119",
+   "passages": 2
+  },
+  {
+   "name": "bbfestv_2019",
+   "sha256": "e192491889b4456fb925f048e421844dd6a5eabe0a91a534d90bd69c7e84dfef",
+   "passages": 5
+  },
+  {
+   "name": "gemfinrefg",
+   "sha256": "59f97b874a89b1967af3308fd4208529d7699eeb4912a003a0550b864b3708e1",
+   "passages": 24
+  },
+  {
+   "name": "tappv",
+   "sha256": "b5d4faa9cb2c21cfc3027b69967d3db5fdd3e57d5fd198ef3435c612bfd4f03a",
+   "passages": 129
+  },
+  {
+   "name": "blindkennzv",
+   "sha256": "cf49bbc7bfe7d90ae99d49c7cab5cfacd9595bea028bb272480d2909942c6212",
+   "passages": 3
+  },
+  {
+   "name": "hafenschausbv",
+   "sha256": "1276cbd0e230fd7fa95c9f1aec11d6e51f2d0d4c41e546dc1434acc3c620ffd3",
+   "passages": 14
+  },
+  {
+   "name": "mighev",
+   "sha256": "2769d5b4940da60e216679996be6b581c9ec2fa017aace910ed867f01e941338",
+   "passages": 9
+  },
+  {
+   "name": "d_bv",
+   "sha256": "715201a6dd68890e846cd8b9123899d3283b75aa51bc1936a8c10a60fe1c7358",
+   "passages": 11
+  },
+  {
+   "name": "ordenerl",
+   "sha256": "d9a1e2cf0d37a9586434a9394d1a8c78b0bbd402a59efa943dcd0c801014eedc",
+   "passages": 7
+  },
+  {
+   "name": "br_gsaarg",
+   "sha256": "99d936f374cd980b065918d2b378fd10d20f8bfba555061d7a3c370020468fb8",
+   "passages": 2
+  },
+  {
+   "name": "schwarzarbg_2004",
+   "sha256": "9f19ba560862914439afa46c3d8bed45e21f1530bf91503a8a5ad21931bacca9",
+   "passages": 138
+  },
+  {
+   "name": "sozsichabksweg",
+   "sha256": "1dd8bf54ff3028305313dba82be8d79abfc4252d3f60d7bc18a121da8537f138",
+   "passages": 2
+  },
+  {
+   "name": "absfinag",
+   "sha256": "75dee20075931441b279d28f49e4875442071e86454af65a5b0e4d4cf51cf968",
+   "passages": 26
+  },
+  {
+   "name": "feiertevdbest_1",
+   "sha256": "4c2b50cf448fa3e56c5c6b85436ed3ca2734f6ed1c957326d2f6a81d2405da22",
+   "passages": 6
+  },
+  {
+   "name": "amg_1976",
+   "sha256": "d8b477eba42a1fc6120fb93d1ee7d02f5e14c62671a77518032ec66dc66b3dc8",
+   "passages": 788
+  },
+  {
+   "name": "prodmechtextausbv",
+   "sha256": "11da9a0af2a65dfc2bafd18aa9423fd47007ab75494d69acae27a429f4217359",
+   "passages": 13
+  },
+  {
+   "name": "bbg_2009",
+   "sha256": "5f4c06d8f22a6fae3362d8ff7b8ee0a2b1045e18b417d3236edaafb9a1e6bdc1",
+   "passages": 438
+  },
+  {
+   "name": "versvermv_2018",
+   "sha256": "5fb858d3d5d016bde5f02d477aa04f460e7030baf4a27c22d73ba893a68054ec",
+   "passages": 77
+  },
+  {
+   "name": "lag_ndg_14",
+   "sha256": "0baff88cf90967db9331a8ee9debe2f00b9195e5bc41f37114dd3469a2da8303",
+   "passages": 11
+  },
+  {
+   "name": "hufbeschlv",
+   "sha256": "d6681a579f30ba033b3b136d0473b90947db60eeff7ca984f5859f5610dc0e1d",
+   "passages": 80
+  },
+  {
+   "name": "di_teng_ndg_2",
+   "sha256": "5ed2b7dabcbde9bbaa9739d79a6ddda8b7ea26ecf864950b8ee46363896fa202",
+   "passages": 1
+  },
+  {
+   "name": "einkfachwbapropprv",
+   "sha256": "a2b399f691d213cb7fa75bb42a82087bb366f56fbb23d81349442c77e3193c06",
+   "passages": 35
+  },
+  {
+   "name": "wpersav",
+   "sha256": "8d92b7be598f87b5a9b502ca8b2d02bd6195cf3875de3ff03ee1b01c669348e5",
+   "passages": 20
+  },
+  {
+   "name": "maschmahnvordrv",
+   "sha256": "259c782093e11e5a7c62d66117a3baf82a148753ff69f1d7396d50c496352df7",
+   "passages": 13
+  },
+  {
+   "name": "euausl_bkg",
+   "sha256": "9711ce59f3e1b0efe66fb9b7cc754cf3cd3a2017c39d1bdbb978e047496ca7db",
+   "passages": 5
+  },
+  {
+   "name": "revjausbv_2010",
+   "sha256": "6d49ec15ba2a896a24a1adb177e4db4a712a319147be05417b133ae419b6c026",
+   "passages": 19
+  },
+  {
+   "name": "fatca-usa-umsv",
+   "sha256": "cf9bdbd4fbee087c33aba362bea56336a42141dca9501e9922d074302bf79978",
+   "passages": 33
+  },
+  {
+   "name": "regmog",
+   "sha256": "6aeb04213515f26c72eb9ce261c87918d24a38fb180473849e37c1bcea0f7d67",
+   "passages": 2
+  },
+  {
+   "name": "bimschv_39",
+   "sha256": "d6ae269aa44db6805f14df75809e3aab73dd901d01f328b84f219ae439339af8",
+   "passages": 112
+  },
+  {
+   "name": "blbv",
+   "sha256": "18e30117bc2e38a6008a94c05dea6ea402c2eddadae3e99acdeadc442fc5660d",
+   "passages": 23
+  },
+  {
+   "name": "zhg_19zg",
+   "sha256": "1dd985d528be67a01eef4cdcba850be494187e52fe35ee44b97410f264ad5a07",
+   "passages": 7
+  },
+  {
+   "name": "emslotsv_2003",
+   "sha256": "f60648cb9898b3f9cbd0627d93f3630dd8186b41f09feed0ef90fc90df5d2546",
+   "passages": 59
+  },
+  {
+   "name": "flul_rmhohnv",
+   "sha256": "acc13632d9fd1f70fdd9d4cd163f69c6ed14c4a4fc6e4cc12b5f4a3e34949971",
+   "passages": 5
+  },
+  {
+   "name": "bbu_aktfv",
+   "sha256": "672050888a63ebd2effcb5a761f56efc3be0510af1867ff890f01c43f7f04ed7",
+   "passages": 10
+  },
+  {
+   "name": "zvsausbv",
+   "sha256": "e4c2e9c4c5983900c4fde706072e22fdbf262e8aef6f0058f7b369a2bbf792df",
+   "passages": 35
+  },
+  {
+   "name": "eu-fahrgrschg",
+   "sha256": "1a6c77c401cf11ada344d5f09dc07e336ef6fcf534aabd53eff6733a2a392eab",
+   "passages": 19
+  },
+  {
+   "name": "gdng",
+   "sha256": "43916ffbeaca6843cbcba3f39d0abba361fbaa6a3b013bf07275e3eb954f9e23",
+   "passages": 35
+  },
+  {
+   "name": "lmidv",
+   "sha256": "a792d6fc323dc76bb0ece8d09ae0679da6d7e51a573330e1f3ee974f07641d8c",
+   "passages": 29
+  },
+  {
+   "name": "vwgmbh_g",
+   "sha256": "eedbe3769b0d0964fcffde10ec6e08e5f802d9dafa06a7127fff12ed6da31b9f",
+   "passages": 10
+  },
+  {
+   "name": "hopfv_2023",
+   "sha256": "2a48514783461cb920c3c16df1fde4375388088e756521e6b9ba4f7f473e7961",
+   "passages": 72
+  },
+  {
+   "name": "notsan-aprv",
+   "sha256": "9d3e948a4b4a5a2d853aa04e84c04a1a2d568eae5cceab36e12003287be15fb5",
+   "passages": 83
+  },
+  {
+   "name": "analgetikawarnhv",
+   "sha256": "e6ae55e551c7fd4a8641e93f8b36106a7ac6ba6a51c8075af6659aceed1b97ff",
+   "passages": 9
+  },
+  {
+   "name": "dafprv",
+   "sha256": "7200d22961ceb7d5b7cd125828558826d2d1b77b981b2f6326fb88fc183e3f52",
+   "passages": 30
+  },
+  {
+   "name": "endlsianfv",
+   "sha256": "e3195562a5692a7cccb543d72a9fec0bdf7851336c352b7f35ac5a00507406d5",
+   "passages": 79
+  },
+  {
+   "name": "eherg_1",
+   "sha256": "0a3dab3e9359450b8b24aa8c962124a03a4b87898db40c05346c347a1fe41199",
+   "passages": 1
+  },
+  {
+   "name": "aa_gerstv",
+   "sha256": "e5ae17f5e179702798edbe8cd36583df1615aca64d5d85be8eed8388b6338d1c",
+   "passages": 17
+  },
+  {
+   "name": "bewg",
+   "sha256": "38c335bc7feee33b45cb6cd362b9a17f367d7652cb5b792e7c2873382aa99696",
+   "passages": 397
+  },
+  {
+   "name": "hwo_5aabs2v",
+   "sha256": "c08ec05737eda3bae87dc6b8402e44e809938f4390ac60f1a56dc493ef2e8a76",
+   "passages": 5
+  },
+  {
+   "name": "seddiktstiftg",
+   "sha256": "760403963aefa69510b3623941717e4dfa9758716119d1d5bc1868ea9d906f7c",
+   "passages": 26
+  },
+  {
+   "name": "b_ttchausbv_2010",
+   "sha256": "66532478a89f156890e68d042491526dec4233d70a842d8386278c9361ab4745",
+   "passages": 18
+  },
+  {
+   "name": "wmvo",
+   "sha256": "392f389fb13cf3aed7d5efadba7a7e37fdf4e452b0350aa407b7ae1f650e948a",
+   "passages": 110
+  },
+  {
+   "name": "rdfunkg_ndg_1",
+   "sha256": "c9b70cab47a95dfff857c7e0f41685952c760e66c9d88984ecf95d00c17797c3",
+   "passages": 6
+  },
+  {
+   "name": "milchlausbsteignv",
+   "sha256": "e589c570b8068c28839584ebd4d6973ff8ddf52622786c071558282b313f6d88",
+   "passages": 10
+  },
+  {
+   "name": "_zv",
+   "sha256": "498bd645e6b01a1fed86cd7239328824ce15950560078546fac0d6a9d7f44f03",
+   "passages": 9
+  },
+  {
+   "name": "gvg",
+   "sha256": "6651f5259d1b2e348a3f65afe40faccc7a8ed82890c24686b23501a42e70602a",
+   "passages": 463
+  },
+  {
+   "name": "flg",
+   "sha256": "291aa5780f193c003c51ff771dafb83bf6dce46f6c6b47b1d72422b1aba9e42e",
+   "passages": 58
+  },
+  {
+   "name": "betrinasg",
+   "sha256": "e15b863c3fbd9c69db00a1a92f1b6d48962d1dfb3b0732dbe02705a76c5d29f2",
+   "passages": 19
+  },
+  {
+   "name": "wos_2002",
+   "sha256": "52239af8b5157aef680c01c2cee8639685f2159477a6642c89f29536dbe5a664",
+   "passages": 143
+  },
+  {
+   "name": "asg",
+   "sha256": "826c8e124ce98435580c8b9a2215e07f3549bc2a28e4709dcc823a84dcaa8fab",
+   "passages": 90
+  },
+  {
+   "name": "verklv",
+   "sha256": "f77ac8595bffa227c46b38bad83b15325a10d16809bb34825d6eb26d095517d3",
+   "passages": 1
+  },
+  {
+   "name": "spitzsignalv",
+   "sha256": "a81db18a3b2b47e07f243bedd6631b404b7ed34af6d615d30c133d7a0b290cb2",
+   "passages": 4
+  },
+  {
+   "name": "itzbundg",
+   "sha256": "2aa8f68431a004e361c602a5b7dbc8c59c0bf9c736d3a6447af0fa41a2270e98",
+   "passages": 35
+  },
+  {
+   "name": "liqv",
+   "sha256": "4891e4c34026e03aa7aaef95007f5d4698c2a0ef332de12d9e99e001dc08286c",
+   "passages": 25
+  },
+  {
+   "name": "ausbberaufhv_2",
+   "sha256": "e2bd63821c4e66403b01e382307cfb647a976cdbd58075577b1a7f25915cbc94",
+   "passages": 2
+  },
+  {
+   "name": "unbilligkeitsv",
+   "sha256": "06368544a116c01c5c5174a067ee83d9116c00f278fec3ffbe6fa753726128c5",
+   "passages": 9
+  },
+  {
+   "name": "flul_rmahlhv",
+   "sha256": "317238fba07e75ee94acf81c8a33d5342b96df144980de21e2b70e66dd6cfe56",
+   "passages": 3
+  },
+  {
+   "name": "heilvfv_2020",
+   "sha256": "7b613218bbee72c008cf35900cec944693028e646fcff9a4bdf9ca0883403758",
+   "passages": 60
+  },
+  {
+   "name": "bfinhshuag",
+   "sha256": "4e2cbd4105d71091f00da749aa5c00c34ae3aa110a3227f21f76de2bf400c808",
+   "passages": 13
+  },
+  {
+   "name": "zensg_2011",
+   "sha256": "45af0a78a837dd10c984e1ced793cbf3facf00720295e37a02c56c3a323f60eb",
+   "passages": 90
+  },
+  {
+   "name": "treuhabschlg",
+   "sha256": "6f27c67772a74b5db196f9dba55837e13779486b1f18a9c38654f2a379d07351",
+   "passages": 3
+  },
+  {
+   "name": "sozversgdv",
+   "sha256": "01a2e38414a6cf4e3a364e7896c6648efe74d0a339dfc39acca1068eaa59ac20",
+   "passages": 3
+  },
+  {
+   "name": "kinvferrg",
+   "sha256": "12c97d03e0d2ccccaccff6773f45bd1e40beb4ff42a849caaad62440d2f594f2",
+   "passages": 10
+  },
+  {
+   "name": "stmstbausbv",
+   "sha256": "cfbef429b5553c497766c3f13bbd03eb7c6d817696461c44d87da93dda359dae",
+   "passages": 39
+  },
+  {
+   "name": "bfag",
+   "sha256": "37ecc5d6555e2fe2da8ac53aa14d118d0a7130275ef3f0a1c605dc689daa67fe",
+   "passages": 37
+  },
+  {
+   "name": "dbgrg",
+   "sha256": "26b50207a9d72701bc0e2a7dd2a4902e1829117e3889678d515d66863a5dee32",
+   "passages": 90
+  },
+  {
+   "name": "ma_stg",
+   "sha256": "5f5640bb16c872fc2a4c1081ee9259fbe2dcd0b00fa1a4f97539479ec4ebe33e",
+   "passages": 30
+  },
+  {
+   "name": "kgug",
+   "sha256": "168a41b84294b9fd97069f0522befd2af7133107a88a97e758bee07f44218280",
+   "passages": 2
+  },
+  {
+   "name": "standog",
+   "sha256": "abb4fb6854666295b6ea9837604731d7243cbf3ebdfef2d69df0c0d941e25203",
+   "passages": 5
+  },
+  {
+   "name": "yugstrghg",
+   "sha256": "768ba2395526af05612e4785223e8955f2e4b7b14358ced416dad59cd8b590f2",
+   "passages": 21
+  },
+  {
+   "name": "pauschav",
+   "sha256": "3ecf207a96be2df2b95e6604a620965eaa26970a871e81f959f286f4e8feb4fa",
+   "passages": 14
+  },
+  {
+   "name": "sozsichabkmarg",
+   "sha256": "2b560bc1c7cc2ea26d857c513381a418446ee812d5227a6600fb05df133ec061",
+   "passages": 1
+  },
+  {
+   "name": "weser_jadelotsv_2003",
+   "sha256": "8a9c2b1f57eabdc419de1733d0c1c14f56c62e01cc86f92df1d32b546e39a214",
+   "passages": 58
+  },
+  {
+   "name": "heimmitwirkungsv",
+   "sha256": "c8020f0bba646395675d8892bb83014415be88b6afbe151306dca46f24ed41a9",
+   "passages": 83
+  },
+  {
+   "name": "bbetreibzulv",
+   "sha256": "9cfcfba0c9bbfae17bae0a484a41cb4324a008554e192a4b8dfde291c8cbce3a",
+   "passages": 17
+  },
+  {
+   "name": "rindflsoerstv_1994",
+   "sha256": "24a57960aefb85098fd8f1a2e67101a5d70b04c453c14983283dc96c6b724f31",
+   "passages": 9
+  },
+  {
+   "name": "gentaufzv",
+   "sha256": "261dd4bc15e0a7d31f091938b8183a06892af7b181cf40e918e49a2044f885f0",
+   "passages": 15
+  },
+  {
+   "name": "buchbmstrv_2006",
+   "sha256": "e490abcf8a8f722b359c4d41363d69636f86f72461a72656049262c8e7656fc5",
+   "passages": 24
+  },
+  {
+   "name": "itseausbv",
+   "sha256": "28f33a0e8be4b54efd8ecd492cd7b8113ba07e155d84c0e4ca2e4b2acb5c864a",
+   "passages": 24
+  },
+  {
+   "name": "kaffeeratvorrv",
+   "sha256": "ff4d13cf1e4b6cadf2b4719470838845561f591ea77574ecf697f542ed56cd9e",
+   "passages": 4
+  },
+  {
+   "name": "fpackv",
+   "sha256": "02f19fef91452305c68f5dbacb0dac7e95b25a331b29a35ec47499ca8b84aea0",
+   "passages": 143
+  },
+  {
+   "name": "krwaffgenv",
+   "sha256": "cb9dcf0b64b88ff7fb4a4f019dba9a7bc8c93c42b0dee055e85dcf5aca2b43e2",
+   "passages": 17
+  },
+  {
+   "name": "kryptofav",
+   "sha256": "79d8022fc2d13c6ad3785209ed4d921a26291971d0c3900bcbfa0acab528cd72",
+   "passages": 3
+  },
+  {
+   "name": "_dzustg",
+   "sha256": "be2cec2394d211bf5bc89c3648b25259fd49b2e0cbfc6a8e77d44fdea9d584a7",
+   "passages": 6
+  },
+  {
+   "name": "hundverbreinfvo",
+   "sha256": "2f76eaf2f8e1b4957c7212d94bdc51e989abc593a9a3ed3cd7f1dc3550c00fc5",
+   "passages": 10
+  },
+  {
+   "name": "bmelwidvertrano",
+   "sha256": "c2eac0af88b0961b44dd1aed4a1d844bda1d646282a8cf383e78e9a1c8f73c21",
+   "passages": 6
+  },
+  {
+   "name": "puag",
+   "sha256": "8ca7e4471a6966895ffa1bd31419a7945a231f104ac1a4e9154de99b8cc306b5",
+   "passages": 107
+  },
+  {
+   "name": "partgg",
+   "sha256": "105cb088a907836dbd9dd2108a211cee967b3b1877bfbf7947733eb1aa293f77",
+   "passages": 29
+  },
+  {
+   "name": "sozsichabkumsg",
+   "sha256": "3316da043eebddd6d31027253f1b3e2488cdf21338d12c2b055ec2857e2d23d8",
+   "passages": 5
+  },
+  {
+   "name": "ofdhambaufgv",
+   "sha256": "c14448de749856f9860f5e94d534b81740813f53485deaa9b300d1b248a46e23",
+   "passages": 2
+  },
+  {
+   "name": "stvoausnv_8",
+   "sha256": "3e7446d9efe410664ab5dbaa2b1dc87ccfb47b2a741ba35c64c5f9ad1bdf9043",
+   "passages": 1
+  },
+  {
+   "name": "luftnasig",
+   "sha256": "8761a5572f6b4f048bcbfdbc524cad2c40cdf107f585710b4d6427d9c6c20283",
+   "passages": 25
+  },
+  {
+   "name": "bbanklv",
+   "sha256": "917b4934207530d316eab812cbc7d11d158338c569d43f532a5f19aa16284723",
+   "passages": 15
+  },
+  {
+   "name": "kraftstofflbv",
+   "sha256": "08f30542a45e60ea64ca27e25842183015167e67646bafaeeb324321d3ee8e3b",
+   "passages": 48
+  },
+  {
+   "name": "pfwirtausbv_2010",
+   "sha256": "e8c0325163ce3167f4ee9cd27e4b12ccf650a3a153912f5374a5e426e099aeaa",
+   "passages": 51
+  },
+  {
+   "name": "anzv_2006",
+   "sha256": "f7a9f0e59fe15a8f68dba23bd910c92c2be63f34512256e127cbbe4669ddc8c8",
+   "passages": 81
+  },
+  {
+   "name": "dbabkg_arm",
+   "sha256": "57fbc7f3ff1f425f337edc9b26892633d4b54a8ad44c10a08d99e4c6c0dfaf81",
+   "passages": 3
+  },
+  {
+   "name": "rvchilabkg",
+   "sha256": "0506d3576ecd010b6bca3656de015885c63911a0d2a56702cf0765b8b7a4f593",
+   "passages": 3
+  },
+  {
+   "name": "fluhfsalzbvtrautg",
+   "sha256": "2391e1fb4d63c6c410b2f2c1455aca5ca0305d06cb07bcc00d31e30ea27a529c",
+   "passages": 4
+  },
+  {
+   "name": "nsgsylv",
+   "sha256": "0cd3450adb697835848af88dc80594a611dfb0f3a8fe31019a87b7c764739657",
+   "passages": 37
+  },
+  {
+   "name": "seeeigensichv",
+   "sha256": "eb4ec89294b6989b119e39e47caa7fa880277146bfc89c938efcd77e896662ce",
+   "passages": 57
+  },
+  {
+   "name": "eggentdurchfg",
+   "sha256": "c2ea16843a3eb4b1e02b02767be790f47a7cd2c71adff950b10c2b952fef9662",
+   "passages": 35
+  },
+  {
+   "name": "sozsichrheinschiff_bkvwvbgg",
+   "sha256": "b092c506fe04c731c6a225be5d3bf20d0ba270c3125d686e0cfff0e515be519c",
+   "passages": 3
+  },
+  {
+   "name": "impmedbaproprfprv",
+   "sha256": "f6cd6c10adecbc6edbb1e975f3cae5f027a07038e38ec95dabf9f9b954034ef5",
+   "passages": 81
+  },
+  {
+   "name": "seegvg",
+   "sha256": "2652ce18af54985c9810e73b49b561995dc8ac4f3adcd1e48484c62bb5ef2b98",
+   "passages": 7
+  },
+  {
+   "name": "inhkontrollv",
+   "sha256": "a45fc66b0928942b8ba80e4aa3361c15312103ca25839d689213e4e31fe2baf0",
+   "passages": 79
+  },
+  {
+   "name": "urkbefrbelg",
+   "sha256": "a5bfbb031098d163ec098dc0a2f937e5bea4068acffbaad3fe159ddb78dd4f8a",
+   "passages": 8
+  },
+  {
+   "name": "findiszerstv",
+   "sha256": "28e92081b0269143b8e906c2188a5dca715dac35da8073e834a4d973206be17d",
+   "passages": 11
+  },
+  {
+   "name": "whg_ndg_4",
+   "sha256": "a84a5e6ccf72a3d67aa773d93117a5500b31d5ac55a3d05cbd9fca331f99357f",
+   "passages": 3
+  },
+  {
+   "name": "euzblg",
+   "sha256": "fe0bdc7a6c2f185776a1ee0d018ba9373c99bac3f4ad6af75fd342830aa82f4b",
+   "passages": 25
+  },
+  {
+   "name": "standzv",
+   "sha256": "a17e66adb95907a8cdbe284dc251a8c35b1ec1fef8f3410d61162d5cb71c1aa1",
+   "passages": 2
+  },
+  {
+   "name": "bimschv_18",
+   "sha256": "38609776cb7cc55edc8b23619542fdf9720ecf75f3bc69fa7c541acc446d68e3",
+   "passages": 22
+  },
+  {
+   "name": "agrstruktg",
+   "sha256": "43e4c7872061ed221ed37dd7b5d6cd094ec40e6bcdbda449815a27eb1ef86bf3",
+   "passages": 25
+  },
+  {
+   "name": "gr_ndstvtr_he_nd",
+   "sha256": "f8e4ba84e58ea37b094cd90f0d28be1dd1ffbc61a96ba8e31fe5012b44b18347",
+   "passages": 10
+  },
+  {
+   "name": "beamtvaltgzustano",
+   "sha256": "0731fa005148ae3754d90e5d70ca4071cc18a51d861bc09576f216f06294fbdc",
+   "passages": 47
+  },
+  {
+   "name": "begdv6ergvo",
+   "sha256": "0a4300c8fef59a38bc797c22f9026eec6925adaca7d0b4a31c25dc555ef5cdba",
+   "passages": 7
+  },
+  {
+   "name": "ubgg",
+   "sha256": "b4433f6bb8d370d8a58cd58caaf7f51246e1be7593d3e9fceadbb83c4366ef8d",
+   "passages": 69
+  },
+  {
+   "name": "kvav",
+   "sha256": "93ce391653bc9c55e72ea003603f1e95da35103c450b8acdf9268ba79db70c4b",
+   "passages": 78
+  },
+  {
+   "name": "entsorg_g",
+   "sha256": "7de9669942ad6251d073a9ab9ed73d0049521a1102109d62032bf358e8ae4513",
+   "passages": 16
+  },
+  {
+   "name": "sgbsvvs",
+   "sha256": "c9214672d9d1d799746aaeac356256b63bcbc59981c2ddb1cd5acf0a8090859c",
+   "passages": 2
+  },
+  {
+   "name": "ltausbv",
+   "sha256": "b299a8ec9d7bb86fb769b567244bc895b1557402a6860e7a1b96490864d888c1",
+   "passages": 24
+  },
+  {
+   "name": "schhalthygv",
+   "sha256": "a9df9b6e28d734d23c5cee1683905ff38bfb73c69fcf39ad4d82ddbc2463df88",
+   "passages": 22
+  },
+  {
+   "name": "bsinsofprv",
+   "sha256": "eb5e75d427ef7c19072809e8818019ad39fbfce2654e69fbf8b2fa307a98bb0b",
+   "passages": 20
+  },
+  {
+   "name": "urhusag",
+   "sha256": "8c8ba91ef9a226b9c7e30b107ebcaa00fe765c7a4669511b661d11bd7eb43861",
+   "passages": 3
+  },
+  {
+   "name": "bsi-itsikv",
+   "sha256": "5587349a313b1caa3567d7acc2517ef447364643c406f17abbe782476d5fbf73",
+   "passages": 44
+  },
+  {
+   "name": "insogeldfestv_2024",
+   "sha256": "d3f2f6b43424a236825c42bc771efe4ae9e13deba536a85fbf58a26d671e9b89",
+   "passages": 2
+  },
+  {
+   "name": "ggav_2002",
+   "sha256": "8bc92fac02946d09fb6d786e0299725e5a69c8ffacd744cdf7203ea6c2b61943",
+   "passages": 4
+  },
+  {
+   "name": "intbestg",
+   "sha256": "5aed0913dccb667f8436286bda2798d9b9a00cc5c2e997ed3973f25bcccaa589",
+   "passages": 2
+  },
+  {
+   "name": "haftpflg",
+   "sha256": "cd9567bab2381ccc282a661c6fef06af616302c023811e6892a9896fbc36fbd3",
+   "passages": 25
+  },
+  {
+   "name": "sojbosaatv",
+   "sha256": "d52e98d387785e252dcd2cd6022e57738531c60d1dd86f3bc9f628704fdc21cb",
+   "passages": 3
+  },
+  {
+   "name": "lmrstv_2006",
+   "sha256": "bfd360e011544d9336f691fbc60ff2eb48a5e6ec3b4320bfd85d4d0d73a94256",
+   "passages": 25
+  },
+  {
+   "name": "ambtangv",
+   "sha256": "65f5eed825c05f881348e3c12bd7a1e5779c545085940f4cc42a36a7607b7f5f",
+   "passages": 5
+  },
+  {
+   "name": "biomassev",
+   "sha256": "70a8963ead074f5b51a19621f8a24bde7db9c79aca23b6ab8bc6ba7178864ba6",
+   "passages": 11
+  },
+  {
+   "name": "svddrauflg",
+   "sha256": "a41bffe695cac556166bd84f3332ecdee4dcf64058aded0bb28658e86a27db0a",
+   "passages": 3
+  },
+  {
+   "name": "ad_bag",
+   "sha256": "61de074a207176b2e82196396b96c9d4293a0dd93073b0348abb62c609fc91d0",
+   "passages": 31
+  },
+  {
+   "name": "iregg",
+   "sha256": "76146375632b5a946948278b30288a757d934ec7718afc55894cdec3c3de99f7",
+   "passages": 100
+  },
+  {
+   "name": "aa_g_ndg_2",
+   "sha256": "8d835f92c82aa1538361f8abda11058ff4ccf1bc38bacd334ad048c33a42be9b",
+   "passages": 12
+  },
+  {
+   "name": "pv_g",
+   "sha256": "08ea3c0d915afc59bc2746e9f2dd2bff511e68abd29168576c4f9d08d0b38bbd",
+   "passages": 4
+  },
+  {
+   "name": "rvg",
+   "sha256": "51019d65e1d783759d31a3d67ff21ec35d922d309a82d575a08848c89de42dde",
+   "passages": 188
+  },
+  {
+   "name": "soldernano_2026",
+   "sha256": "cbf84664fcd05f7721d59f1725b1b429b9c55ca26f8fbdc4bf0ed50ba4fed909",
+   "passages": 11
+  },
+  {
+   "name": "erhaltungsv",
+   "sha256": "aa0c8ed6cbe7896622601a0b03fe39e7b27b8f9afc65507fe60c8dc6acf930cd",
+   "passages": 28
+  },
+  {
+   "name": "bndg",
+   "sha256": "7ff897ae91d80b063052d62312a85ddbfb07a59b4110965bb7cb8a5ab3dc0deb",
+   "passages": 311
+  },
+  {
+   "name": "evv",
+   "sha256": "9c4e4c6bb3810768e84fc797b4fca7be1475ab7098e52c8d7d0691536f679dd3",
+   "passages": 9
+  },
+  {
+   "name": "gentsv_2021",
+   "sha256": "3188eecfd180af93ee81796dfcffbcb784ea5a241d41f664b09ea2dc000455f3",
+   "passages": 101
+  },
+  {
+   "name": "hschmidtstiftg",
+   "sha256": "b2def64b842355c0051b3df23caa40159f5ebd0935b451ae7e9bbfef92948ff1",
+   "passages": 26
+  },
+  {
+   "name": "uvpportv",
+   "sha256": "5e17e098b80415af943a18b06a4d8d8f0d62924ec1f93eba8863f2283913ac79",
+   "passages": 12
+  },
+  {
+   "name": "ausladmv",
+   "sha256": "752bcb0ec1f7ab0df496a9cf249ee15130909bb110ea72d8ab5c51d9cc2edb4f",
+   "passages": 13
+  },
+  {
+   "name": "seeschsi_bkg",
+   "sha256": "bef35e6efded4f5a41802603983a1e6ae3b41b73d751de9bfc741ca18648ced4",
+   "passages": 2
+  },
+  {
+   "name": "btog",
+   "sha256": "f53408ce71ea18017f419b3f0dc162df6a5be18811739dafb6d3f6c8b98d63e5",
+   "passages": 89
+  },
+  {
+   "name": "bimschv_26",
+   "sha256": "332dc51a50862f33113acd7749dd23e46cba67b706de54f05575245c6556fee9",
+   "passages": 23
+  },
+  {
+   "name": "s_g",
+   "sha256": "5e55dea7b2f030d64fdae6920b1f603b87875263e5b31677afd00c2c6f25df0e",
+   "passages": 145
+  },
+  {
+   "name": "erbbauv",
+   "sha256": "032a6e786884b812a1920e2682ff7fe9807334543b59dc94ace7867909a3fa5a",
+   "passages": 73
+  },
+  {
+   "name": "rfbv",
+   "sha256": "87598ebb83f714422c5738ac219be792bb74c7547cd677e9798369ea846ecef8",
+   "passages": 9
+  },
+  {
+   "name": "nlv_2018",
+   "sha256": "e1de51dc101ab77265713fb99edebc8eb6d593d3bfe0bb71a0f1f72856583cf2",
+   "passages": 7
+  },
+  {
+   "name": "dachausbv",
+   "sha256": "7e6bbd3194a3bed43af2272b4e11f801c8195312a02ced346540db378172c30b",
+   "passages": 27
+  },
+  {
+   "name": "aelv_2015",
+   "sha256": "846d75377cf534ad8672a1053150332edd320b85657007ee32915e452451bc35",
+   "passages": 5
+  },
+  {
+   "name": "kl_rev",
+   "sha256": "9080982d0c126cfb0f9842a973e8f0859b48e909ed3505e5ff32920d5800640b",
+   "passages": 37
+  },
+  {
+   "name": "zjdvtr_ndvtr_2018",
+   "sha256": "9dff2ad7cda1a5e900288e560f36ce32526f7ea27f586b5164ccb1e6bddc2932",
+   "passages": 3
+  },
+  {
+   "name": "umstg",
+   "sha256": "933869f6a510a001905123b001daffee9d76f2e4fa1287a45a6b7781de01a661",
+   "passages": 79
+  },
+  {
+   "name": "bbfestv_2025",
+   "sha256": "144900633949d363330c9ecfd9cf28bf536921e216406ca68c38c39a066d9cdf",
+   "passages": 3
+  },
+  {
+   "name": "_kokennzv",
+   "sha256": "8132ef8fcde109a15437a3e4f029c951051f18990b8feb437ae75bfe0c2b4e2c",
+   "passages": 12
+  },
+  {
+   "name": "rechversv",
+   "sha256": "2d590a78f3f72d209e9723943b70849208059db547cbdebf9f7d90eedcaae94d",
+   "passages": 153
+  },
+  {
+   "name": "sgb_14",
+   "sha256": "080a809e1113146f3f5e89b78c0eed632153e8012104b136cef9d92b0b2b6c86",
+   "passages": 452
+  },
+  {
+   "name": "svbezgrv_2022",
+   "sha256": "407cd5678a5b41a90ed8b32357c5729a487e8443b91a38f05ebbc8c0982612b9",
+   "passages": 10
+  },
+  {
+   "name": "kosmausbv",
+   "sha256": "2818b605a73a5a7b3a3069062dc897323b08c614141014a7d057228463da77e8",
+   "passages": 18
+  },
+  {
+   "name": "ahundv",
+   "sha256": "178ae770d7049f21b681dd752ffb75d2508d21f5c688a231d5a29bef051601c3",
+   "passages": 57
+  }
+ ]
+}
