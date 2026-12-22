@@ -259,8 +259,11 @@ Tasks:
    and rebuilt from the committed vectors (ADR 0013), with the same 25 passages in the same order as
    the exact search for every golden question once `ef_search` is 400; Chroma's default, 100,
    missed true neighbours (`eval/reports/2026-12-21-dense-chroma-vs-exact.md`).
-3. **FAISS benchmark script:** IndexFlatIP vs HNSW vs IVF on the same embeddings — recall vs latency
-   vs memory. Short write-up in the report.
+3. [x] **FAISS benchmark script:** IndexFlatIP vs HNSW vs IVF on the same embeddings — recall vs
+   latency vs memory. Measured on 475, 5,000 and 50,000 passages of real German law
+   (`eval/reports/2026-12-22-faiss-index-benchmark.md`): no gain at the size of the corpus; at
+   50,000, HNSW takes 1.2 ms instead of 4.5 and returns at least 99.2% of the exact top 25.
+   ADR 0005 confirmed.
 4. **Hybrid:** Reciprocal Rank Fusion (k=60) of BM25 + dense. Then try weighted score fusion and keep
    the winner on the eval set.
 5. **Reranker:** local cross-encoder `BAAI/bge-reranker-v2-m3`, top-30 → top-6.

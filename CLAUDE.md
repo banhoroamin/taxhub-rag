@@ -85,10 +85,12 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
-                          Chroma with the exact search and times both
+                          Chroma with the exact search and times both; index_benchmark.py compares
+                          FAISS index types (development dependency, never used by the app)
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
-                          embeddings/ (generated vectors, committed)
+                          embeddings/ (generated vectors, committed); benchmark_laws.py: laws
+                          downloaded for the FAISS benchmark only, never part of the corpus
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
@@ -134,7 +136,9 @@ is built from the committed vectors and rebuilt when its fingerprint (chunks, me
 settings) or its record count differs; delete it freely. Its HNSW search can miss true neighbours:
 at Chroma's default `ef_search` (100) it did, differently on every build, so `SEARCH_EF` in
 `rag/retrieval/chroma.py` is 400. Re-measure with `python -m rag.eval.chroma_check` when the corpus
-grows. Telemetry is off in code. Chroma 1.x needs `onnxruntime`, which has no Python 3.15 wheel:
+grows: the same setting misses more in a larger collection
+(`eval/reports/2026-12-22-faiss-index-benchmark.md`). Telemetry is off in code. Chroma 1.x needs
+`onnxruntime`, which has no Python 3.15 wheel:
 the service is pinned to Python 3.12 (`services/rag/.python-version`, `requires-python <3.15`);
 unpinned, `uv` resolves Chroma 0.3 with PyTorch.
 
@@ -221,6 +225,7 @@ make eval-retrieval     # Python BM25, filtered, next to the app's → eval/repo
 make embed              # vectors of new texts, on TAXHUB_COMPUTE_HOST (ssh name or "local")
 make eval-dense         # dense retrieval next to BM25, from the committed vectors
 make eval-chroma        # the same through Chroma, checked against exact search and timed
+make benchmark-indexes  # FAISS Flat, HNSW, IVF on 50,000 passages (fetch and embed them first)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

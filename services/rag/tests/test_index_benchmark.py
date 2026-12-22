@@ -82,3 +82,10 @@ def test_the_report_has_a_table_per_size(rows: list[Row]) -> None:
     assert "Random vectors." in report
     assert "## 400 passages" in report
     assert report.count("| HNSW |") == 4
+
+
+def test_no_setting_opens_more_groups_than_there_are(rows: list[Row]) -> None:
+    """400 vectors make 20 groups: the last setting, 32, becomes "all of them"."""
+    settings = [row.setting for row in rows if row.index == "IVF"]
+    assert settings == [f"nprobe {n} of 20" for n in (1, 4, 8, 16, 20)]
+    assert rows[-1].recall25 == (1.0, 1.0)

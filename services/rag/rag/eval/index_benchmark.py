@@ -190,7 +190,9 @@ def benchmark(vectors: Vectors, queries: Vectors, builds: int = 3, seed: int = 0
     unshuffled = [np.arange(len(vectors))] * builds
     ef = [(f"efSearch {value}", _ef(value)) for value in EF_SEARCH]
     lists = groups(len(vectors))
-    probes = [(f"nprobe {value} of {lists}", _probe(value)) for value in NPROBE]
+    # A small collection has fewer groups than the largest setting: that one opens all of them.
+    opened = dict.fromkeys(min(value, lists) for value in NPROBE)
+    probes = [(f"nprobe {value} of {lists}", _probe(value)) for value in opened]
     return [
         *_measure("Flat", flat, [("exact", lambda _: None)], vectors, queries, truth, unshuffled),
         *_measure("HNSW", hnsw, ef, vectors, queries, truth, orders),

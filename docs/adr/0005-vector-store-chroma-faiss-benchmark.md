@@ -1,6 +1,6 @@
 # 0005. Chroma in the app, FAISS as a benchmark
 
-- Status: Accepted, to be confirmed by the Phase 2 benchmark. How Chroma runs: [ADR 0013](0013-embedded-chroma-rebuilt-from-committed-vectors.md)
+- Status: Accepted, confirmed by the Phase 2 benchmark (see Result). How Chroma runs: [ADR 0013](0013-embedded-chroma-rebuilt-from-committed-vectors.md)
 - Date: 2026-12-03
 - Roadmap: D3
 
@@ -40,3 +40,15 @@ recall/latency trade-offs of index types is part of it.
 - At the current corpus size, any store is fast; the benchmark will likely show no practical
   difference, and the report should say so rather than overstate it.
 - Two dependencies to maintain, one of them only for benchmarking.
+
+## Result (2026-12-22)
+
+Measured on 475, 5,000 and 50,000 passages of German law
+([report](../../eval/reports/2026-12-22-faiss-index-benchmark.md)). Confirmed:
+
+- at the size of the corpus the exact search takes about 0.05 ms and no index does better without
+  missing passages;
+- at 50,000 passages HNSW answers in 1.2 ms instead of 4.5 and returns at least 99.2% of the exact
+  top 25: a real gain, and a small one next to the seconds of the language model;
+- Chroma therefore earns its place by filters and persistence, not by speed. The same search
+  setting misses more as the collection grows, so it is measured again with the corpus.
