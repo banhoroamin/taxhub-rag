@@ -269,7 +269,11 @@ Tasks:
    every fusion lost exact references, so a cited paragraph now comes first. With that rule, score
    fusion puts the right document first for 82 of 98 questions (BM25: 72) and the right paragraph
    for 65 (BM25: 34). RRF is close behind (80 and 62).
-5. **Reranker:** local cross-encoder `BAAI/bge-reranker-v2-m3`, top-30 → top-6.
+5. [x] **Reranker:** local cross-encoder `BAAI/bge-reranker-v2-m3`, top-30 → top-6. *Measured*
+   (`eval/reports/2026-12-22-reranker.md`, ADR 0015): alone it is no better than the hybrid; averaged
+   with the fused score, the right paragraph is first for 74 of 98 questions (hybrid: 65). Six
+   passages now hold as many expected paragraphs as twelve did; whether the model gets six is decided
+   by a generation eval (Phase 3).
 6. **Query transformation** (each measured separately, keep only what helps):
    multi-query (3 reformulations), HyDE, colloquial-to-legal rewriting
    ("Kleinunternehmerregelung" → "Besteuerung der Kleinunternehmer § 19 UStG").
@@ -293,7 +297,8 @@ Tasks:
 Exit criteria:
 - [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph,
       on Recall@5, MRR, nDCG@10, p50/p95 latency
-- [ ] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
+- [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
+      (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
 - [ ] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg;
       done for BM25: `test_a_client_never_gets_an_internal_passage`)

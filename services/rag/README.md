@@ -4,7 +4,7 @@ Python core for TaxHub: retrieval, generation and evaluation. See [`docs/ROADMAP
 
 Today: the evaluation harness (`rag/eval/`), domain packs (`rag/domain.py`, ADR 0007) and the
 ingestion (`rag/ingest/`: source files → validated documents → chunks), BM25, exact dense search and
-Chroma (`rag/retrieval/`, ADR 0013), their fusion (`hybrid.py`, ADR 0014), and the embeddings (`rag/embed/`, ADR 0012). Python is pinned
+Chroma (`rag/retrieval/`, ADR 0013), their fusion (`hybrid.py`, ADR 0014), the reranker (`rerank.py`, scores in `rag/rerank/`, ADR 0015), and the embeddings (`rag/embed/`, ADR 0012). Python is pinned
 to 3.12: Chroma needs `onnxruntime`, which has no wheel for 3.15 yet.
 
 ```bash
@@ -19,6 +19,7 @@ uv run python -m rag.eval.run_dense       # dense retrieval, from the committed 
 uv run python -m rag.eval.run_dense --store chroma   # the same through Chroma (.cache/chroma/)
 uv run python -m rag.eval.chroma_check    # Chroma against exact search, and timing
 uv run python -m rag.eval.run_hybrid      # BM25 and dense fused, every candidate
+uv run python -m rag.eval.run_rerank      # the hybrid reranked, every candidate, from stored scores
 uv run python -m rag.eval.fusion_check    # picks one by a fixed rule → eval/reports/
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Texts and vectors stay in .cache/.

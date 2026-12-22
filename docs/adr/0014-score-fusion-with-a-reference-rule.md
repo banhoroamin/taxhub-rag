@@ -1,6 +1,6 @@
 # 0014. BM25 and dense retrieval are fused by score, and a cited paragraph comes first
 
-- Status: Accepted, to be measured again with the reranker
+- Status: Accepted; with the reranker, on `header` vectors (ADR 0015)
 - Date: 2026-12-22
 - Roadmap: Phase 2, task 4; D4
 
@@ -10,8 +10,8 @@ BM25 and dense retrieval find different passages (ADR 0003), and their scores ha
 Combining them needs a method. The usual one, Reciprocal Rank Fusion (RRF), adds `1 / (60 + rank)`
 from each list. The other stretches each list's scores to 0 to 1 and averages them.
 
-Exact references must not suffer: they are central in tax law, and dense retrieval alone (section text) finds the
-paragraph asked for by its number once in 168 questions.
+Exact references must not suffer: they are central in tax law, and dense retrieval alone (section
+text) finds the paragraph asked for by its number once in 168 questions.
 
 ## Decision
 
@@ -32,11 +32,11 @@ paragraph asked for by its number once in 168 questions.
   put the right paragraph first for 120 of 168 instead of 160.
 - **BM25's best passage always first.** The first version of the rule. When a question names the
   section without the Absatz, it put the right one first for 16 of 59 questions; letting fusion
-  choose among equals gives 50.
+  choose among equals gives 50 (49 with real vectors for these questions, ADR 0015).
 - **RRF with the reference rule.** Simpler, and close: 62 paragraphs first instead of 65. The rule
   asked for a margin of 3, and it was exactly 3.
 - **Vectors of citation, title and text.** Fewer first places, better Recall@5. Measured again with
-  the reranker.
+  the reranker, where they are the better start (ADR 0015).
 - **Tuning the weight or the constant.** Not done: 98 questions are too few to fit a setting without
   learning them by heart.
 
@@ -47,5 +47,6 @@ paragraph asked for by its number once in 168 questions.
   refusal threshold.
 - The reference rule trusts matched tokens: a law outside the corpus can put the same number of
   another law first, and a letter that mentions the paragraph can come before it, as in BM25 alone.
-  A hit therefore says `matches_reference`, not that it is the cited paragraph. The model judges coverage.
+  A hit therefore says `matches_reference`, not that it is the cited paragraph. The model judges
+  coverage.
 - The committed vectors now include the probe questions; a new Absatz needs `make embed`.

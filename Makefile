@@ -92,6 +92,11 @@ eval-rerank:
 	cd $(RAG) && uv run python -m rag.eval.run_hybrid
 	cd $(RAG) && uv run python -m rag.eval.run_rerank
 	cd $(RAG) && uv run python -m rag.eval.rerank_check
+	cd $(RAG) && uv run python -m rag.eval.retrieval \
+		../../eval/runs/rerank-header-header-averaged-cited.json \
+		--baseline ../../eval/runs/hybrid-scores-text-cited.json \
+		--baseline ../../eval/runs/bm25-py.json \
+		--baseline ../../eval/runs/dense-text.json
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
 # see services/rag/domains/steuer/benchmark_laws.py.

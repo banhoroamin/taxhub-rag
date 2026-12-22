@@ -82,16 +82,19 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           dense.py: exact cosine search over stored vectors, and VectorSearch,
                           the interface every dense store satisfies; chroma.py: the same search
                           through embedded Chroma (ADR 0013); hybrid.py: BM25 and dense fused
-                          (ADR 0014)
+                          (ADR 0014); rerank.py: the best 30 reordered (ADR 0015)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
+  rag/rerank/             the reranker's scores: pairs, store, and its own worker.py; both workers
+                          are sent and started by rag/compute.py
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
                           FAISS index types (development dependency, never used by the app);
-                          fusion_check.py picks the fusion method by a rule fixed in advance
+                          fusion_check.py picks the fusion method by a rule fixed in advance,
+                          rerank_check.py whether and how to rerank; both measure with measure.py
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
-                          embeddings/ (generated vectors, committed); benchmark_laws.py: laws
+                          embeddings/ and rerank/ (generated, committed); benchmark_laws.py: laws
                           downloaded for the FAISS benchmark only, never part of the corpus
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
@@ -141,6 +144,14 @@ new texts are computed. After a merge conflict there, take both files from one s
 again. `worker.py` runs without this repository: it must not import `rag`, and its
 key formula is a copy of the one in `rag/embed/inputs.py` (a test compares them). Aliases are not
 embedded, on purpose (alias retirement experiment). No machine name belongs in the code.
+
+**Rerank scores are committed too, and go stale more easily** (ADR 0015). They cover the
+hybrid's best 30 passages of every measured question, so any change to corpus, tokenizer, BM25 or
+fusion moves some passages in or out: run `make embed`, then `make rerank`, and commit
+`services/rag/domains/steuer/rerank/`. `tests/test_rerank_current.py` fails otherwise. The reranker
+alone is no better than the hybrid and prefers long sections; its gain comes from averaging. It needs
+citation and title in front of the text. Scores are raw: `CrossEncoder` squeezes them to 0 to 1
+by default, where clear matches look the same.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
@@ -234,10 +245,12 @@ make check-corpus       # validate corpus/ with the Python reader
 npm --prefix apps/web run build   # runs ingest first via prebuild
 make eval-retrieval     # Python BM25, filtered, next to the app's → eval/reports/ (needs uv)
 make embed              # vectors of new texts, on TAXHUB_COMPUTE_HOST (ssh name or "local")
+make rerank             # missing reranker scores, same machine, after make embed
 make eval-dense         # dense retrieval next to BM25, from the committed vectors
 make eval-chroma        # the same through Chroma, checked against exact search and timed
 make benchmark-indexes  # FAISS Flat, HNSW, IVF on 50,000 passages (fetch and embed them first)
 make eval-hybrid        # BM25 and dense fused, candidates judged by a fixed rule
+make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
