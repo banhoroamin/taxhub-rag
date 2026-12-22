@@ -102,14 +102,14 @@ def main() -> None:
 
     named = name_sections(cases, chunks)
 
-    def bm25(words: str, _: str, audience: str) -> list[Chunk]:
-        return [hit.chunk for hit in lexical.search(words, VISIBLE_TO[audience])]
+    def bm25(question: str, audience: str) -> list[Chunk]:
+        return [hit.chunk for hit in lexical.search(question, VISIBLE_TO[audience])]
 
     def dense(variant: str) -> Search:
         rows = [vector_of(vectors, embedded_text(c, variant), f"section {c.id}") for c in chunks]
         index = DenseIndex(chunks, np.array(rows))
 
-        def search(_: str, question: str, audience: str) -> list[Chunk]:
+        def search(question: str, audience: str) -> list[Chunk]:
             vector = vector_of(vectors, question, f"question {question!r}")
             return [hit.chunk for hit in index.search(vector, VISIBLE_TO[audience])]
 
@@ -118,9 +118,9 @@ def main() -> None:
     def hybrid(name: str) -> Search:
         index = hybrid_index(name, lexical, chunks, vectors)
 
-        def search(words: str, question: str, audience: str) -> list[Chunk]:
+        def search(question: str, audience: str) -> list[Chunk]:
             vector = vector_of(vectors, question, f"question {question!r}")
-            return [hit.chunk for hit in index.search(words, vector, VISIBLE_TO[audience])]
+            return [hit.chunk for hit in index.search(question, vector, VISIBLE_TO[audience])]
 
         return search
 
@@ -147,8 +147,7 @@ def main() -> None:
         "`make eval-hybrid`.",
         "",
         f"Section named: {len(named)} golden questions about a statute with the paragraph added "
-        'and the Absatz left out ("... (§ 19 UStG)"). BM25 reads the addition, dense retrieval '
-        "gets the vector of the original question. Not part of the rule.",
+        'and the Absatz left out ("... (§ 19 UStG)"). Not part of the rule.',
         "",
         f"| | Document (of {graded}) | Paragraph (of {graded}) | Paragraph MRR | "
         f"Paragraph Recall@5 | `exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "

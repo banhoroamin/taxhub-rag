@@ -56,8 +56,7 @@ def section_named(question: str, expected: Chunk) -> str | None:
 def name_sections(cases: Sequence[Case], chunks: Sequence[Chunk]) -> list[tuple[Case, str]]:
     """The golden questions about a statute, each naming its section and not the Absatz.
 
-    An approximation: the reworded questions have no vector, so dense retrieval gets the original
-    one. Shown in the report, not used by the rule: it was added after the rule was written.
+    BM25 cannot tell which Absatz is meant; the reference rule once let it decide all the same.
     """
     by_id = {chunk.id: chunk for chunk in chunks}
     named = []

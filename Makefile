@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -82,6 +82,16 @@ eval-hybrid:
 		--baseline ../../eval/runs/bm25-py.json \
 		--baseline ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/hybrid-scores-header-cited.json
+
+# The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
+# (rag/eval/rerank_check.py). No model needed: the scores are committed.
+eval-rerank:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_bm25
+	cd $(RAG) && uv run python -m rag.eval.run_dense
+	cd $(RAG) && uv run python -m rag.eval.run_hybrid
+	cd $(RAG) && uv run python -m rag.eval.run_rerank
+	cd $(RAG) && uv run python -m rag.eval.rerank_check
 
 # FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
 # see services/rag/domains/steuer/benchmark_laws.py.

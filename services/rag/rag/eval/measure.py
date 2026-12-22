@@ -20,9 +20,8 @@ from rag.ingest.chunking import Chunk
 FEWER = 6
 """What a reranker may allow instead of the app's 12 passages."""
 
-type Search = Callable[[str, str, str], list[Chunk]]
-"""Passages, best first, for the words BM25 reads, the question whose vector is used, and an
-audience. The first two are the same, except where a question is reworded and has no vector."""
+type Search = Callable[[str, str], list[Chunk]]
+"""Passages, best first, for a question and an audience."""
 
 
 @dataclass(frozen=True)
@@ -56,12 +55,12 @@ def measure(
     named: Sequence[tuple[Case, str]],
 ) -> Result:
     graded = [case for case in cases if case.has_relevant_docs]
-    found = {case.id: search(case.question, case.question, case.audience) for case in graded}
+    found = {case.id: search(case.question, case.audience) for case in graded}
     ids = {id: [chunk.id for chunk in chunks] for id, chunks in found.items()}
     documents = {c.id: score_case(c, collapse_to_documents(ids[c.id])) for c in graded}
     spanned = [case for case in graded if case.expected_spans]
     spans = [span_metrics(case, ids[case.id]) for case in spanned]
-    first = [(wanted, search(question, question, "client")[0]) for wanted, question in probe]
+    first = [(wanted, search(question, "client")[0]) for wanted, question in probe]
 
     def recall(k: int) -> float:
         return mean(recall_at_k(ids[c.id], set(c.expected_spans), k) for c in spanned)
@@ -76,10 +75,7 @@ def measure(
         probe_sections=sum(want.id == got.id for want, got in first),
         paragraphs=int(sum(span["Hit@1"] for span in spans)),
         mrr=mean(span["MRR"] for span in spans),
-        named=sum(
-            search(text, case.question, case.audience)[0].id in case.expected_spans
-            for case, text in named
-        ),
+        named=sum(search(text, case.audience)[0].id in case.expected_spans for case, text in named),
         documents=int(sum(m["Hit@1"] for m in documents.values())),
         recall5=recall(5),
         recall6=recall(FEWER),
@@ -94,7 +90,7 @@ def first_places(search: Search, cases: Sequence[Case]) -> dict[str, tuple[bool,
     places = {}
     for case in cases:
         if case.has_relevant_docs:
-            best = search(case.question, case.question, case.audience)[0]
+            best = search(case.question, case.audience)[0]
             places[case.id] = (
                 best.document_id in case.expected_docs,
                 best.id in case.expected_spans,

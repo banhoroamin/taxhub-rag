@@ -44,8 +44,8 @@ CASES = [
 ]
 
 
-def search(words: str, question: str, audience: str) -> list[Chunk]:
-    order = ORDER[::-1] if words == "named" else ORDER
+def search(question: str, audience: str) -> list[Chunk]:
+    order = ORDER[::-1] if question == "named" else ORDER
     return [CHUNKS[id] for id in order]
 
 
