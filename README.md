@@ -183,7 +183,7 @@ How to read it:
   ([report](eval/reports/2026-12-21-dense-chroma-vs-exact.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
-  is 4 times faster and returns at least 99.2% of the exact top 25
+  is almost 4 times faster and returns at least 99.2% of the exact top 25
   ([report](eval/reports/2026-12-22-faiss-index-benchmark.md)).
 - **Why refusal is not a score threshold:** a cutoff strict enough to refuse every out-of-corpus
   question would also refuse 50% of answerable ones. Coverage is judged by the model over the

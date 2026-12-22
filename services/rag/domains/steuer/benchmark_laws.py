@@ -28,6 +28,7 @@ from collections import Counter
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import asdict, dataclass, field
 from datetime import date
+from http.client import HTTPException
 from pathlib import Path
 
 import numpy as np
@@ -60,6 +61,8 @@ TIMEOUT_S = 30
 PAUSE_S = 0.5
 MAX_FAILURES_IN_A_ROW = 5
 """More means the site is down, not that a law is missing: stop asking."""
+
+NOT_LISTED = "not in the catalogue"
 
 # fmt: off
 MAJOR_LAWS = (
@@ -189,10 +192,16 @@ def collect(fetch: Fetch, cache: Path, target: int, limit_bytes: int) -> Collect
     """Passages of law after law until there are ``target``, or ``limit_bytes`` have been read."""
     catalogue = cache / "gii-toc.xml"
     if not catalogue.is_file():
-        _save(catalogue, fetch(CATALOGUE_URL))
+        content = fetch(CATALOGUE_URL)
+        # A maintenance page also arrives without an error, and would be read again on every run.
+        if not law_order(content.decode("utf-8", errors="replace")):
+            raise OSError(f"{CATALOGUE_URL} lists no laws")
+        _save(catalogue, content)
 
+    order = law_order(catalogue.read_text(encoding="utf-8"))
     result, seen, size, failures = Collection(), set[str](), 0, 0
-    for name in law_order(catalogue.read_text(encoding="utf-8")):
+    result.skipped = {name: NOT_LISTED for name in MAJOR_LAWS if name not in order}
+    for name in order:
         if len(result.texts) >= target or size >= limit_bytes:
             break
         try:
@@ -203,7 +212,7 @@ def collect(fetch: Fetch, cache: Path, target: int, limit_bytes: int) -> Collect
         except (zipfile.BadZipFile, ET.ParseError) as error:
             result.skipped[name] = str(error)
             continue
-        except OSError as error:
+        except (OSError, HTTPException) as error:  # the second: cut off halfway
             result.skipped[name] = str(error)
             failures += 1
             if failures == MAX_FAILURES_IN_A_ROW:
@@ -222,7 +231,12 @@ def collect(fetch: Fetch, cache: Path, target: int, limit_bytes: int) -> Collect
 
 
 def fetch(cache: Path = CACHE, manifest: Path = MANIFEST) -> None:
-    found = collect(fetch_url, cache, TARGET, LIMIT_BYTES)
+    try:
+        found = collect(fetch_url, cache, TARGET, LIMIT_BYTES)
+    except (OSError, HTTPException) as error:
+        raise SystemExit(f"{error}. Laws already fetched are kept: run `fetch` again.") from None
+    if len(found.texts) < TARGET:
+        raise SystemExit(f"{len(found.texts)} passages, {TARGET} needed: nothing was replaced")
     _save(cache / "passages.json", json.dumps(found.texts, ensure_ascii=False).encode("utf-8"))
     content = {
         "source": CATALOGUE_URL,
@@ -296,9 +310,9 @@ def run(cache: Path = CACHE, reports: Path = REPORTS) -> None:
     today = date.today().isoformat()
     about = (
         f"# FAISS indexes on German law: {today}\n\n"
-        f"{len(corpus)} sections of the corpus, then passages of other federal laws "
-        f"(`eval/datasets/{MANIFEST.name}`), embedded with {MODEL}. {len(queries)} golden "
-        "questions. Produced by `make benchmark-indexes`; the vectors are not in the repository "
+        f"{len(corpus)} sections of the corpus, then passages of federal laws, some of "
+        f"them also in the corpus (`eval/datasets/{MANIFEST.name}`), embedded with {MODEL}. "
+        f"{len(queries)} golden questions. Produced by `make benchmark-indexes`; the vectors are not in the repository "
         "(`services/rag/domains/steuer/benchmark_laws.py` says how to compute them)."
     )
     out = reports / f"{today}-faiss-index-benchmark.md"

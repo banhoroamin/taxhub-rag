@@ -1,6 +1,6 @@
 # FAISS indexes on German law: 2026-12-22
 
-475 sections of the corpus, then passages of other federal laws (`eval/datasets/faiss-benchmark-laws.json`), embedded with BAAI/bge-m3. 110 golden questions. Produced by `make benchmark-indexes`; the vectors are not in the repository (`services/rag/domains/steuer/benchmark_laws.py` says how to compute them).
+475 sections of the corpus, then passages of federal laws, some of them also in the corpus (`eval/datasets/faiss-benchmark-laws.json`), embedded with BAAI/bge-m3. 110 golden questions. Produced by `make benchmark-indexes`; the vectors are not in the repository (`services/rag/domains/steuer/benchmark_laws.py` says how to compute them).
 
 FAISS 1.16.1. HNSW: 16 neighbours, `efConstruction` 100. IVF: about √n groups. Recall is the share of the exact top 12 or 25 that is returned, lowest to highest over the builds. Queries run one at a time on one core; building uses all of them. Size is the index in memory, vectors included.
 
@@ -57,7 +57,7 @@ FAISS 1.16.1. HNSW: 16 neighbours, `efConstruction` 100. IVF: about √n groups.
 - **At 5,000 passages it starts to differ, in microseconds.** HNSW at `efSearch` 100 takes 0.19 ms
   instead of 0.46 and loses about 1% of the neighbours. At 400 it is slower than comparing
   everything.
-- **At 50,000 an index is about 4 to 6 times faster, at a small loss.** HNSW takes 1.20 ms at `efSearch`
+- **At 50,000 an index is almost 4 to 6 times faster, at a small loss.** HNSW takes 1.20 ms at `efSearch`
   400 (at least 0.992 of the top 25) and 0.69 ms at 200 (at least 0.976), where the exact search
   takes 4.46 ms. The exact time grows with the collection, about ten times for ten times the
   passages; the HNSW time only doubles.
@@ -80,8 +80,14 @@ What this does not say:
 
 - Recall here means "the same passages as the exact search", not "the right passages". No golden
   question was scored for its answer.
+- The collection contains some passages twice. Laws of the corpus (UStG, AO, EStG, ...) were
+  downloaded too, and 148 of its 475 sections have a nearly identical copy among the 50,000. The
+  copies fill 1.8 of the exact top 25 on average, in 72 of the 110 questions. Measured again without
+  them (49,855 passages), the lowest recall of the top 25 is 0.990 instead of 0.992 at `efSearch`
+  400, and 0.972 instead of 0.976 at 200: the conclusions hold, the third decimal does not.
 - One laptop, one embedding model, 110 questions mostly about tax. Between two runs the recalls were
-  identical and the median times differed by at most 13%; the p95 times moved much more, up to
+  identical and the median times differed by at most 13%, on a machine with
+  little else to do (45% on one setting when other programs ran); the p95 times moved much more, up to
   almost four times for IVF, and should not be compared closely.
 - No visibility filter: FAISS was searched without one, and filtering changes the behaviour of an
   approximate index.

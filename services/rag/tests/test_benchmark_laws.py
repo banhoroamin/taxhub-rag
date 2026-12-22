@@ -3,17 +3,23 @@
 from __future__ import annotations
 
 import io
+import json
 import zipfile
+from http.client import IncompleteRead
 from pathlib import Path
 
 import numpy as np
 import pytest
 
+from domains.steuer import benchmark_laws
 from domains.steuer.benchmark_laws import (
     CATALOGUE_URL,
     MAJOR_LAWS,
+    NOT_LISTED,
+    Collection,
     collect,
     embed,
+    fetch,
     law_order,
     law_url,
     passages,
@@ -71,6 +77,11 @@ def three_laws() -> dict[str, bytes]:
         name: zipped(law(norm("§ 1", f"(1) {name} {FILLER}", f"(2) {name} {FILLER}")))
         for name in ("hgb", "bgb", "xyz")
     }
+
+
+def unreadable(result: Collection) -> dict[str, str]:
+    """Skipped although the catalogue lists them: the small catalogues here lack most major laws."""
+    return {name: why for name, why in result.skipped.items() if why != NOT_LISTED}
 
 
 def test_one_passage_per_absatz_with_spaces_between_list_items() -> None:
@@ -145,19 +156,58 @@ def test_an_unreadable_law_is_skipped_and_named(tmp_path: Path, content: bytes) 
     site = Site(three_laws() | {"hgb": content})
     result = collect(site, tmp_path, target=100, limit_bytes=ROOM)
     assert sorted(entry.name for entry in result.laws) == ["bgb", "xyz"]
-    assert list(result.skipped) == ["hgb"]
+    assert list(unreadable(result)) == ["hgb"]
 
 
-def test_a_law_the_site_refuses_is_skipped_and_named(tmp_path: Path) -> None:
+@pytest.mark.parametrize("error", [OSError("404"), IncompleteRead(b"half")])
+def test_a_law_that_does_not_arrive_is_skipped_and_named(tmp_path: Path, error: Exception) -> None:
     site = Site(three_laws())
 
-    def fetch(url: str) -> bytes:
+    def get(url: str) -> bytes:
         if url == law_url("hgb"):
-            raise OSError("404")
+            raise error
         return site(url)
 
-    result = collect(fetch, tmp_path, target=100, limit_bytes=ROOM)
-    assert result.skipped == {"hgb": "404"}
+    result = collect(get, tmp_path, target=100, limit_bytes=ROOM)
+    assert unreadable(result) == {"hgb": str(error)}
+    assert [entry.name for entry in result.laws] == ["bgb", "xyz"]
+
+
+def test_a_major_law_the_catalogue_no_longer_lists_is_named(tmp_path: Path) -> None:
+    result = collect(Site(three_laws()), tmp_path, target=100, limit_bytes=ROOM)
+    assert set(result.skipped) == set(MAJOR_LAWS) - {"bgb", "hgb"}
+
+
+def test_a_page_that_is_no_catalogue_is_not_kept(tmp_path: Path) -> None:
+    with pytest.raises(OSError, match="lists no laws"):
+        collect(lambda url: b"<html>Wartung</html>", tmp_path, target=3, limit_bytes=ROOM)
+    result = collect(Site(three_laws()), tmp_path, target=3, limit_bytes=ROOM)
+    assert len(result.texts) == 3  # the next run asks again
+
+
+def test_too_few_passages_replace_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(benchmark_laws, "fetch_url", Site(three_laws()))
+    manifest, kept = tmp_path / "laws.json", tmp_path / "passages.json"
+    monkeypatch.setattr(benchmark_laws, "TARGET", 6)
+    fetch(tmp_path, manifest)
+    before = manifest.read_bytes(), kept.read_bytes()
+    assert json.loads(before[0])["passages"] == 6
+
+    monkeypatch.setattr(benchmark_laws, "TARGET", 7)
+    with pytest.raises(SystemExit, match="6 passages, 7 needed"):
+        fetch(tmp_path, manifest)
+    assert (manifest.read_bytes(), kept.read_bytes()) == before
+
+
+def test_a_site_that_is_down_ends_fetch_with_a_message(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def down(url: str) -> bytes:
+        raise OSError("unreachable")
+
+    monkeypatch.setattr(benchmark_laws, "fetch_url", down)
+    with pytest.raises(SystemExit, match="unreachable"):
+        fetch(tmp_path, tmp_path / "laws.json")
 
 
 def test_a_site_that_is_down_stops_the_collection(tmp_path: Path) -> None:
