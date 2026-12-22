@@ -13,7 +13,7 @@ from rag.ingest.chunking import Chunk
 from rag.lang import Language
 from rag.retrieval.bm25 import BM25Index, Hit
 from rag.retrieval.dense import DenseHit, DenseIndex
-from rag.retrieval.hybrid import DEPTH, Fuse, HybridHit, HybridIndex, rrf, scores
+from rag.retrieval.hybrid import DEPTH, Fuse, HybridHit, HybridIndex, citing, rrf, scores
 from rag.retrieval.tokenizer import Tokenizer
 
 BOTH = pytest.mark.parametrize("fuse", [rrf, scores])
@@ -93,6 +93,27 @@ def test_equal_scores_in_a_leg_count_in_full() -> None:
 
 def test_ties_keep_bm25_first() -> None:
     assert ids(rrf(lexical(x=1), dense(y=1))) == ["x", "y"]
+
+
+def cited(*tokens: str) -> list[Hit]:
+    best = Hit(chunk("law"), 9, dict.fromkeys(tokens, 1.0))
+    return [best, *lexical(other=8, last=1)]
+
+
+@BOTH
+def test_a_cited_paragraph_comes_first(fuse: Fuse) -> None:
+    meaning = dense(other=0.9, more=0.5, law=0.1)
+    assert ids(fuse(cited("para:19"), meaning))[0] == "other"
+    plain, hits = fuse(cited("para:19"), meaning), citing(fuse)(cited("para:19"), meaning)
+    assert ids(hits) == ["law", *(id for id in ids(plain) if id != "law")]
+    assert [hit.cited for hit in hits] == [True, False, False, False]
+
+
+@BOTH
+def test_without_a_matched_reference_nothing_moves(fuse: Fuse) -> None:
+    meaning = dense(other=0.9, more=0.5, law=0.1)
+    assert citing(fuse)(cited("word"), meaning) == fuse(cited("word"), meaning)
+    assert citing(fuse)([], meaning) == fuse([], meaning)
 
 
 def bm25(chunks: list[Chunk]) -> BM25Index:

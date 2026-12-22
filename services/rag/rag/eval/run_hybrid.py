@@ -1,7 +1,8 @@
-"""Run the four fusion candidates over the golden dataset, for ``rag.eval.retrieval`` to score.
+"""Run every fusion candidate over the golden dataset, for ``rag.eval.retrieval`` to score.
 
 Writes ``hybrid-<candidate>`` to ``eval/runs/``: two ways to fuse BM25 with dense retrieval
-(:mod:`rag.retrieval.hybrid`), each on the two variants of what is embedded. Each case is searched
+(:mod:`rag.retrieval.hybrid`), each on the two variants of what is embedded, and the same four with
+the rule that a cited paragraph comes first (``-cited``). Each case is searched
 as its audience (ADR 0006). ``rag.eval.fusion_check`` picks one by a rule fixed in advance.
 
 Usage:
@@ -27,18 +28,21 @@ from rag.eval.run_dense import DESCRIPTIONS, vector_of
 from rag.ingest.chunking import Chunk
 from rag.retrieval.bm25 import BM25Index
 from rag.retrieval.dense import DenseIndex
-from rag.retrieval.hybrid import DEPTH, Fuse, HybridIndex, rrf, scores
+from rag.retrieval.hybrid import DEPTH, Fuse, HybridIndex, citing, rrf, scores
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 TOP = 25
 
-CANDIDATES: dict[str, tuple[Fuse, str]] = {
+PLAIN: dict[str, tuple[Fuse, str]] = {
     "rrf-text": (rrf, "text"),
     "rrf-header": (rrf, "header"),
     "scores-text": (scores, "text"),
     "scores-header": (scores, "header"),
 }
 """From the simplest: fusion method and embedded variant."""
+CITED = {f"{name}-cited": (citing(fuse), variant) for name, (fuse, variant) in PLAIN.items()}
+"""The same with one more rule, only considered if every plain one loses references."""
+CANDIDATES = PLAIN | CITED
 
 
 def hybrid_index(
@@ -56,7 +60,7 @@ def hybrid_run(
     cases: Sequence[Case],
     vectors: Vectors,
 ) -> dict[str, Any]:
-    fuse, variant = CANDIDATES[name]
+    variant = CANDIDATES[name][1]
     results = {
         case.id: [
             {"id": hit.chunk.id, "score": round(hit.score, 4)}
@@ -72,7 +76,7 @@ def hybrid_run(
     return {
         "system": f"hybrid-{name}",
         "description": f"BM25 and {MODEL} ({DESCRIPTIONS[variant]}), {DEPTH} passages each, fused "
-        f"by {fuse.__name__} (rag/retrieval/hybrid.py), each case searched as its audience",
+        f"as {name} (rag/retrieval/hybrid.py), each case searched as its audience",
         "corpus_version": corpus_fingerprint(chunks),
         "audience_filter": True,
         "results": results,

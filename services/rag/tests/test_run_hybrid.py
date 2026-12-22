@@ -1,4 +1,4 @@
-"""The four fusion candidates over the golden set, from the committed vectors."""
+"""The fusion candidates over the golden set, from the committed vectors."""
 
 from __future__ import annotations
 
@@ -16,7 +16,8 @@ CASES = load_cases(PACK.golden_set)
 
 
 def test_the_candidates_go_from_the_simplest() -> None:
-    assert list(CANDIDATES) == ["rrf-text", "rrf-header", "scores-text", "scores-header"]
+    plain = ["rrf-text", "rrf-header", "scores-text", "scores-header"]
+    assert list(CANDIDATES) == plain + [f"{name}-cited" for name in plain]
 
 
 @pytest.mark.parametrize("name", CANDIDATES)

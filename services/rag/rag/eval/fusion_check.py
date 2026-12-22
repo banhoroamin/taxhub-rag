@@ -8,7 +8,10 @@ The rule (docs/superpowers/specs/2026-12-22-hybrid-fusion-design.md):
 2. Among those left, from the simplest: a later candidate replaces the current choice only if it
    puts the right paragraph first for at least 3 more golden questions, without a lower mean
    reciprocal rank (MRR) of the paragraphs. Fewer is noise, and noise is no reason for complexity.
-3. If none is left, none is chosen.
+3. If none is left, the same four are judged again with one more rule: a paragraph the question
+   cites comes first (:func:`rag.retrieval.hybrid.citing`). The probe then says little, because
+   BM25 decides its first places by construction; step 2 decides.
+4. If none is left even then, none is chosen.
 
 Usage:
     python -m rag.eval.fusion_check    # → eval/reports/<date>-hybrid-fusion.md
@@ -33,7 +36,7 @@ from rag.eval.probe_references import probe_questions
 from rag.eval.retrieval import APP_CANDIDATES, score_case, span_metrics
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
-from rag.eval.run_hybrid import CANDIDATES, hybrid_index
+from rag.eval.run_hybrid import CITED, PLAIN, hybrid_index
 from rag.ingest.chunking import Chunk
 from rag.retrieval.dense import DenseIndex
 
@@ -153,12 +156,15 @@ def main() -> None:
     reference, row = measure("bm25", bm25, cases, probe)
     rows = [row]
     rows += [measure(f"dense-{v}", dense(v), cases, probe)[1] for v in ("text", "header")]
-    results = []
-    for name in CANDIDATES:
-        result, row = measure(name, hybrid(name), cases, probe)
-        results.append(result)
-        rows.append(row)
-    choice, reasons = choose(results, reference)
+    choice, reasons = None, list[str]()
+    for candidates in (PLAIN, CITED):
+        measured = [measure(name, hybrid(name), cases, probe) for name in candidates]
+        rows += [row for _, row in measured]
+        choice, said = choose([result for result, _ in measured], reference)
+        reasons += said
+        if choice:
+            break
+        reasons.append("None of these is left.")
 
     graded = sum(case.has_relevant_docs for case in cases)
     exact = sum(case.type == EXACT_REF for case in cases)
