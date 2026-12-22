@@ -93,11 +93,12 @@ def _fuse(
     in_lexical = {hit.chunk.id: Leg(rank, hit) for rank, hit in enumerate(lexical, 1)}
     in_dense = {hit.chunk.id: Leg(rank, hit) for rank, hit in enumerate(dense, 1)}
     total: dict[str, float] = {}
+    chunks: dict[str, Chunk] = {}
     legs: tuple[Sequence[Hit | DenseHit], ...] = (lexical, dense)
     for hits in legs:
         for hit, earned in zip(hits, points(hits), strict=True):
+            chunks[hit.chunk.id] = hit.chunk
             total[hit.chunk.id] = total.get(hit.chunk.id, 0.0) + earned
-    chunks = {hit.chunk.id: hit.chunk for hit in (*lexical, *dense)}
     # Python's sort keeps the order of equals: BM25's list first, then the dense one.
     return [
         HybridHit(chunks[id], total[id], in_lexical.get(id), in_dense.get(id))
