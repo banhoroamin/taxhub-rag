@@ -82,11 +82,11 @@ def save_store(directory: Path, vectors: Vectors) -> None:
         "keys": keys,
     }
     directory.mkdir(parents=True, exist_ok=True)
-    _replace(directory / VECTORS, content)
-    _replace(directory / INDEX, (json.dumps(index, indent=1) + "\n").encode("utf-8"))
+    replace_file(directory / VECTORS, content)
+    replace_file(directory / INDEX, (json.dumps(index, indent=1) + "\n").encode("utf-8"))
 
 
-def _replace(path: Path, content: bytes) -> None:
+def replace_file(path: Path, content: bytes) -> None:
     """Write next to the file, then rename: an interrupted write cannot leave half a file."""
     temporary = path.with_name(path.name + ".tmp")
     temporary.write_bytes(content)

@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-hybrid eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -32,6 +32,11 @@ check-corpus:
 # TAXHUB_COMPUTE_HOST, an ssh name or "local". Commit the result: CI fails when it is out of date.
 embed:
 	cd $(RAG) && uv run python -m rag.embed
+
+# Compute the reranker's missing scores, on the same machine. Run `make embed` first: the passages to
+# score are the best ones of the hybrid, so any change to corpus, tokenizer or fusion needs this too.
+rerank:
+	cd $(RAG) && uv run python -m rag.rerank
 
 # Score BM25 against the golden dataset: the Python index, each case searched as its audience, next
 # to the app's TypeScript index and to the Python one without the audience filter.

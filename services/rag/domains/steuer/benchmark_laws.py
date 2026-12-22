@@ -34,11 +34,11 @@ from pathlib import Path
 import numpy as np
 from numpy.typing import NDArray
 
+from rag.compute import HOST_VARIABLE, ComputeError
 from rag.domain import active_pack
-from rag.embed.__main__ import HOST_VARIABLE
 from rag.embed.inputs import MODEL, embedded_text, key
 from rag.embed.store import StoreError, load_store
-from rag.embed.update import UpdateError, compute_on, update
+from rag.embed.update import compute_on, update
 from rag.eval.dataset import load_cases
 from rag.eval.index_benchmark import Row, benchmark, render
 from rag.ingest.chunking import chunk_corpus
@@ -268,7 +268,7 @@ def embed(cache: Path = CACHE) -> None:
         raise SystemExit(f"set {HOST_VARIABLE} to the ssh name of the compute machine, or to local")
     try:
         added, removed = update(cache / "vectors", needed, compute_on(host))
-    except (StoreError, UpdateError) as error:
+    except (StoreError, ComputeError) as error:
         raise SystemExit(f"{error}. The passages are kept: run `embed` again.") from None
     print(f"{len(needed)} vectors needed: {added} added, {removed} removed")
 
