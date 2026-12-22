@@ -20,21 +20,20 @@ Usage:
 
 from __future__ import annotations
 
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Sequence
 from datetime import date
 from pathlib import Path
-from statistics import mean
 
 import numpy as np
 
 from rag.domain import PUBLIC, VISIBLE_TO, active_pack
 from rag.embed.inputs import embedded_text
 from rag.embed.store import load_store
-from rag.eval.dataset import Case, load_cases
-from rag.eval.metrics import collapse_to_documents
-from rag.eval.probe_references import probe_questions, section_named
-from rag.eval.retrieval import APP_CANDIDATES, score_case, span_metrics
+from rag.eval.dataset import load_cases
+from rag.eval.measure import Result, Search, measure
+from rag.eval.probe_references import EXACT_REF, name_sections, probe_questions
+from rag.eval.report import write_report
+from rag.eval.retrieval import APP_CANDIDATES
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import CITED, PLAIN, hybrid_index
@@ -43,25 +42,6 @@ from rag.retrieval.dense import DenseIndex
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 MARGIN = 3
-EXACT_REF = "exact_ref"
-
-type Search = Callable[[str, str, str], list[Chunk]]
-"""Passages, best first, for the words BM25 reads, the question whose vector is used, and an
-audience. The first two are the same, except where a question is reworded and has no vector."""
-
-
-@dataclass(frozen=True)
-class Result:
-    name: str
-    exact_ref: int
-    """``exact_ref`` golden cases with the right document first."""
-    probe_documents: int
-    probe_sections: int
-    """Probe questions with the right document, and the right Absatz, first."""
-    paragraphs: int
-    """Golden cases with an expected paragraph first."""
-    mrr: float
-    """Of the expected paragraphs."""
 
 
 def choose(results: Sequence[Result], bm25: Result) -> tuple[str | None, list[str]]:
@@ -95,55 +75,19 @@ def choose(results: Sequence[Result], bm25: Result) -> tuple[str | None, list[st
     return (chosen.name if chosen else None), reasons
 
 
-def name_sections(cases: Sequence[Case], chunks: Sequence[Chunk]) -> list[tuple[Case, str]]:
-    """The golden questions about a statute, each naming its section and not the Absatz.
-
-    An approximation: the reworded questions have no vector, so dense retrieval gets the original
-    one. Shown in the report, not used by the rule: it was added after the rule was written.
-    """
-    by_id = {chunk.id: chunk for chunk in chunks}
-    named = []
-    for case in cases:
-        if case.type != EXACT_REF:
-            texts = [section_named(case.question, by_id[span]) for span in case.expected_spans]
-            named += [(case, text) for text in texts if text][:1]
-    return named
-
-
-def measure(
-    name: str,
-    search: Search,
-    cases: Sequence[Case],
-    probe: Sequence[tuple[Chunk, str]],
-    named: Sequence[tuple[Case, str]],
-) -> tuple[Result, str]:
-    """The numbers the rule needs, and the row of the report."""
-    graded = [case for case in cases if case.has_relevant_docs]
-    found = {case.id: search(case.question, case.question, case.audience) for case in graded}
-    ids = {id: [chunk.id for chunk in chunks] for id, chunks in found.items()}
-    documents = {c.id: score_case(c, collapse_to_documents(ids[c.id])) for c in graded}
-    spans = [span_metrics(case, ids[case.id]) for case in graded if case.expected_spans]
-    first = [(wanted, search(question, question, "client")[0]) for wanted, question in probe]
-    result = Result(
-        name,
-        exact_ref=int(sum(documents[c.id]["Hit@1"] for c in graded if c.type == EXACT_REF)),
-        probe_documents=sum(want.document_id == got.document_id for want, got in first),
-        probe_sections=sum(want.id == got.id for want, got in first),
-        paragraphs=int(sum(span["Hit@1"] for span in spans)),
-        mrr=mean(span["MRR"] for span in spans),
+def table_row(result: Result) -> str:
+    cells = (
+        result.documents,
+        result.paragraphs,
+        f"{result.mrr:.3f}",
+        f"{result.recall5:.3f}",
+        result.exact_ref,
+        result.probe_documents,
+        result.probe_sections,
+        result.named,
+        f"{result.chars12:,.0f}",
     )
-    sections = sum(
-        search(text, case.question, case.audience)[0].id in case.expected_spans
-        for case, text in named
-    )
-    chars = mean(sum(len(c.text) for c in found[case.id][:APP_CANDIDATES]) for case in graded)
-    recall = mean(span["Recall@5"] for span in spans)
-    row = (
-        f"| `{name}` | {int(sum(m['Hit@1'] for m in documents.values()))} | {result.paragraphs} "
-        f"| {result.mrr:.3f} | {recall:.3f} | {result.exact_ref} | {result.probe_documents} "
-        f"| {result.probe_sections} | {sections} | {chars:,.0f} |"
-    )
-    return result, row
+    return f"| `{result.name}` | {' | '.join(map(str, cells))} |"
 
 
 def main() -> None:
@@ -180,14 +124,14 @@ def main() -> None:
 
         return search
 
-    reference, row = measure("bm25", bm25, cases, probe, named)
-    rows = [row]
-    rows += [measure(f"dense-{v}", dense(v), cases, probe, named)[1] for v in ("text", "header")]
+    reference = measure("bm25", bm25, cases, probe, named)
+    results = [reference]
+    results += [measure(f"dense-{v}", dense(v), cases, probe, named) for v in ("text", "header")]
     choice, reasons = None, list[str]()
     for candidates in (PLAIN, CITED):
         measured = [measure(name, hybrid(name), cases, probe, named) for name in candidates]
-        rows += [row for _, row in measured]
-        choice, said = choose([result for result, _ in measured], reference)
+        results += measured
+        choice, said = choose(measured, reference)
         reasons += said
         if choice:
             break
@@ -211,7 +155,7 @@ def main() -> None:
         f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
         f"Characters in top {APP_CANDIDATES} |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
-        *rows,
+        *map(table_row, results),
         "",
         "## The rule, applied",
         "",
@@ -220,7 +164,7 @@ def main() -> None:
         f"**Chosen: {f'`{choice}`' if choice else 'none'}.**",
     ]
     out = REPO_ROOT / "eval" / "reports" / f"{date.today().isoformat()}-hybrid-fusion.md"
-    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_report(out, "\n".join(lines) + "\n")
     print("\n".join(lines))
     print(out)
 

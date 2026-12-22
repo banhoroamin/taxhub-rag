@@ -18,11 +18,14 @@ import re
 from collections.abc import Sequence
 
 from rag.domain import VISIBLE_TO, active_pack
+from rag.eval.dataset import Case
 from rag.eval.run_bm25 import build_index
 from rag.ingest.chunking import Chunk
 
 _ABSATZ = re.compile(r"Abs\. (\d+[a-z]?)( \S+)$")
 CANDIDATES = 12
+EXACT_REF = "exact_ref"
+"""The golden cases that cite a paragraph."""
 SPELLINGS = {
     "Abs. 3": r"Abs. \1\2",
     "Absatz 3": r"Absatz \1\2",
@@ -48,6 +51,21 @@ def section_named(question: str, expected: Chunk) -> str | None:
     if not _ABSATZ.search(expected.citation):
         return None
     return f"{question} ({' '.join(_ABSATZ.sub(r'\2', expected.citation).split())})"
+
+
+def name_sections(cases: Sequence[Case], chunks: Sequence[Chunk]) -> list[tuple[Case, str]]:
+    """The golden questions about a statute, each naming its section and not the Absatz.
+
+    An approximation: the reworded questions have no vector, so dense retrieval gets the original
+    one. Shown in the report, not used by the rule: it was added after the rule was written.
+    """
+    by_id = {chunk.id: chunk for chunk in chunks}
+    named = []
+    for case in cases:
+        if case.type != EXACT_REF:
+            texts = [section_named(case.question, by_id[span]) for span in case.expected_spans]
+            named += [(case, text) for text in texts if text][:1]
+    return named
 
 
 def main() -> None:
