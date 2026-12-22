@@ -272,7 +272,7 @@ Tasks:
 5. [x] **Reranker:** local cross-encoder `BAAI/bge-reranker-v2-m3`, top-30 → top-6. *Measured*
    (`eval/reports/2026-12-22-reranker.md`, ADR 0015): alone it is no better than the hybrid; averaged
    with the fused score, the right paragraph is first for 74 of 98 questions (hybrid: 65). Six
-   passages now hold as many expected paragraphs as twelve did; whether the model gets six is decided
+   passages now hold almost as many expected paragraphs (120 of 141) as twelve did (122); whether the model gets six is decided
    by a generation eval (Phase 3).
 6. **Query transformation** (each measured separately, keep only what helps):
    multi-query (3 reformulations), HyDE, colloquial-to-legal rewriting

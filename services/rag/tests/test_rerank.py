@@ -119,3 +119,11 @@ def test_short_lists_and_a_first_passage_bm25_did_not_find(order: Order) -> None
     assert rerank([], None, order) == []
     assert ids(rerank([hit("a")], [-3.0], order)) == ["a"]
     assert ids(rerank([hit("a", lexical=False), hit("b", 0.2)], [2.0, 1.0], order)) == ["a", "b"]
+
+
+@ORDERS
+@pytest.mark.parametrize("broken", [float("nan"), float("inf")])
+def test_a_score_that_is_not_a_number_is_an_error(order: Order, broken: float) -> None:
+    """Sorting with it would silently give a wrong order."""
+    with pytest.raises(ValueError, match="not a finite"):
+        rerank([hit("a"), hit("b"), hit("c")], [1.0, broken, 3.0], order)

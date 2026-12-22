@@ -21,6 +21,7 @@ model that answers, never by a threshold on this number.
 
 from __future__ import annotations
 
+import math
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
 
@@ -60,6 +61,8 @@ def rerank(
         ]
     if len(scores) != len(hits):
         raise ValueError(f"{len(scores)} scores for {len(hits)} passages")
+    if not all(math.isfinite(score) for score in scores):
+        raise ValueError("a score is not a finite number")
     return order(hits, scores)
 
 

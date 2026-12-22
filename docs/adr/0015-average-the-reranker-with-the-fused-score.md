@@ -41,8 +41,8 @@ How its score should be used was open: alone, or together with what the hybrid a
 - A second model to run: a third of a second per question on a laptop graphics card, 1.2 seconds at the
   95th percentile. Whether the service can afford it without a graphics card is still to be measured.
 - When the reranker cannot be reached, the hybrid's order is used as it is.
-- The app still sends 12 passages. Six reranked ones hold as many expected paragraphs, but that
-  change needs a generation eval.
+- The app still sends 12 passages. Six reranked ones hold almost as many expected paragraphs (120 of
+  141 against 122), but that change needs a generation eval.
 - The score is averaged after stretching, so it is relative to its question. Like the fused score, it is
   never a refusal threshold.
 - Any change to the corpus, the tokenizer or the fusion changes some of the 30: run `make embed`, then
