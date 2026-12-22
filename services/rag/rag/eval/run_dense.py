@@ -40,7 +40,7 @@ CHROMA = f"Chroma {chromadb.__version__}, HNSW ef_search={SEARCH_EF} (rag/retrie
 DESCRIPTIONS = {"text": "section text alone", "header": "citation and title before the text"}
 
 
-def _vector(vectors: Vectors, text: str, what: str) -> Vector:
+def vector_of(vectors: Vectors, text: str, what: str) -> Vector:
     try:
         return vectors[key(text)]
     except KeyError:
@@ -57,7 +57,7 @@ def dense_run(
 ) -> dict[str, Any]:
     """Exact search, or Chroma kept in ``chroma_dir`` (rebuilt there when stale)."""
     rows = np.array(
-        [_vector(vectors, embedded_text(c, variant), f"section {c.id}") for c in chunks]
+        [vector_of(vectors, embedded_text(c, variant), f"section {c.id}") for c in chunks]
     )
     index: VectorSearch
     if chroma_dir is None:
@@ -69,7 +69,7 @@ def dense_run(
         case.id: [
             {"id": hit.chunk.id, "score": round(hit.score, 4)}
             for hit in index.search(
-                _vector(vectors, case.question, f"question {case.id}"),
+                vector_of(vectors, case.question, f"question {case.id}"),
                 VISIBLE_TO[case.audience],
                 TOP,
             )
