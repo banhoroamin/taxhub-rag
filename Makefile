@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-chunking review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed eval-retrieval eval-dense eval-chroma eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -64,6 +64,11 @@ eval-chroma:
 		--baseline ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/bm25-py.json
 	cd $(RAG) && uv run python -m rag.eval.chroma_check
+
+# FAISS index types on 50,000 passages of German law (ADR 0005). Needs the vectors computed first:
+# see services/rag/domains/steuer/benchmark_laws.py.
+benchmark-indexes:
+	cd $(RAG) && uv run python -m domains.steuer.benchmark_laws run
 
 # Chunking benchmark (ROADMAP Phase 1): the same BM25 over five ways of cutting the corpus and two combinations, scored
 # side by side in one report (eval/reports/<date>-retrieval-chunk-structural.md; the committed

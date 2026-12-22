@@ -18,6 +18,11 @@ uv run python -m rag.embed                # vectors of new texts (needs TAXHUB_C
 uv run python -m rag.eval.run_dense       # dense retrieval, from the committed vectors
 uv run python -m rag.eval.run_dense --store chroma   # the same through Chroma (.cache/chroma/)
 uv run python -m rag.eval.chroma_check    # Chroma against exact search, and timing
+
+# FAISS index types on 50,000 passages of German law (ADR 0005). Texts and vectors stay in .cache/.
+uv run python -m domains.steuer.benchmark_laws fetch   # download the laws (about 30 MB, 7 min)
+uv run python -m domains.steuer.benchmark_laws embed   # their vectors (needs TAXHUB_COMPUTE_HOST)
+uv run python -m domains.steuer.benchmark_laws run     # measure → eval/reports/
 ```
 
 From the repository root, `make eval-retrieval` scores this BM25 next to the app's

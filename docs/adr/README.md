@@ -13,7 +13,7 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0002](0002-python-rag-core.md) | Python service for the RAG core, Next.js for the UI | D1 | Accepted |
 | [0003](0003-keep-bm25-as-hybrid-leg.md) | Keep BM25 as a first-class leg of hybrid retrieval | D4 | Accepted |
 | [0004](0004-local-embedding-model.md) | Local embedding model (`BAAI/bge-m3`) | D2 | Accepted, to be confirmed by the Phase 2 benchmark |
-| [0005](0005-vector-store-chroma-faiss-benchmark.md) | Chroma in the app, FAISS as a benchmark | D3 | Accepted, to be confirmed by the Phase 2 benchmark |
+| [0005](0005-vector-store-chroma-faiss-benchmark.md) | Chroma in the app, FAISS as a benchmark | D3 | Accepted |
 | [0006](0006-two-audience-profiles.md) | One assistant, two audience profiles (client and staff) | D6 | Accepted |
 | [0007](0007-generic-core-and-domain-packs.md) | A domain-agnostic RAG core, with tax law as the first domain pack | D7 | Accepted |
 | [0008](0008-import-sources-to-markdown.md) | Official sources are imported into Markdown, not parsed at index time | Phase 1 | Accepted |
