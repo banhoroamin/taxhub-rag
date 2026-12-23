@@ -131,3 +131,22 @@ def test_the_vocabulary_comes_from_the_rules() -> None:
 def test_german_works_without_any_domain_vocabulary() -> None:
     tokens = Tokenizer(TokenizerRules(language=GERMAN)).tokenize("Die Prüfungen für Ärzte")
     assert tokens == ["pruef", "aerz"]
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Steuerschuld nach § 13b Abs. 2 UStG bei Mobilfunkgeräten",
+        "Steuerschuld (§§ 14, 14a UStG; § 5 AO) bei Mobilfunkgeräten",
+        "Steuerschuld §§ 19 Absatz 1 Satz 2 bei Mobilfunkgeräten",
+    ],
+)
+def test_references_can_be_taken_out_of_a_text(tok: Tokenizer, text: str) -> None:
+    without = tok.without_references(text)
+    assert not tok.references(without)
+    assert "Steuerschuld" in without and "Mobilfunkgeräten" in without
+
+
+def test_a_text_without_references_stays_as_it_is(tok: Tokenizer) -> None:
+    text = "Muss ich auf 20.000 Euro\nSteuer zahlen?"
+    assert tok.without_references(text) == text
