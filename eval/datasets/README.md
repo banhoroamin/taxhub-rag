@@ -110,3 +110,11 @@ also decided the two open points: q079 expects E-Rechnung-2024 Rn. 60 next to Go
 23 give the 250 Euro threshold only as an exemption from the E-Rechnung obligation, while the
 reduced Pflichtangaben of § 33 UStDV stay out of the corpus. Both stay reviewed: the changes are
 the owner's own decisions. Every case in the set is `reviewed: true` again.
+
+## The rewriting trial
+
+`rewrite-trial.jsonl` holds 12 invented questions, each with the public passages that answer it. They
+serve one purpose: choosing the model that rewrites questions, and adjusting its prompts, without
+touching the golden set. They were written on 2026-12-23, before any model had seen them, and a test
+checks that none shares five words in a row with a golden question. They are not a quality measure:
+12 questions, drafted by a model from the corpus, not reviewed by an expert.
