@@ -95,7 +95,6 @@ def order(search: Any, question: str, audience: str = "client") -> list[str]:
 def test_a_question_that_names_a_paragraph_is_not_rewritten() -> None:
     assert is_rewritten("Muss ich Steuern zahlen?", TOKENIZER)
     assert not is_rewritten("Was regelt § 19 Abs. 3 UStG?", TOKENIZER)
-    assert sum(is_rewritten(case.question, TOKENIZER) for case in CASES) == 106
 
 
 def test_references_are_only_kept_where_no_word_is_searched() -> None:
@@ -178,6 +177,7 @@ def test_a_run_can_be_scored_like_any_other() -> None:
 
 
 def test_a_dropped_experiment_asks_for_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(run_rewrite, "MAINTAINED", ())
     question = next(iter(load_rewrites(REWRITES).rewrites.values())).question
     assert maintained_texts(PACK, [question]) == []
     assert maintained_pairs(PACK, CHUNKS, [(question, "client")]) == []

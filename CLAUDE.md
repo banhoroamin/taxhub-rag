@@ -161,7 +161,7 @@ by default, where clear matches look the same.
 model put no more right paragraphs first than the reranker alone. `rewrites.json` is a record, not
 maintained: a changed golden question does not need `make rewrite`. To measure again (better model,
 other weights), fill `MAINTAINED` in `rag/rewrite/inputs.py`, then `make rewrite embed rerank`, and
-empty it again if nothing passes. Never tune the prompts on the golden set; that is what
+empty it again if nothing passes and run `make embed rerank`, which then remove what was added. Never tune the prompts on the golden set; that is what
 `eval/datasets/rewrite-trial.jsonl` is for.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`

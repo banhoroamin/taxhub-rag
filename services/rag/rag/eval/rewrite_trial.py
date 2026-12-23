@@ -181,7 +181,9 @@ def main() -> None:
         f"{len(trial)} invented questions (`eval/datasets/rewrite-trial.jsonl`), away from the "
         "golden set. MRR of the right passage among the 30 the reranker would get, without the "
         f"reranker. The question searched alone: {mean(before):.3f}. A round is a version of the "
-        "prompts, the same for both models.",
+        "prompts, the same for both models. Versions: "
+        + ", ".join(f"`{model.name}` {model.digest}" for model in models)
+        + ".",
         "",
         "| Round | Model | Unusable (of 36) | Not German | "
         + " | ".join(f"`{name}`" for name in TECHNIQUES)

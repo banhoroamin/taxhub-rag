@@ -1,6 +1,6 @@
 # Which model rewrites questions: 2026-12-23
 
-12 invented questions (`eval/datasets/rewrite-trial.jsonl`), away from the golden set. MRR of the right passage among the 30 the reranker would get, without the reranker. The question searched alone: 0.542. A round is a version of the prompts, the same for both models.
+12 invented questions (`eval/datasets/rewrite-trial.jsonl`), away from the golden set. MRR of the right passage among the 30 the reranker would get, without the reranker. The question searched alone: 0.542. A round is a version of the prompts, the same for both models. Versions: `ministral-3:8b` 1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71, `qwen3.5:9B` 56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90.
 
 | Round | Model | Unusable (of 36) | Not German | `legal` | `hyde` | `multi` | Average |
 |---:|---|---:|---:|---:|---:|---:|---:|

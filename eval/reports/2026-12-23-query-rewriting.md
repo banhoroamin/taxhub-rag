@@ -86,7 +86,8 @@ What was searched for some questions:
 ## Reading
 
 **Questions are not rewritten.** With the reranker in place, all three techniques put the right
-paragraph first for 73 questions instead of 74, and none is better on both sides of the rule.
+paragraph first for 73 questions instead of 74, and none brings either of the two gains the rule
+asks for.
 
 - **They do bring in passages that were missing.** Among the 30 that reach the reranker there are 138
   of the 141 expected paragraphs with `multi`, 134 with `hyde` and 133 with `legal`, against 132
@@ -94,7 +95,7 @@ paragraph first for 73 questions instead of 74, and none is better on both sides
   of them with `multi`.
 - **Without the reranker, `multi` would have looked good:** 67 paragraphs first instead of 63 and 129
   expected paragraphs among the first 12 instead of 121, on the same hybrid. The reranker alone
-  already gives 74 and 127. Most of what rewriting repairs, it repairs too.
+  already gives 74 and 127, and repairs most of what `multi` repairs.
 - **What is gained is lost elsewhere.** `legal` gains 5 questions and loses 6, `hyde` 2 and 3, `multi`
   3 and 4. The losses are near misses: the right paragraph falls from place 1 to 2, 3 or 4, behind a
   neighbour on the same topic (§ 147 AO Abs. 4 before § 257 HGB Abs. 5 in q012). Half of the final
@@ -102,12 +103,13 @@ paragraph first for 73 questions instead of 74, and none is better on both sides
 - **`hyde` and `multi` are close to the second way to pass:** 4 more expected paragraphs among the
   first 12, where 5 were needed. They would still have failed, because they put fewer right paragraphs
   first and lower the MRR. The rule was written before the measurement and is not adjusted after it.
-- **The small model makes the mistakes one would fear.** Read before any score was known, 24 rewrites
-  contained the outdated limit of 22,000 euros, from the model's memory, for a question that says
-  105,000; a question about an unsigned mandate that became one about a missing tax return; and
-  invented deadlines in the paragraphs of `hyde`. The prompts forbid new amounts and paragraph
-  numbers; 27 `legal` answers contain paragraph numbers all the same. The code removes
-  numbers of paragraphs, not wrong amounts.
+- **The small model makes the mistakes one would fear.** 24 of the 318 rewrites were
+  read before any score was known. Among the mistakes: the outdated limit of 22,000 euros, from the
+  model's memory, in two rewrites of a question that says 105,000 (in 4 of all 318); a question about
+  an unsigned mandate that became one about a missing tax return; invented deadlines in a paragraph
+  of `hyde`. All prompts forbid paragraph numbers, and those of `legal` and `multi` new amounts; 27
+  `legal` answers contain paragraph numbers all the same. The code removes these numbers (of a list
+  like "§§ 14 und 14a" only the first), not wrong amounts.
 - **It is slow:** 1.4 to 3.7 seconds before the search starts, against a third of a second for the
   reranker.
 - **Smartphones (q027) is still not solved:** § 13b Abs. 2 moves from third to second with all three.
