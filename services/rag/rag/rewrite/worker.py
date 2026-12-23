@@ -109,6 +109,8 @@ def main(arguments: Sequence[str]) -> None:
         seconds[k] = time.perf_counter() - start
         if i % 20 == 0:
             print(f"{i} of {len(todo)} rewrites", flush=True)
+    # Ollama would keep the model on the card for minutes, where the embeddings need the room next.
+    call("/api/generate", {"model": model, "keep_alive": 0})
     answer = {"raws": raws, "seconds": seconds, "device": graphics_card()}
     Path(arguments[1]).write_text(json.dumps(answer), encoding="utf-8")
 

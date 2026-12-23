@@ -181,11 +181,15 @@ class FakeServer:
 
     def __init__(self, digest: str = MODEL.digest) -> None:
         self.digest, self.chats = digest, list[dict[str, Any]]()
+        self.unloaded = False
 
     def __call__(self, path: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
         if path == "/api/tags":
             return {"models": [{"name": MODEL.name, "digest": self.digest}]}
-        assert path == "/api/chat" and body is not None
+        if path == "/api/generate":
+            self.unloaded = body == {"model": MODEL.name, "keep_alive": 0}
+            return {}
+        assert path == "/api/chat" and body is not None and not self.unloaded
         self.chats.append(body)
         return {"message": {"content": raw(body["messages"][-1]["content"])}}
 
@@ -211,6 +215,7 @@ def test_requests_travel_unchanged(monkeypatch: pytest.MonkeyPatch) -> None:
     assert chat["think"] is False and chat["options"]["temperature"] == 0
     assert chat["format"]["properties"]["texts"]["minItems"] == 1
     assert len(server.chats) == 3  # one to warm up
+    assert server.unloaded  # the card is free for the embeddings
 
 
 def test_the_worker_refuses_another_version_of_the_model(monkeypatch: pytest.MonkeyPatch) -> None:
