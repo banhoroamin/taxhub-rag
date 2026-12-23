@@ -36,7 +36,7 @@ from rag.retrieval.hybrid import HybridHit, HybridIndex
 from rag.retrieval.rerank import DEPTH, rerank
 from rag.retrieval.rewriting import ALL, combine
 from rag.retrieval.tokenizer import Tokenizer
-from rag.rewrite.inputs import TECHNIQUES, Request, load_prompts, usable
+from rag.rewrite.inputs import MAINTAINED, TECHNIQUES, Request, load_prompts, usable
 from rag.rewrite.store import Rewrite, Stored, load_rewrites, rewrite_of
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -104,6 +104,46 @@ def load_rewriting(pack: DomainPack, index: HybridIndex, vectors: Vectors) -> Re
         raise SystemExit(f"pack {pack.name} needs [rewrite] and [tokenizer]")
     stored, prompts = load_rewrites(pack.rewrite_dir), load_prompts(pack.rewrite_dir)
     return Rewriting(index, Tokenizer(pack.tokenizer), vectors, stored, prompts)
+
+
+def maintained_texts(pack: DomainPack, questions: Sequence[str]) -> list[str]:
+    """What is searched for the rewrites of ``questions``: each text needs a vector. None
+    for a pack without rewriting."""
+    if not MAINTAINED or pack.rewrite_dir is None:
+        return []
+    if pack.tokenizer is None:
+        raise SystemExit(f"pack {pack.name} needs [tokenizer]")
+    stored, prompts = load_rewrites(pack.rewrite_dir), load_prompts(pack.rewrite_dir)
+    tokenizer = Tokenizer(pack.tokenizer)
+    return [
+        text
+        for technique in MAINTAINED
+        for question in questions
+        if is_rewritten(question, tokenizer)
+        for text in search_texts(
+            rewrite_of(stored, Request(technique, prompts[technique], question)), tokenizer
+        )
+    ]
+
+
+def maintained_pairs(
+    pack: DomainPack, chunks: Sequence[Chunk], asked: Sequence[tuple[str, str]]
+) -> list[Pair]:
+    """What the reranker reads after a search with rewrites, for each question and audience."""
+    if not MAINTAINED or pack.rewrite_dir is None:
+        return []
+    if pack.embeddings_dir is None:
+        raise SystemExit(f"pack {pack.name} has no [embeddings]")
+    vectors = load_store(pack.embeddings_dir)
+    index = hybrid_index(TOP_STAGE, build_index(pack)[0], chunks, vectors)
+    rewriting = load_rewriting(pack, index, vectors)
+    return [
+        Pair(question, embedded_text(hit.chunk, READING))
+        for technique in MAINTAINED
+        for question, audience in asked
+        if is_rewritten(question, rewriting.tokenizer)
+        for hit in rewriting.hits(technique, question, audience)
+    ]
 
 
 def rewritten_search(

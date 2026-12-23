@@ -1,8 +1,9 @@
 """Bring the reranker's scores in line with the hybrid's best passages (``make rerank``).
 
 Every question that is measured is searched as its audience, with both hybrids of ``STAGES``; each
-of their best 30 passages needs a score, in both readings. The vectors must be up to date first
-(``make embed``).
+of their best 30 passages needs a score, in both readings. So do the best passages of a
+search with rewrites (``rag.eval.run_rewrite``). The rewrites and vectors must be up to date first
+(``make rewrite``, ``make embed``).
 
 Usage:
     TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.rerank [--time]
@@ -25,6 +26,7 @@ from rag.eval.probe_references import name_sections, probe_questions
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import hybrid_index
+from rag.eval.run_rewrite import maintained_pairs
 from rag.ingest.chunking import Chunk
 from rag.rerank.inputs import READINGS, STAGES, Pair, key
 from rag.rerank.update import Answer, compute_on, update
@@ -75,12 +77,14 @@ def needed_pairs(
 ) -> dict[str, Pair]:
     """Every pair that needs a score, by key."""
     asked = list(asked)
-    return {
-        key(pair.question, pair.text): pair
+    pairs = [
+        pair
         for stage in STAGES
-        for pairs in question_pairs(pack, chunks, asked, stage)
-        for pair in pairs
-    }
+        for of_question in question_pairs(pack, chunks, asked, stage)
+        for pair in of_question
+    ]
+    pairs += maintained_pairs(pack, chunks, asked)
+    return {key(pair.question, pair.text): pair for pair in pairs}
 
 
 def timed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[list[Pair]]:
