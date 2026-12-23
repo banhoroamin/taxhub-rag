@@ -100,6 +100,12 @@ class Rewriting:
 
 
 def load_rewriting(pack: DomainPack, index: HybridIndex, vectors: Vectors) -> Rewriting:
+    if set(MAINTAINED) != set(TECHNIQUES):
+        raise SystemExit(
+            "rewriting was measured and dropped (ADR 0016); its vectors and scores are not kept. "
+            "To measure again: name every technique in MAINTAINED (rag/rewrite/inputs.py), then "
+            "`make rewrite embed rerank`"
+        )
     if pack.rewrite_dir is None or pack.tokenizer is None:
         raise SystemExit(f"pack {pack.name} needs [rewrite] and [tokenizer]")
     stored, prompts = load_rewrites(pack.rewrite_dir), load_prompts(pack.rewrite_dir)

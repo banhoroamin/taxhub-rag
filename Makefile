@@ -29,7 +29,7 @@ check-corpus:
 	cd $(RAG) && uv run python -m rag.ingest
 
 # Ask the language model for the missing rewrites of questions, on the same machine (Ollama). Before
-# `make embed` and `make rerank`, which need the texts.
+# `make embed` and `make rerank`, which need the texts. Only for the experiment of ADR 0016.
 rewrite:
 	cd $(RAG) && uv run python -m rag.rewrite
 
@@ -89,7 +89,8 @@ eval-hybrid:
 		--baseline ../../eval/runs/hybrid-scores-header-cited.json
 
 # Questions rewritten by a small local model before the search; whether and how is decided by a rule
-# fixed in advance (rag/eval/rewrite_check.py). No model needed: rewrites and scores are committed.
+# fixed in advance (rag/eval/rewrite_check.py). Dropped (ADR 0016): MAINTAINED in rag/rewrite/inputs.py
+# says how to measure it again.
 eval-rewrite:
 	npm --prefix $(WEB) run -s ingest
 	cd $(RAG) && uv run python -m rag.eval.run_rewrite

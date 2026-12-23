@@ -82,3 +82,46 @@ What was searched for some questions:
   - `legal`: Bis zu welchem Betrag können selbst erworbene Wirtschaftsgüter des Anlagevermögens im Jahr der Anschaffung oder Herstellung voll abgesetzt werden?
   - `hyde`: Die sofortige vollumfängliche Abschreibung von Wirtschaftsgütern des Anlagevermögens ist für abnutzbare bewegliche Wirtschaftsgüter des Umlaufvermögens oder bestimmte geringwertige Wirtschaftsgüter des Anlagevermögens unter den Voraussetzungen des § 6 Abs. 2 EStG möglich. Hierzu zählen insbesondere abnutzbare bewegliche Wirtschaftsgüter des Anlagevermögens mit einer Anschaffungs- oder Herstellungskosten von bis zu 1.000 Euro netto, die im selben Wirtschaftsjahr angeschafft oder hergestellt und selbst genutzt werden. Die Abschreibung erfolgt in voller Höhe im Jahr der Anschaffung oder Herstellung.
   - `multi`: Wie hoch darf der Wert eines Laptops sein, damit ich ihn im Jahr der Anschaffung komplett als Betriebsausgabe oder Werbungskosten absetzen kann? / Welche Wertgrenze gilt für die sofortige Abschreibung eines Laptops im Rahmen der steuerlichen Abzugsfähigkeit? / Abschreibungsgrenze Laptop sofort
+
+## Reading
+
+**Questions are not rewritten.** With the reranker in place, all three techniques put the right
+paragraph first for 73 questions instead of 74, and none is better on both sides of the rule.
+
+- **They do bring in passages that were missing.** Among the 30 that reach the reranker there are 138
+  of the 141 expected paragraphs with `multi`, 134 with `hyde` and 133 with `legal`, against 132
+  today. The two questions with nothing right in their 30 (q045, q058) get something with `hyde`, one
+  of them with `multi`.
+- **Without the reranker, `multi` would have looked good:** 67 paragraphs first instead of 63 and 129
+  expected paragraphs among the first 12 instead of 121, on the same hybrid. The reranker alone
+  already gives 74 and 127. Most of what rewriting repairs, it repairs too.
+- **What is gained is lost elsewhere.** `legal` gains 5 questions and loses 6, `hyde` 2 and 3, `multi`
+  3 and 4. The losses are near misses: the right paragraph falls from place 1 to 2, 3 or 4, behind a
+  neighbour on the same topic (§ 147 AO Abs. 4 before § 257 HGB Abs. 5 in q012). Half of the final
+  score is the fused one, and a rewrite moves it towards the general topic.
+- **`hyde` and `multi` are close to the second way to pass:** 4 more expected paragraphs among the
+  first 12, where 5 were needed. They would still have failed, because they put fewer right paragraphs
+  first and lower the MRR. The rule was written before the measurement and is not adjusted after it.
+- **The small model makes the mistakes one would fear.** Read before any score was known, 24 rewrites
+  contained the outdated limit of 22,000 euros, from the model's memory, for a question that says
+  105,000; a question about an unsigned mandate that became one about a missing tax return; and
+  invented deadlines in the paragraphs of `hyde`. The prompts forbid new amounts and paragraph
+  numbers; 27 `legal` answers contain paragraph numbers all the same. The code removes
+  numbers of paragraphs, not wrong amounts.
+- **It is slow:** 1.4 to 3.7 seconds before the search starts, against a third of a second for the
+  reranker.
+- **Smartphones (q027) is still not solved:** § 13b Abs. 2 moves from third to second with all three.
+  The Irish software subscription (q025) is solved by `legal` and `multi`.
+- **References and visibility** are untouched: questions that name a paragraph are not rewritten, and no
+  client question finds an internal passage.
+
+What this does not say:
+
+- One question more or less is noise (p = 1.00 for all three). The measurement shows no gain; it does
+  not show harm.
+- 98 questions, one corpus, one small model of 8 billion parameters, chosen on 12 invented questions.
+  A larger model might make fewer of these mistakes.
+- The original question's weight of one half was set in advance and not tuned. Nor was it tried to add
+  the new passages to the 30 without touching the fused score, which is where `multi` helps.
+- The numbers for the 30 and for the ranking without the reranker were computed once, next to the
+  committed script. The vectors and scores of the rewrites are only in the commit that added them.

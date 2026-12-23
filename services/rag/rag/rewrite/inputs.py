@@ -20,8 +20,11 @@ TECHNIQUES: Mapping[str, int] = {"legal": 1, "hyde": 1, "multi": 3}
 """How many texts each asks for (:mod:`rag.retrieval.rewriting` says what they are), from the
 simplest."""
 
-MAINTAINED: tuple[str, ...] = ("legal", "hyde", "multi")
-"""The techniques whose vectors and scores ``make embed`` and ``make rerank`` keep up to date."""
+MAINTAINED: tuple[str, ...] = ()
+"""The techniques whose vectors and scores ``make embed`` and ``make rerank`` keep up to date.
+Empty: none was worth it (ADR 0016), and a rejected experiment should not cost work at every change
+of the corpus. To measure again, name all of ``TECHNIQUES`` here, then
+``make rewrite embed rerank``."""
 
 MAX_CHARACTERS = 1200
 """Of one text. A longer one is not a question, nor a paragraph."""

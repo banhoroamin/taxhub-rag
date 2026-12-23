@@ -2,5 +2,5 @@
 services/rag/domains/*/embeddings/index.json -merge
 # Generated too: after a conflict, take one side and run `make rerank`.
 services/rag/domains/*/rerank/scores.json -merge
-# Generated too: after a conflict, take one side and run `make rewrite`.
+# Generated too, the record of a dropped experiment (ADR 0016): after a conflict, take one side.
 services/rag/domains/*/rewrite/rewrites.json -merge

@@ -11,6 +11,7 @@ import pytest
 
 from rag.domain import DOMAINS_DIR, load_pack
 from rag.embed.store import StoreError, Vector, load_store
+from rag.eval import run_rewrite
 from rag.eval.dataset import load_cases
 from rag.eval.probe_references import probe_questions
 from rag.eval.run_bm25 import build_index
@@ -21,6 +22,9 @@ from rag.eval.run_rewrite import (
     TOP_STAGE,
     Rewriting,
     is_rewritten,
+    load_rewriting,
+    maintained_pairs,
+    maintained_texts,
     rewrite_run,
     rewritten_search,
     search_texts,
@@ -28,13 +32,15 @@ from rag.eval.run_rewrite import (
 from rag.retrieval.hybrid import HybridIndex
 from rag.retrieval.tokenizer import Tokenizer
 from rag.rewrite.inputs import TECHNIQUES, Model, Request, key
-from rag.rewrite.store import Rewrite, Stored
+from rag.rewrite.store import Rewrite, Stored, load_rewrites
 from tests.test_run_rerank import Invented
 
 PACK = load_pack(DOMAINS_DIR / "steuer")
 LEXICAL, CHUNKS = build_index(PACK)
 CASES = load_cases(PACK.golden_set)
 assert PACK.tokenizer is not None and PACK.embeddings_dir is not None
+assert PACK.rewrite_dir is not None
+REWRITES = PACK.rewrite_dir
 TOKENIZER = Tokenizer(PACK.tokenizer)
 VECTORS = load_store(PACK.embeddings_dir)
 MODEL = Model("m", "d")
@@ -169,3 +175,13 @@ def test_a_run_can_be_scored_like_any_other() -> None:
     run = rewrite_run("multi", search, CHUNKS, CASES[:2])
     assert run["system"] == "rewrite-multi" and run["audience_filter"] is True
     assert [len(hits) for hits in run["results"].values()] == [25, 25]
+
+
+def test_a_dropped_experiment_asks_for_nothing(monkeypatch: pytest.MonkeyPatch) -> None:
+    question = next(iter(load_rewrites(REWRITES).rewrites.values())).question
+    assert maintained_texts(PACK, [question]) == []
+    assert maintained_pairs(PACK, CHUNKS, [(question, "client")]) == []
+    with pytest.raises(SystemExit, match="ADR 0016"):
+        load_rewriting(PACK, hybrid_index(TOP_STAGE, LEXICAL, CHUNKS, VECTORS), VECTORS)
+    monkeypatch.setattr(run_rewrite, "MAINTAINED", tuple(TECHNIQUES))
+    assert len(maintained_texts(PACK, [question, "Was regelt § 19 UStG?"])) == 5
