@@ -41,7 +41,8 @@ def combine(
 
     Without rewrites it is the original one. A hit keeps what the first search that found it said
     about words and similarity; :attr:`HybridHit.places` tells where every search placed it. Only
-    the question itself can name a paragraph, so a reference matched by a rewrite does not count.
+    the question itself can name a paragraph: the hit it names stays first, and a reference
+    matched by a rewrite does not count.
     """
     searches = [original, *rewritten]
     shares = [ORIGINAL, *([(1 - ORIGINAL) / len(rewritten)] * len(rewritten))] if rewritten else [1]
@@ -54,8 +55,7 @@ def combine(
             first.setdefault(id, hit if i == 0 else replace(hit, matches_reference=False))
             total[id] = total.get(id, 0.0) + share * hit.score
             places.setdefault(id, [None] * len(searches))[i] = place
-    # Python's sort keeps the order of equals: the question's hits first, then each rewrite's.
-    return [
-        replace(first[id], score=total[id], places=tuple(places[id]))
-        for id in sorted(total, key=lambda id: -total[id])
-    ]
+    # A paragraph the question names stays first, whatever its score (ADR 0014). Python's sort keeps
+    # the order of equals: the question's hits first, then each rewrite's.
+    order = sorted(total, key=lambda id: (not first[id].matches_reference, -total[id]))
+    return [replace(first[id], score=total[id], places=tuple(places[id])) for id in order]

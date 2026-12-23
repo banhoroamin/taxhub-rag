@@ -59,6 +59,7 @@ def test_the_numbers() -> None:
     assert got.recall5 == pytest.approx(0.5)
     assert got.recall6 == pytest.approx(0.5)
     assert got.recall12 == pytest.approx(1.0)
+    assert (got.found6, got.found12) == (2, 3)
     assert (got.chars6, got.chars12) == (60, 80)
 
 

@@ -68,3 +68,9 @@ def test_only_the_question_itself_can_name_a_paragraph() -> None:
 def test_nothing_found_for_the_question_leaves_what_the_rewrites_found() -> None:
     assert ids(combine([], [[hit("a", 1.0)]])) == ["a"]
     assert combine([], []) == []
+
+
+@pytest.mark.parametrize("rewritten", [[], [[hit("a", 1.0)]]])
+def test_a_named_paragraph_stays_first_whatever_its_score(rewritten: list[list[HybridHit]]) -> None:
+    named = [hit("b", 0.5, first=True), hit("a", 1.0), hit("c", 0.1)]
+    assert ids(combine(named, rewritten)) == ["b", "a", "c"]
