@@ -1,0 +1,12 @@
+{"id": "t01", "question": "Darf ich einem guten Kunden eine Flasche Wein schenken und das als Kosten angeben?", "expected_spans": ["EStG-4#abs5"]}
+{"id": "t02", "question": "Ich fahre mit dem Firmenwagen auch am Wochenende zu meiner Familie. Wie wird das versteuert?", "expected_spans": ["EStG-6#abs1"]}
+{"id": "t03", "question": "Ich veranstalte Konzerte. Wie viel Mehrwertsteuer kommt auf die Eintrittskarten?", "expected_spans": ["UStG-12#abs2"]}
+{"id": "t04", "question": "Der Auftrag für eine andere Firma ist fertig. Wie schnell muss ich ihr die Rechnung schicken?", "expected_spans": ["UStG-14#abs2", "E-Rechnung-2024#rz11"]}
+{"id": "t05", "question": "Ich habe ein Geschäft übernommen und für den guten Namen mitbezahlt. Über wie viele Jahre verteile ich das?", "expected_spans": ["EStG-7#abs1"]}
+{"id": "t06", "question": "Muss ich die Umsatzsteuer jeden Monat melden, oder reicht alle drei Monate?", "expected_spans": ["UStG-18#abs2"]}
+{"id": "t07", "question": "Ich habe einen Imbiss. Reicht es, wenn ich das Bargeld einmal pro Woche eintrage?", "expected_spans": ["GoBD#rz48", "GoBD#rz50"]}
+{"id": "t08", "question": "Wir wechseln das Buchhaltungsprogramm. Müssen wir das alte noch behalten?", "expected_spans": ["GoBD#rz142", "AO-147#abs6", "GoBD#rz143"]}
+{"id": "t09", "question": "Der Computer mit meiner Buchhaltung könnte gestohlen werden. Muss ich dafür vorsorgen?", "expected_spans": ["GoBD#rz103"]}
+{"id": "t10", "question": "Ich habe Ware aus China bestellt und beim Zoll Steuer bezahlt. Bekomme ich die zurück?", "expected_spans": ["UStG-15#abs1"]}
+{"id": "t11", "question": "Darf mein Steuerberater nebenbei noch einen Laden betreiben?", "expected_spans": ["StBerG-57#abs4"]}
+{"id": "t12", "question": "Meine Steuererstattung kam erst nach zwei Jahren. Bekomme ich dafür Zinsen?", "expected_spans": ["AO-233a#abs1", "AO-233a#abs2", "AO-233a#abs3"]}
