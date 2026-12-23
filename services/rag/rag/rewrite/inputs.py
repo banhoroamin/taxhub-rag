@@ -20,6 +20,9 @@ TECHNIQUES: Mapping[str, int] = {"legal": 1, "hyde": 1, "multi": 3}
 """How many texts each asks for (:mod:`rag.retrieval.rewriting` says what they are), from the
 simplest."""
 
+MAINTAINED: tuple[str, ...] = ("legal", "hyde", "multi")
+"""The techniques whose vectors and scores ``make embed`` and ``make rerank`` keep up to date."""
+
 MAX_CHARACTERS = 1200
 """Of one text. A longer one is not a question, nor a paragraph."""
 
@@ -32,6 +35,10 @@ class Model:
     """As the program that runs it calls it: ``name:size``."""
     digest: str
     """Fingerprint of the model's files. The same name can get other files later."""
+
+
+MODEL = Model("ministral-3:8b", "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71")
+"""Chosen on twelve invented questions (eval/reports/2026-12-23-rewrite-model-trial.md)."""
 
 
 @dataclass(frozen=True)
