@@ -53,7 +53,7 @@
 | t01 | Darf ich einem guten Kunden eine Flasche Wein schenken und das als Kosten angeben? | `EStG-4#abs5` |
 | t02 | Ich fahre mit dem Firmenwagen auch am Wochenende zu meiner Familie. Wie wird das versteuert? | `EStG-6#abs1` |
 | t03 | Ich veranstalte Konzerte. Wie viel Mehrwertsteuer kommt auf die Eintrittskarten? | `UStG-12#abs2` |
-| t04 | Der Auftrag für eine andere Firma ist fertig. Wie viel Zeit habe ich, ihr die Rechnung zu schicken? | `UStG-14#abs2`, `E-Rechnung-2024#rz11` |
+| t04 | Der Auftrag für eine andere Firma ist fertig. Wie schnell muss ich ihr die Rechnung schicken? | `UStG-14#abs2`, `E-Rechnung-2024#rz11` |
 | t05 | Ich habe ein Geschäft übernommen und für den guten Namen mitbezahlt. Über wie viele Jahre verteile ich das? | `EStG-7#abs1` |
 | t06 | Muss ich die Umsatzsteuer jeden Monat melden, oder reicht alle drei Monate? | `UStG-18#abs2` |
 | t07 | Ich habe einen Imbiss. Reicht es, wenn ich das Bargeld einmal pro Woche eintrage? | `GoBD#rz48` |
