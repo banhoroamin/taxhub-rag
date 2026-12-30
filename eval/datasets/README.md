@@ -118,3 +118,32 @@ serve one purpose: choosing the model that rewrites questions, and adjusting its
 touching the golden set. They were written on 2026-12-23, before any model had seen them, and a test
 checks that none shares five words in a row with a golden question. They are not a quality measure:
 12 questions, drafted by a model from the corpus, not reviewed by an expert.
+
+## The linked questions
+
+`linked.jsonl` holds 12 questions whose answer spans a reference: one passage of the law points to
+another, and both are needed. They decide whether references are followed after retrieval
+(`docs/superpowers/specs/2026-12-30-reference-graph-design.md`), next to the golden set, which has
+only four `multi_hop` cases. Same fields as the golden set.
+
+Chance picked the links, so that nobody could pick the ones the graph is good at:
+`python -m rag.eval.reference_sample draw --seed 1` lists them in random order, within a document and
+between two, public passages only, without pairs a golden question already expects together. The
+questions were written on 2026-12-30 for the first six of each list where a client could need both
+ends, before any search had seen them. Used: 1, 2, 4, 8, 9, 11 within a document (`l01` to `l06`) and
+2, 3, 4, 5, 6, 8 between two (`l07` to `l12`). Skipped:
+
+| Link | Why no question |
+|---|---|
+| within 3: E-Rechnung-2024 Rn. 18 → 22 | Rn. 18 only says where to look, it answers nothing |
+| within 5: § 108 Abs. 1 → Abs. 5 AO | Abs. 5 answers alone; Abs. 1 refers to the BGB, which is not in the corpus |
+| within 6: GoBD Rz. 160 → 3 | "vgl. Rzn. 3 bis 5" for a term; no client question needs both |
+| within 7: GoBD Rz. 7 → 3 | the same |
+| within 10: § 18 Abs. 9 → Abs. 2 UStG | Abs. 9 applies *instead of* Abs. 1 to 4 |
+| between 1: E-Rechnung-2026 Rn. 7 → 2024 Rn. 59 | "in solchen Fällen": the cases stand in Rn. 5, a third passage |
+| between 7: GoBD Rz. 4 → § 4 Abs. 4a EStG | Rz. 4 is a list of laws; § 4 Abs. 4a answers alone |
+
+They favour the graph by construction: every answer spans a link. They show whether the other end is
+found, not how often clients need it. A test checks that every key fact is quoted, that each end has
+one, and that no question names a paragraph or repeats a golden question. The measurement
+(`make eval-graph`) refuses to run until the owner has set `reviewed: true`.

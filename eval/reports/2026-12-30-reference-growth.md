@@ -17,9 +17,10 @@ The question was whether following references gets better or worse when document
   passages as with 51,774, and 95 in 100 passages cite at most 8. The highest numbers are lists, not
   arguments: one passage cites 263 paragraphs.
 - **More of the targets are there.** Of what our own corpus cites, 29% is indexed today, 53% to 55%
-  with some 60 to 110 laws picked by chance, 99% with all 385. The step at the end is the tax laws
-  coming in: which laws are added matters more than how many. The share over all passages (84% and
-  more) looks better than it is, because most references stay inside their own law.
+  with some 60 to 110 laws picked by chance, 99% with all 385. The step at the end is the UStG,
+  EStG, HGB and StBerG coming in, which chance put after the 15,090: which laws are added matters
+  more than how many. The share over all passages (84% and more) looks better than it is, because
+  most references stay inside their own law.
 - **Backward grows, for the paragraphs people ask about.** The typical cited paragraph has 2 passages
   citing it at every size. The statutes of our corpus are not typical: their median goes from 2 to
   18, the 95th percentile from 19 to 57. With three places to fill, that is a search of its own.
