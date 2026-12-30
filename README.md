@@ -189,6 +189,11 @@ How to read it:
   was no better than the hybrid when it decided alone. Averaged with the hybrid's score, it puts the
   right paragraph first for 74 of 98 questions instead of 65, at a third of a second per question on
   a laptop graphics card ([report](eval/reports/2026-12-22-reranker.md)).
+- **Rewriting the question did not help:** legal terms, a made-up paragraph (HyDE) and three
+  reformulations, written by a local 8B model, each put the right paragraph first for 73 of 98
+  questions instead of 74, and cost 1.4 to 3.7 seconds. Reformulations do help the hybrid alone; the
+  reranker already does better. Not kept
+  ([report](eval/reports/2026-12-23-query-rewriting.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25

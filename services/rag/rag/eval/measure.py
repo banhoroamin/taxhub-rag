@@ -43,6 +43,9 @@ class Result:
     recall5: float = 0
     recall6: float = 0
     recall12: float = 0
+    found6: int = 0
+    """Expected paragraphs among the first 6, counted over all golden cases."""
+    found12: int = 0
     chars6: float = 0
     chars12: float = 0
 
@@ -65,6 +68,9 @@ def measure(
     def recall(k: int) -> float:
         return mean(recall_at_k(ids[c.id], set(c.expected_spans), k) for c in spanned)
 
+    def found_within(k: int) -> int:
+        return sum(len(set(case.expected_spans) & set(ids[case.id][:k])) for case in spanned)
+
     def chars(k: int) -> float:
         return mean(sum(len(chunk.text) for chunk in found[case.id][:k]) for case in graded)
 
@@ -80,6 +86,8 @@ def measure(
         recall5=recall(5),
         recall6=recall(FEWER),
         recall12=recall(APP_CANDIDATES),
+        found6=found_within(FEWER),
+        found12=found_within(APP_CANDIDATES),
         chars6=chars(FEWER),
         chars12=chars(APP_CANDIDATES),
     )

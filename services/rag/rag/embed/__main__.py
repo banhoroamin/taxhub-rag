@@ -1,5 +1,5 @@
-"""Bring the vectors in line with the corpus, the golden questions and the reference probe
-(``make embed``).
+"""Bring the vectors in line with the corpus, the golden questions, their rewrites and the
+reference probe (``make embed``, after ``make rewrite``).
 
 Usage:
     TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.embed
@@ -19,24 +19,25 @@ from rag.embed.store import StoreError, Vector
 from rag.embed.update import compute_on, update
 from rag.eval.dataset import load_cases
 from rag.eval.probe_references import name_sections, probe_questions
+from rag.eval.run_rewrite import maintained_texts
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
 
 
 def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
     cases = load_cases(pack.golden_set)
-    return [
+    questions = [
         *(case.question for case in cases),
         *(question for _, question in probe_questions(chunks)),
         *(question for _, question in name_sections(cases, chunks)),
     ]
+    return questions + maintained_texts(pack, questions)
 
 
 def run(pack: DomainPack, host: str | None) -> None:
     if pack.embeddings_dir is None:
         raise SystemExit(f"pack {pack.name} has no [embeddings]")
     chunks = chunk_corpus(read_corpus(pack), pack)
-    needed = needed_texts(chunks, needed_questions(pack, chunks))
 
     def compute(texts: dict[str, str]) -> dict[str, Vector]:
         if not host:
@@ -49,6 +50,7 @@ def run(pack: DomainPack, host: str | None) -> None:
         return dict(compute_on(host)(texts))
 
     try:
+        needed = needed_texts(chunks, needed_questions(pack, chunks))
         added, removed = update(pack.embeddings_dir, needed, compute)
     except (StoreError, ComputeError) as error:
         raise SystemExit(f"{error}. The stored vectors were not changed.") from None

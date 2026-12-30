@@ -274,9 +274,12 @@ Tasks:
    with the fused score, the right paragraph is first for 74 of 98 questions (hybrid: 65). Six
    passages now hold almost as many expected paragraphs (120 of 141) as twelve did (122); whether the model gets six is decided
    by a generation eval (Phase 3).
-6. **Query transformation** (each measured separately, keep only what helps):
+6. [x] **Query transformation** (each measured separately, keep only what helps):
    multi-query (3 reformulations), HyDE, colloquial-to-legal rewriting
-   ("Kleinunternehmerregelung" → "Besteuerung der Kleinunternehmer § 19 UStG").
+   ("Kleinunternehmerregelung" → "Besteuerung der Kleinunternehmer § 19 UStG"). *Measured*
+   (`eval/reports/2026-12-23-query-rewriting.md`, ADR 0016): none kept. With a local model all three put
+   the right paragraph first for 73 of 98 questions, against 74 without. Three reformulations help
+   the hybrid alone (67 against 63), but the reranker already does better by itself.
 7. **Reference-graph expansion** — the differentiator. Statutes cross-reference each other
    ("§ 149 Absatz 1 Satz 2 der Abgabenordnung bleibt unberührt"). Extract those references at
    ingestion with the existing `paragraphen()` regex, store them as edges, and pull in one hop of

@@ -148,6 +148,10 @@ class Tokenizer:
                 tokens += [f"{target}:{section.group(1).lower()}" for target in targets]
         return tokens
 
+    def without_references(self, text: str) -> str:
+        """``text`` with every paragraph reference that :meth:`references` sees taken out."""
+        return self._reference.sub("", text)
+
     def join_amounts(self, text: str) -> str:
         """Write amounts without separators: "40.000" and "25 000" → "40000" and "25000".
 

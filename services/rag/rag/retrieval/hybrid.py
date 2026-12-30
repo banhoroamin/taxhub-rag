@@ -68,6 +68,9 @@ class HybridHit:
     matches_reference: bool = False
     """First because it matched a paragraph number in the question (:func:`citing`), whatever its
     score."""
+    places: tuple[int | None, ...] = ()
+    """When rewrites were searched too (:mod:`rag.retrieval.rewriting`): its place in the search for
+    the question, then in the one for each rewrite."""
 
 
 type Fuse = Callable[[Sequence[Hit], Sequence[DenseHit]], list[HybridHit]]

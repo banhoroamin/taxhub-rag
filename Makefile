@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -27,6 +27,11 @@ check-key:
 # Validate the corpus with the Python reader (RAG_DOMAIN selects the pack, default steuer).
 check-corpus:
 	cd $(RAG) && uv run python -m rag.ingest
+
+# Ask the language model for the missing rewrites of questions, on the same machine (Ollama). Before
+# `make embed` and `make rerank`, which need the texts. Only for the experiment of ADR 0016.
+rewrite:
+	cd $(RAG) && uv run python -m rag.rewrite
 
 # Compute the vectors of new or changed texts (corpus and golden questions) on the machine named by
 # TAXHUB_COMPUTE_HOST, an ssh name or "local". Commit the result: CI fails when it is out of date.
@@ -82,6 +87,14 @@ eval-hybrid:
 		--baseline ../../eval/runs/bm25-py.json \
 		--baseline ../../eval/runs/dense-text.json \
 		--baseline ../../eval/runs/hybrid-scores-header-cited.json
+
+# Questions rewritten by a small local model before the search; whether and how is decided by a rule
+# fixed in advance (rag/eval/rewrite_check.py). Dropped (ADR 0016): MAINTAINED in rag/rewrite/inputs.py
+# says how to measure it again.
+eval-rewrite:
+	npm --prefix $(WEB) run -s ingest
+	cd $(RAG) && uv run python -m rag.eval.run_rewrite
+	cd $(RAG) && uv run python -m rag.eval.rewrite_check
 
 # The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
 # (rag/eval/rerank_check.py). No model needed: the scores are committed.

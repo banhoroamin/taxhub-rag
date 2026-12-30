@@ -42,6 +42,10 @@ dir = "embeddings"
 [rerank]
 dir = "rerank"
 
+# Rewriting a question before the search: prompts.toml by hand, rewrites.json by `make rewrite`.
+[rewrite]
+dir = "rewrite"
+
 # Structural chunking: one chunk per Absatz of a statute, one per numbered section of the firm
 # handbook. Ids are what the golden set's expected_spans use ("UStG-19#abs3", "...-01#2.2").
 # The TypeScript ingest (apps/web/scripts/ingest.ts) applies the same rules; the parity test

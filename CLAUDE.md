@@ -82,11 +82,15 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           dense.py: exact cosine search over stored vectors, and VectorSearch,
                           the interface every dense store satisfies; chroma.py: the same search
                           through embedded Chroma (ADR 0013); hybrid.py: BM25 and dense fused
-                          (ADR 0014); rerank.py: the best 30 reordered (ADR 0015)
+                          (ADR 0014); rerank.py: the best 30 reordered (ADR 0015);
+                          rewriting.py: searches for a question and its rewrites merged (ADR 0016,
+                          measured and dropped)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
   rag/rerank/             the reranker's scores: pairs, store, and its own worker.py; both workers
                           are sent and started by rag/compute.py
+  rag/rewrite/            rewrites by a local model in Ollama: requests, store, own worker.py.
+                          Dropped (ADR 0016), kept to measure again
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
                           FAISS index types (development dependency, never used by the app);
@@ -152,6 +156,13 @@ fusion moves some passages in or out: run `make embed`, then `make rerank`, and 
 alone is no better than the hybrid and prefers long sections; its gain comes from averaging. It needs
 citation and title in front of the text. Scores are raw: `CrossEncoder` squeezes them to 0 to 1
 by default, where clear matches look the same.
+
+**Questions are not rewritten, on purpose** (ADR 0016). `legal`, `hyde` and `multi` with a local 8B
+model put no more right paragraphs first than the reranker alone. `rewrites.json` is a record, not
+maintained: a changed golden question does not need `make rewrite`. To measure again (better model,
+other weights), fill `MAINTAINED` in `rag/rewrite/inputs.py`, then `make rewrite embed rerank`, and
+empty it again if nothing passes and run `make embed rerank`, which then remove what was added. Never tune the prompts on the golden set; that is what
+`eval/datasets/rewrite-trial.jsonl` is for.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
@@ -251,6 +262,7 @@ make eval-chroma        # the same through Chroma, checked against exact search 
 make benchmark-indexes  # FAISS Flat, HNSW, IVF on 50,000 passages (fetch and embed them first)
 make eval-hybrid        # BM25 and dense fused, candidates judged by a fixed rule
 make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
+make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINED (ADR 0016)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

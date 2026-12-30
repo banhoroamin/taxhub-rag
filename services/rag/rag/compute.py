@@ -25,7 +25,12 @@ class ComputeError(RuntimeError):
 
 
 def run_on[T](
-    host: str, worker: Path, request: Mapping[str, Any], folder: str, read: Callable[[Path], T]
+    host: str,
+    worker: Path,
+    request: Mapping[str, Any],
+    folder: str,
+    read: Callable[[Path], T],
+    answer_name: str = "answer.npz",
 ) -> T:
     """Run ``worker`` on ``host`` (a name ``ssh`` knows), or here when it is ``"local"``, and
     ``read`` the file it answers with. ``folder`` is created in the home directory over there.
@@ -36,7 +41,7 @@ def run_on[T](
     with tempfile.TemporaryDirectory() as temporary:
         package = Path(temporary) / folder
         package.mkdir()
-        question, answer = package / "request.json", Path(temporary) / "answer.npz"
+        question, answer = package / "request.json", Path(temporary) / answer_name
         question.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
         script = ["uv", "run", "--script"]
         if host == LOCAL:
