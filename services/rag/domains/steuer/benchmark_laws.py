@@ -122,11 +122,11 @@ def law_order(catalogue: str) -> list[str]:
     return major + sorted(others, key=lambda name: hashlib.sha256(name.encode()).hexdigest())
 
 
-def _text(element: ET.Element) -> str:
+def plain_text(element: ET.Element) -> str:
     parts = [element.text or ""]
     for child in element:
         gap = "" if child.tag in INLINE else " "
-        parts += [gap, _text(child), gap, child.tail or ""]
+        parts += [gap, plain_text(child), gap, child.tail or ""]
     return "".join(parts)
 
 
@@ -139,7 +139,7 @@ def passages(xml: bytes) -> list[str]:
     for norm in ET.fromstring(xml).iter("norm"):
         if (norm.findtext("metadaten/enbez") or "").startswith(("§", "Art")):
             for paragraph in norm.findall("textdaten/text/Content/P"):
-                out.append(" ".join(_text(paragraph).split()))
+                out.append(" ".join(plain_text(paragraph).split()))
     return out
 
 
@@ -168,7 +168,7 @@ def _save(path: Path, content: bytes) -> None:
     partial.replace(path)
 
 
-def _law_xml(content: bytes) -> bytes:
+def law_xml(content: bytes) -> bytes:
     with zipfile.ZipFile(io.BytesIO(content)) as archive:
         return archive.read(next(n for n in archive.namelist() if n.endswith(".xml")))
 
@@ -179,11 +179,11 @@ def _read_law(name: str, fetch: Fetch, cache: Path) -> tuple[bytes, list[str]]:
     if path.is_file():
         try:
             content = path.read_bytes()
-            return content, passages(_law_xml(content))
+            return content, passages(law_xml(content))
         except (zipfile.BadZipFile, ET.ParseError, StopIteration):
             pass
     content = fetch(law_url(name))
-    found = passages(_law_xml(content))
+    found = passages(law_xml(content))
     _save(path, content)
     return content, found
 
