@@ -8,12 +8,16 @@ The references are read from the text (:mod:`rag.ingest.references`) and looked 
 indexed passages. What is not indexed is counted, not forgotten: once the document is added, the
 next start finds it. The graph is built from the texts at every start, like the BM25 index, so it
 can never be out of date.
+
+:func:`with_linked` uses it: the best passages of a ranking stay as they are, and a few passages
+they point to, or that point to them, follow. One *hop* only: what those point to is not followed
+again, because every further hop multiplies the passages and says less about the question.
 """
 
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from collections.abc import Callable, Iterable, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence, Set
 from dataclasses import dataclass, field
 from functools import cached_property
 
@@ -21,6 +25,15 @@ from rag.domain import DomainPack
 from rag.ingest.chunking import Chunk
 from rag.ingest.document import Document
 from rag.ingest.references import Reference, ReferenceReader, own_law
+
+KEPT = 12
+"""How many passages of the ranking come first, untouched."""
+SEEDS = 3
+"""How many of the best have their references followed."""
+ADDED = 3
+"""At most so many linked passages are added."""
+
+FORWARD, BACKWARD = "forward", "backward"
 
 
 @dataclass(frozen=True)
@@ -92,6 +105,47 @@ class ReferenceGraph:
                         links.setdefault((chunk.id, target.id), Link(chunk.id, target.id, words))
             missing.update(absent)
         return cls(tuple(links.values()), tuple(whole), missing, left_out)
+
+
+@dataclass(frozen=True)
+class Passage:
+    chunk: Chunk
+    link: Link | None = None
+    """The reference it was added for; None if it is here for its place in the ranking."""
+    direction: str | None = None
+
+
+def with_linked(
+    ranking: Sequence[Chunk],
+    graph: ReferenceGraph,
+    directions: Sequence[str],
+    chunks: Mapping[str, Chunk],
+    similarity: Callable[[Chunk], float],
+    visible: Set[str],
+) -> list[Passage]:
+    """The first ``KEPT`` of the ranking, up to ``ADDED`` passages linked with the best ``SEEDS``,
+    then the next of the ranking: ``KEPT + ADDED`` in all, if there are so many.
+
+    ``ranking`` holds what the caller may see, best first. ``chunks`` is every indexed passage by
+    id, so each linked one is checked against ``visible`` before anything is chosen (ADR 0006). If
+    there are too many, those most similar to the question win: a passage may refer to ten others,
+    and their order in the text says nothing about which one the question needs.
+    """
+    kept = [Passage(chunk) for chunk in ranking[:KEPT]]
+    here = {passage.chunk.id for passage in kept}
+    reached: dict[str, Passage] = {}
+    for seed in ranking[:SEEDS]:
+        for direction in directions:
+            forward = direction == FORWARD
+            for link in graph.forward(seed.id) if forward else graph.backward(seed.id):
+                chunk = chunks[link.target if forward else link.source]
+                if chunk.id not in here and chunk.visibility in visible:
+                    reached.setdefault(chunk.id, Passage(chunk, link, direction))
+    # Python's sort keeps the order of equals: the order they were reached in.
+    linked = sorted(reached.values(), key=lambda passage: -similarity(passage.chunk))[:ADDED]
+    here |= {passage.chunk.id for passage in linked}
+    rest = [Passage(chunk) for chunk in ranking[KEPT:] if chunk.id not in here]
+    return [*kept, *linked, *rest][: KEPT + ADDED]
 
 
 def _grouped(links: Iterable[Link], end: Callable[[Link], str]) -> dict[str, list[Link]]:
