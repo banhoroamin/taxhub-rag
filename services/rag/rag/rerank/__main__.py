@@ -34,12 +34,14 @@ from rag.retrieval.rerank import DEPTH
 
 
 def asked_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[tuple[str, str]]:
-    """Question and audience, for everything ``rag.eval.rerank_check`` measures."""
+    """Question and audience, for everything that is measured."""
     cases = load_cases(pack.golden_set)
+    linked = load_cases(pack.linked_set) if pack.linked_set else []
     return [
         *((case.question, case.audience) for case in cases),
         *((question, "client") for _, question in probe_questions(chunks)),
         *((question, case.audience) for case, question in name_sections(cases, chunks)),
+        *((case.question, case.audience) for case in linked),
     ]
 
 

@@ -246,6 +246,9 @@ class DomainPack:
     links: tuple[LinkRule, ...] = ()
     tokenizer: TokenizerRules | None = None
     references: ReferenceRules | None = None
+    linked_set: Path | None = None
+    """Questions whose answer spans a reference (``eval.linked_set``), in the golden set's format.
+    While it is named, their vectors and scores are kept up to date."""
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -489,6 +492,9 @@ def load_pack(pack_dir: Path) -> DomainPack:
         links=_links(raw.get("links", []), path),
         tokenizer=_tokenizer_rules(raw.get("tokenizer"), path),
         references=_reference_rules(raw.get("references"), tiers, path),
+        linked_set=_resolve(root, raw["eval"]["linked_set"], "eval.linked_set")
+        if "linked_set" in raw["eval"]
+        else None,
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
         embeddings_dir=_generated_dir(raw, "embeddings", root, path),
         rerank_dir=_generated_dir(raw, "rerank", root, path),
