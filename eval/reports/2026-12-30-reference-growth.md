@@ -21,9 +21,10 @@ The question was whether following references gets better or worse when document
   EStG, HGB and StBerG coming in, which chance put after the 15,090: which laws are added matters
   more than how many. The share over all passages (84% and more) looks better than it is, because
   most references stay inside their own law.
-- **Backward grows, for the paragraphs people ask about.** The typical cited paragraph has 2 passages
-  citing it at every size. The statutes of our corpus are not typical: their median goes from 2 to
-  18, the 95th percentile from 19 to 57. With three places to fill, that is a search of its own.
+- **Backward grows, for the paragraphs people ask about.** The typical cited paragraph has 4
+  passages citing it in our corpus alone and 2 at every larger size. The statutes of our corpus are
+  not typical: their median goes from 2 to 18, the 95th percentile from 19 to 57. With three places
+  to fill, that is a search of its own.
 
 So the expectation holds: forward references cost the same and reach more, backward ones need to be
 ranked. The report does not show that answers get better. That needs questions on a larger corpus.
