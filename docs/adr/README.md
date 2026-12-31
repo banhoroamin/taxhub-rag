@@ -26,5 +26,6 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0015](0015-average-the-reranker-with-the-fused-score.md) | A local reranker reads the best 30 passages, and its score is averaged with the fused one | Phase 2 | Accepted |
 | [0016](0016-questions-are-not-rewritten.md) | Questions are not rewritten before the search | Phase 2 | Accepted |
 | [0017](0017-references-are-not-followed-after-the-search.md) | References between passages are not followed after the search | Phase 2 | Accepted |
+| [0018](0018-the-search-stays-on-sections.md) | The search stays on sections; searching windows and citing sections is not kept | Phase 2 | Accepted |
 
 New record: copy the structure of an existing one, take the next number, add a row here.

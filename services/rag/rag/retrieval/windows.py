@@ -37,8 +37,8 @@ class SectionHit:
     chunk: Chunk
     """The section, which is what gets cited."""
     window: Chunk | None
-    """The best window that stands for it, so that the trace can show why it was retrieved.
-    ``None`` if no window found it."""
+    """The first window in the windows' ranking that stands for it, so that the trace can show why
+    it was retrieved. ``None`` if no window found it."""
 
 
 type Way = Callable[

@@ -25,6 +25,11 @@ written:
 | BM25, windows of 400 / 1,000 / 1,400 / 2,000 | 70 / 69 / 68 / 64 |
 | Today's ranking, sections | 88 |
 
+*Note, 2026-12-31, after the measurement:* the third row does not show an effect of length.
+The trial hid from clients every window that touched an internal section, public neighbours included. Cut
+where visibility changes, as in the committed code, the same sizes give 72 / 71 / 72 / 72. See the reading of the
+[report](../../../eval/reports/2026-12-31-find-with-windows.md).
+
 - The old gain is gone. On the 75 cases up to q086, windows lead 55 to 52 without the visibility filter,
   and are level, 55 to 55, with it.
 - Mixed into today's ranking as a bonus for the document, BM25 windows change nothing (small weight) or

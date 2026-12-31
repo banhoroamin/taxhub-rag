@@ -121,3 +121,75 @@ The first section of each ranking, and the first window in the windows' ranking 
   - `replace`: E-Rechnung-2026#rz22, wrong document, found by E-Rechnung-2026#w19
   - `documents`: E-Rechnung-2026#rz22, wrong document, found by E-Rechnung-2026#w19
   - `averaged`: E-Rechnung-2026#rz22, wrong document, found by E-Rechnung-2026#w19
+
+## Reading
+
+Searching windows is not kept. All three ways put the right document first once less than today, and none
+reaches the 3 more questions the rule asks for.
+
+A window of 720 characters shares 15% of its length with the one before (the *overlap*), so that a sentence
+cut by one is whole in the next. It *stands for* a section if at least half of the section lies in it, or if
+the section fills at least half of the window. That is how a window leads back to something that can be cited.
+
+**What length does at each stage**
+
+- **BM25: hardly anything.** With windows of 400, 720, 1,000, 1,400 and 2,000 characters the right document
+  comes first for 72, 71, 71, 72 and 72 questions; with sections for 72. The lead windows had in the
+  [chunking comparison](2026-12-05-chunking-comparison.md) (0.811 against 0.743, 74 questions, 18 documents)
+  is gone. That comparison did not filter by visibility. On the 75 questions up to q086 and today's 30
+  documents, windows of 720 lead 54 to 52 without the filter, and are level with it, 55 to 55.
+- **Dense retrieval: a little better with windows**, 69 and 71 against 67. This was the hope behind the
+  experiment. It does not last: fused with BM25, windows of 720 are 2 questions behind sections, and those of
+  2,000 level. Whether chance explains the lead was not tested.
+- **Reranked:** 87 with windows of 720, 90 with windows of 2,000, 88 with sections.
+
+**Why the three ways fail**
+
+- **`replace` finds the document and misses the paragraph.** It loses 13 right paragraphs. For 10 of them the
+  first section is still in a right document, but is another paragraph. In 5 of these 10, the first window even
+  holds a part of the expected paragraph, but stands for its neighbour (q007, q011, q015, q083, q087). In 9
+  of the 10 the expected paragraph is still among the first 4.
+- **`documents` changes little at the top and loses below.** One more right paragraph first, one document
+  less, and 3 fewer expected paragraphs among the first 6 and among the first 12.
+- **`averaged` finds more and orders worse.** 3 more expected paragraphs among the first 6 and among the first
+  12, with fewer characters, but 2 fewer right paragraphs first. For q095 both rankings have the right document
+  first, and their average does not: it adds up scores of sections, not of documents.
+- **The documents gained are the same two in all three ways**, q039 and q068. In both, the first window joins
+  two neighbouring sections of the firm's handbook. All three also lose q066 and q081, where the first
+  window belongs to a wrong document.
+
+**Chance.** For the document, 2 gained and 3 lost says nothing (p = 1.00). Of the first places, the only
+difference chance does not easily explain is a loss: the paragraphs of `replace`, 4 gained and 13 lost (p = 0.05).
+
+**Windows of 2,000 characters** put the right document first for 90 questions after the reranker, the
+highest count in the table of stages. They are not kept:
+
+- 5 gained (q006, q025, q039, q068, q075) and 3 lost (q065, q081, q088): p = 0.73. The gain of 2 is under the 3
+  the rule asks for.
+- They were no candidate, by a decision made before the measurement. Making them one now would be choosing
+  the size by its result.
+- Only documents were measured. One such window stands for 2.8 sections on average (1.3 at 720), so which
+  paragraph to cite stays open.
+
+That is a hypothesis to test on a larger corpus with new questions, not a finding.
+
+**What was known beforehand.** The BM25 figures of a trial were known when the rule was written, and a negative
+result was expected. One row of that trial misled: 70, 69, 68 and 64 questions for windows of 400, 1,000,
+1,400 and 2,000 characters looked like an effect of length. The trial hid from clients every
+window that touched an internal section, and with it the public sections next to it. At 2,000 it has 8 right
+documents fewer than the windows measured here, and 7 of the 8 are questions about handbook documents with
+public and internal sections. With such windows left visible, the trial finds 70. The windows measured here
+are cut where visibility changes, which gives the 72 above. So the fall at 2,000 came mostly from hiding public text, not from length.
+
+Nothing internal reached a client: 29,250 hits for client questions were checked, over all three ways, and
+none was internal or found by an internal window.
+
+What to keep in mind:
+
+- 98 questions, 10 of them with a wrong document today. Only a large effect shows.
+- One size was a candidate. Another could do better; choosing it on these questions would not show it.
+- `averaged` is worth another look when the generation eval (Phase 3) decides how many passages the model
+  gets: 123 of 141 expected paragraphs in 6 passages against 120, in 7,282 characters against 8,657. The
+  rule was about first places, and there it loses.
+- Windows cost 752 more vectors and 13,312 more reranker scores for this measurement. They are removed again;
+  `MEASURED` in `rag/eval/run_windows.py` says how to get them back.
