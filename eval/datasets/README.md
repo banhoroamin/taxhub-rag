@@ -177,6 +177,9 @@ with an answer in the corpus use a word that only an alias supplies. Same fields
 `tests/test_fresh_set.py` checks that every document has its question, that key facts are quoted, that clients
 are expected to get public passages only, and that no question names a paragraph or shares five words in a row with a golden one.
 
+**Owner review, 2027-01-01.** The owner reviewed all 30 on a review sheet, each next to the passages it
+expects, and accepted them unchanged, before any search had seen them. No question or label changes after this.
+
 **What the agents could know.** An agent started from this project normally receives `CLAUDE.md`, which speaks
 of aliases and of this experiment. The kind used here (`Explore`) does not: asked to quote every project
 instruction it had, one answered that it had none, no memory and no commit log. It did see folder and
