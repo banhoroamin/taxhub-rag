@@ -17,6 +17,7 @@ from rag.compute import ComputeError
 from rag.domain import DOMAINS_DIR, PackError, load_pack
 from rag.embed.inputs import VARIANTS, embedded_text
 from rag.embed.store import StoreError
+from rag.eval import run_windows
 from rag.eval.dataset import load_cases
 from rag.eval.run_bm25 import build_index
 from rag.rerank import worker
@@ -24,6 +25,7 @@ from rag.rerank.__main__ import needed_pairs, run
 from rag.rerank.inputs import Pair, key
 from rag.rerank.store import SCORES, Stored, Timing, load_scores, save_scores, score_of
 from rag.rerank.update import Answer, compute_on, update
+from rag.retrieval.rerank import DEPTH
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
 PACK = load_pack(DOMAINS_DIR / "steuer")
@@ -181,8 +183,10 @@ def test_a_client_question_never_sends_an_internal_passage() -> None:
         questions = {case.question for case in cases if case.audience == audience}
         needed = needed_pairs(PACK, chunks, [(q, audience) for q in questions])
         assert needed and {pair.question for pair in needed.values()} == questions
-        # Two readings, and the best 30 of two hybrids that mostly agree.
-        assert 60 * len(questions) <= len(needed) <= 120 * len(questions)
+        # Two readings, and the best 30 of two hybrids that mostly agree. While windows are
+        # measured, the best 30 of each size come on top.
+        windows = DEPTH * len(run_windows.SIZES) if run_windows.MEASURED else 0
+        assert 60 * len(questions) <= len(needed) <= (120 + windows) * len(questions)
         found = {pair.text for pair in needed.values()} & internal
         assert not found if audience == "client" else True
         seen_by_staff = seen_by_staff or bool(found)
