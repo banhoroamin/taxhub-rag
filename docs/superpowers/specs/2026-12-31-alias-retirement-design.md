@@ -63,7 +63,8 @@ Picked by the owner: B.
 2. **A fresh agent writes the questions.** It gets a folder outside the repository with the 30 passages: text,
    citation, title. No aliases, no golden questions, no code. The task: the question of a person who has this
    problem and does not know the law. It is not told what is measured, nor to use or avoid words of the law:
-   either would decide the result.
+   either would decide the result. An agent normally receives `CLAUDE.md`, which
+   speaks of both, so the agents must be of a kind that does not; this is checked before they start.
 3. **A second fresh agent completes the labels.** § 147 AO and § 257 HGB both answer some questions. It gets the
    questions and the whole corpus without aliases, and lists every passage that answers. A question that
    the drawn passage does not answer goes back or is dropped.
@@ -114,12 +115,12 @@ That is stated here because it was known.
 | `rag/eval/fresh_sample.py` | draws the passages, writes the folder for the writing agent |
 | `eval/datasets/fresh.jsonl`, its README section | the questions, how they were made, what was skipped |
 | `rag/retrieval/bm25.py` | `aliases=False` leaves them out; the default stays, so the app and Python still agree |
-| `rag/eval/run_aliases.py` | the ranking without aliases, the pairs it needs, a switch that is off |
+| `rag/eval/run_aliases.py` | the ranking without aliases, the pairs it needs |
 | `rag/eval/aliases_check.py` | stages, rule, report; `make eval-aliases` |
-| `pack.toml` | `fresh_set` under `[eval]`, as `linked_set` was |
+| `pack.toml` | `fresh_set` under `[eval]`, as `linked_set` was: the switch, unnamed outside the measurement |
 
-**Compute machine.** 30 vectors, and at most about 2,800 reranker scores (938 for the questions there are, 60 for
-each new one).
+**Compute machine.** 30 vectors, and at most about 5,500 reranker scores (938 for the questions there are, up to
+150 for each new one, since `make rerank` keeps two hybrids in two readings).
 
 **Report.** `eval/reports/<date>-alias-retirement.md`: BM25, dense, hybrid and reranked, with and without, on both
 sets; the golden set also split at q097; the rule step by step; every question gained and lost; how many
@@ -127,7 +128,7 @@ questions of each set hold a word that only an alias supplies; and sign tests.
 
 **Tests.** BM25 without aliases equals BM25 on documents that have none; the parity with the app is
 untouched; the draw is the same twice; the folder for the agent contains no alias; the checks of step 4;
-each sentence of the rule, one number at a time; the switch off means that nothing more is needed.
+each sentence of the rule, one number at a time; with `fresh_set` unnamed nothing more is needed.
 
 ## Consequences to accept
 
