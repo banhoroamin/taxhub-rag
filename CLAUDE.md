@@ -168,7 +168,7 @@ empty it again if nothing passes and run `make embed rerank`, which then remove 
 
 **References are not followed after the search, on purpose** (ADR 0017). On 12 questions whose answer
 spans a reference, adding linked passages found at most 1 more of 24 paragraphs than reading 3 more
-passages. To measure again (larger corpus), set `linked_set` in `pack.toml`, then `make embed rerank
+passages, which already finds 21: rarely needed here, not proven useless. To measure again (larger corpus), set `linked_set` in `pack.toml`, then `make embed rerank
 eval-graph`; take it out again and run `make embed rerank`, which removes what was added. A new law in
 the corpus needs its line in `[references.laws]` of `pack.toml`, or references to it count as unknown.
 Two readers of references exist: the tokenizer's makes tokens for matching and must equal the

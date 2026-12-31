@@ -135,8 +135,11 @@ reading 3 more passages; `both`, the best, finds 1 more.
   (`2026-12-30-reference-growth.md`).
 
 The links themselves are sound: 60 drawn at random were all right, and 30 passages read in full had
-no missed link, only one reference to a chapter ("unter 5.4"), a form the reader does not cover. The
-experiment fails on usefulness, not on extraction.
+no missed link, only one reference to a chapter ("unter 5.4"), a form the reader does not cover. The final
+review found one more: a letter that names another letter once and then only gives its numbers
+(E-Rechnung-2026 Rn. 22, "Rn. 6b", "Rn. 35a") is read as citing itself. It costs two links here, and
+has to be solved before cited passages are looked up (Phase 4). The experiment fails on usefulness,
+not on extraction.
 
 What to keep in mind:
 

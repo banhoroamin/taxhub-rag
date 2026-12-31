@@ -312,10 +312,11 @@ Exit criteria:
       | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
       | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
       | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
-      | + graph | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
+      | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
 
-      The graph only adds passages after the 12th, so it cannot change these figures; what it was
-      measured on is in its own report.
+      The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
+      0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
+      ranking. What decided is in its own report: the expected paragraphs among the 15.
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
