@@ -1,5 +1,5 @@
-"""Bring the vectors in line with the corpus, the golden questions, their rewrites and the
-reference probe (``make embed``, after ``make rewrite``).
+"""Bring the vectors in line with the corpus, the golden questions, their rewrites, the reference
+probe and, while they are measured, the windows (``make embed``, after ``make rewrite``).
 
 Usage:
     TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.embed
@@ -20,11 +20,14 @@ from rag.embed.update import compute_on, update
 from rag.eval.dataset import load_cases
 from rag.eval.probe_references import name_sections, probe_questions
 from rag.eval.run_rewrite import maintained_texts
+from rag.eval.run_windows import window_texts
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
 
 
 def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
+    """Everything that needs a vector next to the sections: the questions, and what the switched
+    experiments add (rewrites, windows)."""
     cases = load_cases(pack.golden_set)
     questions = [
         *(case.question for case in cases),
@@ -32,7 +35,7 @@ def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
         *(question for _, question in name_sections(cases, chunks)),
         *(case.question for case in (load_cases(pack.linked_set) if pack.linked_set else [])),
     ]
-    return questions + maintained_texts(pack, questions)
+    return questions + maintained_texts(pack, questions) + window_texts(pack)
 
 
 def run(pack: DomainPack, host: str | None) -> None:

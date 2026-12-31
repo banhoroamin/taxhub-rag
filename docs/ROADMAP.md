@@ -293,16 +293,20 @@ Tasks:
    and title, measured with and without. *Measured:* not
    kept on its own (document MRR 0.819 → 0.811), better Recall@5 (0.934 → 0.969); measured again
    in the hybrid.
-9. **Find with windows, cite with sections** (candidate from the chunking comparison): rank
+9. [x] **Find with windows, cite with sections** (candidate from the chunking comparison): rank
    documents with fixed windows, return their structural sections. +0.068 document Hit@1 with
    BM25, but no arrangement of the sections beat the structural index on every row. Measure it again
-   inside the hybrid: dense retrieval may already give the same document-level gain.
+   inside the hybrid: dense retrieval may already give the same document-level gain. *Measured*
+   (`eval/reports/2026-12-31-find-with-windows.md`, ADR 0018): not kept. With windows of 720
+   characters, three ways back to sections each put the right document first for 87 of 98 questions
+   instead of 88, and the right paragraph for 65 to 75 instead of 74. With BM25 alone and the
+   visibility filter, windows no longer lead (71 against 72).
 10. **Alias retirement experiment:** run the eval with and without aliases on the hybrid pipeline.
    If dense retrieval recovers what aliases did, that is the headline finding of the project.
 
 Exit criteria:
-- [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph,
-      on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
+- [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph ·
+      +windows, on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
       row on one machine, and Recall@5 and nDCG@10 with rewriting
 
       | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
@@ -313,6 +317,7 @@ Exit criteria:
       | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
       | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
       | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
+      | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
 
       The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
       0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the

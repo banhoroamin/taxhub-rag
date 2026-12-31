@@ -7,7 +7,7 @@ from dataclasses import replace
 import pytest
 
 from rag.eval.measure import Result
-from rag.eval.rewrite_check import choose, sign_test
+from rag.eval.rewrite_check import choose, lower, sign_test
 
 TODAY = Result("today", 4, 162, 160, paragraphs=74, mrr=0.836, named=55, found6=120, found12=127)
 LEGAL = replace(TODAY, name="legal", paragraphs=77)
@@ -67,6 +67,16 @@ def test_a_later_candidate_needs_three_more_first() -> None:
 
 def test_nobody_passes() -> None:
     assert pick(TODAY, replace(TODAY, name="hyde")) is None
+
+
+def test_a_lower_number_never_looks_the_same() -> None:
+    def shown(new: float, old: float) -> list[str]:
+        return lower(replace(TODAY, mrr=new), replace(TODAY, mrr=old), mrr="MRR")
+
+    assert shown(0.8361, 0.8364) == ["MRR 0.8361 instead of 0.8364"]
+    assert shown(0.836111, 0.836114) == ["MRR 0.836111 instead of 0.836114"]
+    assert shown(0.8354, 0.8364) == ["MRR 0.835 instead of 0.836"]
+    assert shown(0.8364, 0.8364) == []
 
 
 def test_the_sign_test() -> None:

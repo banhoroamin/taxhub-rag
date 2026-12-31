@@ -76,7 +76,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           amendments engine and drop-box (inbox.py, ADR 0009)
                           sentence numbers (sentences.py, ADR 0010), section links
                           (links.py: anchor, text fragment or PDF page, ADR 0011),
-                          references.py: which passage a text refers to
+                          references.py: which passage a text refers to,
+                          windows.py: pieces of equal size (ADR 0018, measured and dropped)
   rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
   rag/retrieval/          tokenizer.py and bm25.py, ports of lib/german.ts and lib/bm25.ts
                           (parity-tested); bm25.py also filters by visibility, explains scores;
@@ -86,7 +87,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (ADR 0014); rerank.py: the best 30 reordered (ADR 0015);
                           rewriting.py: searches for a question and its rewrites merged (ADR 0016,
                           measured and dropped); graph.py: which passage points to which
-                          (ADR 0017: not used when answering, kept for Phase 4)
+                          (ADR 0017: not used when answering, kept for Phase 4); windows.py:
+                          from ranked windows back to sections (ADR 0018, dropped)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
   rag/rerank/             the reranker's scores: pairs, store, and its own worker.py; both workers
@@ -97,7 +99,9 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           Chroma with the exact search and times both; index_benchmark.py compares
                           FAISS index types (development dependency, never used by the app);
                           fusion_check.py picks the fusion method by a rule fixed in advance,
-                          rerank_check.py whether and how to rerank; both measure with measure.py
+                          rerank_check.py whether and how to rerank; both measure with measure.py;
+                          run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
+                          search on windows
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
                           embeddings/ and rerank/ (generated, committed); benchmark_laws.py: laws
@@ -173,6 +177,13 @@ eval-graph`; take it out again and run `make embed rerank`, which removes what w
 the corpus needs its line in `[references.laws]` of `pack.toml`, or references to it count as unknown.
 Two readers of references exist: the tokenizer's makes tokens for matching and must equal the
 app's; `rag/ingest/references.py` resolves "Absatz 2" or "der Abgabenordnung" to a passage. Do not merge them.
+
+**Sections are searched, not windows, on purpose** (ADR 0018). Three ways to search pieces of 720
+characters and cite sections each put the right document first for 87 of 98 questions, today's ranking 88.
+To measure again (larger corpus), set `MEASURED = True` in `rag/eval/run_windows.py`, then `make embed
+rerank eval-windows`; set it back to `False` and run `make embed rerank`, which removes what was added. A
+window never crosses a change of visibility: a mixed one would either leak internal text or, hidden, take
+the public sections next to it away from clients.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
@@ -274,6 +285,7 @@ make eval-hybrid        # BM25 and dense fused, candidates judged by a fixed rul
 make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
 make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINED (ADR 0016)
 make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
+make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
