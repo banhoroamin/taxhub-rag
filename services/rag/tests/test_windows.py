@@ -97,6 +97,23 @@ def test_a_window_carries_its_document_not_a_section() -> None:
     assert (first.aliases, first.sentences) == (doc.aliases, ())
 
 
+def test_neighbouring_sections_share_windows() -> None:
+    # Short sections of one visibility are one run: windows of equal size that ignore where a
+    # section ends. Cut section by section, we would measure sections and call them windows.
+    text = "\n\n".join(f"({n}) {words(f's{n}wort', 8)}" for n in range(1, 13))
+    doc = document(text)
+    sections = chunk_document(doc, PACK)
+    size = 200
+    assert len(sections) == 12
+    assert all(len(s.text) < size for s in sections)
+
+    windows = cut(doc, sections, size)
+
+    assert any(len(stands_for(w, sections)) >= 2 for w in windows)
+    longest_word = max(len(word) for word in doc.text.split())
+    assert all(len(w.text) >= size - longest_word for w in windows[:-1])
+
+
 def test_a_window_never_crosses_a_change_of_visibility() -> None:
     texts = [words("a", 60), words("geheim", 60), words("c", 60)]
     text = "\n\n".join(f"({n}) {body}" for n, body in enumerate(texts, start=1))
