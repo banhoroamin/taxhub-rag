@@ -313,23 +313,23 @@ Exit criteria:
       +windows, on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
       row on one machine, and Recall@5 and nDCG@10 with rewriting
 
-      | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
-      |---|---:|---:|---:|---:|---:|
-      | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
-      | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
-      | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
-      | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
-      | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
-      | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
-      | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
-      | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 |
+  | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
+  |---|---:|---:|---:|---:|---:|
+  | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
+  | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
+  | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
+  | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
+  | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
+  | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
+  | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
+  | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 |
 
-      The document figures without aliases were computed once with the functions of `rag/eval/retrieval.py`; no
-      report prints them.
+  The document figures without aliases were computed once with the functions of `rag/eval/retrieval.py`; no
+  report prints them.
 
-      The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
-      0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
-      ranking. What decided is in its own report: the expected paragraphs among the 15.
+  The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
+  0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
+  ranking. What decided is in its own report: the expected paragraphs among the 15.
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1

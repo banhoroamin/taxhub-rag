@@ -112,7 +112,7 @@ By how many fewer questions have the right document first without aliases, at th
 
 - **Golden:** dense retrieval and the reranker make up for two thirds of that difference: from 22 questions to 7.
 - **Fresh:** the difference is larger in the hybrid than in BM25 alone. BM25 can get worse without losing a first
-  place. For f02 the right document falls from second to fifth. For f13 it stays first, but its lead shrinks:
+  place. For f02 the first passage of the right document falls from second to fifth. For f13 it stays first, but its lead shrinks:
   another document comes close, and the passage that answers falls from third to fourteenth. Both times the
   fusion then puts another document first.
 - **On the fresh questions, dense retrieval alone (21) does better than the full ranking without aliases (18).**
