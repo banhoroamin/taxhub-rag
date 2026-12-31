@@ -14,12 +14,13 @@ from rag.domain import DOMAINS_DIR, INTERNAL, VISIBLE_TO, DomainPack, load_pack
 from rag.embed.inputs import key
 from rag.embed.store import load_store
 from rag.eval import aliases_check
-from rag.eval.aliases_check import RULE, STAGES, alias_only, decide, lost, report
+from rag.eval.aliases_check import RULE, alias_only, decide, lost, report
 from rag.eval.dataset import Case, load_cases
 from rag.eval.measure import Result, Search
 from rag.eval.run_aliases import bare_index
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_hybrid import hybrid_index
+from rag.eval.windows_check import STAGES
 from rag.ingest.chunking import Chunk
 from rag.rerank.store import load_scores
 from rag.retrieval.rerank import DEPTH
@@ -132,24 +133,28 @@ def test_every_group_is_shown_with_its_numbers() -> None:
     ]
 
 
+@pytest.mark.parametrize("references_lose", [0, 5])
 @pytest.mark.parametrize(
-    ("fresh_loses", "golden_loses", "reading"),
-    [(0, 0, MEANING), (0, 4, FLATTERING), (2, 0, HIDING), (2, 4, NEEDED)],
+    ("fresh_loses", "golden_loses", "when", "reading"),
+    [
+        (0, 0, "the fresh questions hold and the golden ones hold", MEANING),
+        (0, 4, "the fresh questions hold and the golden ones fail", FLATTERING),
+        (2, 0, "the fresh questions fail and the golden ones hold", HIDING),
+        (2, 4, "the fresh questions fail and the golden ones fail", NEEDED),
+    ],
 )
-def test_each_outcome_prints_its_reading(fresh_loses: int, golden_loses: int, reading: str) -> None:
+def test_each_outcome_prints_the_reading_of_what_the_design_speaks_of(
+    fresh_loses: int, golden_loses: int, when: str, reading: str, references_lose: int
+) -> None:
     retire, sentences = verdict(
-        less(GOLDEN, documents=golden_loses), less(FRESH, documents=fresh_loses)
+        less(GOLDEN, documents=golden_loses, named=references_lose),
+        less(FRESH, documents=fresh_loses),
     )
-    assert retire is (reading == MEANING)
-    assert f'"{reading}"' in sentences[3]
-    assert sum(text in sentences[3] for text in (MEANING, FLATTERING, HIDING, NEEDED)) == 1
-
-
-def test_a_loss_on_references_alone_has_no_reading_of_retirement() -> None:
-    retire, sentences = verdict(less(GOLDEN, named=2))
-    assert not retire
-    assert MEANING not in sentences[3]
-    assert "no reading" in sentences[3]
+    assert retire is (reading == MEANING and not references_lose)
+    # The design's table has a column for fresh and one for golden questions, none for references.
+    quoted = f'What the design, written before the measurement, says when {when}: "{reading}".'
+    unread = " It has no reading for a loss on references." if references_lose else ""
+    assert sentences[3:] == [quoted + unread]
 
 
 def test_lost_names_only_what_lost_more_than_allowed() -> None:
@@ -290,6 +295,31 @@ def test_the_report_says_what_it_compares() -> None:
     assert "`make eval-aliases`" in intro
 
 
+def test_the_parts_of_the_report_come_in_the_order_of_the_plan() -> None:
+    assert [line for line in made_up().splitlines() if line.startswith("## ")] == [
+        "## The stages",
+        "## Words that only an alias supplies",
+        "## The reranked rankings",
+        "## The rule, applied",
+        "## Golden questions gained and lost",
+        "## Fresh questions gained and lost",
+    ]
+
+
+def test_the_report_counts_answerable_questions_and_says_so() -> None:
+    text = made_up()
+    assert "also split at q097" in text and "{" not in text
+    assert "4 golden and 2 fresh answerable questions" in text
+    for heading in ("## The stages", "## Words that only an alias supplies"):
+        assert part(text, heading)[0].startswith("Answerable questions with ")
+
+
+def test_the_report_says_what_was_known_before_the_rule() -> None:
+    [known] = [line for line in part(made_up(), "## The rule, applied") if "known" in line]
+    for words in ("BM25 and the hybrid", "the hybrid's reference counts", "lower by 1"):
+        assert words in known
+
+
 def test_the_report_shows_every_stage_of_every_set() -> None:
     rows = [row for row in part(made_up(), "## The stages") if row.startswith("| ")]
     assert rows[1:] == [
@@ -383,12 +413,12 @@ def test_an_internal_passage_for_a_client_stops_the_check_before_the_report(
 ) -> None:
     hidden = replace(chunk("H#1"), visibility=INTERNAL)
 
-    def searches(lexical: str, *_: Any) -> dict[str, Search]:
+    def searches(lexical: str, *_: Any) -> tuple[dict[str, Search], None]:
         def found(question: str, audience: str) -> list[Chunk]:
             leaks = lexical == leaking and question == case_id and audience == "client"
             return [chunk("A#1"), hidden] if leaks else [chunk("A#1")]
 
-        return dict.fromkeys(STAGES, found)
+        return dict.fromkeys(STAGES, found), None
 
     def never(*_: Any) -> Any:
         raise AssertionError("a report although a client was shown an internal passage")
@@ -435,10 +465,14 @@ def test_the_check_runs_on_the_tax_corpus(
     [(path, text)] = written
     assert path.name.endswith("-alias-retirement.md")
     assert text in capsys.readouterr().out
-    assert "- golden: 48 of 98" in text  # the number the design was written with
-    [(golden, fresh, _, _, rankings, _)] = handed
+    [(golden, fresh, _, _, rankings, only_alias)] = handed
     assert [case.id for case in fresh] == ["f01", "f02"]
     assert golden == load_cases(PACK.golden_set)
+    answerable = [case for case in golden if case.has_relevant_docs]
+    supplied_by_alias = [case for case in answerable if alias_only(case, CHUNKS, TOKENIZER)]
+    assert 0 < len(supplied_by_alias) < len(answerable)
+    assert [case for case in answerable if only_alias(case)] == supplied_by_alias
+    assert f"- golden: {len(supplied_by_alias)} of {len(answerable)}\n" in text
     question = "Gilt für mich die Kleinunternehmerregelung?"
     visible = VISIBLE_TO["client"]
     for name, lexical in (("with", LEXICAL), ("without", bare_index(PACK, CHUNKS))):

@@ -15,11 +15,8 @@ from collections.abc import Callable, Mapping, Sequence
 from datetime import date
 from pathlib import Path
 
-import numpy as np
-
-from rag.domain import PUBLIC, VISIBLE_TO, active_pack
-from rag.embed.inputs import embedded_text
-from rag.embed.store import Vectors, load_store
+from rag.domain import PUBLIC, active_pack
+from rag.embed.store import load_store
 from rag.eval.dataset import Case, load_cases
 from rag.eval.measure import Result, Search, measure
 from rag.eval.probe_references import name_sections, probe_questions
@@ -28,22 +25,16 @@ from rag.eval.retrieval import APP_CANDIDATES
 from rag.eval.rewrite_check import REFERENCES, lower, table_head, table_row
 from rag.eval.run_aliases import bare_index, fresh_cases
 from rag.eval.run_bm25 import build_index
-from rag.eval.run_dense import vector_of
-from rag.eval.run_hybrid import CANDIDATES as HYBRIDS
-from rag.eval.run_hybrid import hybrid_index
-from rag.eval.run_rerank import CANDIDATES, reranked_search
-from rag.eval.run_rewrite import BASE, TOP_STAGE
-from rag.eval.windows_check import comparison, passages
+from rag.eval.run_rewrite import BASE
+from rag.eval.windows_check import STAGES, comparison, searches
 from rag.ingest.chunking import Chunk
 from rag.rerank.store import load_scores
-from rag.retrieval.bm25 import ALIAS_WEIGHT, BM25Index
-from rag.retrieval.dense import DenseIndex
+from rag.retrieval.bm25 import ALIAS_WEIGHT
 from rag.retrieval.rerank import DEPTH
 from rag.retrieval.tokenizer import Tokenizer
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 WITH, WITHOUT = "with", "without"
-STAGES = ("BM25", "dense", "hybrid", "reranked")
 SAME_AUTHOR = "q097"
 """From this golden case on, one session wrote both the questions and the aliases they need."""
 
@@ -88,8 +79,8 @@ def lost(without: Result, with_: Result, allowed: int, names: Mapping[str, str])
 
 
 def decide(golden: tuple[Result, Result], fresh: tuple[Result, Result]) -> tuple[bool, list[str]]:
-    """Whether aliases retire; then a sentence per group with its numbers, and the design's reading
-    of the outcome. Each pair is ``(with, without)``."""
+    """Whether aliases retire; then a sentence per group with its numbers, and what the design
+    says of the outcome. Each pair is ``(with, without)``."""
     holds, sentences = {}, []
     for group, title, (with_, without), names in (
         ("references", "References", golden, REFERENCES),
@@ -109,20 +100,20 @@ def decide(golden: tuple[Result, Result], fresh: tuple[Result, Result]) -> tuple
             f"Each may be lower by at most {allowed}."
             + (f" Lost too much: {'; '.join(too_much)}." if too_much else "")
         )
-    retire = all(holds.values())
-    if holds["fresh"] and holds["golden"] and not retire:
-        sentences.append("The design has no reading for a loss on references alone.")
-    else:
-        reading = READINGS[holds["fresh"], holds["golden"]]
-        sentences.append(
-            f'What the design, written before the measurement, says of this outcome: "{reading}".'
-        )
-    return retire, sentences
+    fresh_too, golden_too = ("hold" if holds[group] else "fail" for group in ("fresh", "golden"))
+    sentences.append(
+        "What the design, written before the measurement, says when the fresh questions "
+        f"{fresh_too} and the golden ones {golden_too}: "
+        f'"{READINGS[holds["fresh"], holds["golden"]]}".'
+        + ("" if holds["references"] else " It has no reading for a loss on references.")
+    )
+    return all(holds.values()), sentences
 
 
 def alias_only(case: Case, chunks: Sequence[Chunk], tokenizer: Tokenizer) -> bool:
     """Whether a word of the question stands in the aliases of an expected document and nowhere in
-    that document's texts, titles and citations: BM25 can only match that word through an alias."""
+    that document's texts, titles and citations. BM25 also reads the name of the work, which
+    does not count here."""
     asked = set(tokenizer.tokenize(case.question))
     for document in case.expected_docs:
         sections = [chunk for chunk in chunks if chunk.document_id == document]
@@ -132,31 +123,6 @@ def alias_only(case: Case, chunks: Sequence[Chunk], tokenizer: Tokenizer) -> boo
         if supplied - {token for part in written for token in tokenizer.tokenize(part)}:
             return True
     return False
-
-
-def searches(
-    lexical: BM25Index, chunks: Sequence[Chunk], vectors: Vectors, scores: Mapping[str, float]
-) -> dict[str, Search]:
-    """Every stage of today's ranking, on the given BM25."""
-    variant = HYBRIDS[TOP_STAGE][1]
-    rows = [vector_of(vectors, embedded_text(c, variant), f"section {c.id}") for c in chunks]
-    dense = DenseIndex(chunks, np.array(rows))
-    hybrid = hybrid_index(TOP_STAGE, lexical, chunks, vectors)
-
-    def bm25_search(question: str, audience: str) -> list[Chunk]:
-        return [hit.chunk for hit in lexical.search(question, VISIBLE_TO[audience])]
-
-    def dense_search(question: str, audience: str) -> list[Chunk]:
-        vector = vector_of(vectors, question, f"question {question!r}")
-        return [hit.chunk for hit in dense.search(vector, VISIBLE_TO[audience])]
-
-    def hybrid_search(question: str, audience: str) -> list[Chunk]:
-        vector = vector_of(vectors, question, f"question {question!r}")
-        return [hit.chunk for hit in hybrid.search(question, vector, VISIBLE_TO[audience])]
-
-    reranked = passages(reranked_search(CANDIDATES[BASE], hybrid, vectors, scores))
-    found = (bm25_search, dense_search, hybrid_search, reranked)
-    return dict(zip(STAGES, found, strict=True))
 
 
 def shown_to_clients(rankings: Rankings, cases: Sequence[Case]) -> list[str]:
@@ -215,16 +181,16 @@ def report(
         f"`{WITHOUT}`: the same on a BM25 that leaves aliases out of its scores and of its word "
         f"statistics; the reranker reads the best {DEPTH} found that way. Aliases were never "
         "embedded and the reranker never reads them, so nothing else differs. "
-        f"{len(sets['golden'])} golden questions and {len(sets['fresh'])} fresh ones, whose author "
-        "never saw an alias. References are asked for as well: "
+        f"{len(sets['golden'])} golden and {len(sets['fresh'])} fresh answerable questions; the "
+        "author of the fresh ones never saw an alias. References are asked for as well: "
         f"{len(probe)} generated questions that ask for a paragraph by its number, and "
         f"{len(named)} golden questions with the section named. Produced by `make eval-aliases`.",
         "",
         "## The stages",
         "",
-        "Questions with the right document first, and with the right paragraph first; in brackets, "
-        f"how many were asked. The golden set is also split at {SAME_AUTHOR}: from there on, one "
-        "session wrote both the questions and the aliases.",
+        "Answerable questions with the right document first, and with the right paragraph first; "
+        "in brackets, how many there are. The golden set is also split at "
+        f"{SAME_AUTHOR}: from there on, one session wrote both the questions and the aliases.",
         "",
         f"| Questions | Stage | Document, `{WITH}` | `{WITHOUT}` | Paragraph, `{WITH}` | "
         f"`{WITHOUT}` |",
@@ -242,9 +208,9 @@ def report(
         "",
         "## Words that only an alias supplies",
         "",
-        "Questions with a word that stands in the aliases of a right document and nowhere in its "
-        "text, title or citation. Words are compared as BM25 compares them, by stem and by the "
-        "parts of a compound.",
+        "Answerable questions with a word that stands in the aliases of a right document and "
+        "nowhere in its text, title or citation. Words are compared as BM25 compares them, by stem "
+        "and by the parts of a compound.",
         "",
         *(
             f"- {title}: {sum(map(only_alias, cases))} of {len(cases)}"
@@ -267,8 +233,12 @@ def report(
         "",
         "## The rule, applied",
         "",
-        "Fixed before the fresh questions existed; how BM25 and the hybrid do on the golden set "
-        f"was known. Aliases retire from the Python search if all of this holds, `{WITHOUT}` "
+        "Fixed before the fresh questions existed. Already known, with and without aliases: how "
+        "often BM25 and the hybrid put the right document and the right paragraph first on the "
+        "golden set, and the hybrid's reference counts. Two of these were lower by 1 without "
+        "aliases, so references may lose 1: a rule that is lost before it starts measures nothing.",
+        "",
+        f"Aliases retire from the Python search if all of this holds, `{WITHOUT}` "
         f"against `{WITH}`:",
         "",
         *(f"{number}. {sentence}" for number, sentence in enumerate(RULE, 1)),
@@ -310,8 +280,8 @@ def main() -> None:
     if hidden := [chunk.id for chunk, _ in probe if chunk.visibility != PUBLIC]:
         raise SystemExit(f"the probe asks as a client for internal passages: {hidden[:5]}")
     rankings = {
-        WITH: searches(lexical, chunks, vectors, scores),
-        WITHOUT: searches(bare_index(pack, chunks), chunks, vectors, scores),
+        name: searches(index, chunks, vectors, scores)[0]
+        for name, index in ((WITH, lexical), (WITHOUT, bare_index(pack, chunks)))
     }
     if leaks := shown_to_clients(rankings, [*golden, *fresh]):
         raise SystemExit(f"internal passages for client questions: {'; '.join(leaks[:5])}")

@@ -21,7 +21,7 @@ import numpy as np
 
 from rag.domain import PUBLIC, VISIBLE_TO, active_pack
 from rag.embed.inputs import embedded_text
-from rag.embed.store import load_store
+from rag.embed.store import Vectors, load_store
 from rag.eval import run_windows
 from rag.eval.dataset import Case, load_cases
 from rag.eval.measure import FEWER, Result, Search, first_places, measure
@@ -33,17 +33,20 @@ from rag.eval.rewrite_check import REFERENCES, lower, sign_test, table_head, tab
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import hybrid_index
-from rag.eval.run_rerank import CANDIDATES, reranked_search
+from rag.eval.run_rerank import CANDIDATES, RerankedSearch, reranked_search
 from rag.eval.run_rewrite import BASE, TOP_STAGE
 from rag.eval.run_windows import SIZES, VARIANT, load_windows, section_search
 from rag.ingest.chunking import Chunk
 from rag.ingest.windows import SIZE
 from rag.rerank.store import load_scores
+from rag.retrieval.bm25 import BM25Index
 from rag.retrieval.dense import DenseIndex
 from rag.retrieval.rerank import DEPTH
 from rag.retrieval.windows import WAYS, SectionHit
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
+STAGES = ("BM25", "dense", "hybrid", "reranked")
+"""Of today's ranking, in the order they run."""
 MORE = 3
 RULE = (
     "No loss on references: none of the four reference counts is lower than today.",
@@ -114,6 +117,31 @@ class _Found(Protocol):
 def passages[H: _Found](search: Callable[[str, str], Sequence[H]]) -> Search:
     """``search`` without its explanations, as :func:`~rag.eval.measure.measure` wants it."""
     return lambda question, audience: [hit.chunk for hit in search(question, audience)]
+
+
+def searches(
+    lexical: BM25Index, chunks: Sequence[Chunk], vectors: Vectors, scores: Mapping[str, float]
+) -> tuple[dict[str, Search], RerankedSearch]:
+    """Every stage of today's ranking on ``lexical``, and the last one again with what explains its
+    hits. No stage ranks a passage the audience may not see (ADR 0006)."""
+    rows = [vector_of(vectors, embedded_text(c, VARIANT), f"section {c.id}") for c in chunks]
+    dense = DenseIndex(chunks, np.array(rows))
+    hybrid = hybrid_index(TOP_STAGE, lexical, chunks, vectors)
+    reranked = reranked_search(CANDIDATES[BASE], hybrid, vectors, scores)
+
+    def bm25_search(question: str, audience: str) -> list[Chunk]:
+        return [hit.chunk for hit in lexical.search(question, VISIBLE_TO[audience])]
+
+    def dense_search(question: str, audience: str) -> list[Chunk]:
+        vector = vector_of(vectors, question, f"question {question!r}")
+        return [hit.chunk for hit in dense.search(vector, VISIBLE_TO[audience])]
+
+    def hybrid_search(question: str, audience: str) -> list[Chunk]:
+        vector = vector_of(vectors, question, f"question {question!r}")
+        return [hit.chunk for hit in hybrid.search(question, vector, VISIBLE_TO[audience])]
+
+    found = (bm25_search, dense_search, hybrid_search, passages(reranked))
+    return dict(zip(STAGES, found, strict=True)), reranked
 
 
 def right_documents(search: Search, cases: Sequence[Case]) -> int:
@@ -261,29 +289,9 @@ def main() -> None:
     if hidden := [chunk.id for chunk, _ in probe if chunk.visibility != PUBLIC]:
         raise SystemExit(f"the probe asks as a client for internal passages: {hidden[:5]}")
 
-    rows = [vector_of(vectors, embedded_text(c, VARIANT), f"section {c.id}") for c in chunks]
-    dense = DenseIndex(chunks, np.array(rows))
-    hybrid = hybrid_index(TOP_STAGE, lexical, chunks, vectors)
-    today = reranked_search(CANDIDATES[BASE], hybrid, vectors, scores)
+    sections, today = searches(lexical, chunks, vectors, scores)
     windows = {size: load_windows(pack, size, vectors, scores) for size in SIZES}
-
-    def bm25_search(question: str, audience: str) -> list[Chunk]:
-        return [hit.chunk for hit in lexical.search(question, VISIBLE_TO[audience])]
-
-    def dense_search(question: str, audience: str) -> list[Chunk]:
-        vector = vector_of(vectors, question, f"question {question!r}")
-        return [hit.chunk for hit in dense.search(vector, VISIBLE_TO[audience])]
-
-    def hybrid_search(question: str, audience: str) -> list[Chunk]:
-        vector = vector_of(vectors, question, f"question {question!r}")
-        return [hit.chunk for hit in hybrid.search(question, vector, VISIBLE_TO[audience])]
-
-    stages: dict[str, dict[str, Search]] = {
-        "BM25": {"sections": bm25_search},
-        "dense": {"sections": dense_search},
-        "hybrid": {"sections": hybrid_search},
-        "reranked": {"sections": passages(today)},
-    }
+    stages = {stage: {"sections": search} for stage, search in sections.items()}
     for size, search in windows.items():
         stages["BM25"][f"{size:,}"] = passages(search.bm25)
         stages["dense"][f"{size:,}"] = passages(search.dense)
