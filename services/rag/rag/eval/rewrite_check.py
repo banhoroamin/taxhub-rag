@@ -25,7 +25,7 @@ from pathlib import Path
 
 from rag.domain import PUBLIC, active_pack
 from rag.embed.store import load_store
-from rag.eval.dataset import load_cases
+from rag.eval.dataset import Case, load_cases
 from rag.eval.measure import FEWER, Result, Search, first_places, measure
 from rag.eval.probe_references import EXACT_REF, name_sections, probe_questions
 from rag.eval.report import write_report
@@ -49,6 +49,13 @@ from rag.rewrite.inputs import TECHNIQUES, Request, usable
 from rag.rewrite.store import rewrite_of
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
+REFERENCES = {
+    "exact_ref": "exact references",
+    "probe_documents": "probe documents",
+    "probe_sections": "probe paragraphs",
+    "named": "section named",
+}
+"""The fields of ``Result`` that count references, in words."""
 FIRST = 3
 FOUND = 5
 SHOWN = ("q001", "q025", "q027", "q050", "q058", "q059")
@@ -60,15 +67,8 @@ def choose(results: Sequence[Result], today: Result) -> tuple[str | None, list[s
     chosen: Result | None = None
     reasons = []
     for new in results:
-        lost = _lower(
-            new,
-            today,
-            exact_ref="exact references",
-            probe_documents="probe documents",
-            probe_sections="probe paragraphs",
-            named="section named",
-        )
-        worse = _lower(
+        lost = lower(new, today, **REFERENCES)
+        worse = lower(
             new,
             today,
             paragraphs="paragraphs first",
@@ -102,7 +102,7 @@ def choose(results: Sequence[Result], today: Result) -> tuple[str | None, list[s
     return (chosen.name if chosen else None), reasons
 
 
-def _lower(new: Result, today: Result, **names: str) -> list[str]:
+def lower(new: Result, today: Result, **names: str) -> list[str]:
     """In words, every number of ``names`` that is lower than today."""
 
     def shown(value: float) -> str:
@@ -121,6 +121,25 @@ def sign_test(gained: int, lost: int) -> float:
     changed = gained + lost
     tail = sum(comb(changed, k) for k in range(min(gained, lost) + 1)) / 2**changed
     return float(min(1.0, 2 * tail))
+
+
+def table_head(
+    cases: Sequence[Case],
+    probe: Sequence[tuple[Chunk, str]],
+    named: Sequence[tuple[Case, str]],
+) -> list[str]:
+    """The columns of :func:`table_row`, with the number of questions or paragraphs in each."""
+    graded = [case for case in cases if case.has_relevant_docs]
+    expected = sum(len(case.expected_spans) for case in graded)
+    exact = sum(case.type == EXACT_REF for case in cases)
+    return [
+        f"| | Document (of {len(graded)}) | Paragraph (of {len(graded)}) | Paragraph MRR | "
+        f"Expected paragraphs in first {FEWER} (of {expected}) | in first {APP_CANDIDATES} | "
+        f"`exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "
+        f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
+        f"Characters in {FEWER} | in {APP_CANDIDATES} |",
+        "|---" + "|---:" * 11 + "|",
+    ]
 
 
 def table_row(result: Result) -> str:
@@ -185,7 +204,6 @@ def main() -> None:
 
     graded = [case for case in cases if case.has_relevant_docs]
     expected = sum(len(case.expected_spans) for case in graded)
-    exact = sum(case.type == EXACT_REF for case in cases)
     questions = [c.question for c in cases if is_rewritten(c.question, rewriting.tokenizer)]
     device = next((t.device for t in rewriting.stored.timing.values()), "not measured")
     lines = [
@@ -200,12 +218,7 @@ def main() -> None:
         "with the section named are not rewritten. Counts are questions with the right one first, "
         "unless the column says otherwise. Produced by `make eval-rewrite`.",
         "",
-        f"| | Document (of {len(graded)}) | Paragraph (of {len(graded)}) | Paragraph MRR | "
-        f"Expected paragraphs in first {FEWER} (of {expected}) | in first {APP_CANDIDATES} | "
-        f"`exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "
-        f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
-        f"Characters in {FEWER} | in {APP_CANDIDATES} |",
-        "|---" + "|---:" * 11 + "|",
+        *table_head(cases, probe, named),
         *map(table_row, [today, *results]),
         "",
         "## The rule, applied",

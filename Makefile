@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-windows eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -100,6 +100,12 @@ eval-rewrite:
 # (rag/eval/graph_check.py). Needs `linked_set` in pack.toml. No model needed.
 eval-graph:
 	cd $(RAG) && uv run python -m rag.eval.graph_check
+
+# Searching windows of equal size and citing sections, against today's ranking, by a fixed rule
+# (rag/eval/windows_check.py). First switch on MEASURED in rag/eval/run_windows.py, then `make embed`
+# and `make rerank`. No model needed after that.
+eval-windows:
+	cd $(RAG) && uv run python -m rag.eval.windows_check
 
 # The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
 # (rag/eval/rerank_check.py). No model needed: the scores are committed.

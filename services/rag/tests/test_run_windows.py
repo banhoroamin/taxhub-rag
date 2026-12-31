@@ -20,7 +20,14 @@ from rag.eval.dataset import load_cases
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_hybrid import hybrid_index
 from rag.eval.run_rerank import CANDIDATES, reranked_search
-from rag.eval.run_windows import SIZES, load_windows, section_search, window_pairs, window_texts
+from rag.eval.run_windows import (
+    SIZES,
+    WindowSearch,
+    load_windows,
+    section_search,
+    window_pairs,
+    window_texts,
+)
 from rag.ingest.markdown import read_corpus
 from rag.ingest.windows import SIZE, cut_corpus
 from rag.rerank.__main__ import needed_pairs
@@ -29,6 +36,7 @@ from rag.retrieval.dense import DenseIndex
 from rag.retrieval.windows import WAYS
 from tests.test_run_rerank import Invented
 from tests.test_run_rewrite import SomeVector
+from tests.test_sections_of_windows import ranked, standing
 
 PACK = load_pack(DOMAINS_DIR / "steuer")
 MINIMAL = load_pack(Path(__file__).parent / "fixtures" / "minimal_pack")
@@ -157,6 +165,32 @@ def test_the_search_on_windows_is_todays_with_other_passages(
         assert all(hit.window and hit.window.id == f"{hit.chunk.id}#w1" for hit in found)
 
 
+@pytest.mark.parametrize(
+    ("way", "expected"),
+    [
+        # Window by window; B#1 no window stands for, so it comes last.
+        ("replace", ["B#2", "A#1", "D#1", "B#1"]),
+        # B before A as the windows have them, inside B today's order; today does not have D.
+        ("documents", ["B#1", "B#2", "A#1"]),
+        # Today A#1 0.5, B#1 0.25, B#2 0; windows B#2 0.5, A#1 0.25, D#1 0.
+        # Added: A#1 0.75, B#2 0.5, B#1 0.25, D#1 0.
+        ("averaged", ["A#1", "B#2", "B#1", "D#1"]),
+    ],
+)
+def test_the_search_uses_the_way_it_is_given(way: str, expected: list[str]) -> None:
+    def never(*_: Any) -> Any:
+        raise AssertionError("only the last stage leads back to sections")
+
+    today = [ranked("A#1", 1.0, 1.0), ranked("B#1", 0.5, 0.5), ranked("B#2", 0.0, 0.0)]
+    found = [ranked("B#w1", 1.0, 1.0), ranked("A#w1", 0.5, 0.5), ranked("D#w1", 0.0, 0.0)]
+    sections_of = standing(B1="B#2", A1="A#1", D1="D#1")
+    windows = WindowSearch(never, never, never, lambda *_: found, sections_of)
+
+    hits = section_search(way, lambda *_: today, windows)("q", "client")
+
+    assert [hit.chunk.id for hit in hits] == expected
+
+
 @pytest.mark.parametrize("size", SIZES)
 def test_a_public_window_stands_for_public_sections_only(size: int) -> None:
     # The ways back to sections do not filter again: they rely on this (ADR 0006).
@@ -176,5 +210,7 @@ def test_no_internal_section_reaches_a_client(way: str) -> None:
         hits = search(question, audience)
         internal = [hit for hit in hits if hit.chunk.visibility == INTERNAL]
         assert len(hits) == 30 and (not internal or audience == "staff"), question
+        if audience == "client":  # the trace shows the window too
+            assert all(h.window is None or h.window.visibility == PUBLIC for h in hits), question
         staff += bool(internal)
     assert staff
