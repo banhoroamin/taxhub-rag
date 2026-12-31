@@ -101,7 +101,9 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           fusion_check.py picks the fusion method by a rule fixed in advance,
                           rerank_check.py whether and how to rerank; both measure with measure.py;
                           run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
-                          search on windows
+                          search on windows; run_aliases.py (switch `fresh_set`) and
+                          aliases_check.py: the ranking without aliases; fresh_sample.py: passages
+                          drawn by chance, and folders for agents that must not see aliases
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
                           embeddings/ and rerank/ (generated, committed); benchmark_laws.py: laws
@@ -109,7 +111,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
-eval/datasets/            golden.jsonl — the evaluation set
+eval/datasets/            golden.jsonl — the evaluation set; fresh.jsonl — 30 frozen questions (ADR 0019)
 eval/reports/             committed eval reports, one per run
 docs/                     ROADMAP.md, adr/
 ```
@@ -153,7 +155,7 @@ run `make embed` with `TAXHUB_COMPUTE_HOST` set and commit
 new texts are computed. After a merge conflict there, take both files from one side and run it
 again. `worker.py` runs without this repository: it must not import `rag`, and its
 key formula is a copy of the one in `rag/embed/inputs.py` (a test compares them). Aliases are not
-embedded, on purpose (alias retirement experiment). No machine name belongs in the code.
+embedded, on purpose (ADR 0019). No machine name belongs in the code.
 
 **Rerank scores are committed too, and go stale more easily** (ADR 0015). They cover the
 hybrid's best 30 passages of every measured question, so any change to corpus, tokenizer, BM25 or
@@ -203,9 +205,14 @@ and 200000). The stopword list is folded like the words it is checked against. B
 that 22 000 is below 25 000: threshold questions are a known BM25 weakness, measured in
 `eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`.
 
-**`aliase` is the highest-leverage field in the corpus today.** § 19 UStG never contains the word
-"Kleinunternehmerregelung". Whether dense retrieval makes aliases unnecessary is an open experiment
-(Phase 2) — do not delete aliases until the eval says so.
+**`aliase` stay, and a new document needs them** (ADR 0019), unless it has very many sections (ADR 0009). § 19 UStG never contains the word
+"Kleinunternehmerregelung". Dense retrieval and the reranker do only part of their work: without aliases the
+right document comes first for 81 of 98 golden questions instead of 88, and for 18 instead of 23 of the 30 in
+`eval/datasets/fresh.jsonl`, written by agents that had seen no alias. To measure again, set `fresh_set` in
+`pack.toml`, then `make embed rerank eval-aliases`; take it out and run `make embed rerank`, which removes what
+was added. Whoever has read the aliases must not write the questions that test them: draw passages with
+`rag/eval/fresh_sample.py` and use agents that do not receive this file (type `Explore`). The questions of
+`fresh.jsonl` are frozen, and have been seen: a new decision needs new ones.
 
 **The refusal gate is not a score threshold, deliberately.** Measured on the golden set
 (`eval/reports/2026-12-03-retrieval-bm25-ts.md`): a threshold strict enough to refuse every
@@ -286,6 +293,7 @@ make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
 make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINED (ADR 0016)
 make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
 make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
+make eval-aliases       # today's ranking with and without aliases; first set fresh_set (ADR 0019)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

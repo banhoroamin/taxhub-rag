@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from math import log
 
 import pytest
 
-from rag.domain import INTERNAL, PUBLIC, TokenizerRules
-from rag.ingest.chunking import Chunk
+from rag.domain import DOMAINS_DIR, INTERNAL, PUBLIC, TokenizerRules, load_pack
+from rag.eval.dataset import load_cases
+from rag.ingest.chunking import Chunk, chunk_corpus
+from rag.ingest.markdown import read_corpus
 from rag.lang import Language
 from rag.retrieval.bm25 import BM25Index
 from rag.retrieval.tokenizer import Tokenizer
@@ -81,6 +84,32 @@ def test_aliases_count_more_than_titles_and_titles_more_than_text() -> None:
         chunk("alias", "c1 c2 c3", aliases=("tax",)),
     )
     assert ids(found, "tax") == ["alias", "title", "text"]
+
+
+def test_without_aliases_a_word_only_an_alias_supplies_finds_nothing() -> None:
+    chunks = [chunk("a", "apple", aliases=("tax",))]
+    tokenizer = Tokenizer(TokenizerRules(language=Language()))
+
+    assert [h.chunk.id for h in BM25Index(chunks, tokenizer).search("tax", EVERYTHING)] == ["a"]
+    assert BM25Index(chunks, tokenizer, aliases=False).search("tax", EVERYTHING) == []
+
+
+def test_without_aliases_the_index_equals_one_of_documents_that_have_none() -> None:
+    """Word rarity and average length must forget the aliases too, not only the word counts."""
+    pack = load_pack(DOMAINS_DIR / "steuer")
+    assert pack.tokenizer is not None
+    tokenizer = Tokenizer(pack.tokenizer)
+    chunks = chunk_corpus(read_corpus(pack), pack)
+    assert any(c.aliases for c in chunks), "without aliases in the corpus this shows nothing"
+    left_out = BM25Index(chunks, tokenizer, aliases=False)
+    never_had = BM25Index([replace(c, aliases=()) for c in chunks], tokenizer)
+
+    for case in load_cases(pack.golden_set):
+        found = left_out.search(case.question, EVERYTHING)
+        expected = never_had.search(case.question, EVERYTHING)
+        assert [(h.chunk.id, h.score) for h in found] == [
+            (h.chunk.id, h.score) for h in expected
+        ], case.id
 
 
 def test_contributions_explain_the_score() -> None:

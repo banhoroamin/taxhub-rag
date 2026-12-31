@@ -2,8 +2,9 @@
 
 Every question that is measured is searched as its audience, with both hybrids of ``STAGES``; each
 of their best 30 passages needs a score, in both readings. So do, while they are measured, the best
-passages of a search with rewrites (``rag.eval.run_rewrite``) and the best windows
-(``rag.eval.run_windows``). The rewrites and vectors must be up to date first (``make rewrite``,
+passages of a search with rewrites (``rag.eval.run_rewrite``), the best windows
+(``rag.eval.run_windows``) and the best passages of a search without aliases
+(``rag.eval.run_aliases``). The rewrites and vectors must be up to date first (``make rewrite``,
 ``make embed``).
 
 Usage:
@@ -24,6 +25,7 @@ from rag.embed.inputs import embedded_text
 from rag.embed.store import StoreError, load_store
 from rag.eval.dataset import load_cases
 from rag.eval.probe_references import name_sections, probe_questions
+from rag.eval.run_aliases import alias_pairs, fresh_cases
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import hybrid_index
@@ -44,6 +46,7 @@ def asked_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[tuple[str
         *((question, "client") for _, question in probe_questions(chunks)),
         *((question, case.audience) for case, question in name_sections(cases, chunks)),
         *((case.question, case.audience) for case in linked),
+        *((case.question, case.audience) for case in fresh_cases(pack)),
     ]
 
 
@@ -89,6 +92,7 @@ def needed_pairs(
     ]
     pairs += maintained_pairs(pack, chunks, asked)
     pairs += window_pairs(pack, chunks, asked)
+    pairs += alias_pairs(pack, chunks, asked)
     return {key(pair.question, pair.text): pair for pair in pairs}
 
 

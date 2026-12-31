@@ -301,27 +301,35 @@ Tasks:
    characters, three ways back to sections each put the right document first for 87 of 98 questions
    instead of 88, and the right paragraph for 65 to 75 instead of 74. With BM25 alone and the
    visibility filter, windows no longer lead (71 against 72).
-10. **Alias retirement experiment:** run the eval with and without aliases on the hybrid pipeline.
-   If dense retrieval recovers what aliases did, that is the headline finding of the project.
+10. [x] **Alias retirement experiment:** run the eval with and without aliases on the hybrid pipeline.
+   If dense retrieval recovers what aliases did, that is the headline finding of the project. *Measured*
+   (`eval/reports/2027-01-01-alias-retirement.md`, ADR 0019): it does not, aliases stay. Without them the
+   right document comes first for 81 of 98 golden questions instead of 88, and for 18 instead of 23 of 30
+   fresh ones, written by an agent that had never seen an alias. Dense retrieval and the reranker
+   make up for two thirds of the difference on the golden set (22 questions fewer with BM25 alone, 7 at the end).
 
 Exit criteria:
 - [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph ·
       +windows, on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
       row on one machine, and Recall@5 and nDCG@10 with rewriting
 
-      | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
-      |---|---:|---:|---:|---:|---:|
-      | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
-      | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
-      | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
-      | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
-      | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
-      | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
-      | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
+  | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
+  |---|---:|---:|---:|---:|---:|
+  | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
+  | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
+  | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
+  | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
+  | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
+  | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
+  | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
+  | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 |
 
-      The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
-      0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
-      ranking. What decided is in its own report: the expected paragraphs among the 15.
+  The document figures without aliases were computed once with the functions of `rag/eval/retrieval.py`; no
+  report prints them.
+
+  The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
+  0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
+  ranking. What decided is in its own report: the expected paragraphs among the 15.
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1

@@ -149,3 +149,81 @@ one, and that no question names a paragraph or repeats a golden question. The me
 (`make eval-graph`) refuses to run until the owner has set `reviewed: true`; the owner accepted all 12
 on 2026-12-31. Result: references are not followed (ADR 0017), because the search already finds both
 ends for 9 of the 12. The file is a record: its vectors and scores are not kept.
+
+## The fresh questions
+
+`fresh.jsonl` holds 30 questions, one per document of the corpus. They decide, next to the golden set,
+whether aliases are still needed (`docs/superpowers/specs/2026-12-31-alias-retirement-design.md`). The golden
+set alone cannot: aliases and questions were partly written by the same hand, and 48 of its 98 questions
+with an answer in the corpus use a word that only an alias supplies. Same fields as the golden set.
+
+1. **Chance picked the passages.** `python -m rag.eval.fresh_sample draw --seed 1` orders the passages of each
+   document at random; the first one was taken for all 30, none was skipped. Only `KANZLEI-FRIST-01` has no
+   public passage, so its question (`f17`) is an employee's.
+2. **An agent that knew nothing of this project's instructions wrote the questions** (2026-12-31), from a folder
+   outside the repository with 30 texts, their citations and titles, and who asks. It was not told what is
+   measured. Its commands show that it opened only that folder.
+3. **Two more such agents found the passages that answer**, one in the GoBD and the E-Rechnung letters, one in
+   the rest: 450,000 characters are much for one reader. They got the questions in shuffled order and were not
+   told which passage each was written for. They named all 30.
+4. **The labels are the passages they named, read once more against the question.** Four were not taken, because
+   they settle nothing asked or give the wrong answer alone: GoBD Rz. 79, 115 and 121 for `f03`,
+   E-Rechnung-2024 Rn. 35 for `f09`. The notes of each case say what the other passages add.
+   A reviewer then compared all 30 cases with the corpus. Four labels came from that review and are marked in
+   the notes (`f08`, `f14`, `f16`, `f21`); eight cases gained a key fact their quotes had missed.
+5. **Two questions went back once**: those for § 149 AO (`f04`) and § 12 UStG (`f23`) shared five words in a row
+   with q017 and q098. The message is quoted below. The new ones were labelled like the others.
+
+`tests/test_fresh_set.py` checks that every document has its question, that key facts are quoted, that clients
+are expected to get public passages only, and that no question names a paragraph or shares five words in a row with a golden one.
+
+**Owner review, 2027-01-01.** The owner reviewed all 30 on a review sheet, each next to the passages it
+expects, and accepted them unchanged, before any search had seen them. No question or label changes after this. Result: aliases stay
+(ADR 0019). The file is a record: its vectors and scores are not kept.
+
+**What the agents could know.** An agent started from this project normally receives `CLAUDE.md`, which speaks
+of aliases and of this experiment. The kind used here (`Explore`) does not: asked to quote every project
+instruction it had, one answered that it had none, no memory and no commit log. It did see folder and
+branch names and a few short messages of the owner, none about aliases.
+
+**Limits.** A model wrote the questions, not clients. It read the text first, so its questions are
+probably closer to the words of the law than a client's would be, which would help a search without aliases. The titles it saw
+are the same ones the search reads. 30 questions are few: one question is 3 points.
+The two sets overlap in content: `f07`, `f18` and `f24` ask in other words what q106, q035 and q030 ask, and
+`f16`, `f17` and `f19` come close to q044, q069 and q039.
+
+The writing agent was told:
+
+> The folder <outside the repository>/texts holds 30 files, 01.txt to 30.txt. Each has a passage from German tax law, from guidance of the tax authority or from the handbook of a tax advisory firm, with its citation, its title and who asks about it. Read all 30 files. Open nothing else: no other folder, no search, no web.
+>
+> For each file write one question in German.
+>
+> Imagine a real person who has the problem that this passage settles. Where the file says "Asked by: client", it is a client of the firm: a self-employed person, a small company, a private person. Where it says "Asked by: staff", it is an employee of the firm. The person does not know the law, has never seen this passage and writes to the firm the way people write a short message: from their own situation, in their own words, one to three sentences. The question must be clear on its own, and the passage must answer it. Do not name a paragraph, an Absatz, a margin number or a law by its number.
+>
+> For each question also give one or two quotes that a right answer must rest on. Copy them character by character from the passage, each a few words to one sentence, in one piece, without a line break and without the small raised sentence numbers (¹ ² ³): choose a part that has none inside.
+>
+> Work from what each passage says, not from what you know about tax law. If a passage points to others that you cannot see, ask about what it settles itself.
+>
+> Your final message is 30 lines and nothing else, one JSON object per line, in the order of the files:
+> {"file": "01", "question": "...", "quotes": ["...", "..."]}
+
+For the two questions sent back it was told:
+
+> Two files need another question: 04 and 23. The questions you wrote for them are too close to questions the firm already has.
+>
+> For each of the two, write a new question of a different person in a different situation that the same passage settles. Everything else stays as in the first task: read only these two files, the same kind of person and message, one to three sentences, clear on its own, no paragraph and no law by its number, one or two quotes copied character by character.
+
+The labelling agents were told:
+
+> Two places hold everything you need; open nothing else, no other folder, no web:
+> - <outside the repository>/questions/questions.txt : 30 questions in German to a tax advisory firm, each with who asks (client or staff).
+> - the folder <FOLDER> : German tax law, guidance of the tax authority and the handbook of the firm, one file per document. Each passage starts with its Id, citation, title and visibility.
+>
+> Read every file in the folder completely, not only the parts a search for words would find: the question of a layperson often shares no word with the passage that answers it.
+>
+> For each question say which passages of this folder answer it. A passage answers if its text, by itself or together with another one you name, settles the question or a real part of it: somebody who has to give a right answer would cite it. A passage on the same subject that settles nothing asked does not answer. Judge by what the texts say, not by what you know about tax law. For a question of a client only passages with visibility public count. For many questions the folder may hold no passage that answers; then say so with an empty list.
+>
+> For each passage give one quote that shows it, copied character by character, a few words to one sentence, in one piece, without a line break and without the small raised sentence numbers (¹ ² ³): choose a part that has none inside. Say "whole" if the passage settles the question alone, "part" if it settles only a part.
+>
+> Your final message is 30 lines and nothing else, one JSON object per line, in the order of the questions:
+> {"question": 1, "passages": [{"id": "...", "answers": "whole", "quote": "..."}]}
