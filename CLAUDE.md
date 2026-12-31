@@ -286,6 +286,7 @@ make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
 make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINED (ADR 0016)
 make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
 make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
+make eval-aliases       # today's ranking with and without aliases; first set fresh_set
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

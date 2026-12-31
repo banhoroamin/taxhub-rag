@@ -1,4 +1,6 @@
-"""Today's ranking without aliases, and what it needs computed (docs/superpowers/specs, 2026-12-31).
+"""Today's ranking without aliases, and what it needs computed.
+
+The design is docs/superpowers/specs/2026-12-31-alias-retirement-design.md.
 
 Aliases are words written by hand into a document because people use them and the text does not.
 Only BM25 reads them. The ranking without them is today's best one (``rag.eval.run_rerank``,

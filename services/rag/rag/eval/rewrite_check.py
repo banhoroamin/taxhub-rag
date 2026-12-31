@@ -132,32 +132,36 @@ def table_head(
     cases: Sequence[Case],
     probe: Sequence[tuple[Chunk, str]],
     named: Sequence[tuple[Case, str]],
+    *,
+    references: bool = True,
 ) -> list[str]:
     """The columns of :func:`table_row`, with the number of questions or paragraphs in each."""
     graded = [case for case in cases if case.has_relevant_docs]
     expected = sum(len(case.expected_spans) for case in graded)
     exact = sum(case.type == EXACT_REF for case in cases)
+    counted = (
+        f"`exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "
+        f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
+    )
     return [
         f"| | Document (of {len(graded)}) | Paragraph (of {len(graded)}) | Paragraph MRR | "
         f"Expected paragraphs in first {FEWER} (of {expected}) | in first {APP_CANDIDATES} | "
-        f"`exact_ref` (of {exact}) | Probe document (of {len(probe)}) | "
-        f"Probe paragraph (of {len(probe)}) | Section named, paragraph (of {len(named)}) | "
+        f"{counted if references else ''}"
         f"Characters in {FEWER} | in {APP_CANDIDATES} |",
-        "|---" + "|---:" * 11 + "|",
+        "|---" + "|---:" * (11 if references else 7) + "|",
     ]
 
 
-def table_row(result: Result) -> str:
+def table_row(result: Result, *, references: bool = True) -> str:
+    """``references=False`` leaves out the four counts of a set that was asked for none."""
+    counted = (result.exact_ref, result.probe_documents, result.probe_sections, result.named)
     cells = (
         result.documents,
         result.paragraphs,
         f"{result.mrr:.3f}",
         result.found6,
         result.found12,
-        result.exact_ref,
-        result.probe_documents,
-        result.probe_sections,
-        result.named,
+        *(counted if references else ()),
         f"{result.chars6:,.0f}",
         f"{result.chars12:,.0f}",
     )

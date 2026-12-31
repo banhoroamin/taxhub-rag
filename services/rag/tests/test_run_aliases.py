@@ -13,17 +13,19 @@ import pytest
 from rag.domain import DOMAINS_DIR, INTERNAL, VISIBLE_TO, DomainPack, load_pack
 from rag.embed.__main__ import needed_questions
 from rag.embed.inputs import embedded_text
+from rag.embed.inputs import key as text_key
 from rag.embed.store import load_store
 from rag.eval import run_aliases
 from rag.eval.dataset import Case, load_cases
 from rag.eval.probe_references import name_sections, probe_questions
 from rag.eval.run_aliases import alias_pairs, bare_index, fresh_cases
 from rag.eval.run_bm25 import build_index
+from rag.eval.run_hybrid import hybrid_index
 from rag.eval.run_rewrite import READING, maintained_texts
 from rag.eval.run_windows import window_texts
 from rag.ingest.chunking import Chunk
 from rag.rerank.__main__ import asked_questions, needed_pairs
-from rag.rerank.inputs import key
+from rag.rerank.inputs import Pair, key
 from rag.retrieval.bm25 import BM25Index
 from rag.retrieval.rerank import DEPTH
 from tests.test_run_rewrite import SomeVector
@@ -149,6 +151,26 @@ def test_the_reranker_reads_what_bm25_without_aliases_finds(tmp_path: Path) -> N
 
     assert without - today
     assert needed_pairs(pack, CHUNKS, GOLDEN[:5]).keys() == today | without
+
+
+@pytest.mark.usefixtures("invented")
+def test_the_pairs_are_the_best_of_the_hybrid_todays_ranking_starts_from(tmp_path: Path) -> None:
+    pack, bare = named(tmp_path, CLIENT), bare_index(PACK, CHUNKS)
+
+    def best(stage: str) -> list[Pair]:
+        index = hybrid_index(stage, bare, CHUNKS, VECTORS)
+        return [
+            Pair(question, embedded_text(hit.chunk, "header"))
+            for question, audience in GOLDEN[:5]
+            for hit in index.search(
+                question, VECTORS[text_key(question)], VISIBLE_TO[audience], DEPTH
+            )
+        ]
+
+    pairs = alias_pairs(pack, CHUNKS, GOLDEN[:5])
+
+    assert pairs == best("scores-header-cited")
+    assert set(pairs) != set(best("scores-text-cited"))
 
 
 def test_the_bare_index_ranks_as_if_no_document_had_an_alias() -> None:
