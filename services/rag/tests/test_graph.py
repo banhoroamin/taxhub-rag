@@ -54,6 +54,14 @@ def test_a_range_with_an_unknown_end_is_missing() -> None:
     assert graph.missing == {"§ 1 Abs. 7 UStG": 1}
 
 
+def test_missing_targets_are_counted_in_the_order_of_the_text() -> None:
+    # The report lists them; from a set, equal counts would change places from one run to the next.
+    numbers = range(20, 32)
+    text = " ".join(f"Es gilt § {number} der Abgabenordnung." for number in numbers)
+    graph = build(statute("1", f"(1) {text}"))
+    assert list(graph.missing) == [f"§ {number} AO" for number in numbers]
+
+
 def test_a_whole_paragraph_is_followed_only_if_it_is_one_passage() -> None:
     graph = build(
         statute("1", "(1) Nach § 2 und § 3.", "(2) Zwei."),

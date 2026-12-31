@@ -91,10 +91,10 @@ class ReferenceGraph:
                 chunk.text, chunk.tier, document.citation, own_law(document, pack)
             )
             left_out.update(reading.left_out)
-            absent = set()
+            absent: list[str] = []
             for reference in reading.references:
                 found, not_there = targets.find(reference)
-                absent.update(not_there)
+                absent += not_there
                 if reference.section is None and len(found) > 1:
                     if chunk.document_id != found[0].document_id:
                         whole[chunk.id, reference.document] = None
@@ -103,7 +103,7 @@ class ReferenceGraph:
                 for target in found:
                     if target.id != chunk.id:
                         links.setdefault((chunk.id, target.id), Link(chunk.id, target.id, words))
-            missing.update(absent)
+            missing.update(dict.fromkeys(absent).keys())  # once per passage, in text order
         return cls(tuple(links.values()), tuple(whole), missing, left_out)
 
 
