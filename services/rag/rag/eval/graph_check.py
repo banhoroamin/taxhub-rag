@@ -31,7 +31,7 @@ from numpy.typing import NDArray
 from rag.domain import VISIBLE_TO, DomainPack, active_pack
 from rag.embed.inputs import embedded_text
 from rag.embed.store import Vectors, load_store
-from rag.eval.dataset import Case, load_cases
+from rag.eval.dataset import Case, accepted, load_cases
 from rag.eval.report import write_report
 from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
@@ -104,12 +104,6 @@ def choose(results: Sequence[Found], wider: Found) -> tuple[str | None, list[str
             )
             chosen = new if wins else chosen
     return (chosen.name if chosen else None), reasons
-
-
-def accepted(cases: Sequence[Case]) -> None:
-    """Stop unless the owner has reviewed every case: whoever builds the search wrote them."""
-    if waiting := [case.id for case in cases if not case.reviewed]:
-        raise SystemExit(f"not reviewed yet, so not measured: {', '.join(waiting)}")
 
 
 @dataclass(frozen=True)

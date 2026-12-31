@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -121,6 +121,12 @@ def load_cases(
                 raise DatasetError(f"{case.id}: spans that are not chunks {sorted(unknown)}")
         cases.append(case)
     return cases
+
+
+def accepted(cases: Sequence[Case]) -> None:
+    """Stop unless the owner has reviewed every case: whoever builds the search wrote them."""
+    if waiting := [case.id for case in cases if not case.reviewed]:
+        raise SystemExit(f"not reviewed yet, so not measured: {', '.join(waiting)}")
 
 
 def visibility_problems(cases: Iterable[Case], documents: Iterable[Document]) -> list[str]:

@@ -8,8 +8,8 @@ import pytest
 
 from rag.domain import INTERNAL
 from rag.eval import graph_check
-from rag.eval.dataset import load_cases
-from rag.eval.graph_check import CANDIDATES, Found, accepted, choose, load_following
+from rag.eval.dataset import accepted, load_cases
+from rag.eval.graph_check import CANDIDATES, Found, choose, load_following
 from rag.retrieval.graph import KEPT
 from tests.test_graph import PACK
 

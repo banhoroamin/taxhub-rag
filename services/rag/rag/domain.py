@@ -249,6 +249,10 @@ class DomainPack:
     linked_set: Path | None = None
     """Questions whose answer spans a reference (``eval.linked_set``), in the golden set's format.
     While it is named, their vectors and scores are kept up to date."""
+    fresh_set: Path | None = None
+    """Questions whose author never saw an alias (``eval.fresh_set``), in the golden set's format.
+    While it is named, their vectors and scores and those of the ranking without aliases are kept
+    up to date."""
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -494,6 +498,9 @@ def load_pack(pack_dir: Path) -> DomainPack:
         references=_reference_rules(raw.get("references"), tiers, path),
         linked_set=_resolve(root, raw["eval"]["linked_set"], "eval.linked_set")
         if "linked_set" in raw["eval"]
+        else None,
+        fresh_set=_resolve(root, raw["eval"]["fresh_set"], "eval.fresh_set")
+        if "fresh_set" in raw["eval"]
         else None,
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
         embeddings_dir=_generated_dir(raw, "embeddings", root, path),
