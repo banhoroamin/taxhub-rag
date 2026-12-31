@@ -53,8 +53,16 @@ class _Entry:
 
 
 class BM25Index:
-    def __init__(self, chunks: Sequence[Chunk], tokenizer: Tokenizer) -> None:
+    def __init__(
+        self, chunks: Sequence[Chunk], tokenizer: Tokenizer, *, aliases: bool = True
+    ) -> None:
+        """``aliases=False`` builds the index as if no document had any: they give no points and
+        are not part of the word statistics (rarity and length). It is there to measure what the
+        hand-written aliases are worth. They count by default because the app's BM25 counts them,
+        and both must rank alike.
+        """
         self._tokenizer = tokenizer
+        self._aliases = aliases
         self._entries = [self._entry(chunk) for chunk in chunks]
         # Iterating a Counter gives each token once: in how many chunks it occurs, not how often.
         self._chunks_with = Counter(token for entry in self._entries for token in entry.counts)
@@ -66,7 +74,7 @@ class BM25Index:
         tokens = (
             tokenize(chunk.text)
             + TITLE_WEIGHT * tokenize(f"{chunk.title} {chunk.citation} {chunk.work}")
-            + ALIAS_WEIGHT * tokenize(" ".join(chunk.aliases))
+            + ALIAS_WEIGHT * tokenize(" ".join(chunk.aliases if self._aliases else ()))
         )
         return _Entry(chunk, Counter(tokens), len(tokens))
 
