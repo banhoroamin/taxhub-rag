@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -95,6 +95,11 @@ eval-rewrite:
 	npm --prefix $(WEB) run -s ingest
 	cd $(RAG) && uv run python -m rag.eval.run_rewrite
 	cd $(RAG) && uv run python -m rag.eval.rewrite_check
+
+# Following references from the best passages, against simply reading more, by a fixed rule
+# (rag/eval/graph_check.py). Needs `linked_set` in pack.toml. No model needed.
+eval-graph:
+	cd $(RAG) && uv run python -m rag.eval.graph_check
 
 # The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
 # (rag/eval/rerank_check.py). No model needed: the scores are committed.

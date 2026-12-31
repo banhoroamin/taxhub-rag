@@ -15,7 +15,7 @@ import os
 import re
 import tomllib
 from collections.abc import Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 from types import MappingProxyType
 from typing import Any
@@ -175,6 +175,44 @@ class TokenizerRules:
 
 
 @dataclass(frozen=True)
+class ReferenceRules:
+    """How the pack's documents refer to each other (``[references]``).
+
+    Reading a reference piece by piece is generic (:mod:`rag.ingest.references`); the words are the
+    domain's. A new law is one line in ``laws``.
+    """
+
+    paragraph: str
+    """The citation of a document, from its number and law: ``"§ {n} {law}"``."""
+    laws: Mapping[str, tuple[str, ...]] = field(default_factory=dict)
+    """Laws we know: abbreviation → its other names, in the cases they are written in."""
+    law_endings: tuple[str, ...] = ()
+    """A noun with one of these endings is a law, so an unknown one is not mistaken for ours."""
+    not_laws: tuple[str, ...] = ()
+    """Nouns with such an ending that are none ("Anordnung")."""
+    own_tiers: tuple[str, ...] = ()
+    """Tiers whose texts leave out their own law and paragraph."""
+    section_words: tuple[str, ...] = ()
+    detail_words: tuple[str, ...] = ()
+    """Below a section ("Satz", "Nummer"): read over, passages are not cut that fine."""
+    following: tuple[str, ...] = ()
+    """"ff.", after a number."""
+    and_words: tuple[str, ...] = ()
+    range_words: tuple[str, ...] = ()
+    articles: tuple[str, ...] = ()
+    prepositions: tuple[str, ...] = ()
+    foreign: tuple[str, ...] = ()
+    """Start a reference to something we do not hold ("Artikel"), whose sections are not ours."""
+    outdated: tuple[str, ...] = ()
+    """Marks an old version of a law."""
+    margin_words: tuple[str, ...] = ()
+    """"Rz.", before the number of a section in a document of ``margin_tiers``."""
+    margin_tiers: tuple[str, ...] = ()
+    documents: Mapping[str, str] = field(default_factory=dict)
+    """Names that others use for a document → its citation."""
+
+
+@dataclass(frozen=True)
 class PdfLayout:
     """How the pack's PDF sources are laid out (``[import.pdf]`` in pack.toml)."""
 
@@ -207,6 +245,10 @@ class DomainPack:
     sentences: SentenceRules | None = None
     links: tuple[LinkRule, ...] = ()
     tokenizer: TokenizerRules | None = None
+    references: ReferenceRules | None = None
+    linked_set: Path | None = None
+    """Questions whose answer spans a reference (``eval.linked_set``), in the golden set's format.
+    While it is named, their vectors and scores are kept up to date."""
     inbox_dir: Path | None = None
     """Where source files wait to be imported (``import.inbox``): ``<id>.toml`` describes one
     document, next to the raw file it names (``python -m rag.ingest.inbox``)."""
@@ -354,6 +396,31 @@ def _tokenizer_rules(raw: dict[str, Any] | None, path: Path) -> TokenizerRules |
     )
 
 
+def _reference_rules(
+    raw: dict[str, Any] | None, tiers: tuple[str, ...], path: Path
+) -> ReferenceRules | None:
+    if raw is None:
+        return None
+    if unknown := set(raw) - {f.name for f in fields(ReferenceRules)}:
+        raise PackError(f"{path}: unknown keys in references: {sorted(unknown)}")
+    paragraph = raw.get("paragraph", "")
+    if "{n}" not in paragraph or "{law}" not in paragraph:
+        raise PackError(f"{path}: references.paragraph needs {{n}} and {{law}}")
+    rules = ReferenceRules(
+        paragraph=paragraph,
+        laws={law: tuple(names) for law, names in raw.get("laws", {}).items()},
+        documents=dict(raw.get("documents", {})),
+        **{
+            key: tuple(words)
+            for key, words in raw.items()
+            if key not in {"paragraph", "laws", "documents"}
+        },
+    )
+    if unknown := {*rules.own_tiers, *rules.margin_tiers} - set(tiers):
+        raise PackError(f"{path}: references: not tiers of the pack: {sorted(unknown)}")
+    return rules
+
+
 def _pdf_layout(raw: dict[str, Any] | None, path: Path) -> PdfLayout | None:
     if raw is None:
         return None
@@ -424,6 +491,10 @@ def load_pack(pack_dir: Path) -> DomainPack:
         sentences=_sentence_rules(raw.get("chunking", {}).get("sentences"), tiers, path),
         links=_links(raw.get("links", []), path),
         tokenizer=_tokenizer_rules(raw.get("tokenizer"), path),
+        references=_reference_rules(raw.get("references"), tiers, path),
+        linked_set=_resolve(root, raw["eval"]["linked_set"], "eval.linked_set")
+        if "linked_set" in raw["eval"]
+        else None,
         inbox_dir=_resolve(root, imports["inbox"], "import.inbox") if "inbox" in imports else None,
         embeddings_dir=_generated_dir(raw, "embeddings", root, path),
         rerank_dir=_generated_dir(raw, "rerank", root, path),

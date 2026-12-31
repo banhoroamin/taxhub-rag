@@ -194,6 +194,12 @@ How to read it:
   questions instead of 74, and cost 1.4 to 3.7 seconds. Reformulations do help the hybrid alone; the
   reranker already does better. Not kept
   ([report](eval/reports/2026-12-23-query-rewriting.md)).
+- **Following references between paragraphs did not help either:** the law says which paragraph points
+  to which, so the graph is read from the text, without a model, and 60 of 60 links checked were
+  right. But on 12 questions whose answer spans such a link, it found at most 1 more of 24
+  paragraphs than simply reading three more passages, which already finds 21: the search mostly
+  finds both ends by itself, and little was left to gain.
+  Not kept ([report](eval/reports/2026-12-31-reference-graph.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25

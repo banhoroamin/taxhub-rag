@@ -30,6 +30,7 @@ def needed_questions(pack: DomainPack, chunks: Sequence[Chunk]) -> list[str]:
         *(case.question for case in cases),
         *(question for _, question in probe_questions(chunks)),
         *(question for _, question in name_sections(cases, chunks)),
+        *(case.question for case in (load_cases(pack.linked_set) if pack.linked_set else [])),
     ]
     return questions + maintained_texts(pack, questions)
 

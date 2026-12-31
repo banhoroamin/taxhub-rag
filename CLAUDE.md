@@ -75,7 +75,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           (official page → corpus/<id>.md, ADR 0008), PDF reader,
                           amendments engine and drop-box (inbox.py, ADR 0009)
                           sentence numbers (sentences.py, ADR 0010), section links
-                          (links.py: anchor, text fragment or PDF page, ADR 0011)
+                          (links.py: anchor, text fragment or PDF page, ADR 0011),
+                          references.py: which passage a text refers to
   rag/lang/               languages: de.py holds general German (umlauts, endings, stopwords)
   rag/retrieval/          tokenizer.py and bm25.py, ports of lib/german.ts and lib/bm25.ts
                           (parity-tested); bm25.py also filters by visibility, explains scores;
@@ -84,7 +85,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           through embedded Chroma (ADR 0013); hybrid.py: BM25 and dense fused
                           (ADR 0014); rerank.py: the best 30 reordered (ADR 0015);
                           rewriting.py: searches for a question and its rewrites merged (ADR 0016,
-                          measured and dropped)
+                          measured and dropped); graph.py: which passage points to which
+                          (ADR 0017: not used when answering, kept for Phase 4)
   rag/embed/              what is embedded, the vector store, worker.py (the only code that loads
                           the model, runs alone on the compute machine, ADR 0012)
   rag/rerank/             the reranker's scores: pairs, store, and its own worker.py; both workers
@@ -163,6 +165,14 @@ maintained: a changed golden question does not need `make rewrite`. To measure a
 other weights), fill `MAINTAINED` in `rag/rewrite/inputs.py`, then `make rewrite embed rerank`, and
 empty it again if nothing passes and run `make embed rerank`, which then remove what was added. Never tune the prompts on the golden set; that is what
 `eval/datasets/rewrite-trial.jsonl` is for.
+
+**References are not followed after the search, on purpose** (ADR 0017). On 12 questions whose answer
+spans a reference, adding linked passages found at most 1 more of 24 paragraphs than reading 3 more
+passages, which already finds 21: rarely needed here, not proven useless. To measure again (larger corpus), set `linked_set` in `pack.toml`, then `make embed rerank
+eval-graph`; take it out again and run `make embed rerank`, which removes what was added. A new law in
+the corpus needs its line in `[references.laws]` of `pack.toml`, or references to it count as unknown.
+Two readers of references exist: the tokenizer's makes tokens for matching and must equal the
+app's; `rag/ingest/references.py` resolves "Absatz 2" or "der Abgabenordnung" to a passage. Do not merge them.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
@@ -263,6 +273,7 @@ make benchmark-indexes  # FAISS Flat, HNSW, IVF on 50,000 passages (fetch and em
 make eval-hybrid        # BM25 and dense fused, candidates judged by a fixed rule
 make eval-rerank        # the hybrid's best 30 reranked, judged by a fixed rule
 make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINED (ADR 0016)
+make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

@@ -280,11 +280,14 @@ Tasks:
    (`eval/reports/2026-12-23-query-rewriting.md`, ADR 0016): none kept. With a local model all three put
    the right paragraph first for 73 of 98 questions, against 74 without. Three reformulations help
    the hybrid alone (67 against 63), but the reranker already does better by itself.
-7. **Reference-graph expansion** — the differentiator. Statutes cross-reference each other
+7. [x] **Reference-graph expansion.** Statutes cross-reference each other
    ("§ 149 Absatz 1 Satz 2 der Abgabenordnung bleibt unberührt"). Extract those references at
    ingestion with the existing `paragraphen()` regex, store them as edges, and pull in one hop of
    referenced chunks when they exist in the corpus. A lightweight GraphRAG built from domain
-   structure, not LLM-extracted entities.
+   structure, not LLM-extracted entities. *Measured* (`eval/reports/2026-12-31-reference-graph.md`,
+   ADR 0017): not kept. On 12 questions whose answer spans a reference, following it finds at most 1
+   more of 24 paragraphs than reading 3 more passages, which already finds 21. The links are right
+   (60 of 60 checked); reader and graph stay for looking up cited paragraphs in Phase 4.
 8. [x] **Contextual chunk headers for embeddings** (moved from Phase 1, task 8): the embedded text of
    "(3) Der Unternehmer kann …" says neither which statute nor which topic; prepend the citation
    and title, measured with and without. *Measured:* not
@@ -299,7 +302,21 @@ Tasks:
 
 Exit criteria:
 - [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph,
-      on Recall@5, MRR, nDCG@10, p50/p95 latency
+      on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
+      row on one machine, and Recall@5 and nDCG@10 with rewriting
+
+      | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
+      |---|---:|---:|---:|---:|---:|
+      | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
+      | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
+      | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
+      | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
+      | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
+      | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
+
+      The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
+      0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the
+      ranking. What decided is in its own report: the expected paragraphs among the 15.
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
