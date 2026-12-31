@@ -75,19 +75,21 @@ def window_pairs(
     pack: DomainPack, chunks: Sequence[Chunk], asked: Sequence[tuple[str, str]]
 ) -> list[Pair]:
     """What the reranker reads after a search on windows, given the sections and every question
-    with its audience. The large windows are no candidate, so only the golden questions need them.
+    with its audience. The large windows are no candidate, so they are only read for the golden
+    questions among those asked.
     """
     if not MEASURED:
         return []
     if pack.embeddings_dir is None:
         raise SystemExit(f"pack {pack.name} has no [embeddings]")
     vectors, documents = load_store(pack.embeddings_dir), read_corpus(pack)
-    golden = [(case.question, case.audience) for case in load_cases(pack.golden_set)]
+    golden = {case.question for case in load_cases(pack.golden_set)}
+    asked_golden = [(question, audience) for question, audience in asked if question in golden]
     pairs: list[Pair] = []
     for size in SIZES:
         windows = cut_corpus(documents, chunks, size)
         index = hybrid_index(TOP_STAGE, _lexical_index(pack, windows), windows, vectors)
-        for question, audience in asked if size == SIZE else golden:
+        for question, audience in asked if size == SIZE else asked_golden:
             vector = vector_of(vectors, question, f"question {question!r}")
             hits = index.search(question, vector, VISIBLE_TO[audience], DEPTH)
             pairs += [Pair(question, embedded_text(hit.chunk, READING)) for hit in hits]

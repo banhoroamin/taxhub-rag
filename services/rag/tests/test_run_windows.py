@@ -114,6 +114,19 @@ def test_large_windows_are_scored_for_golden_questions_only() -> None:
     assert {pair.text for pair in large} <= READ[2000]
 
 
+@pytest.mark.usefixtures("measured")
+def test_no_pair_is_for_a_question_that_was_not_asked() -> None:
+    # Backwards, to see that the order is the one asked in and not the golden set's.
+    some = [(question, audience) for question, audience in GOLDEN if audience == "client"][4::-1]
+
+    pairs = window_pairs(PACK, CHUNKS, [*some, (EXTRA, "client")])
+
+    small, large = pairs[: 30 * 6], pairs[30 * 6 :]
+    assert [pair.question for pair in small[::30]] == [*(q for q, _ in some), EXTRA]
+    assert [pair.question for pair in large[::30]] == [q for q, _ in some]
+    assert {pair.question for pair in pairs} == {EXTRA, *(q for q, _ in some)}
+
+
 def one_section_each(directory: Path) -> DomainPack:
     """A pack of 50 short documents without sections, ten of them internal."""
     words = ["Steuer", "Rechnung", "Frist", "Umsatz", "Beleg", "Antrag", "Zahlung", "Bescheid"]
