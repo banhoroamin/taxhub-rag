@@ -229,7 +229,8 @@ def report(
         f"## Questions whose document is wrong today ({len(wrong)})",
         "",
         "The first section of each ranking, and the first window in the windows' ranking that "
-        "stands for it.",
+        "stands for it. `documents` takes only the document from the windows: no window there "
+        "means that they chose the document, but none of them stands for that very section.",
         "",
     ]
     for case in wrong:

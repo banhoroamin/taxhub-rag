@@ -105,11 +105,16 @@ def choose(results: Sequence[Result], today: Result) -> tuple[str | None, list[s
 def lower(new: Result, today: Result, **names: str) -> list[str]:
     """In words, every number of ``names`` that is lower than today."""
 
-    def shown(value: float) -> str:
-        return f"{value:.3f}" if isinstance(value, float) else str(value)
+    def shown(got: float, needed: float) -> str:
+        if not isinstance(got, float):
+            return f"{got} instead of {needed}"
+        decimals = 3
+        while f"{got:.{decimals}f}" == f"{needed:.{decimals}f}":  # they differ, so it ends
+            decimals += 1
+        return f"{got:.{decimals}f} instead of {needed:.{decimals}f}"
 
     return [
-        f"{what} {shown(getattr(new, field))} instead of {shown(getattr(today, field))}"
+        f"{what} {shown(getattr(new, field), getattr(today, field))}"
         for field, what in names.items()
         if getattr(new, field) < getattr(today, field)
     ]

@@ -9,15 +9,18 @@ from typing import Any
 
 import pytest
 
+from rag.domain import INTERNAL
 from rag.eval import run_windows, windows_check
 from rag.eval.measure import Result, Search
+from rag.eval.run_rerank import CANDIDATES
+from rag.eval.run_windows import SIZES, WindowSearch
 from rag.eval.windows_check import SectionSearch, choose, report
 from rag.ingest.chunking import Chunk
 from rag.rerank.store import load_scores
 from rag.retrieval.windows import WAYS, SectionHit
 from tests.test_measure import case, chunk
 from tests.test_run_rerank import Invented
-from tests.test_run_windows import PACK, VECTORS
+from tests.test_run_windows import CHUNKS, PACK, VECTORS
 
 TODAY = Result(
     "today", 4, 162, 160, paragraphs=74, mrr=0.836, named=55, documents=88, found6=120, found12=127
@@ -226,6 +229,10 @@ def test_the_report_names_the_window_behind_each_first_section() -> None:
     ]
 
 
+def test_the_report_explains_a_section_found_by_no_window() -> None:
+    assert "they chose the document, but none of them stands for that very section" in made_up()
+
+
 def test_the_report_is_the_same_twice() -> None:
     assert made_up() == made_up()
 
@@ -249,3 +256,93 @@ def test_the_check_runs_on_the_tax_corpus(
     for way in WAYS:
         assert text.count(f"\n| `{way}` | ") == 1
     assert text in capsys.readouterr().out
+
+
+class Labelled:
+    """An index or a search that finds one passage, named after itself."""
+
+    def __init__(self, label: str) -> None:
+        self.hits = [SectionHit(chunk(label), None)]
+
+    def search(self, *_: Any) -> list[SectionHit]:
+        return self.hits
+
+    __call__ = search
+
+
+@pytest.fixture
+def wired(monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
+    """``main`` with labelled parts, and what it hands to ``report`` and ``section_search``."""
+    hybrid, today = Labelled("hybrid sections"), Labelled("reranked sections")
+    got: dict[str, Any] = {"ways": {}, "today": today}
+
+    def load_windows(_: Any, size: int, *__: Any) -> WindowSearch:
+        names = ("BM25", "dense", "hybrid", "reranked")
+        searches: list[Any] = [Labelled(f"{name} {size:,}") for name in names]
+        windows = WindowSearch(searches[0], searches[1], searches[2], searches[3], {})
+        got[f"windows {size}"] = windows
+        return windows
+
+    def hybrid_index(name: str, *_: Any) -> Labelled:
+        assert name == "scores-header-cited"
+        return hybrid
+
+    def reranked_search(candidate: Any, index: Any, *_: Any) -> Labelled:
+        assert candidate is CANDIDATES["header-header-averaged-cited"]
+        assert index is hybrid
+        return today
+
+    def section_search(way: str, today: Any, windows: Any) -> str:
+        got["ways"][way] = (today, windows)
+        return f"search {way}"
+
+    def recorder(*args: Any) -> str:
+        got["stages"], got["candidates"] = args[3:]
+        return ""
+
+    monkeypatch.setattr(run_windows, "MEASURED", True)
+    for name, value in {
+        "active_pack": lambda: PACK,
+        "build_index": lambda _: (Labelled("BM25 sections"), CHUNKS),
+        "load_store": lambda _: VECTORS,
+        "load_windows": load_windows,
+        "DenseIndex": lambda *_: Labelled("dense sections"),
+        "hybrid_index": hybrid_index,
+        "reranked_search": reranked_search,
+        "section_search": section_search,
+        "report": recorder,
+        "write_report": lambda *_: None,
+    }.items():
+        monkeypatch.setattr(windows_check, name, value)
+    return got
+
+
+def test_the_candidates_are_the_ways_on_small_windows_and_todays_ranking(
+    wired: dict[str, Any],
+) -> None:
+    windows_check.main()
+    assert list(wired["candidates"].items()) == [(way, f"search {way}") for way in WAYS]
+    assert list(wired["ways"]) == list(WAYS)
+    for today, windows in wired["ways"].values():
+        assert today is wired["today"]
+        assert windows is wired["windows 720"]
+
+
+def test_every_stage_calls_its_own_search_in_every_column(wired: dict[str, Any]) -> None:
+    windows_check.main()
+    columns = ["sections", *(f"{size:,}" for size in SIZES)]
+    assert list(wired["stages"]) == ["BM25", "dense", "hybrid", "reranked"]
+    for stage, searches in wired["stages"].items():
+        assert list(searches) == columns
+        for column, search in searches.items():
+            assert [found.id for found in search("q", "client")] == [f"{stage} {column}"]
+
+
+def test_a_probe_for_internal_passages_stops_the_check(
+    wired: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    hidden = replace(chunk("H#1"), visibility=INTERNAL)
+    monkeypatch.setattr(windows_check, "probe_questions", lambda _: [(hidden, "p")])
+    with pytest.raises(SystemExit, match=r"internal passages.*H#1"):
+        windows_check.main()
+    assert "stages" not in wired
