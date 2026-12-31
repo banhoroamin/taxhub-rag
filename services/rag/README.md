@@ -4,7 +4,7 @@ Python core for TaxHub: retrieval, generation and evaluation. See [`docs/ROADMAP
 
 Today: the evaluation harness (`rag/eval/`), domain packs (`rag/domain.py`, ADR 0007) and the
 ingestion (`rag/ingest/`: source files → validated documents → chunks), BM25, exact dense search and
-Chroma (`rag/retrieval/`, ADR 0013), their fusion (`hybrid.py`, ADR 0014), the reranker (`rerank.py`, scores in `rag/rerank/`, ADR 0015), and the embeddings (`rag/embed/`, ADR 0012). Rewriting the question (`rag/rewrite/`) was measured and dropped (ADR 0016), and so was following references between passages (`rag/ingest/references.py`, `rag/retrieval/graph.py`, ADR 0017); its code stays for Phase 4. Searching windows of equal size and citing sections (`rag/ingest/windows.py`, `rag/retrieval/windows.py`) was measured and dropped too (ADR 0018). Python is pinned
+Chroma (`rag/retrieval/`, ADR 0013), their fusion (`hybrid.py`, ADR 0014), the reranker (`rerank.py`, scores in `rag/rerank/`, ADR 0015), and the embeddings (`rag/embed/`, ADR 0012). Rewriting the question (`rag/rewrite/`) was measured and dropped (ADR 0016), and so was following references between passages (`rag/ingest/references.py`, `rag/retrieval/graph.py`, ADR 0017); its code stays for Phase 4. Searching windows of equal size and citing sections (`rag/ingest/windows.py`, `rag/retrieval/windows.py`) was measured and dropped too (ADR 0018). BM25 without the hand-written aliases (`rag/eval/run_aliases.py`) was measured and is worse, so they stay (ADR 0019). Python is pinned
 to 3.12: Chroma needs `onnxruntime`, which has no wheel for 3.15 yet.
 
 ```bash

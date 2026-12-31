@@ -178,7 +178,8 @@ with an answer in the corpus use a word that only an alias supplies. Same fields
 are expected to get public passages only, and that no question names a paragraph or shares five words in a row with a golden one.
 
 **Owner review, 2027-01-01.** The owner reviewed all 30 on a review sheet, each next to the passages it
-expects, and accepted them unchanged, before any search had seen them. No question or label changes after this.
+expects, and accepted them unchanged, before any search had seen them. No question or label changes after this. Result: aliases stay
+(ADR 0019). The file is a record: its vectors and scores are not kept.
 
 **What the agents could know.** An agent started from this project normally receives `CLAUDE.md`, which speaks
 of aliases and of this experiment. The kind used here (`Explore`) does not: asked to quote every project

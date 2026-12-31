@@ -207,6 +207,11 @@ How to read it:
   put the right document first for 87 of 98 questions instead of 88. The way with the
   most right paragraphs first (`documents`) had 75 instead of 74, but fewer of the expected ones
   among the first 6 and 12. Not kept ([report](eval/reports/2026-12-31-find-with-windows.md)).
+- **Hand-written aliases are still needed:** a law avoids the words clients use, so each document lists some
+  by hand. Search by meaning was expected to make them unnecessary. To test that fairly, 30 new
+  questions were written by an agent that had never seen an alias, on passages picked by chance. Without
+  aliases the right document comes first for 18 of them instead of 23, and for 81 of the 98 older
+  questions instead of 88 ([report](eval/reports/2027-01-01-alias-retirement.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25

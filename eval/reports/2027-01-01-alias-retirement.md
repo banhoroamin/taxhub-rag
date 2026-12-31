@@ -91,3 +91,75 @@ Gained: right first `without` aliases and not `with` them. Lost: the other way r
 - Paragraph gained (3): f06, f18, f30
 - Paragraph lost (5): f02, f05, f07, f21, f24
 - Sign test: p = 0.12 for the document, p = 0.73 for the paragraph
+
+## Reading
+
+Aliases stay. Without them the right document comes first for 18 of 30 fresh questions instead of 23, and
+for 81 of 98 golden ones instead of 88. The hope was that dense retrieval, which compares meaning, would do
+their work. It does a part of it.
+
+**Which outcome.** The design named four before the measurement. This is the last one: both sets fail, so
+"aliases do work that dense retrieval and reranker do not".
+
+**What each stage makes up for**
+
+Questions with the right document first that are lost without aliases, compared with the same stage with them:
+
+| | BM25 | Hybrid | Reranked |
+|---|---:|---:|---:|
+| golden (98) | 22 | 9 | 7 |
+| fresh (30) | 4 | 7 | 5 |
+
+- **Golden:** dense retrieval and the reranker make up for two thirds of what BM25 loses.
+- **Fresh:** the hybrid loses more first places than BM25 does. BM25 can lose without losing a first place: for
+  f02 the right document falls from second to fifth, for f13 it stays first but scores less, and both times
+  the fusion then puts another document first.
+- **On the fresh questions, dense retrieval alone (21) does better than the full ranking without aliases (18).**
+  With aliases the full ranking leads (23). On the golden set it leads either way (88 and 81 against 67).
+- **Dense retrieval was often right by itself.** For 5 of the 13 lost questions it has the right document
+  first (f05, f07, f13, q015, q024). Its score is averaged with BM25's, so a BM25 that finds nothing, or
+  something else, pulls the right passage down, and the reranker, averaged as well, does not always lift it
+  back. An alias helps less by finding than by keeping BM25 from voting against a right passage.
+
+**The words behind the losses**
+
+- **The law avoids the word people use.** § 355 AO speaks of a "Verwaltungsakt", the client of a wrong
+  "Steuerbescheid" they want to fight (f07). § 13b UStG never says "Umsatzsteuer" (f24, q024), § 109 AO never "mehr
+  Zeit" (f02), § 147 AO never "Betriebsprüfung" (q105), § 7 EStG never "degressiv" (q101).
+- **The tokenizer misses a form.** "Rechtsanwalt" and "Rechtsanwälte" have different stems, so § 3 StBerG
+  matches the first only through its alias (f21). That is a gap in the tokenizer that an alias hides.
+- **Not every loss is about its own aliases.** Neither E-Rechnung letter nor the GoBD has any, and q089 is lost
+  between them: without aliases other documents score differently, and with them the scale of the fusion.
+
+**The paragraphs tell a milder story on the fresh questions.** 5 lost, 3 gained. An alias belongs to a
+document and counts for each of its paragraphs alike, so it cannot say which one is right. For f06 and f30 the
+right document is first either way, and the right paragraph only without aliases.
+
+**What a reader of 12 passages would notice.** Less than the first places suggest. In all 13 lost questions the
+right document is still among the first 7 passages. Of the expected paragraphs, the first 12 hold 40 instead
+of 39 on the fresh questions and 122 instead of 127 on the golden ones. What this means for answers is for the
+generation eval (Phase 3) to say.
+
+**Was the golden set flattering aliases?** It was the reason to write fresh questions. From q097 on, where one
+session wrote both, BM25 falls from 14 to 5 of 14 without aliases, against 58 to 45 of 84 before: there it was.
+But questions written without sight of any alias lose as well, 5 of 30 against 7 of 98. So the conclusion does not
+rest on the golden set.
+
+**Chance.** On the fresh questions alone, 6 documents lost and 1 gained is not certain (p = 0.12). On the golden
+ones, 7 lost and none gained is unlikely to be chance (p = 0.02). Both together, 13 lost and 1 gained, give
+p = 0.002; that sum was not planned before the measurement.
+
+**What was known beforehand.** The losses of BM25 and the hybrid on the golden set, and the hybrid's counts of
+references. The rule was written with them in view. The reranked figures and everything about the fresh questions
+were not known.
+
+What to keep in mind:
+
+- 30 fresh questions are few, and a model wrote them after reading the text. Their words are probably closer to
+  the law than a client's, which would make aliases look less useful than they are.
+- "18 of 30 use a word only an alias supplies" counts word stems, among them everyday ones such as "lang", "darf"
+  or "brauchen". It says how often an alias can speak, not how often it helps.
+- Aliases are written by hand for 27 of 30 documents. That works at this size. Whether a model could write them
+  was not measured.
+- 30 vectors and 3,203 reranker scores were computed for this measurement and removed again; naming `fresh_set` in
+  `pack.toml` and running `make embed rerank eval-aliases` brings them back.
