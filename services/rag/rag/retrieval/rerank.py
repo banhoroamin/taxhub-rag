@@ -71,8 +71,13 @@ def alone(hits: Sequence[HybridHit], scores: Sequence[float]) -> list[RerankedHi
 
 
 def averaged(hits: Sequence[HybridHit], scores: Sequence[float]) -> list[RerankedHit]:
-    fused, read = stretched([hit.score for hit in hits]), stretched(scores)
-    return _ordered(hits, scores, [a + b for a, b in zip(fused, read, strict=True)])
+    return _ordered(hits, scores, added([hit.score for hit in hits], scores))
+
+
+def added(fused: Sequence[float], read: Sequence[float]) -> list[float]:
+    """What :func:`averaged` orders by: the hybrid's score and the reranker's, each stretched to
+    the same scale."""
+    return [a + b for a, b in zip(stretched(fused), stretched(read), strict=True)]
 
 
 def citing(order: Order) -> Order:
