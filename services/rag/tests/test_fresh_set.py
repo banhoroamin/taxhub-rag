@@ -20,8 +20,10 @@ FRESH = load_cases(
 
 
 def test_one_question_for_a_passage_of_each_document() -> None:
-    """The passage a question was written for is the first one it expects."""
+    """The passage a question was written for is the first one it expects; the notes name it."""
     assert [case.id for case in FRESH] == [f"f{n:02}" for n in range(1, 31)]
+    for case in FRESH:
+        assert case.notes.startswith(f"Drawn: {case.expected_spans[0]}."), case.id
     written_for = [BY_ID[case.expected_spans[0]].document_id for case in FRESH]
     assert written_for == list(dict.fromkeys(chunk.document_id for chunk in BY_ID.values()))
 

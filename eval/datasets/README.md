@@ -164,26 +164,29 @@ with an answer in the corpus use a word that only an alias supplies. Same fields
    outside the repository with 30 texts, their citations and titles, and who asks. It was not told what is
    measured. Its commands show that it opened only that folder.
 3. **Two more such agents found the passages that answer**, one in the GoBD and the E-Rechnung letters, one in
-   the rest: 460,000 characters are much for one reader. They got the questions in shuffled order and were not
+   the rest: 450,000 characters are much for one reader. They got the questions in shuffled order and were not
    told which passage each was written for. They named all 30.
 4. **The labels are the passages they named, read once more against the question.** Four were not taken, because
    they settle nothing asked or give the wrong answer alone: GoBD Rz. 79, 115 and 121 for `f03`,
    E-Rechnung-2024 Rn. 35 for `f09`. The notes of each case say what the other passages add.
+   A reviewer then compared all 30 cases with the corpus. Four labels came from that review and are marked in
+   the notes (`f08`, `f14`, `f16`, `f21`); eight cases gained a key fact their quotes had missed.
 5. **Two questions went back once**: those for § 149 AO (`f04`) and § 12 UStG (`f23`) shared five words in a row
-   with q017 and q098. The writing agent was told only that they were "too close to questions the firm already
-   has". The new ones were labelled like the others.
+   with q017 and q098. The message is quoted below. The new ones were labelled like the others.
 
 `tests/test_fresh_set.py` checks that every document has its question, that key facts are quoted, that clients
-are expected to get public passages only, and that no question names a paragraph or repeats a golden one.
+are expected to get public passages only, and that no question names a paragraph or shares five words in a row with a golden one.
 
 **What the agents could know.** An agent started from this project normally receives `CLAUDE.md`, which speaks
 of aliases and of this experiment. The kind used here (`Explore`) does not: asked to quote every project
 instruction it had, one answered that it had none, no memory and no commit log. It did see folder and
 branch names and a few short messages of the owner, none about aliases.
 
-**Limits.** A model wrote the questions, not clients. It read the text first, so its questions are closer
-to the words of the law than a client's would be, which helps a search without aliases. The titles it saw
+**Limits.** A model wrote the questions, not clients. It read the text first, so its questions are
+probably closer to the words of the law than a client's would be, which would help a search without aliases. The titles it saw
 are the same ones the search reads. 30 questions are few: one question is 3 points.
+The two sets overlap in content: `f07`, `f18` and `f24` ask in other words what q106, q035 and q030 ask, and
+`f16`, `f17` and `f19` come close to q044, q069 and q039.
 
 The writing agent was told:
 
@@ -199,6 +202,12 @@ The writing agent was told:
 >
 > Your final message is 30 lines and nothing else, one JSON object per line, in the order of the files:
 > {"file": "01", "question": "...", "quotes": ["...", "..."]}
+
+For the two questions sent back it was told:
+
+> Two files need another question: 04 and 23. The questions you wrote for them are too close to questions the firm already has.
+>
+> For each of the two, write a new question of a different person in a different situation that the same passage settles. Everything else stays as in the first task: read only these two files, the same kind of person and message, one to three sentences, clear on its own, no paragraph and no law by its number, one or two quotes copied character by character.
 
 The labelling agents were told:
 
