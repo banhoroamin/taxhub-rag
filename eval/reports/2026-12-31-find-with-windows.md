@@ -127,11 +127,14 @@ The first section of each ranking, and the first window in the windows' ranking 
 Searching windows is not kept. All three ways put the right document first once less than today, and none
 reaches the 3 more questions the rule asks for.
 
-A window of 720 characters shares 15% of its length with the one before (the *overlap*), so that a sentence
-cut by one is whole in the next. It *stands for* a section if at least half of the section lies in it, or if
-the section fills at least half of the window. That is how a window leads back to something that can be cited.
+A window of 720 characters shares 15% of its length with the one before (the *overlap*): the text at
+a cut also appears in the next window, so a sentence shorter than the overlap is whole in one of them. A
+window *stands for* a section if at least half of the section lies in it, or if the section fills at least half of the window. That is how a window leads back to something that can be cited.
 
-**What length does at each stage**
+**What windows do at each stage**
+
+Windows differ from sections in length and in what stands in front of them (see "What to keep in mind"), so
+no difference between the two is put down to length here.
 
 - **BM25: hardly anything.** With windows of 400, 720, 1,000, 1,400 and 2,000 characters the right document
   comes first for 72, 71, 71, 72 and 72 questions; with sections for 72. The lead windows had in the
@@ -171,7 +174,8 @@ highest count in the table of stages. They are not kept:
 - Only documents were measured. One such window stands for 2.8 sections on average (1.3 at 720), so which
   paragraph to cite stays open.
 
-That is a hypothesis to test on a larger corpus with new questions, not a finding.
+That larger windows find documents better is a hypothesis to test on a larger corpus with new questions, not a
+finding.
 
 **What was known beforehand.** The BM25 figures of a trial were known when the rule was written, and a negative
 result was expected. One row of that trial misled: 70, 69, 68 and 64 questions for windows of 400, 1,000,
@@ -187,6 +191,10 @@ none was internal or found by an internal window.
 What to keep in mind:
 
 - 98 questions, 10 of them with a wrong document today. Only a large effect shows.
+- Length is not the only thing that changes. A section is embedded and reranked with its own citation in
+  front ("§ 19 Abs. 3 UStG"), a window only with its document's ("§ 19 UStG"); the title is the same. BM25
+  counts the words of the citation too, twice, so the same holds there. Only windows of different sizes
+  compare length with the same header.
 - One size was a candidate. Another could do better; choosing it on these questions would not show it.
 - `averaged` is worth another look when the generation eval (Phase 3) decides how many passages the model
   gets: 123 of 141 expected paragraphs in 6 passages against 120, in 7,282 characters against 8,657. The

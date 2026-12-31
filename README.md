@@ -170,8 +170,10 @@ How to read it:
   often as with windows of the same size. Windows find the right *document* more often (Hit@1
   0.811 against 0.743, at every size from 400 to 1,400 characters). Two explanations were tested
   and rejected (BM25 length normalisation, words spread over neighbouring paragraphs), so the
-  cause is still open. The app keeps structural chunks; "find with windows, cite with sections"
-  went to Phase 2 as a candidate and was measured there (below).
+  cause is still open. With today's corpus and the visibility filter the lead is gone (BM25: 71 of 98
+  questions with windows of 720 characters, 72 with sections). The app keeps structural
+  chunks; "find with windows, cite with sections" went to Phase 2 as a candidate and was measured
+  there (below).
 - The typical first-place miss is a colloquial phrasing with no word in common with the statute
   (*"Smartphones"* vs *"Mobilfunkgeräte"*), the gap dense retrieval (Phase 2) has to close. First
   measurement: alone, it finds the right paragraph first far more often than BM25 (0.602 against
@@ -202,9 +204,9 @@ How to read it:
   Not kept ([report](eval/reports/2026-12-31-reference-graph.md)).
 - **Searching windows and citing sections was no better either:** pieces of equal size (720
   characters) were searched instead of paragraphs, with three ways back to the paragraph to cite. Each
-  put the right document first for 87 of 98 questions instead of 88. The best put 75 right paragraphs
-  first instead of 74, but had fewer of the expected ones among the first 6 and 12. Not kept
-  ([report](eval/reports/2026-12-31-find-with-windows.md)).
+  put the right document first for 87 of 98 questions instead of 88. The way with the
+  most right paragraphs first (`documents`) had 75 instead of 74, but fewer of the expected ones
+  among the first 6 and 12. Not kept ([report](eval/reports/2026-12-31-find-with-windows.md)).
 - **When an approximate index pays off:** FAISS Flat, HNSW and IVF compared on up to 50,000 passages
   from 438 German laws. At the size of the corpus, comparing everything is as fast; at 50,000, HNSW
   is almost 4 times faster and returns at least 99.2% of the exact top 25

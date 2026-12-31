@@ -2,8 +2,8 @@
 
 A *section* (:mod:`rag.ingest.chunking`) follows the structure of the law, so one is a single line
 and another fills pages. A *window* is a stretch of a fixed number of characters, cut without
-looking at that structure. Neighbouring windows share their edge, the *overlap*, so that a sentence
-cut apart by one window is whole in the next.
+looking at that structure. Neighbouring windows share their edge, the *overlap*: the text at a cut
+also appears in the next window, so a sentence shorter than the overlap is whole in one of them.
 
 A window is a :class:`~rag.ingest.chunking.Chunk`, so every index takes it unchanged. It is only
 searched, never cited: :func:`stands_for` leads from a window back to the sections.
