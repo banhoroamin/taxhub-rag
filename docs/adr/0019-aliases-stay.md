@@ -20,9 +20,10 @@ by two others ([how](../../eval/datasets/README.md#the-fresh-questions)). The ow
 ## Decision
 
 - **Aliases stay**, in BM25 only, with the same weight. The ranking of ADR 0015 is unchanged.
-- **A new document still gets aliases by hand**: the words a client would use and the text does not have.
+- **A new document still gets aliases by hand**: the words a client would use and the text does not have. The
+  exception is a document with very many sections (ADR 0009).
 - The choice was made by a rule written before the fresh questions existed (`rag/eval/aliases_check.py`,
-  [report](../../eval/reports/2027-01-01-alias-retirement.md)): without aliases, no reference count lower by more
+  [report](../../eval/reports/2027-01-01-alias-retirement.md)). Aliases retire only if, without them, no reference count is lower by more
   than 1, on the fresh questions nothing lower by more than 1, on the golden ones by more than 3. References
   hold, both sets of questions fail.
 - **The measurement stays in the code, switched off.** Naming `fresh_set` in `pack.toml` switches it on.
@@ -39,7 +40,7 @@ Today's ranking, with and without aliases:
 | Fresh, without | 18 | 17 | 40 of 49 |
 
 - **Retiring them**, because the first 12 passages hold nearly as many expected paragraphs. First places
-  fall in both sets, and the rule was about those. To look at again when the generation eval (Phase 3) shows
+  fall in both sets, and on the golden set the first 12 lose 5 expected paragraphs where the rule allows 3. To look at again when the generation eval (Phase 3) shows
   what the order of passages does to answers.
 - **Removing only those that did not help here.** That would fit the aliases to 128 questions.
 - **Letting a model write them, or embedding them.** Not measured. The first is the obvious next step if the corpus
@@ -53,4 +54,5 @@ Today's ranking, with and without aliases:
   alias joins them for § 3 StBerG.
 - Whoever writes aliases must not write the questions that test them. `fresh.jsonl` has now been seen; a new
   decision about aliases needs new questions, made with `rag/eval/fresh_sample.py`.
-- The result holds for this corpus, this embedding model and 128 questions.
+- The result holds for this corpus, this embedding model and 128 questions. Three fresh questions share their
+  subject with golden ones; without them the documents still fail.

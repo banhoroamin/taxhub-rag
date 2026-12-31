@@ -103,23 +103,26 @@ their work. It does a part of it.
 
 **What each stage makes up for**
 
-Questions with the right document first that are lost without aliases, compared with the same stage with them:
+By how many fewer questions have the right document first without aliases, at the same stage (lost minus gained):
 
 | | BM25 | Hybrid | Reranked |
 |---|---:|---:|---:|
 | golden (98) | 22 | 9 | 7 |
 | fresh (30) | 4 | 7 | 5 |
 
-- **Golden:** dense retrieval and the reranker make up for two thirds of what BM25 loses.
-- **Fresh:** the hybrid loses more first places than BM25 does. BM25 can lose without losing a first place: for
-  f02 the right document falls from second to fifth, for f13 it stays first but scores less, and both times
-  the fusion then puts another document first.
+- **Golden:** dense retrieval and the reranker make up for two thirds of that difference: from 22 questions to 7.
+- **Fresh:** the difference is larger in the hybrid than in BM25 alone. BM25 can get worse without losing a first
+  place. For f02 the right document falls from second to fifth. For f13 it stays first, but its lead shrinks:
+  another document comes close, and the passage that answers falls from third to fourteenth. Both times the
+  fusion then puts another document first.
 - **On the fresh questions, dense retrieval alone (21) does better than the full ranking without aliases (18).**
   With aliases the full ranking leads (23). On the golden set it leads either way (88 and 81 against 67).
-- **Dense retrieval was often right by itself.** For 5 of the 13 lost questions it has the right document
-  first (f05, f07, f13, q015, q024). Its score is averaged with BM25's, so a BM25 that finds nothing, or
-  something else, pulls the right passage down, and the reranker, averaged as well, does not always lift it
-  back. An alias helps less by finding than by keeping BM25 from voting against a right passage.
+- **Dense retrieval was sometimes right by itself.** For 5 of the 13 lost questions it has the right document
+  first (f05, f07, f13, q015, q024). In 4 of them, all but f13, BM25 without aliases puts another document first.
+  The two scores are averaged, so it pulls the right passage down, and the reranker, averaged as well, does not lift
+  it back. There an alias keeps BM25 from voting against a right passage.
+- **In the other 8, dense retrieval does not have it first either.** In 7 of them an alias adds something the
+  meaning alone did not find; q089 is the exception (see below).
 
 **The words behind the losses**
 
@@ -143,9 +146,10 @@ generation eval (Phase 3) to say.
 **Was the golden set flattering aliases?** It was the reason to write fresh questions. From q097 on, where one
 session wrote both, BM25 falls from 14 to 5 of 14 without aliases, against 58 to 45 of 84 before: there it was.
 But questions written without sight of any alias lose as well, 5 of 30 against 7 of 98. So the conclusion does not
-rest on the golden set.
+rest on the golden set's own questions. The two sets do share some subjects (see "What to keep in mind").
 
-**Chance.** On the fresh questions alone, 6 documents lost and 1 gained is not certain (p = 0.12). On the golden
+**Chance.** On the fresh questions alone, 6 documents lost and 1 gained is not certain (p = 0.12), and 5 paragraphs
+lost and 3 gained says nothing (p = 0.73). On the golden
 ones, 7 lost and none gained is unlikely to be chance (p = 0.02). Both together, 13 lost and 1 gained, give
 p = 0.002; that sum was not planned before the measurement.
 
@@ -157,6 +161,9 @@ What to keep in mind:
 
 - 30 fresh questions are few, and a model wrote them after reading the text. Their words are probably closer to
   the law than a client's, which would make aliases look less useful than they are.
+- The fresh questions are not independent of the golden set in content: f07, f18 and f24 ask in other words what
+  q106, q035 and q030 ask. It matters most for f07: the aliases of § 355 AO were written together with q106. Without
+  these three, documents still fail (21 → 17), but paragraphs would hold (17 → 16). The result stands on the documents.
 - "18 of 30 use a word only an alias supplies" counts word stems, among them everyday ones such as "lang", "darf"
   or "brauchen". It says how often an alias can speak, not how often it helps.
 - Aliases are written by hand for 27 of 30 documents. That works at this size. Whether a model could write them

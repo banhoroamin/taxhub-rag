@@ -306,7 +306,7 @@ Tasks:
    (`eval/reports/2027-01-01-alias-retirement.md`, ADR 0019): it does not, aliases stay. Without them the
    right document comes first for 81 of 98 golden questions instead of 88, and for 18 instead of 23 of 30
    fresh ones, written by an agent that had never seen an alias. Dense retrieval and the reranker
-   make up for two thirds of what BM25 loses on the golden set (22 questions, then 7).
+   make up for two thirds of the difference on the golden set (22 questions fewer with BM25 alone, 7 at the end).
 
 Exit criteria:
 - [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph ·
@@ -323,6 +323,9 @@ Exit criteria:
       | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
       | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
       | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 |
+
+      The document figures without aliases were computed once with the functions of `rag/eval/retrieval.py`; no
+      report prints them.
 
       The graph leaves the first 12 passages as they are, so these figures hardly move (0.93693 to
       0.93649, 0.83598 to 0.83671); they are computed on its 15 passages, then the rest of the

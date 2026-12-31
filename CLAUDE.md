@@ -101,7 +101,9 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           fusion_check.py picks the fusion method by a rule fixed in advance,
                           rerank_check.py whether and how to rerank; both measure with measure.py;
                           run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
-                          search on windows
+                          search on windows; run_aliases.py (switch `fresh_set`) and
+                          aliases_check.py: the ranking without aliases; fresh_sample.py: passages
+                          drawn by chance, and folders for agents that must not see aliases
   domains/steuer/         tax-law pack: corpus and golden paths, tiers, front-matter field names,
                           visibility defaults, section markers, tax words of the tokenizer,
                           embeddings/ and rerank/ (generated, committed); benchmark_laws.py: laws
@@ -109,7 +111,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
-eval/datasets/            golden.jsonl — the evaluation set
+eval/datasets/            golden.jsonl — the evaluation set; fresh.jsonl — 30 frozen questions (ADR 0019)
 eval/reports/             committed eval reports, one per run
 docs/                     ROADMAP.md, adr/
 ```
@@ -203,7 +205,7 @@ and 200000). The stopword list is folded like the words it is checked against. B
 that 22 000 is below 25 000: threshold questions are a known BM25 weakness, measured in
 `eval/reports/2026-12-05-retrieval-bm25-ts-tokenizer.md`.
 
-**`aliase` stay, and every new document needs them** (ADR 0019). § 19 UStG never contains the word
+**`aliase` stay, and a new document needs them** (ADR 0019), unless it has very many sections (ADR 0009). § 19 UStG never contains the word
 "Kleinunternehmerregelung". Dense retrieval and the reranker do only part of their work: without aliases the
 right document comes first for 81 of 98 golden questions instead of 88, and for 18 instead of 23 of the 30 in
 `eval/datasets/fresh.jsonl`, written by agents that had seen no alias. To measure again, set `fresh_set` in
