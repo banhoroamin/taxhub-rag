@@ -1,7 +1,7 @@
-"""Render the golden dataset as a human-readable review sheet (HTML).
+"""Render a set of questions, by default the golden set, as a human-readable review sheet (HTML).
 
 Each case is shown next to the exact corpus passages it cites, with its key facts highlighted where
-they appear verbatim. The sheet is a reading aid only: edits are made in `golden.jsonl`.
+they appear verbatim. The sheet is a reading aid only: edits are made in the dataset's file.
 
 Spans are the chunks the index contains ("UStG-19#abs3", "KANZLEI-FRIST-01#2.2"), cut by the
 same chunker as the index (``rag.ingest.chunking``), so a span the sheet resolves is a span the
@@ -143,7 +143,9 @@ mark{background:#ffe066;padding:0 1px}
 """
 
 
-def render(cases: list[Case], documents: dict[str, Document]) -> str:
+def render(cases: list[Case], documents: dict[str, Document], name: str = "golden") -> str:
+    """The sheet of the set called ``name``, which is also the name of its file."""
+    name = html.escape(name)
     groups: dict[str, list[Case]] = defaultdict(list)
     for case in cases:
         groups[case.expected_docs[0] if case.expected_docs else "REFUSE"].append(case)
@@ -161,9 +163,9 @@ def render(cases: list[Case], documents: dict[str, Document]) -> str:
         body = "".join(_render_case(c, documents) for c in groups[group])
         sections.append(f'<h2 id="g-{group}">{heading}</h2>{body}')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>Golden set review</title><style>{_CSS}</style></head><body>
-<h1>Golden set review — {len(cases)} cases, {todo} to review</h1>
-<p>Grouped by first expected document. Edit <code>eval/datasets/golden.jsonl</code>, then
+<title>{name.capitalize()} set review</title><style>{_CSS}</style></head><body>
+<h1>{name.capitalize()} set review — {len(cases)} cases, {todo} to review</h1>
+<p>Grouped by first expected document. Edit <code>eval/datasets/{name}.jsonl</code>, then
 regenerate. ✓ and highlighted = key fact found verbatim in the cited spans; ○ = paraphrase, check it
 by reading the passage. <span class="tag internal">internal</span> marks a passage clients may not
 see (ADR 0006): it may appear in <i>staff</i> cases only.</p>
@@ -174,13 +176,15 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0] if __doc__ else None)
     pack = active_pack()
     parser.add_argument("--dataset", type=Path, default=pack.golden_set)
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "eval/runs/golden-review.html")
+    parser.add_argument("--out", type=Path, help="default: eval/runs/<dataset>-review.html")
     args = parser.parse_args()
+    name = args.dataset.stem
+    out = args.out or REPO_ROOT / f"eval/runs/{name}-review.html"
 
     documents = load_documents(pack)
     cases = load_cases(args.dataset, known_doc_ids=set(documents))
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(render(cases, documents), encoding="utf-8")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render(cases, documents, name), encoding="utf-8")
 
     unresolved = sorted(
         span
@@ -188,7 +192,7 @@ def main() -> None:
         for span in c.expected_spans
         if span.partition("#")[2] not in documents[span.partition("#")[0]].spans
     )
-    print(f"Review sheet written to {args.out}")
+    print(f"Review sheet written to {out}")
     if unresolved:
         print(f"Unresolved spans: {', '.join(sorted(set(unresolved)))}")
 
