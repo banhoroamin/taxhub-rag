@@ -1,9 +1,10 @@
 """Bring the reranker's scores in line with the hybrid's best passages (``make rerank``).
 
 Every question that is measured is searched as its audience, with both hybrids of ``STAGES``; each
-of their best 30 passages needs a score, in both readings. So do the best passages of a
-search with rewrites (``rag.eval.run_rewrite``). The rewrites and vectors must be up to date first
-(``make rewrite``, ``make embed``).
+of their best 30 passages needs a score, in both readings. So do, while they are measured, the best
+passages of a search with rewrites (``rag.eval.run_rewrite``) and the best windows
+(``rag.eval.run_windows``). The rewrites and vectors must be up to date first (``make rewrite``,
+``make embed``).
 
 Usage:
     TAXHUB_COMPUTE_HOST=<ssh name, or local> python -m rag.rerank [--time]
@@ -27,6 +28,7 @@ from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import hybrid_index
 from rag.eval.run_rewrite import maintained_pairs
+from rag.eval.run_windows import window_pairs
 from rag.ingest.chunking import Chunk
 from rag.rerank.inputs import READINGS, STAGES, Pair, key
 from rag.rerank.update import Answer, compute_on, update
@@ -86,6 +88,7 @@ def needed_pairs(
         for pair in of_question
     ]
     pairs += maintained_pairs(pack, chunks, asked)
+    pairs += window_pairs(pack, chunks, asked)
     return {key(pair.question, pair.text): pair for pair in pairs}
 
 
