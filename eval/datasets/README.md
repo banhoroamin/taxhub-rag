@@ -146,4 +146,6 @@ ends, before any search had seen them. Used: 1, 2, 4, 8, 9, 11 within a document
 They favour the graph by construction: every answer spans a link. They show whether the other end is
 found, not how often clients need it. A test checks that every key fact is quoted, that each end has
 one, and that no question names a paragraph or repeats a golden question. The measurement
-(`make eval-graph`) refuses to run until the owner has set `reviewed: true`.
+(`make eval-graph`) refuses to run until the owner has set `reviewed: true`; the owner accepted all 12
+on 2026-12-31. Result: references are not followed (ADR 0017), because the search already finds both
+ends for 9 of the 12. The file is a record: its vectors and scores are not kept.
