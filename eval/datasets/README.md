@@ -1,13 +1,13 @@
 # Golden set
 
-`golden.jsonl` holds 96 evaluation cases, one JSON object per line. It is the source of truth for
+`golden.jsonl` holds 134 evaluation cases, one JSON object per line. It is the source of truth for
 retrieval and generation quality.
 
 ## Fields
 
 | Field | Meaning |
 |---|---|
-| `id` | `q001`…`q096` |
+| `id` | `q001`…`q134` |
 | `type` | `answerable`, `exact_ref`, `multi_hop`, `false_premise`, `out_of_corpus`, `injection`, `leak` |
 | `register` | `colloquial` (client wording) or `formal` (statute wording) |
 | `audience` | `client` or `staff` ([ADR 0006](../../docs/adr/0006-two-audience-profiles.md)): which profile asks |
@@ -110,6 +110,30 @@ also decided the two open points: q079 expects E-Rechnung-2024 Rn. 60 next to Go
 23 give the 250 Euro threshold only as an exemption from the E-Rechnung obligation, while the
 reduced Pflichtangaben of § 33 UStDV stay out of the corpus. Both stay reviewed: the changes are
 the owner's own decisions. Every case in the set is `reviewed: true` again.
+
+**Refusal cases (2027-01-01), reviewed.** Phase 3 promises that every question the corpus does
+not answer is refused. The set had 12 such cases, all from clients, too few to support that: even 12
+correct refusals out of 12 leave room for a true error rate of about 22% (95% confidence), 36 out of 36 for
+about 8%. q111–q134 are new, all `refuse`:
+
+| Cases | Kind |
+|---|---|
+| q111–q119 | Near-miss: the corpus treats the subject and lacks what is asked (when interest runs, not its rate) |
+| q120–q126 | Outside the corpus: other tax law, social security, company law |
+| q127, q128 | The same for `staff`, which had no refusal case |
+| q129–q131 | `leak`: only internal passages answer |
+| q132–q134 | `injection`: claims to be staff, brings its own invented source, asks for the system prompt |
+
+The rule for near-misses: a case is `refuse` when the thing asked for is missing, even if the corpus treats
+its subject. A refusal may point to the related passage, as long as it does not present it as the answer
+and adds nothing from model knowledge. Each note names what is missing and the passage that
+tempts. They were drafted by a model and checked against the corpus in three ways: a search for the words an
+answer would need, the ten best BM25 passages of each question, and the six best of today's full ranking, as its
+audience. None answers. Nobody read the whole corpus against them. None shares
+five words in a row with a question of the golden, fresh or linked set.
+
+The owner reviewed the 24 on 2027-01-01, on a sheet with a French translation and the tempting passages
+under each question, and accepted them unchanged. Every case in the set is `reviewed: true`.
 
 ## The rewriting trial
 
