@@ -15,6 +15,7 @@ next-env.d.ts
 .e.mjs
 .x.mjs
 .k.mjs
+.d.mjs
 
 # Python
 .venv/

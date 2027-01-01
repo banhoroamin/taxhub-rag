@@ -1,7 +1,9 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { NextResponse } from "next/server";
 import { MODELL } from "@/lib/modell";
+import { darfInternes } from "@/lib/antworten";
 import { chunkById } from "@/lib/corpus";
+import { sichtbar } from "@/lib/extraktiv";
 import { ZITAT_ID, type DraftResponse } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -60,16 +62,18 @@ export async function POST(req: Request) {
   }
   if (!process.env.ANTHROPIC_API_KEY) {
     return NextResponse.json(
-      { fehler: "Entwürfe benötigen einen Modellzugang. Im extraktiven Modus nicht verfügbar." },
+      { fehler: "Entwürfe benötigen einen Modellzugang. Es ist kein ANTHROPIC_API_KEY gesetzt." },
       { status: 503 }
     );
   }
 
   // Only the chunks that grounded the original answer. The draft cannot widen
-  // its evidence base beyond what was already shown to the user.
+  // its evidence base beyond what was already shown to the user. The ids come from the browser, so
+  // an internal section needs the staff key here as well (ADR 0006).
+  const intern = darfInternes(process.env);
   const chunks = quellenIds
     .map((id) => chunkById(id))
-    .filter((c): c is NonNullable<typeof c> => Boolean(c));
+    .filter((c): c is NonNullable<typeof c> => c !== undefined && sichtbar(c, intern));
 
   if (chunks.length === 0) {
     return NextResponse.json({ fehler: "Die angegebenen Quellen sind unbekannt." }, { status: 400 });

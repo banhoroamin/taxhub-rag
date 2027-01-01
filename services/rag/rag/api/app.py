@@ -2,7 +2,8 @@
 
 ``/search`` returns the passages its asker may see, each with the reason for its place, and asserts
 nothing. ``/answer`` has a model write claims from the same passages, and returns those that name a
-source; the code that decides is :mod:`rag.generate.answer`.
+source; the code that decides is :mod:`rag.generate.answer`. ``/documents`` returns a whole
+document, so that a cited section can be read where it stands.
 """
 
 from __future__ import annotations
@@ -16,6 +17,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from rag.api.auth import NotAllowed, audience_of
+from rag.api.documents import Documents
 from rag.api.settings import Settings
 from rag.generate.answer import Answer, Answerer, Status
 from rag.retrieval.live import Found, LiveSearch, Mode
@@ -69,6 +71,8 @@ class Why(BaseModel):
 
 class Passage(BaseModel):
     id: str
+    document: str
+    """The id to ask ``/documents`` for."""
     citation: str
     work: str
     title: str
@@ -111,12 +115,32 @@ class WrittenAnswer(BaseModel):
     milliseconds: dict[str, float]
 
 
+class Section(BaseModel):
+    id: str
+    citation: str
+    heading: str | None
+    text: str
+    url: str | None
+
+
+class WholeDocument(BaseModel):
+    id: str
+    work: str
+    title: str
+    tier: str
+    version: str | None
+    sections: list[Section]
+    """Those its asker may see, in their order. Nothing says whether there are others."""
+
+
 class Health(BaseModel):
     mode: Mode
     parts: dict[str, bool]
 
 
-def create_app(search: LiveSearch, answerer: Answerer, settings: Settings) -> FastAPI:
+def create_app(
+    search: LiveSearch, answerer: Answerer, documents: Documents, settings: Settings
+) -> FastAPI:
     app = FastAPI(title="RAG service")
 
     @app.exception_handler(RequestValidationError)
@@ -174,6 +198,26 @@ def create_app(search: LiveSearch, answerer: Answerer, settings: Settings) -> Fa
             milliseconds={**found.milliseconds, "write": written.milliseconds},
         )
 
+    @app.get("/documents/{document_id}")
+    def document(
+        document_id: str, authorization: Annotated[str | None, Header()] = None
+    ) -> WholeDocument:
+        sections = documents.sections(document_id, profile_of(authorization))
+        if not sections:
+            raise HTTPException(404, "no such document")
+        first = sections[0]
+        return WholeDocument(
+            id=first.document_id,
+            work=first.work,
+            title=first.title,
+            tier=first.tier,
+            version=first.version,
+            sections=[
+                Section(id=c.id, citation=c.citation, heading=c.heading, text=c.text, url=c.url)
+                for c in sections
+            ],
+        )
+
     @app.get("/health")
     def health() -> Health:
         """Always 200 while the service runs: with BM25 alone it still finds passages."""
@@ -222,4 +266,4 @@ def _passage(hit: RerankedHit) -> Passage:
         else None,
         dense=Meaning(rank=dense.rank, similarity=dense.hit.score) if dense else None,
     )
-    return Passage(**fields, why=why)
+    return Passage(**fields, document=chunk.document_id, why=why)

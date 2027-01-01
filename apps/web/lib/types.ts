@@ -73,17 +73,17 @@ export type Kategorie =
   | "Kanzleiorganisation"
   | "Sonstiges";
 
-export interface IntakeRecord {
-  rohtext: string;
+/** Sorted by keywords (lib/einordnung.ts), not by a model: the page says so. */
+export interface Einordnung {
   kategorie: Kategorie;
   dringlichkeit: "hoch" | "mittel" | "niedrig";
-  begruendungDringlichkeit: string;
-  entitaeten: { feld: string; wert: string }[];
-  rueckfragen: string[];
+  begruendung: string;
 }
 
-export interface Zitat {
+/** A passage as the page shows it: found for the question, and perhaps cited by a claim. */
+export interface Quelle {
   id: string;
+  dokumentId: string;
   fundstelle: string;
   werk: string;
   tier: Tier;
@@ -91,6 +91,28 @@ export interface Zitat {
   text: string;
   /** Link to the section in its source, null for an internal document. */
   url: string | null;
+  /** The sentences that share words with the question; only where no answer was written. */
+  auszug?: string;
+}
+
+/** One sentence of the answer and the ids of the passages it rests on, at least one (ADR 0022).
+ *  That the passage exists does not prove the sentence; checking that is a later step. */
+export interface Aussage {
+  text: string;
+  quellen: string[];
+}
+
+/** Which ways of searching worked: everything, no reranker, words alone (ADR 0020). */
+export type Suchmodus = "full" | "hybrid" | "bm25";
+
+/** A whole document, to show a cited section where it stands. */
+export interface Dokument {
+  id: string;
+  werk: string;
+  titel: string;
+  tier: Tier;
+  stand: string | null;
+  abschnitte: { id: string; fundstelle: string; text: string }[];
 }
 
 export interface DraftResponse {
@@ -103,24 +125,33 @@ export interface DraftResponse {
 }
 
 export interface AskResponse {
-  /** "generativ" = full model-backed answer. "extraktiv" = no-model fallback
-   *  that surfaces matching passages without asserting an answer. Always shown
-   *  in the UI so nobody mistakes degraded output for the primary behaviour. */
-  modus: "generativ" | "extraktiv";
-  status: "beantwortet" | "eskalation";
-  intake: IntakeRecord;
-  antwort?: string;
-  zitate: Zitat[];
-  /** Citation ids the model emitted that did NOT exist in the retrieved set.
-   *  Surfaced in the UI on purpose: this is the anti-hallucination guarantee. */
+  /** "beantwortet": the claims are the answer. "eskalation": the passages do not hold it, a person
+   *  takes over. "fundstellen": nobody wrote an answer, here is what was found. */
+  status: "beantwortet" | "eskalation" | "fundstellen";
+  frage: string;
+  einordnung: Einordnung;
+  aussagen: Aussage[];
+  /** What was found, best first. */
+  quellen: Quelle[];
+  /** Sources the model named and was not given. Surfaced in the UI on purpose: this is the
+   *  anti-hallucination guarantee. */
   verworfeneZitate: string[];
+  /** Claims left out because no valid source remained. */
+  entfernteAussagen: number;
   eskalationsgrund?: string;
-  /** Operator-facing banner, e.g. why the generative mode is unavailable. */
+  /** Why there is no answer although one was wanted, e.g. the service is not running. */
   hinweis?: string;
+  /** The draft of an e-mail still needs the paid API. */
+  entwurfMoeglich: boolean;
   diagnostik: {
-    kandidaten: number;
-    besterScore: number;
-    schwelle: number;
-    ausgewaehlt: string[];
+    /** "app": the service did not answer, the app searched in its own corpus. */
+    herkunft: "dienst" | "app";
+    /** What the passages were filtered for (ADR 0006). */
+    profil: "staff" | "client";
+    suchmodus: Suchmodus;
+    modell: string | null;
+    /** Passages the model did not read, because all together were too long. */
+    ungelesen: string[];
+    sekunden: number | null;
   };
 }
