@@ -15,14 +15,18 @@
 | `exact_ref` golden cases, right paragraph first | 4 of 4 | 4 of 4 |
 | Generated questions, right document first | 162 of 168 | **168 of 168** |
 | Generated questions, right Absatz first | 160 of 168 | **168 of 168** |
+| The 23 numbered paragraphs without an Absatz ("Was regelt § 14 UStG?"), right document first | 21 of 23 | **23 of 23** |
 | Golden questions naming the section, right paragraph first | 55 of 59 | 55 of 59 |
 | Golden, right document first | 88 of 98 | 88 of 98 |
 | Golden, right paragraph first | 74 of 98 | 74 of 98 |
 | Golden, paragraph MRR | 0.836 | 0.836 |
 | Golden, expected paragraphs in the first 12 | 127 of 141 | 127 of 141 |
 
-More references are right and nothing is lower, so the change is kept. The first place moved for 8 questions, all
-of them generated ones.
+More references are right and none of the figures the rule names is lower, so the change is kept. Among the golden,
+section-named and 168 generated questions the first place moved for 8, all of them generated.
+
+The 23 questions have no committed vectors and were asked with a meaningless one: which document comes first does not
+depend on it, which Absatz does, and is not counted.
 
 ## Reading
 
@@ -31,15 +35,25 @@ of them generated ones.
   § 14 Abs. 1 to 4 UStG and § 147 Abs. 2 and 6 AO, paragraphs these letters explain.
 - **Twice a neighbour came before a long Absatz.** § 4 Abs. 5 and § 6 Abs. 1 EStG are very long, and BM25 counts
   length against a passage. This second case was found in the first measurement and added to the rule then.
-- **The letters are not lost.** They follow the law: for § 147 Abs. 6 AO, GoBD Rz. 159 is now second.
+- **The final review found two more faults, and the rule was corrected and measured again.** "§ 14 UStG" without an
+  Absatz still gave a letter: so many cite it that BM25 has its own text at place 60 and below, and the rule only saw
+  the first 50. It now sees all. And "§ 4 Nr. 11 UStG", not in the corpus, gave § 4 EStG: a question that names a law
+  is now only answered by that law's paragraph.
+- **The letters are not lost.** In five of the six cases the one that was first is now second. The sixth, E-Rechnung
+  2026 Rz. 15 for § 14 Abs. 4 UStG, is fifth.
 
 ## What to keep in mind
 
 - The generated questions are not real ones and were used to find the fault, so 168 of 168 says the fault is
-  repaired, not that every reference people write will work. They use one spelling ("Abs. 1").
+  repaired, not that every reference people write will work. They use one spelling ("Abs. 1"). The review tried
+  others: "Absatz 1" and "Abs. 1 Satz 1" work as well, but "§ 19 (3) UStG" is not read as an Absatz at all, before or
+  after. That is a gap of the tokenizer, here and in the app.
+- **A law outside the corpus can still bring another law's paragraph of the same number first.** For 332 made-up
+  pairs of number and law that the corpus does not have, this happens 66 times, 60 before. The 6 new ones all say
+  "StBerG", which the tokenizer does not recognise as a law in a question.
 - On real questions the change is not visible: no first place of the golden set moved.
-- Someone who asks for a letter *about* a paragraph ("Was sagt die GoBD zu § 147 Abs. 6 AO?") may now get the
-  paragraph first and the letter after it. No golden question does this.
+- **Who asks for a letter about a paragraph now gets the paragraph first.** "Was sagt die GoBD zu § 147 Abs. 6 AO?"
+  gave GoBD Rz. 159 and now gives § 147 Abs. 6 AO, even if the question names the margin number. No golden question asks this way, so the golden set cannot show the loss.
 - BM25 alone, which the app still uses, is unchanged and keeps the fault.
 
 To check: `uv run pytest tests/test_exact_references.py` in `services/rag` asks all of them.

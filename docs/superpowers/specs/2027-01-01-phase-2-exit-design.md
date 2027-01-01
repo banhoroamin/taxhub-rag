@@ -6,9 +6,9 @@
 
 ## Visibility
 
-Nothing to build. Every retriever already has a test that no client question of the golden set gets an
-internal passage: BM25, dense, Chroma (same result as the filtered exact search), hybrid, reranked, rewriting,
-graph, windows. The criterion is ticked with the names of the tests.
+Every retriever but one already has a test that no client question of the golden set gets an internal passage:
+BM25, dense, hybrid, reranked, rewriting, graph, windows. Chroma was only tested on a small made-up pack; the final review
+noticed, and the golden set was added. The criterion is ticked with the names of the tests.
 
 ## Exact references
 
@@ -26,6 +26,10 @@ citation is read by the same tokenizer, so the core learns nothing about tax law
 (§ 4 Abs. 5 and § 6 Abs. 1 EStG, very long ones) BM25's best passage is a shorter Absatz of the same paragraph.
 So among passages that *are* the paragraph, the one whose citation matches most references of the question is
 taken, not the best-placed one. Judged by the same rule.
+
+*Added after the final review.* The rule looks at everything BM25 found, not only at the 50 passages that are fused
+("§ 14 UStG" has its own text below them), and a passage is not the paragraph if the question names another law.
+Judged by the same rule.
 
 BM25 itself does not change: it must rank like the app's.
 

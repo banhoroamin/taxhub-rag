@@ -43,9 +43,10 @@ class Hit:
     score: float
     terms: Mapping[str, float]
     """Points per matched token, in the order of the question. They add up to ``score``."""
-    names: Set[str] = frozenset()
-    """The reference tokens of the passage's own citation: which paragraph it *is*, not which ones
-    it mentions. They give no points of their own."""
+    itself: Set[str] = frozenset()
+    """The paragraph references of the question that the passage's own citation has: it *is* that
+    paragraph, and does not only mention it. Empty if the question names another law's paragraph
+    of that number. They give no points of their own."""
 
 
 @dataclass(frozen=True)
@@ -100,16 +101,17 @@ class BM25Index:
             raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
         # A word asked twice counts twice.
         query = [(token, self._idf(token)) for token in self._tokenizer.tokenize(question)]
+        asked = {token for token, _ in query if token.startswith(REFERENCE)}
         hits = [
             hit
             for entry in self._entries
             if entry.chunk.visibility in visible
-            if (hit := self._score(entry, query)).score > 0
+            if (hit := self._score(entry, query, asked)).score > 0
         ]
         hits.sort(key=lambda hit: hit.score, reverse=True)
         return hits[:top]
 
-    def _score(self, entry: _Entry, query: list[tuple[str, float]]) -> Hit:
+    def _score(self, entry: _Entry, query: list[tuple[str, float]], asked: Set[str]) -> Hit:
         score = 0.0
         terms: dict[str, float] = {}
         for token, idf in query:
@@ -122,4 +124,19 @@ class BM25Index:
             # so it could order two nearly equal scores differently.
             score += points
             terms[token] = terms.get(token, 0.0) + points
-        return Hit(entry.chunk, score, terms, entry.names)
+        return Hit(entry.chunk, score, terms, _itself(entry.names, asked))
+
+
+def _itself(names: Set[str], asked: Set[str]) -> Set[str]:
+    """What a citation (``names``) has of the references ``asked`` for. Nothing if the question
+    gives the number a law and the citation has another one: § 4 EStG is not "§ 4 UStG"."""
+    with_law = {
+        token for token in asked if _has_law(token) and ":".join(token.split(":")[:2]) in names
+    }
+    return names & asked if not with_law or with_law & names else frozenset()
+
+
+def _has_law(token: str) -> bool:
+    """``para:19:ustg`` and ``para:19:ustg:3``, but not ``para:19`` or ``para:19:3``."""
+    parts = token.split(":")
+    return len(parts) > 2 and not parts[2][0].isdigit()

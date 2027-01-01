@@ -149,17 +149,17 @@ def test_the_exact_absatz_beats_its_neighbours(fuse: Fuse) -> None:
     assert ids(citing(fuse)(bm25_hits, meaning))[0] == "19-3"
 
 
-def named(hit: Hit, *tokens: str) -> Hit:
-    """The same hit, of a passage whose own citation is the reference."""
-    return replace(hit, names=frozenset(tokens))
+def itself(hit: Hit) -> Hit:
+    """The same hit, of a passage whose own citation is what it matched."""
+    return replace(hit, itself=frozenset(hit.terms))
 
 
 @BOTH
 def test_the_paragraph_itself_comes_before_a_letter_that_cites_it(fuse: Fuse) -> None:
     bm25_hits = [
-        named(law("letter", "L", 9, "para:14", "para:14:1"), "rz:5"),
-        named(law("14-2", "14", 8, "para:14"), "para:14", "para:14:2"),
-        named(law("14-1", "14", 7, "para:14", "para:14:1"), "para:14", "para:14:1"),
+        law("letter", "L", 9, "para:14", "para:14:1"),
+        itself(law("14-2", "14", 8, "para:14")),
+        itself(law("14-1", "14", 7, "para:14", "para:14:1")),
     ]
     meaning = [DenseHit(bm25_hits[0].chunk, 0.9), DenseHit(bm25_hits[1].chunk, 0.8)]
     hits = citing(fuse)(bm25_hits, meaning)
@@ -171,8 +171,8 @@ def test_the_paragraph_itself_comes_before_a_letter_that_cites_it(fuse: Fuse) ->
 def test_a_section_cited_without_an_absatz_still_lets_fusion_choose(fuse: Fuse) -> None:
     bm25_hits = [
         law("letter", "L", 9, "para:14"),
-        named(law("14-1", "14", 8, "para:14"), "para:14", "para:14:1"),
-        named(law("14-2", "14", 7, "para:14"), "para:14", "para:14:2"),
+        itself(law("14-1", "14", 8, "para:14")),
+        itself(law("14-2", "14", 7, "para:14")),
     ]
     meaning = [DenseHit(bm25_hits[2].chunk, 0.9), *dense(z=0.2), DenseHit(bm25_hits[1].chunk, 0.1)]
     assert ids(citing(fuse)(bm25_hits, meaning))[0] == "14-2"
@@ -181,17 +181,32 @@ def test_a_section_cited_without_an_absatz_still_lets_fusion_choose(fuse: Fuse) 
 @BOTH
 def test_a_long_absatz_asked_for_by_number_beats_its_shorter_neighbours(fuse: Fuse) -> None:
     bm25_hits = [
-        named(law("4-4", "4", 9, "para:4"), "para:4", "para:4:4"),
-        named(law("4-5", "4", 5, "para:4", "para:4:5"), "para:4", "para:4:5"),
+        itself(law("4-4", "4", 9, "para:4")),
+        itself(law("4-5", "4", 5, "para:4", "para:4:5")),
     ]
     assert ids(citing(fuse)(bm25_hits, [DenseHit(bm25_hits[0].chunk, 0.9)]))[0] == "4-5"
+
+
+@BOTH
+def test_a_paragraph_far_down_in_bm25_still_comes_before_the_letters(fuse: Fuse) -> None:
+    """ "§ 14 UStG": so many letters cite it that none of its own Absätze is among the 50."""
+    letters = [law(f"l{i}", f"L{i}", 200 - i, "para:14") for i in range(60)]
+    bm25_hits = [*letters, itself(law("14-1", "14", 9, "para:14"))]
+    unseen = citing(fuse)(bm25_hits, dense(l0=0.9))
+    assert ids(unseen)[0] == "14-1" and len(unseen) == DEPTH + 1
+    # Dense retrieval found it: it keeps what both legs said, and is there once.
+    seen = citing(fuse)(bm25_hits, [DenseHit(bm25_hits[-1].chunk, 0.9)])
+    assert ids(seen)[0] == "14-1" and len(seen) == DEPTH + 1
+    for first in (unseen[0], seen[0]):
+        assert first.lexical is not None and first.lexical.rank == 61
+    assert seen[0].dense is not None
 
 
 @BOTH
 def test_a_letter_stays_first_when_the_paragraph_itself_was_not_found(fuse: Fuse) -> None:
     bm25_hits = [
         law("letter", "L", 9, "para:14", "para:14:9"),
-        named(law("14-1", "14", 8, "para:14"), "para:14", "para:14:1"),
+        itself(law("14-1", "14", 8, "para:14")),
     ]
     meaning = [DenseHit(bm25_hits[1].chunk, 0.9)]
     assert ids(citing(fuse)(bm25_hits, meaning))[0] == "letter"

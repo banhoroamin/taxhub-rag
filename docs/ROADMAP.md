@@ -337,11 +337,12 @@ Exit criteria:
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
 - [x] Exact-reference questions ("§ 13b UStG") still at 100% top-1: 4 of 4 golden questions and, after a fix, all
-      168 generated ones, one per Absatz ([report](../eval/reports/2027-01-01-exact-references.md),
+      168 generated ones, one per Absatz, and the 23 paragraphs without one ([report](../eval/reports/2027-01-01-exact-references.md),
       `tests/test_exact_references.py`)
 - [x] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg: BM25 in
-      `test_bm25_parity.py`, dense in `test_embeddings_current.py`, Chroma in `test_run_dense.py`, hybrid, reranked,
-      rewriting and windows in `test_run_*.py`, graph in `test_graph_check.py`)
+      `test_bm25_parity.py`, dense and Chroma in `test_embeddings_current.py`, hybrid, reranked, rewriting and
+      windows in `test_run_*.py`, graph in `test_graph_check.py`). This is the Python service; the app's TypeScript
+      index does not filter yet
 
 You learn: embedding models, ANN index trade-offs, fusion, cross-encoders vs bi-encoders, query
 transformation, graph-augmented retrieval.

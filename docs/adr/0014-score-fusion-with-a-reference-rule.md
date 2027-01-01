@@ -22,7 +22,8 @@ text) finds the paragraph asked for by its number once in 168 questions.
   match alike ("§ 19 UStG" without an Absatz), fusion chooses among them. Fusion orders the rest.
   *Refined on 2027-01-01:* a passage whose own citation is the reference comes before one that only mentions
   it, and the closest such citation before the others. Right Absatz first: 168 of 168 generated questions instead
-  of 160, nothing else moved ([report](../../eval/reports/2027-01-01-exact-references.md)).
+  of 160; the golden figures did not move. It costs something too: who asks for a letter *about* a paragraph gets
+  the paragraph first ([report](../../eval/reports/2027-01-01-exact-references.md)).
 - Both legs filter by audience before ranking (ADR 0006). Every hit keeps the rank and the score each
   leg gave it, and BM25's matched words.
 - The choice was made by a rule written before the measurement: no loss on references, then at

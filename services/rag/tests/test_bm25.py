@@ -122,18 +122,26 @@ def test_contributions_explain_the_score() -> None:
     assert sum(hit.terms.values()) == pytest.approx(hit.score)
 
 
-def test_a_hit_says_which_paragraph_it_is_not_which_ones_it_mentions() -> None:
+@pytest.mark.parametrize(
+    ("question", "expected"),
+    [
+        ("§ 14 Abs. 1 UStG", {"para:14", "para:14:1", "para:14:ustg", "para:14:ustg:1"}),
+        ("§ 14", {"para:14"}),
+        ("§ 14 Abs. 1", {"para:14", "para:14:1"}),
+        ("§ 14 Abs. 1 EStG", set()),  # another law's § 14
+        ("§ 14 EStG und § 14 UStG", {"para:14", "para:14:ustg"}),
+        ("§ 3 EStG und § 14", {"para:14"}),
+    ],
+)
+def test_a_hit_says_whether_it_is_the_paragraph_asked_for(
+    question: str, expected: set[str]
+) -> None:
     rules = load_pack(DOMAINS_DIR / "steuer").tokenizer
     assert rules is not None
-    tokenizer = Tokenizer(rules)
     law = replace(chunk("law", "Rechnung"), citation="§ 14 Abs. 1 UStG")
     letter = replace(chunk("letter", "Rechnung nach § 14 Abs. 1 UStG"), citation="GoBD Rz. 5")
-    hits = BM25Index([law, letter], tokenizer).search("§ 14 Abs. 1 UStG", {PUBLIC})
-    names = {hit.chunk.id: hit.names for hit in hits}
-    assert names == {
-        "law": {"para:14", "para:14:1", "para:14:ustg", "para:14:ustg:1"},
-        "letter": set(),
-    }
+    hits = BM25Index([law, letter], Tokenizer(rules)).search(question, {PUBLIC})
+    assert {hit.chunk.id: hit.itself for hit in hits} == {"law": expected, "letter": set()}
 
 
 def test_equal_scores_keep_corpus_order() -> None:
