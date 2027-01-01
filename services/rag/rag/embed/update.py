@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -55,16 +56,33 @@ def compute_on(host: str) -> Compute:
     """Run the worker on ``host`` (:func:`rag.compute.run_on`)."""
 
     def compute(texts: dict[str, str]) -> dict[str, Vector]:
-        request = {
-            "model": MODEL,
-            "revision": REVISION,
-            "dimensions": DIMENSIONS,
-            "max_tokens": MAX_TOKENS,
-            "texts": texts,
-        }
-        return run_on(host, WORKER, request, REMOTE_DIR, _read_answer)
+        return run_on(host, WORKER, _request(texts, []), REMOTE_DIR, _read_answer)
 
     return compute
+
+
+def seconds_on(host: str, texts: list[str]) -> tuple[str, list[float]]:
+    """The device of ``host``, and how long the vector of each text takes there, one by one."""
+
+    def read(path: Path) -> tuple[str, list[float]]:
+        with np.load(path, allow_pickle=False) as answer:
+            device, seconds = str(answer["device"]), answer["seconds"].tolist()
+        if len(seconds) != len(texts):
+            raise ComputeError(f"the answer has {len(seconds)} times for {len(texts)} texts")
+        return device, seconds
+
+    return run_on(host, WORKER, _request({}, texts), REMOTE_DIR, read)
+
+
+def _request(texts: dict[str, str], timing: list[str]) -> dict[str, Any]:
+    return {
+        "model": MODEL,
+        "revision": REVISION,
+        "dimensions": DIMENSIONS,
+        "max_tokens": MAX_TOKENS,
+        "texts": texts,
+        "timing": timing,
+    }
 
 
 def _read_answer(path: Path) -> dict[str, Vector]:

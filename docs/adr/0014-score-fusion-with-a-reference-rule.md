@@ -1,6 +1,6 @@
 # 0014. BM25 and dense retrieval are fused by score, and a cited paragraph comes first
 
-- Status: Accepted; with the reranker, on `header` vectors (ADR 0015)
+- Status: Accepted; with the reranker, on `header` vectors (ADR 0015); reference rule refined on 2027-01-01
 - Date: 2026-12-22
 - Roadmap: Phase 2, task 4; D4
 
@@ -20,6 +20,11 @@ text) finds the paragraph asked for by its number once in 168 questions.
 - **A cited paragraph comes first** (`citing`): when BM25's best passage matched a paragraph reference
   of the question, a passage of that document matching the same reference comes first. If several
   match alike ("§ 19 UStG" without an Absatz), fusion chooses among them. Fusion orders the rest.
+  *Refined on 2027-01-01:* if the question names the law, a passage whose own citation is the reference comes
+  before one that only mentions it, and the closest such citation before the others. Right Absatz
+  first: 168 of 168 generated questions instead of 160; the golden figures did not move. It costs something too:
+  who asks for a letter or the handbook *about* a paragraph gets the paragraph first
+  ([report](../../eval/reports/2027-01-01-exact-references.md)).
 - Both legs filter by audience before ranking (ADR 0006). Every hit keeps the rank and the score each
   leg gave it, and BM25's matched words.
 - The choice was made by a rule written before the measurement: no loss on references, then at
@@ -46,7 +51,8 @@ text) finds the paragraph asked for by its number once in 168 questions.
 - A fused score is relative to its question. It must never be compared between questions or used as a
   refusal threshold.
 - The reference rule trusts matched tokens: a law outside the corpus can put the same number of
-  another law first, and a letter that mentions the paragraph can come before it, as in BM25 alone.
+  another law first. Until the refinement, a letter that mentions the paragraph could come before it, as it
+  still can in BM25 alone.
   A hit therefore says `matches_reference`, not that it is the cited paragraph. The model judges
   coverage.
 - The committed vectors now include the probe questions; a new Absatz needs `make embed`.

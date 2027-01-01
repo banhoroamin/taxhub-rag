@@ -27,6 +27,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -62,11 +63,25 @@ def check_lengths(tokens: Mapping[str, int], limit: int) -> None:
         raise SystemExit(f"texts longer than {limit} tokens: {over}")
 
 
-def write_answer(path: Path, keys: Sequence[str], vectors: NDArray[np.float32]) -> None:
-    np.savez(path, keys=np.array(keys), vectors=vectors.astype(np.float32))
+def write_answer(
+    path: Path,
+    keys: Sequence[str],
+    vectors: NDArray[np.float32],
+    seconds: Sequence[float] = (),
+    device: str = "",
+) -> None:
+    np.savez(
+        path,
+        keys=np.array(keys, dtype=str),
+        vectors=vectors.astype(np.float32),
+        seconds=np.array(seconds, dtype=np.float64),
+        device=np.array(device),
+    )
 
 
-def encode(request: Mapping[str, Any], texts: Mapping[str, str]) -> NDArray[np.float32]:
+def encode(
+    request: Mapping[str, Any], texts: Mapping[str, str]
+) -> tuple[NDArray[np.float32], list[float], str]:
     import torch
     from huggingface_hub import snapshot_download
     from sentence_transformers import SentenceTransformer
@@ -83,6 +98,10 @@ def encode(request: Mapping[str, Any], texts: Mapping[str, str]) -> NDArray[np.f
     model = SentenceTransformer(folder, device=device, model_kwargs={"dtype": dtype})
     model.max_seq_length = request["max_tokens"]
 
+    seconds = time_each(model, request.get("timing", []))
+    if not texts:
+        return np.zeros((0, request["dimensions"]), dtype=np.float32), seconds, name
+
     tokenize = model.tokenizer
     lengths = {k: len(tokenize(text, truncation=False)["input_ids"]) for k, text in texts.items()}
     check_lengths(lengths, request["max_tokens"])
@@ -97,17 +116,28 @@ def encode(request: Mapping[str, Any], texts: Mapping[str, str]) -> NDArray[np.f
         convert_to_numpy=True,
         show_progress_bar=True,
     ).astype(np.float32)
-    return vectors / np.linalg.norm(vectors, axis=1, keepdims=True)
+    return vectors / np.linalg.norm(vectors, axis=1, keepdims=True), seconds, name
+
+
+def time_each(model: Any, texts: Sequence[str]) -> list[float]:
+    """Seconds for the vector of each text, one text at a time, as when somebody asks."""
+    seconds = []
+    for text in [*texts[:1], *texts]:  # the first run also prepares the card: not counted
+        start = time.perf_counter()
+        # Returns numbers in main memory: the card has finished.
+        model.encode([text], normalize_embeddings=True, convert_to_numpy=True)
+        seconds.append(time.perf_counter() - start)
+    return seconds[1:]
 
 
 def main() -> None:
     request_path, answer_path = Path(sys.argv[1]), Path(sys.argv[2])
     request = json.loads(request_path.read_text(encoding="utf-8"))
     texts = check_texts(request)
-    vectors = encode(request, texts)
+    vectors, seconds, device = encode(request, texts)
     if vectors.shape != (len(texts), request["dimensions"]):
         raise SystemExit(f"unexpected shape {vectors.shape}")
-    write_answer(answer_path, list(texts), vectors)
+    write_answer(answer_path, list(texts), vectors, seconds, device)
 
 
 if __name__ == "__main__":

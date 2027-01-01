@@ -22,6 +22,8 @@ REMOTE_DIR = "taxhub-rerank"
 class Answer:
     scores: dict[str, float]
     timing: Timing | None
+    seconds: tuple[float, ...] = ()
+    """For each timed question."""
 
 
 type Compute = Callable[[dict[str, Pair], list[list[Pair]]], Answer]
@@ -100,4 +102,5 @@ def _read_answer(path: Path, timed: list[list[Pair]]) -> Answer:
             round(float(np.median(seconds)) * 1000, 1),
             round(float(np.percentile(seconds, 95)) * 1000, 1),
         )
-    return Answer({str(k): float(s) for k, s in zip(keys, scores, strict=True)}, timing)
+    found = {str(k): float(s) for k, s in zip(keys, scores, strict=True)}
+    return Answer(found, timing, tuple(seconds.tolist()))

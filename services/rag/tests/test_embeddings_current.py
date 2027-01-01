@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from rag.domain import DOMAINS_DIR, load_pack
@@ -28,10 +30,14 @@ def test_every_text_has_its_vector_and_no_vector_is_left_over() -> None:
     )
 
 
+@pytest.mark.parametrize("store", ["exact", "chroma"])
 @pytest.mark.parametrize("variant", VARIANTS)
-def test_no_client_question_finds_an_internal_passage(variant: str) -> None:
+def test_no_client_question_finds_an_internal_passage(
+    variant: str, store: str, tmp_path: Path
+) -> None:
     assert PACK.embeddings_dir is not None
-    run = dense_run(CHUNKS, CASES, load_store(PACK.embeddings_dir), variant)
+    chroma = tmp_path if store == "chroma" else None
+    run = dense_run(CHUNKS, CASES, load_store(PACK.embeddings_dir), variant, chroma_dir=chroma)
     internal = {chunk.id for chunk in CHUNKS if chunk.visibility == "internal"}
     for case in CASES:
         found = {hit["id"] for hit in run["results"][case.id]}

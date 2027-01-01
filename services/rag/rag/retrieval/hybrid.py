@@ -23,8 +23,8 @@ passages the other misses (ADR 0003). Their scores cannot be added as they are: 
 Neither protects an exact reference: asked for "§ 19 Abs. 3 UStG", BM25 is sure and dense retrieval
 is not, and the sum of both can put another paragraph first (measured in
 ``eval/reports/2026-12-22-hybrid-fusion.md``). :func:`citing` adds one rule: when BM25's best
-passage matched a paragraph reference of the question, a passage that matches it comes first. Fusion
-orders the rest.
+passage matched a paragraph reference of the question, a passage that matches it comes first, the
+paragraph itself before a text that only mentions it. Fusion orders the rest.
 
 A passage only one leg found gets nothing from the other. Every hit keeps what each leg said about
 it, so an answer can still be traced to matched words and similarity.
@@ -32,6 +32,7 @@ it, so an answer can still be traced to matched words and similarity.
 
 from __future__ import annotations
 
+import sys
 from collections.abc import Callable, Sequence, Set
 from dataclasses import dataclass, replace
 
@@ -49,6 +50,8 @@ WEIGHT = 0.5
 DEPTH = 50
 """How many passages each leg contributes: more than are returned, so that a passage in the middle
 of both lists can still rise."""
+UNCUT = sys.maxsize
+"""How many BM25 passages :func:`citing` looks at."""
 
 
 @dataclass(frozen=True)
@@ -74,6 +77,7 @@ class HybridHit:
 
 
 type Fuse = Callable[[Sequence[Hit], Sequence[DenseHit]], list[HybridHit]]
+"""BM25's hits and the dense ones, best first. Only the best ``DEPTH`` of each are fused."""
 
 
 def rrf(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
@@ -87,26 +91,40 @@ def scores(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]
 def citing(fuse: Fuse) -> Fuse:
     """``fuse``, but a passage that matches a paragraph reference of the question comes first.
 
-    BM25 says which reference: the one its best passage matched. Asked for "§ 19 Abs. 3 UStG", one
-    passage matches best. Asked for "§ 19 UStG", every Absatz of it matches alike and BM25 cannot
-    tell which is meant, so among those of the same document fusion chooses.
+    BM25 says which reference: the one its best passage matched. That passage may only mention it: a
+    letter that repeats "§ 14 Abs. 1 UStG" can score higher than § 14 Abs. 1 UStG, and a long Absatz
+    lower than its neighbours. So if BM25 found passages whose own citation is the reference, the
+    one that matches it most closely goes first, however far down BM25 has it: ``lexical`` is all
+    it found, of which only the best ``DEPTH`` are fused.
 
-    A match is a match of tokens, as in BM25: a letter that only mentions § 14 can match, and
-    "§ 19 EStG", a law outside the corpus, puts § 19 UStG first. Whether a passage answers the
-    question is judged later, by the model.
+    Asked for "§ 19 Abs. 3 UStG", that is one passage. Asked for "§ 19 UStG", every Absatz of it
+    matches alike and BM25 cannot tell which is meant, so among those of the same document fusion
+    chooses.
+
+    A match is a match of tokens, as in BM25: if its best passage for "§ 19 EStG", a law outside the
+    corpus, is § 19 UStG, that stays first. Whether a passage answers the question is judged later,
+    by the model.
     """
 
     def fuse_citing(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
         hits = fuse(lexical, dense)
         if not lexical or not (wanted := references(lexical[0])):
             return hits
-        document = lexical[0].chunk.document_id
+        itself = [hit for hit in lexical if hit.itself >= wanted]
+        best = max(itself, key=lambda hit: len(hit.itself), default=lexical[0])
+        wanted, document = references(best), best.chunk.document_id
         alike = {
-            hit.chunk.id
-            for hit in lexical
+            hit.chunk.id: Leg(rank, hit)
+            for rank, hit in enumerate(lexical, 1)
             if hit.chunk.document_id == document and references(hit) == wanted
         }
-        first = next(hit for hit in hits if hit.chunk.id in alike)
+        # Some of them may be beyond what was fused: say what BM25 found, add one if none is there.
+        hits = [replace(hit, lexical=alike.get(hit.chunk.id, hit.lexical)) for hit in hits]
+        lowest = min(hit.score for hit in hits)
+        first = next(
+            (hit for hit in hits if hit.chunk.id in alike),
+            HybridHit(best.chunk, lowest, alike[best.chunk.id], None),
+        )
         rest = (hit for hit in hits if hit is not first)
         return [replace(first, matches_reference=True), *rest]
 
@@ -141,6 +159,7 @@ def _fuse(
     dense: Sequence[DenseHit],
     points: Callable[[Sequence[Hit | DenseHit]], list[float]],
 ) -> list[HybridHit]:
+    lexical, dense = lexical[:DEPTH], dense[:DEPTH]
     in_lexical = {hit.chunk.id: Leg(rank, hit) for rank, hit in enumerate(lexical, 1)}
     in_dense = {hit.chunk.id: Leg(rank, hit) for rank, hit in enumerate(dense, 1)}
     total: dict[str, float] = {}
@@ -171,6 +190,6 @@ class HybridIndex:
         leg leaves hidden chunks out before it ranks, so fusion never meets one (ADR 0006).
         """
         return self._fuse(
-            self._lexical.search(question, visible, DEPTH),
+            self._lexical.search(question, visible, UNCUT),
             self._dense.search(vector, visible, DEPTH),
         )[:top]

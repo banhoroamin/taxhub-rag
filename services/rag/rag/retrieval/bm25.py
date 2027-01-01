@@ -25,7 +25,7 @@ from math import log
 
 from rag.domain import VISIBILITIES
 from rag.ingest.chunking import Chunk
-from rag.retrieval.tokenizer import Tokenizer
+from rag.retrieval.tokenizer import REFERENCE, Tokenizer
 
 K1 = 1.4
 B = 0.72
@@ -43,6 +43,10 @@ class Hit:
     score: float
     terms: Mapping[str, float]
     """Points per matched token, in the order of the question. They add up to ``score``."""
+    itself: Set[str] = frozenset()
+    """The paragraph references of the question that the passage's own citation has: it *is* that
+    paragraph, and does not only mention it. Empty unless the question names its law.
+    They give no points of their own."""
 
 
 @dataclass(frozen=True)
@@ -50,6 +54,7 @@ class _Entry:
     chunk: Chunk
     counts: Mapping[str, int]
     length: int
+    names: Set[str]
 
 
 class BM25Index:
@@ -76,7 +81,8 @@ class BM25Index:
             + TITLE_WEIGHT * tokenize(f"{chunk.title} {chunk.citation} {chunk.work}")
             + ALIAS_WEIGHT * tokenize(" ".join(chunk.aliases if self._aliases else ()))
         )
-        return _Entry(chunk, Counter(tokens), len(tokens))
+        names = frozenset(t for t in tokenize(chunk.citation) if t.startswith(REFERENCE))
+        return _Entry(chunk, Counter(tokens), len(tokens), names)
 
     def _idf(self, token: str) -> float:
         containing = self._chunks_with[token]
@@ -95,16 +101,17 @@ class BM25Index:
             raise ValueError(f"unknown visibilities {sorted(unknown)}, expected {VISIBILITIES}")
         # A word asked twice counts twice.
         query = [(token, self._idf(token)) for token in self._tokenizer.tokenize(question)]
+        asked = {token for token, _ in query if token.startswith(REFERENCE)}
         hits = [
             hit
             for entry in self._entries
             if entry.chunk.visibility in visible
-            if (hit := self._score(entry, query)).score > 0
+            if (hit := self._score(entry, query, asked)).score > 0
         ]
         hits.sort(key=lambda hit: hit.score, reverse=True)
         return hits[:top]
 
-    def _score(self, entry: _Entry, query: list[tuple[str, float]]) -> Hit:
+    def _score(self, entry: _Entry, query: list[tuple[str, float]], asked: Set[str]) -> Hit:
         score = 0.0
         terms: dict[str, float] = {}
         for token, idf in query:
@@ -117,4 +124,18 @@ class BM25Index:
             # so it could order two nearly equal scores differently.
             score += points
             terms[token] = terms.get(token, 0.0) + points
-        return Hit(entry.chunk, score, terms)
+        return Hit(entry.chunk, score, terms, _itself(entry.names, asked))
+
+
+def _itself(names: Set[str], asked: Set[str]) -> Set[str]:
+    """What a citation (``names``) has of the references ``asked`` for. Nothing unless the question
+    names its law: "§ 14", "§ 14 BGB" (a law the tokenizer does not know) and "§ 14 EStG" are not
+    § 14 UStG, or not surely."""
+    found = names & asked
+    return found if any(_has_law(token) for token in found) else frozenset()
+
+
+def _has_law(token: str) -> bool:
+    """``para:19:ustg`` and ``para:19:ustg:3``, but not ``para:19`` or ``para:19:3``."""
+    parts = token.split(":")
+    return len(parts) > 2 and not parts[2][0].isdigit()

@@ -309,20 +309,24 @@ Tasks:
    make up for two thirds of the difference on the golden set (22 questions fewer with BM25 alone, 7 at the end).
 
 Exit criteria:
-- [ ] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph ·
-      +windows, on Recall@5, MRR, nDCG@10, p50/p95 latency. Quality below; still open: latency of every
-      row on one machine, and Recall@5 and nDCG@10 with rewriting
+- [x] One comparison table: BM25 · dense · hybrid · hybrid+rerank · +query rewriting · +graph ·
+      +windows, on Recall@5, MRR, nDCG@10, p50/p95 latency
 
-  | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR |
-  |---|---:|---:|---:|---:|---:|
-  | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 |
-  | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 |
-  | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 |
-  | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 |
-  | + query rewriting (best: `hyde`) | - | - | - | 73 | 0.835 |
-  | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 |
-  | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 |
-  | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 |
+  | | Document Recall@5 | Document MRR | Document nDCG@10 | Paragraph first (of 98) | Paragraph MRR | Median | 95th percentile |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | BM25 | 0.908 | 0.830 | 0.852 | 34 | 0.494 | 0.4 ms | 0.6 ms |
+  | Dense | 0.934 | 0.819 | 0.853 | 59 | 0.698 | 26 ms | 27 ms |
+  | Hybrid | 0.964 | 0.901 | 0.912 | 65 | 0.768 | 27 ms | 28 ms |
+  | Hybrid + rerank (kept) | 0.974 | 0.933 | 0.937 | 74 | 0.836 | 302 ms | 1,255 ms |
+  | + query rewriting (best: `hyde`) | 0.974 | 0.937 | 0.941 | 73 | 0.835 | 4,105 ms | 5,394 ms |
+  | + graph (best: `both`) | 0.974 | 0.933 | 0.936 | 74 | 0.837 | 302 ms | 1,255 ms |
+  | + windows (best: `documents`) | 0.964 | 0.930 | 0.935 | 75 | 0.831 | 479 ms | 1,429 ms |
+  | Hybrid + rerank, without aliases | 0.959 | 0.880 | 0.897 | 67 | 0.773 | as kept | as kept |
+
+  Time for one question, without the network and the answer itself: models on a laptop graphics card,
+  searching on a laptop, added per question
+  ([report](../eval/reports/2027-01-01-latency.md)). The dense and hybrid rows were timed on `header`
+  vectors; their quality figures are those of the variant chosen at the time.
 
   The document figures without aliases were computed once with the functions of `rag/eval/retrieval.py`; no
   report prints them.
@@ -332,9 +336,13 @@ Exit criteria:
   ranking. What decided is in its own report: the expected paragraphs among the 15.
 - [x] Hybrid+rerank beats the best single retriever on Recall@5, or the report explains honestly why not
       (documents 0.974 against 0.934, paragraphs 0.857 against 0.738)
-- [ ] Exact-reference questions ("§ 13b UStG") still at 100% top-1
-- [ ] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg;
-      done for BM25: `test_a_client_never_gets_an_internal_passage`)
+- [x] Exact-reference questions ("§ 13b UStG") still at 100% top-1: 4 of 4 golden questions and, after a fix, all
+      168 generated ones, one per Absatz, and the 23 paragraphs without one ([report](../eval/reports/2027-01-01-exact-references.md),
+      `tests/test_exact_references.py`)
+- [x] Client profile: 0 internal chunks retrieved on the whole golden set (unit-tested per leg: BM25 in
+      `test_bm25_parity.py`, dense and Chroma in `test_embeddings_current.py`, hybrid, reranked, rewriting and
+      windows in `test_run_*.py`, graph in `test_graph_check.py`). This is the Python service; the app's TypeScript
+      index does not filter yet
 
 You learn: embedding models, ANN index trade-offs, fusion, cross-encoders vs bi-encoders, query
 transformation, graph-augmented retrieval.

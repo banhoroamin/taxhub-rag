@@ -18,7 +18,7 @@ from rag.embed import worker
 from rag.embed.__main__ import run
 from rag.embed.inputs import DIMENSIONS, key
 from rag.embed.store import Vector, load_store, save_store
-from rag.embed.update import compute_on, update
+from rag.embed.update import compute_on, seconds_on, update
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "minimal_pack"
 
@@ -142,7 +142,9 @@ class FakeShell:
     def _work(self, request: Path, answer: Path) -> None:
         self.request = json.loads(request.read_text(encoding="utf-8"))
         texts = self.request["texts"]
-        worker.write_answer(answer, list(texts), np.array([vector_of(t) for t in texts.values()]))
+        vectors = np.array([vector_of(t) for t in texts.values()])
+        seconds = [0.01 * len(text) for text in self.request["timing"]]
+        worker.write_answer(answer, list(texts), vectors, seconds, "a card")
 
     def __call__(self, command: list[str], **_: Any) -> subprocess.CompletedProcess[str]:
         self.programs.append(command[0])
@@ -162,6 +164,26 @@ class FakeShell:
         else:
             self._work(Path(command[-2]), Path(command[-1]))
         return subprocess.CompletedProcess(command, 0)
+
+
+def test_texts_can_be_timed_one_by_one(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    shell = FakeShell(tmp_path)
+    monkeypatch.setattr(subprocess, "run", shell)
+    device, seconds = seconds_on("local", ["§ 19", "ab", "§ 19"])
+    assert device == "a card" and seconds == pytest.approx([0.04, 0.02, 0.04])
+    assert shell.request["texts"] == {}
+
+
+def test_each_text_is_timed_alone_after_one_that_does_not_count() -> None:
+    asked: list[list[str]] = []
+
+    class Model:
+        def encode(self, texts: list[str], **_: Any) -> None:
+            asked.append(texts)
+
+    assert len(worker.time_each(Model(), ["a", "b"])) == 2
+    assert asked == [["a"], ["a"], ["b"]]
+    assert worker.time_each(Model(), []) == []
 
 
 @pytest.mark.parametrize(("host", "programs"), [("box", ["scp", "ssh", "scp"]), ("local", ["uv"])])

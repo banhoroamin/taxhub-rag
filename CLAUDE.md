@@ -100,6 +100,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           FAISS index types (development dependency, never used by the app);
                           fusion_check.py picks the fusion method by a rule fixed in advance,
                           rerank_check.py whether and how to rerank; both measure with measure.py;
+                          latency.py: time per question, added step by step;
                           run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
                           search on windows; run_aliases.py (switch `fresh_set`) and
                           aliases_check.py: the ranking without aliases; fresh_sample.py: passages
@@ -144,7 +145,10 @@ their first number. The golden set hardly cites laws: check changes with
 paragraph asked for by its number once in 168, and drags every fusion down; one candidate passed all
 4 `exact_ref` golden cases and still found only 120 of the paragraphs, BM25 160. `citing()` in
 `rag/retrieval/hybrid.py` puts a passage first that matches the same `para:` tokens as BM25's best
-one; if several of its document do ("§ 19 UStG" without an Absatz), fusion chooses among them.
+one; if several of its document do ("§ 19 UStG" without an Absatz), fusion chooses among them. A passage that
+*is* the paragraph (`Hit.itself`: its own citation, and the question names its law) goes before a letter
+that cites it, however far down BM25 has it; BM25 alone does not do this. So "Was sagt die GoBD zu § 147 Abs. 6 AO?" gives the law first, on purpose.
+`tests/test_exact_references.py` asks for all 168 Absätze and 23 paragraphs.
 Check any change to ranking with `python -m rag.eval.fusion_check`, not the golden set alone. A fused
 score is relative to its question: never compare it between questions, never use it as a threshold.
 
@@ -294,6 +298,7 @@ make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINE
 make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
 make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
 make eval-aliases       # today's ranking with and without aliases; first set fresh_set (ADR 0019)
+make eval-latency       # time per question of every way of searching, models on TAXHUB_COMPUTE_HOST
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
