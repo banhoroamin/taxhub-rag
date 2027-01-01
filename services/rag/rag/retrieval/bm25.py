@@ -25,7 +25,7 @@ from math import log
 
 from rag.domain import VISIBILITIES
 from rag.ingest.chunking import Chunk
-from rag.retrieval.tokenizer import Tokenizer
+from rag.retrieval.tokenizer import REFERENCE, Tokenizer
 
 K1 = 1.4
 B = 0.72
@@ -43,6 +43,9 @@ class Hit:
     score: float
     terms: Mapping[str, float]
     """Points per matched token, in the order of the question. They add up to ``score``."""
+    names: Set[str] = frozenset()
+    """The reference tokens of the passage's own citation: which paragraph it *is*, not which ones
+    it mentions. They give no points of their own."""
 
 
 @dataclass(frozen=True)
@@ -50,6 +53,7 @@ class _Entry:
     chunk: Chunk
     counts: Mapping[str, int]
     length: int
+    names: Set[str]
 
 
 class BM25Index:
@@ -76,7 +80,8 @@ class BM25Index:
             + TITLE_WEIGHT * tokenize(f"{chunk.title} {chunk.citation} {chunk.work}")
             + ALIAS_WEIGHT * tokenize(" ".join(chunk.aliases if self._aliases else ()))
         )
-        return _Entry(chunk, Counter(tokens), len(tokens))
+        names = frozenset(t for t in tokenize(chunk.citation) if t.startswith(REFERENCE))
+        return _Entry(chunk, Counter(tokens), len(tokens), names)
 
     def _idf(self, token: str) -> float:
         containing = self._chunks_with[token]
@@ -117,4 +122,4 @@ class BM25Index:
             # so it could order two nearly equal scores differently.
             score += points
             terms[token] = terms.get(token, 0.0) + points
-        return Hit(entry.chunk, score, terms)
+        return Hit(entry.chunk, score, terms, entry.names)

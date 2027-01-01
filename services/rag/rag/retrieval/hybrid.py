@@ -23,8 +23,8 @@ passages the other misses (ADR 0003). Their scores cannot be added as they are: 
 Neither protects an exact reference: asked for "§ 19 Abs. 3 UStG", BM25 is sure and dense retrieval
 is not, and the sum of both can put another paragraph first (measured in
 ``eval/reports/2026-12-22-hybrid-fusion.md``). :func:`citing` adds one rule: when BM25's best
-passage matched a paragraph reference of the question, a passage that matches it comes first. Fusion
-orders the rest.
+passage matched a paragraph reference of the question, a passage that matches it comes first, the
+paragraph itself before a text that only mentions it. Fusion orders the rest.
 
 A passage only one leg found gets nothing from the other. Every hit keeps what each leg said about
 it, so an answer can still be traced to matched words and similarity.
@@ -87,20 +87,26 @@ def scores(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]
 def citing(fuse: Fuse) -> Fuse:
     """``fuse``, but a passage that matches a paragraph reference of the question comes first.
 
-    BM25 says which reference: the one its best passage matched. Asked for "§ 19 Abs. 3 UStG", one
-    passage matches best. Asked for "§ 19 UStG", every Absatz of it matches alike and BM25 cannot
-    tell which is meant, so among those of the same document fusion chooses.
+    BM25 says which reference: the one its best passage matched. That passage may only mention it: a
+    letter that repeats "§ 14 Abs. 1 UStG" can score higher than § 14 Abs. 1 UStG, and a long Absatz
+    lower than its neighbours. So if BM25 found passages whose own citation is the reference, the
+    one that matches it most closely goes first.
 
-    A match is a match of tokens, as in BM25: a letter that only mentions § 14 can match, and
-    "§ 19 EStG", a law outside the corpus, puts § 19 UStG first. Whether a passage answers the
-    question is judged later, by the model.
+    Asked for "§ 19 Abs. 3 UStG", that is one passage. Asked for "§ 19 UStG", every Absatz of it
+    matches alike and BM25 cannot tell which is meant, so among those of the same document fusion
+    chooses.
+
+    A match is a match of tokens, as in BM25: "§ 19 EStG", a law outside the corpus, puts § 19 UStG
+    first. Whether a passage answers the question is judged later, by the model.
     """
 
     def fuse_citing(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
         hits = fuse(lexical, dense)
         if not lexical or not (wanted := references(lexical[0])):
             return hits
-        document = lexical[0].chunk.document_id
+        itself = [hit for hit in lexical if hit.names >= wanted]
+        best = max(itself, key=lambda hit: len(references(hit) & hit.names), default=lexical[0])
+        wanted, document = references(best), best.chunk.document_id
         alike = {
             hit.chunk.id
             for hit in lexical

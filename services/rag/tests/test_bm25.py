@@ -122,6 +122,20 @@ def test_contributions_explain_the_score() -> None:
     assert sum(hit.terms.values()) == pytest.approx(hit.score)
 
 
+def test_a_hit_says_which_paragraph_it_is_not_which_ones_it_mentions() -> None:
+    rules = load_pack(DOMAINS_DIR / "steuer").tokenizer
+    assert rules is not None
+    tokenizer = Tokenizer(rules)
+    law = replace(chunk("law", "Rechnung"), citation="§ 14 Abs. 1 UStG")
+    letter = replace(chunk("letter", "Rechnung nach § 14 Abs. 1 UStG"), citation="GoBD Rz. 5")
+    hits = BM25Index([law, letter], tokenizer).search("§ 14 Abs. 1 UStG", {PUBLIC})
+    names = {hit.chunk.id: hit.names for hit in hits}
+    assert names == {
+        "law": {"para:14", "para:14:1", "para:14:ustg", "para:14:ustg:1"},
+        "letter": set(),
+    }
+
+
 def test_equal_scores_keep_corpus_order() -> None:
     found = index(chunk("z", "tax"), chunk("a", "tax"), chunk("m", "tax"))
     assert ids(found, "tax") == ["z", "a", "m"]

@@ -22,6 +22,11 @@ citation contains every reference that BM25's best passage matched. If there is 
 candidates, the best-placed one takes the part BM25's best passage plays today; otherwise nothing changes. The
 citation is read by the same tokenizer, so the core learns nothing about tax law.
 
+*Added after the first measurement.* The change above gave 168 documents and 166 Absätze of 168. In the last two
+(§ 4 Abs. 5 and § 6 Abs. 1 EStG, very long ones) BM25's best passage is a shorter Absatz of the same paragraph.
+So among passages that *are* the paragraph, the one whose citation matches most references of the question is
+taken, not the best-placed one. Judged by the same rule.
+
 BM25 itself does not change: it must rank like the app's.
 
 **Approaches.** (1) This one. (2) A higher weight for the citation in BM25: changes every score and the app's
