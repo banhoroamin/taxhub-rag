@@ -100,6 +100,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           FAISS index types (development dependency, never used by the app);
                           fusion_check.py picks the fusion method by a rule fixed in advance,
                           rerank_check.py whether and how to rerank; both measure with measure.py;
+                          latency.py: time per question, added step by step;
                           run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
                           search on windows; run_aliases.py (switch `fresh_set`) and
                           aliases_check.py: the ranking without aliases; fresh_sample.py: passages
@@ -296,6 +297,7 @@ make eval-rewrite       # the dropped rewriting experiment; first fill MAINTAINE
 make eval-graph         # following references, dropped; first set linked_set (ADR 0017)
 make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
 make eval-aliases       # today's ranking with and without aliases; first set fresh_set (ADR 0019)
+make eval-latency       # time per question of every way of searching, models on TAXHUB_COMPUTE_HOST
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
