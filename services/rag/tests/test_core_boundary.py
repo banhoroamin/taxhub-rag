@@ -34,8 +34,8 @@ def test_core_does_not_import_domain_packs() -> None:
 
 def test_workers_run_without_this_repository() -> None:
     """They are copied alone to the compute machine, where ``rag`` does not exist (ADR 0012)."""
-    workers = sorted(CORE.rglob("worker.py"))
-    assert [path.parent.name for path in workers] == ["embed", "rerank", "rewrite"]
+    workers = sorted([*CORE.rglob("worker.py"), *CORE.rglob("server.py")])
+    assert [path.parent.name for path in workers] == ["embed", "models", "rerank", "rewrite"]
     for path in workers:
         imported = _imported_modules(path)
         assert not [m for m in imported if m == "rag" or m.startswith("rag.")], path

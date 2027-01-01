@@ -1,11 +1,21 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-windows eval-aliases eval-latency eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev models service ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-windows eval-aliases eval-latency eval-service eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
 	npm --prefix $(WEB) run dev
+
+# Keep the embedding model and the reranker loaded on TAXHUB_COMPUTE_HOST, reachable from here through
+# an SSH tunnel. Runs until Ctrl+C, which also stops them there. Needs no copy of the repository there.
+models:
+	cd $(RAG) && uv run python -m rag.models
+
+# The RAG service on http://127.0.0.1:8000 (/search, /health, /docs). Without `make models` it answers
+# with BM25 alone. TAXHUB_STAFF_KEY is the key that makes a caller staff; unset, nobody is.
+service:
+	cd $(RAG) && uv run python -m rag.api
 
 # sources/ → corpus/ (the drop-box, skipped where raw files are absent), then
 # corpus/*.md → apps/web/data/corpus.json
@@ -118,6 +128,11 @@ eval-aliases:
 # MAINTAINED in rag/rewrite/inputs.py, MEASURED in rag/eval/run_windows.py, `make embed rerank`.
 eval-latency:
 	cd $(RAG) && uv run python -m rag.eval.latency
+
+# The whole chain live: service, tunnel, model server, every golden question over HTTP, then with the
+# models stopped (rag/eval/service_check.py). Starts and stops both itself, on TAXHUB_COMPUTE_HOST.
+eval-service:
+	cd $(RAG) && uv run python -m rag.eval.service_check
 
 # The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
 # (rag/eval/rerank_check.py). No model needed: the scores are committed.

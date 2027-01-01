@@ -353,6 +353,11 @@ transformation, graph-augmented retrieval.
 
 **Goal:** go from "the cited IDs exist" to "every sentence is supported by the text it cites".
 
+Done so far: 24 more questions to refuse, and the service that answers live questions with the ranking of Phase 2,
+filtered by profile, with BM25 alone when the models are down ([ADR 0020](adr/0020-models-served-behind-a-tunnel.md),
+[0021](adr/0021-the-profile-comes-from-a-key.md), [report](../eval/reports/2027-01-01-service.md)). It returns passages;
+answers come next, written by a local model first, with the provider as a setting.
+
 Tasks:
 1. **Structured outputs** via tool use / JSON schema (Pydantic models) — remove the regex parser.
 2. **Span-level citations:** the model cites `UStG-19#abs3`; the UI highlights the cited Absatz in

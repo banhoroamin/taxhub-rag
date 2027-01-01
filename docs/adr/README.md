@@ -28,5 +28,7 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0017](0017-references-are-not-followed-after-the-search.md) | References between passages are not followed after the search | Phase 2 | Accepted |
 | [0018](0018-the-search-stays-on-sections.md) | The search stays on sections; searching windows and citing sections is not kept | Phase 2 | Accepted |
 | [0019](0019-aliases-stay.md) | Hand-written aliases stay: dense retrieval and the reranker do only part of their work | Phase 2 | Accepted |
+| [0020](0020-models-served-behind-a-tunnel.md) | The service reaches its models through an SSH tunnel, and answers without them | Phase 3 | Accepted |
+| [0021](0021-the-profile-comes-from-a-key.md) | Until there is a login, a key makes a caller staff | Phase 3 | Accepted |
 
 New record: copy the structure of an existing one, take the next number, add a row here.

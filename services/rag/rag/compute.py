@@ -45,21 +45,21 @@ def run_on[T](
         question.write_text(json.dumps(request, ensure_ascii=False), encoding="utf-8")
         script = ["uv", "run", "--script"]
         if host == LOCAL:
-            _run("run the worker", [*script, str(worker), str(question), str(answer)])
+            run_step("run the worker", [*script, str(worker), str(question), str(answer)])
         else:
             (package / worker.name).write_bytes(worker.read_bytes())
             there = [f"{folder}/{name}" for name in (worker.name, question.name, answer.name)]
-            _run(
+            run_step(
                 f"copy the request to {host}",
                 ["scp", *SSH_OPTIONS, "-q", "-r", str(package), f"{host}:."],
             )
-            _run(f"run the worker on {host}", ["ssh", *SSH_OPTIONS, host, *script, *there])
+            run_step(f"run the worker on {host}", ["ssh", *SSH_OPTIONS, host, *script, *there])
             fetch = ["scp", *SSH_OPTIONS, "-q", f"{host}:{there[-1]}", str(answer)]
-            _run(f"fetch the answer from {host}", fetch)
+            run_step(f"fetch the answer from {host}", fetch)
         return read(answer)
 
 
-def _run(step: str, command: list[str]) -> None:
+def run_step(step: str, command: list[str]) -> None:
     # The output is not captured: a first run downloads for minutes and should show it.
     try:
         code = subprocess.run(command, check=False).returncode
