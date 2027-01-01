@@ -95,6 +95,12 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           are sent and started by rag/compute.py
   rag/rewrite/            rewrites by a local model in Ollama: requests, store, own worker.py.
                           Dropped (ADR 0016), kept to measure again
+  rag/models/             the live models: server.py (runs alone on the compute machine, keeps both
+                          loaded), __main__.py (starts it behind an SSH tunnel), remote.py (the
+                          Embedder and Reranker interfaces and their client), ADR 0020
+  rag/retrieval/live.py   today's ranking for a live question, and its modes full, hybrid, bm25
+  rag/api/                FastAPI: app.py (/search, /health), auth.py (profile from the staff key,
+                          ADR 0021), settings.py (environment, checked at start)
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
                           FAISS index types (development dependency, never used by the app);
@@ -191,6 +197,15 @@ rerank eval-windows`; set it back to `False` and run `make embed rerank`, which 
 window never crosses a change of visibility: a mixed one would either leak internal text or, hidden, take
 the public sections next to it away from clients.
 
+**The live service is a second way to the same ranking** (ADR 0020). `rag/retrieval/live.py` names the
+ranking in use (`READING`, `FUSE`, `ORDER`); `tests/test_live.py` compares it with
+`header-header-averaged-cited` on every golden question, so a new ranking is changed in both. Live
+scores differ slightly from the committed ones, by 0.016 at most (half precision, other groups of
+passages), so two nearly equal passages can swap places: run `make eval-service` after touching
+`rag/models/` or `live.py`, and explain every difference. `server.py` must not import `rag`. Never log
+a question or put it into an error message. Other programs use the same graphics card: look at
+`ollama ps` there before trusting a time or a memory figure.
+
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
 settings) or its record count differs; delete it freely. Its HNSW search can miss true neighbours:
@@ -282,6 +297,8 @@ Run from the repository root (`make` wraps `npm --prefix apps/web`), or `npm run
 
 ```bash
 make dev                # localhost:3000
+make models             # embedding model and reranker on TAXHUB_COMPUTE_HOST, through a tunnel
+make service            # RAG service on 127.0.0.1:8000; TAXHUB_STAFF_KEY makes a caller staff
 make ingest             # sources/ → corpus/ (skipped without raw files), then corpus.json
 make check-key          # diagnose the API key without printing it
 make check-corpus       # validate corpus/ with the Python reader
@@ -299,6 +316,7 @@ make eval-graph         # following references, dropped; first set linked_set (A
 make eval-windows       # searching windows, dropped; first switch on MEASURED (ADR 0018)
 make eval-aliases       # today's ranking with and without aliases; first set fresh_set (ADR 0019)
 make eval-latency       # time per question of every way of searching, models on TAXHUB_COMPUTE_HOST
+make eval-service       # the whole chain live: ranking, leaks, fallback, time (ADR 0020)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy

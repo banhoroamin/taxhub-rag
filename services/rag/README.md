@@ -11,6 +11,9 @@ to 3.12: Chroma needs `onnxruntime`, which has no wheel for 3.15 yet.
 uv sync                                   # install
 uv run pytest                             # tests
 uv run ruff check . && uv run mypy rag    # lint + types
+uv run python -m rag.api                  # the service: /search, /health, /docs (ADR 0020, 0021)
+uv run python -m rag.models               # its models (needs TAXHUB_COMPUTE_HOST); without: BM25 alone
+uv run python -m rag.eval.service_check   # the whole chain live → eval/reports/
 uv run python -m rag.ingest               # validate the corpus of the active pack
 uv run python -m rag.eval.run_bm25        # rank the golden questions → eval/runs/
 uv run python -m rag.eval.retrieval ../../eval/runs/bm25-py.json

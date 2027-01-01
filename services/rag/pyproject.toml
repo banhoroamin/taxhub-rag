@@ -8,6 +8,9 @@ dependencies = [
     "numpy>=2.5",
     "pypdf>=7.2.0",
     "chromadb==1.5.9",
+    "fastapi>=0.120",
+    "uvicorn>=0.35",
+    "httpx>=0.28",
 ]
 
 [dependency-groups]
