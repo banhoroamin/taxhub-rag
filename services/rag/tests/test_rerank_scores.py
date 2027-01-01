@@ -145,6 +145,7 @@ def test_pairs_travel_unchanged_and_each_text_once(monkeypatch: pytest.MonkeyPat
         2,
     )
     assert answer.timing.median_ms == pytest.approx(200)
+    assert answer.seconds == pytest.approx((0.1, 0.2, 0.3))
     request = fake.requests[0]
     assert sorted(request["texts"]) == ["(3) ¹Der Unternehmer", "b", "not scored now"]
     assert sorted(request["questions"]) == ["other?", "§ 19?"]

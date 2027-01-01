@@ -45,7 +45,8 @@ Otherwise it is taken out and the result written down.
 ## Latency
 
 **What is measured.** For each golden question, one at a time, after one untimed warm-up, three rounds; the
-question's time is the median of its rounds. The report gives median and 95th percentile over the questions.
+question's time is the median of its rounds. The language model that rewrites runs once: a round takes minutes.
+The report gives median and 95th percentile over the questions.
 
 **Method A, chosen by the owner.** Models are timed on the compute machine, searching on the laptop, and the parts
 are added *per question* before taking the percentiles, because percentiles cannot be added. The report names
@@ -60,10 +61,11 @@ Method B, everything on the compute machine, needs the repository there, which A
 | Dense | question to vector, search |
 | Hybrid | question to vector, search |
 | Hybrid + rerank | hybrid, reranker on 30 passages |
-| Hybrid + rerank, without aliases | the same |
 | + query rewriting (`hyde`) | rewrite, two vectors, two searches, reranker on 30 |
 | + graph (`both`) | hybrid + rerank, following references |
 | + windows (`documents`) | hybrid + rerank, and the same again on windows |
+
+Hybrid + rerank without aliases takes the same steps as with them and gets no row of its own.
 
 Not included: the network, loading the models, the answer itself.
 
