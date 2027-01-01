@@ -75,6 +75,17 @@ def test_every_paragraph_comes_first_when_asked_for_without_an_absatz(hybrid: Hy
         assert first.matches_reference
 
 
-@pytest.mark.parametrize("question", ["Was regelt § 4 UStG?", "Was regelt § 15 EStG?"])
-def test_another_laws_paragraph_of_that_number_is_not_the_one_asked_for(question: str) -> None:
-    assert not any(hit.itself for hit in LEXICAL.search(question, VISIBLE_TO["client"], 500))
+@pytest.mark.parametrize(
+    ("question", "other"),
+    [
+        ("Ist die Vermietung nach § 4 Nr. 12 UStG steuerfrei?", "EStG-4"),
+        ("Was muss nach § 14 UStDV auf die Rechnung?", "UStG-14"),
+        ("Was regelt § 14 BGB?", "UStG-14"),
+    ],
+)
+def test_another_laws_paragraph_of_that_number_is_not_lifted(
+    hybrid: HybridIndex, question: str, other: str
+) -> None:
+    nothing = np.full(DIMENSIONS, DIMENSIONS**-0.5, dtype=np.float32)
+    first = hybrid.search(question, nothing, VISIBLE_TO["client"])[0]
+    assert first.chunk.document_id != other

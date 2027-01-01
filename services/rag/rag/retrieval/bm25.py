@@ -45,8 +45,8 @@ class Hit:
     """Points per matched token, in the order of the question. They add up to ``score``."""
     itself: Set[str] = frozenset()
     """The paragraph references of the question that the passage's own citation has: it *is* that
-    paragraph, and does not only mention it. Empty if the question names another law's paragraph
-    of that number. They give no points of their own."""
+    paragraph, and does not only mention it. Empty unless the question names its law.
+    They give no points of their own."""
 
 
 @dataclass(frozen=True)
@@ -128,12 +128,11 @@ class BM25Index:
 
 
 def _itself(names: Set[str], asked: Set[str]) -> Set[str]:
-    """What a citation (``names``) has of the references ``asked`` for. Nothing if the question
-    gives the number a law and the citation has another one: § 4 EStG is not "§ 4 UStG"."""
-    with_law = {
-        token for token in asked if _has_law(token) and ":".join(token.split(":")[:2]) in names
-    }
-    return names & asked if not with_law or with_law & names else frozenset()
+    """What a citation (``names``) has of the references ``asked`` for. Nothing unless the question
+    names its law: "§ 14", "§ 14 BGB" (a law the tokenizer does not know) and "§ 14 EStG" are not
+    § 14 UStG, or not surely."""
+    found = names & asked
+    return found if any(_has_law(token) for token in found) else frozenset()
 
 
 def _has_law(token: str) -> bool:

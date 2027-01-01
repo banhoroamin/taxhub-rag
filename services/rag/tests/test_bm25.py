@@ -126,11 +126,11 @@ def test_contributions_explain_the_score() -> None:
     ("question", "expected"),
     [
         ("§ 14 Abs. 1 UStG", {"para:14", "para:14:1", "para:14:ustg", "para:14:ustg:1"}),
-        ("§ 14", {"para:14"}),
-        ("§ 14 Abs. 1", {"para:14", "para:14:1"}),
+        ("§ 14 Abs. 1", set()),  # of which law?
         ("§ 14 Abs. 1 EStG", set()),  # another law's § 14
+        ("§ 14 Abs. 1 BGB", set()),  # a law the tokenizer does not know
         ("§ 14 EStG und § 14 UStG", {"para:14", "para:14:ustg"}),
-        ("§ 3 EStG und § 14", {"para:14"}),
+        ("§ 3 EStG und § 14", set()),
     ],
 )
 def test_a_hit_says_whether_it_is_the_paragraph_asked_for(

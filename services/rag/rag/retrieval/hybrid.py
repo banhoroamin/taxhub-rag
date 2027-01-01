@@ -50,7 +50,7 @@ WEIGHT = 0.5
 DEPTH = 50
 """How many passages each leg contributes: more than are returned, so that a passage in the middle
 of both lists can still rise."""
-ALL = sys.maxsize
+UNCUT = sys.maxsize
 """How many BM25 passages :func:`citing` looks at."""
 
 
@@ -101,8 +101,9 @@ def citing(fuse: Fuse) -> Fuse:
     matches alike and BM25 cannot tell which is meant, so among those of the same document fusion
     chooses.
 
-    A match is a match of tokens, as in BM25: "§ 19 EStG", a law outside the corpus, can put § 19
-    UStG first if BM25 does. Whether a passage answers the question is judged later, by the model.
+    A match is a match of tokens, as in BM25: if its best passage for "§ 19 EStG", a law outside the
+    corpus, is § 19 UStG, that stays first. Whether a passage answers the question is judged later,
+    by the model.
     """
 
     def fuse_citing(lexical: Sequence[Hit], dense: Sequence[DenseHit]) -> list[HybridHit]:
@@ -119,9 +120,10 @@ def citing(fuse: Fuse) -> Fuse:
         }
         # Some of them may be beyond what was fused: say what BM25 found, add one if none is there.
         hits = [replace(hit, lexical=alike.get(hit.chunk.id, hit.lexical)) for hit in hits]
+        lowest = min(hit.score for hit in hits)
         first = next(
             (hit for hit in hits if hit.chunk.id in alike),
-            HybridHit(best.chunk, 0.0, alike[best.chunk.id], None),
+            HybridHit(best.chunk, lowest, alike[best.chunk.id], None),
         )
         rest = (hit for hit in hits if hit is not first)
         return [replace(first, matches_reference=True), *rest]
@@ -188,6 +190,6 @@ class HybridIndex:
         leg leaves hidden chunks out before it ranks, so fusion never meets one (ADR 0006).
         """
         return self._fuse(
-            self._lexical.search(question, visible, ALL),
+            self._lexical.search(question, visible, UNCUT),
             self._dense.search(vector, visible, DEPTH),
         )[:top]

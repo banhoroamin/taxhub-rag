@@ -28,7 +28,7 @@ So among passages that *are* the paragraph, the one whose citation matches most 
 taken, not the best-placed one. Judged by the same rule.
 
 *Added after the final review.* The rule looks at everything BM25 found, not only at the 50 passages that are fused
-("§ 14 UStG" has its own text below them), and a passage is not the paragraph if the question names another law.
+("§ 14 UStG" has its own text below them), and a passage is only the paragraph if the question names its law.
 Judged by the same rule.
 
 BM25 itself does not change: it must rank like the app's.

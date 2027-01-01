@@ -197,6 +197,8 @@ def test_a_paragraph_far_down_in_bm25_still_comes_before_the_letters(fuse: Fuse)
     # Dense retrieval found it: it keeps what both legs said, and is there once.
     seen = citing(fuse)(bm25_hits, [DenseHit(bm25_hits[-1].chunk, 0.9)])
     assert ids(seen)[0] == "14-1" and len(seen) == DEPTH + 1
+    # No lower than the others: the reranker stretches these scores to one scale.
+    assert unseen[0].score == min(hit.score for hit in unseen[1:])
     for first in (unseen[0], seen[0]):
         assert first.lexical is not None and first.lexical.rank == 61
     assert seen[0].dense is not None

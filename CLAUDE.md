@@ -146,8 +146,8 @@ paragraph asked for by its number once in 168, and drags every fusion down; one 
 4 `exact_ref` golden cases and still found only 120 of the paragraphs, BM25 160. `citing()` in
 `rag/retrieval/hybrid.py` puts a passage first that matches the same `para:` tokens as BM25's best
 one; if several of its document do ("§ 19 UStG" without an Absatz), fusion chooses among them. A passage that
-*is* the paragraph (`Hit.itself`, its own citation) goes before a letter that cites it, however far down BM25
-has it; BM25 alone does not do this. So "Was sagt die GoBD zu § 147 Abs. 6 AO?" gives the law first, on purpose.
+*is* the paragraph (`Hit.itself`: its own citation, and the question names its law) goes before a letter
+that cites it, however far down BM25 has it; BM25 alone does not do this. So "Was sagt die GoBD zu § 147 Abs. 6 AO?" gives the law first, on purpose.
 `tests/test_exact_references.py` asks for all 168 Absätze and 23 paragraphs.
 Check any change to ranking with `python -m rag.eval.fusion_check`, not the golden set alone. A fused
 score is relative to its question: never compare it between questions, never use it as a threshold.

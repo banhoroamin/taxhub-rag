@@ -29,7 +29,8 @@ from dataclasses import replace
 from rag.retrieval.hybrid import DEPTH, HybridHit
 
 ALL = 2 * DEPTH
-"""The most passages one hybrid search can return: ``DEPTH`` from each leg."""
+"""The most passages one hybrid search returns for a question without a paragraph reference, the
+only ones that are rewritten: ``DEPTH`` from each leg."""
 ORIGINAL = 0.5
 """The question's own share."""
 

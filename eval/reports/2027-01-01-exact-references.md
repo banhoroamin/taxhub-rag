@@ -35,10 +35,11 @@ depend on it, which Absatz does, and is not counted.
   § 14 Abs. 1 to 4 UStG and § 147 Abs. 2 and 6 AO, paragraphs these letters explain.
 - **Twice a neighbour came before a long Absatz.** § 4 Abs. 5 and § 6 Abs. 1 EStG are very long, and BM25 counts
   length against a passage. This second case was found in the first measurement and added to the rule then.
-- **The final review found two more faults, and the rule was corrected and measured again.** "§ 14 UStG" without an
+- **The reviews found two more faults, and the rule was corrected and measured again.** "§ 14 UStG" without an
   Absatz still gave a letter: so many cite it that BM25 has its own text at place 60 and below, and the rule only saw
-  the first 50. It now sees all. And "§ 4 Nr. 11 UStG", not in the corpus, gave § 4 EStG: a question that names a law
-  is now only answered by that law's paragraph.
+  the first 50. It now sees all. And "§ 4 Nr. 11 UStG", not in the corpus, gave § 4 EStG; "§ 14 BGB" gave § 14 UStG.
+  The rule now lifts a passage only if the question names its law. Without a law, or with one the tokenizer does not
+  know, the ranking is the one from before.
 - **The letters are not lost.** In five of the six cases the one that was first is now second. The sixth, E-Rechnung
   2026 Rz. 15 for § 14 Abs. 4 UStG, is fifth.
 
@@ -48,12 +49,15 @@ depend on it, which Absatz does, and is not counted.
   repaired, not that every reference people write will work. They use one spelling ("Abs. 1"). The review tried
   others: "Absatz 1" and "Abs. 1 Satz 1" work as well, but "§ 19 (3) UStG" is not read as an Absatz at all, before or
   after. That is a gap of the tokenizer, here and in the app.
-- **A law outside the corpus can still bring another law's paragraph of the same number first.** For 332 made-up
-  pairs of number and law that the corpus does not have, this happens 66 times, 60 before. The 6 new ones all say
-  "StBerG", which the tokenizer does not recognise as a law in a question.
+- **A law outside the corpus can still bring another law's paragraph of the same number first**, as before the change:
+  for 60 of 332 made-up pairs of number and law that the corpus does not have. Likewise "§ 14 BGB": the tokenizer
+  knows only six laws by their abbreviation, and StBerG is not one of them.
+- A question with two references gets only one of them placed first, as before.
 - On real questions the change is not visible: no first place of the golden set moved.
 - **Who asks for a letter about a paragraph now gets the paragraph first.** "Was sagt die GoBD zu § 147 Abs. 6 AO?"
-  gave GoBD Rz. 159 and now gives § 147 Abs. 6 AO, even if the question names the margin number. No golden question asks this way, so the golden set cannot show the loss.
+  gave GoBD Rz. 159 and now gives § 147 Abs. 6 AO, even if the question names the margin number. The same goes for
+  the firm handbook ("Was sagt unser Kanzleihandbuch zu § 149 Absatz 3 AO?"). No golden question
+  asks this way, so the golden set cannot show the loss.
 - BM25 alone, which the app still uses, is unchanged and keeps the fault.
 
 To check: `uv run pytest tests/test_exact_references.py` in `services/rag` asks all of them.
