@@ -31,6 +31,15 @@ _STOPWORDS = (
     "bzw", "ggf", "etc", "bitte", "frage", "hallo", "guten", "tag", "danke",
 )  # fmt: skip
 
+_NUMBER_WORDS = (
+    ("zwei", 2), ("drei", 3), ("vier", 4), ("fünf", 5), ("sechs", 6), ("sieben", 7), ("acht", 8),
+    ("neun", 9), ("zehn", 10), ("elf", 11), ("zwölf", 12), ("vierzehn", 14), ("fünfzehn", 15),
+    ("zwanzig", 20), ("dreißig", 30), ("fünfzig", 50), ("hundert", 100),
+    # "31. Dezember" and "31.12." are the same day.
+    ("Januar", 1), ("Februar", 2), ("März", 3), ("April", 4), ("Mai", 5), ("Juni", 6), ("Juli", 7),
+    ("August", 8), ("September", 9), ("Oktober", 10), ("November", 11), ("Dezember", 12),
+)  # fmt: skip
+
 GERMAN = Language(
     # "Umsatzsteuererklärung" and "Umsatzsteuererklaerung" must match.
     folding=(("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")),
@@ -45,4 +54,5 @@ GERMAN = Language(
         SuffixStep(3, ("e", "n", "s", "t", "r")),
     ),
     linking_morphemes=("es", "en", "s", "n"),
+    number_words=_NUMBER_WORDS,
 )

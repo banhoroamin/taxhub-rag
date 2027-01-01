@@ -9,9 +9,8 @@ waits, and sometimes they do not answer. So each answer says in which *mode* it 
 
 BM25 needs no model and no store, so there is always an answer.
 
-A model that failed is left alone for ``PAUSE`` seconds (a *circuit breaker*). Without it, a machine
-that is switched off would make every single question wait for the timeout. A text the model refuses
-because it is too long does not start the pause: the model works, and the next question is another.
+A model that failed is left alone for a while (``rag.models.pause``). A text it refuses because it
+is too long does not start that pause: the model works, and the next question is another.
 """
 
 from __future__ import annotations
@@ -31,7 +30,8 @@ from rag.embed.inputs import embedded_text, key
 from rag.embed.store import StoreError, load_store
 from rag.ingest.chunking import Chunk, chunk_corpus
 from rag.ingest.markdown import read_corpus
-from rag.models.remote import Embedder, InputRefused, ModelError, Reranker
+from rag.models.pause import Paused
+from rag.models.remote import Embedder, Reranker
 from rag.retrieval.bm25 import BM25Index
 from rag.retrieval.chroma import ChromaIndex
 from rag.retrieval.dense import VectorSearch
@@ -50,9 +50,6 @@ READING = "header"
 FUSE = hybrid_citing(scores)
 ORDER = citing(averaged)
 
-PAUSE = 30.0
-"""Seconds a model is left alone after it failed."""
-
 
 @dataclass(frozen=True)
 class Found:
@@ -60,26 +57,6 @@ class Found:
     hits: list[RerankedHit]
     """At most ``DEPTH``, best first. In ``bm25`` mode nothing but the words speaks for them."""
     milliseconds: dict[str, float] = field(default_factory=dict)
-
-
-class _Paused:
-    """Calls a model unless it failed less than ``PAUSE`` seconds ago. ``None`` means no result."""
-
-    def __init__(self, name: str, clock: Callable[[], float]) -> None:
-        self._name, self._clock = name, clock
-        self._until = float("-inf")
-
-    def call[T](self, ask: Callable[[], T]) -> T | None:
-        if self._clock() < self._until:
-            return None
-        try:
-            return ask()
-        except InputRefused as error:
-            log.warning("%s refused one text: %s", self._name, error)
-        except ModelError as error:
-            self._until = self._clock() + PAUSE
-            log.warning("%s is down, next try in %.0f s: %s", self._name, PAUSE, error)
-        return None
 
 
 class LiveSearch:
@@ -95,7 +72,7 @@ class LiveSearch:
         self._lexical = lexical
         self._hybrid = HybridIndex(lexical, dense, FUSE) if dense is not None else None
         self._embedder, self._reranker = embedder, reranker
-        self._embedding, self._reading = _Paused("embedder", clock), _Paused("reranker", clock)
+        self._embedding, self._reading = Paused("embedder", clock), Paused("reranker", clock)
 
     def search(self, question: str, audience: str) -> Found:
         """``audience`` comes from who is asking, never from the question (ADR 0006). Each index

@@ -52,6 +52,10 @@ dir = "rerank"
 [rewrite]
 dir = "rewrite"
 
+# What the model that writes the answers is told. {sources} stands where the passages go.
+[answer]
+prompt = "prompts/answer.md"
+
 # Structural chunking: one chunk per Absatz of a statute, one per numbered section of the firm
 # handbook. Ids are what the golden set's expected_spans use ("UStG-19#abs3", "...-01#2.2").
 # The TypeScript ingest (apps/web/scripts/ingest.ts) applies the same rules; the parity test

@@ -1,7 +1,7 @@
 WEB := apps/web
 RAG := services/rag
 
-.PHONY: dev models service ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-windows eval-aliases eval-latency eval-service eval-chunking benchmark-indexes review-sheet test-rag lint-rag
+.PHONY: dev models service ingest import-inbox import-sources check-key check-corpus rewrite embed rerank eval-retrieval eval-dense eval-chroma eval-hybrid eval-rerank eval-rewrite eval-graph eval-windows eval-aliases eval-latency eval-service eval-answers eval-chunking benchmark-indexes review-sheet test-rag lint-rag
 
 # The Next.js UI. Reads apps/web/.env.local.
 dev:
@@ -12,8 +12,9 @@ dev:
 models:
 	cd $(RAG) && uv run python -m rag.models
 
-# The RAG service on http://127.0.0.1:8000 (/search, /health, /docs). Without `make models` it answers
-# with BM25 alone. TAXHUB_STAFF_KEY is the key that makes a caller staff; unset, nobody is.
+# The RAG service on http://127.0.0.1:8000 (/search, /answer, /health, /docs). Without `make models` it
+# searches with BM25 alone and writes no answers. They are written by Qwen on the compute machine unless
+# TAXHUB_WRITER names another provider. TAXHUB_STAFF_KEY makes a caller staff; unset, nobody is.
 service:
 	cd $(RAG) && uv run python -m rag.api
 
@@ -133,6 +134,12 @@ eval-latency:
 # models stopped (rag/eval/service_check.py). Starts and stops both itself, on TAXHUB_COMPUTE_HOST.
 eval-service:
 	cd $(RAG) && uv run python -m rag.eval.service_check
+
+# Written answers, judged by code alone (rag/eval/run_answers.py). `trial` compares local models and
+# is where prompts are changed; `golden` is the result. Local models cost nothing; a hosted one
+# (TAXHUB_WRITER) is paid. Example: make eval-answers ARGS="trial --local ministral-3:8b --local qwen3.5:9B"
+eval-answers:
+	cd $(RAG) && uv run python -m rag.eval.run_answers $(ARGS)
 
 # The hybrid's best 30 reordered by a reranker; whether and how is decided by a rule fixed in advance
 # (rag/eval/rerank_check.py). No model needed: the scores are committed.

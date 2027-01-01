@@ -44,6 +44,13 @@ def command(host: str) -> list[str]:
     return ["ssh", *options, *tunnel, host, *script, f"{FOLDER}/{SERVER.name}"]
 
 
+def ollama_alone(host: str) -> list[str]:
+    """A tunnel to Ollama without the model server, so that the language model has the card for
+    itself."""
+    options = [*SSH_OPTIONS, "-o", "ExitOnForwardFailure=yes"]
+    return ["ssh", *options, "-N", "-L", f"127.0.0.1:{OLLAMA_HERE}:127.0.0.1:{OLLAMA_PORT}", host]
+
+
 def copy_to(host: str) -> None:
     with tempfile.TemporaryDirectory() as temporary:
         package = Path(temporary) / FOLDER

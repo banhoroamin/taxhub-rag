@@ -30,5 +30,6 @@ style. Statuses: `Proposed`, `Accepted`, `Superseded by NNNN`.
 | [0019](0019-aliases-stay.md) | Hand-written aliases stay: dense retrieval and the reranker do only part of their work | Phase 2 | Accepted |
 | [0020](0020-models-served-behind-a-tunnel.md) | The service reaches its models through an SSH tunnel, and answers without them | Phase 3 | Accepted |
 | [0021](0021-the-profile-comes-from-a-key.md) | Until there is a login, a key makes a caller staff | Phase 3 | Accepted |
+| [0022](0022-answers-are-claims-with-sources.md) | An answer is a list of claims with their sources, written by Qwen 3.5 9B | Phase 3 | Accepted |
 
 New record: copy the structure of an existing one, take the next number, add a row here.
