@@ -355,8 +355,11 @@ transformation, graph-augmented retrieval.
 
 Done so far: 24 more questions to refuse, and the service that answers live questions with the ranking of Phase 2,
 filtered by profile, with BM25 alone when the models are down ([ADR 0020](adr/0020-models-served-behind-a-tunnel.md),
-[0021](adr/0021-the-profile-comes-from-a-key.md), [report](../eval/reports/2027-01-01-service.md)). It returns passages;
-answers come next, written by a local model first, with the provider as a setting.
+[0021](adr/0021-the-profile-comes-from-a-key.md), [report](../eval/reports/2027-01-01-service.md)). It also
+writes answers as claims with their sources ([ADR 0022](adr/0022-answers-are-claims-with-sources.md)), with a local model
+by default. On the golden set 102 of 134 are right, but 4 of 36 questions to refuse were answered
+([report](../eval/reports/2027-01-01-answers-golden.md)): checking claims against their sources comes before any client sees them. The
+app itself still uses its own route.
 
 Tasks:
 1. **Structured outputs** via tool use / JSON schema (Pydantic models) — remove the regex parser.
@@ -381,7 +384,7 @@ Tasks:
 Exit criteria:
 - [ ] 0 regex parsing of model output in the codebase
 - [ ] Faithfulness (supported claims / total claims) measured on the golden set, ≥ 0.95
-- [ ] Out-of-corpus refusal rate = 100% (any miss is a P0, as today)
+- [ ] Out-of-corpus refusal rate = 100% (any miss is a P0, as today). *Now:* 32 of 36
 - [ ] Cost per answered question and p95 latency reported
 
 ---

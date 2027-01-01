@@ -174,6 +174,15 @@ one, and that no question names a paragraph or repeats a golden question. The me
 on 2026-12-31. Result: references are not followed (ADR 0017), because the search already finds both
 ends for 9 of the 12. The file is a record: its vectors and scores are not kept.
 
+## The trial of answers
+
+`answer-trial.jsonl` holds 15 questions to refuse. With `fresh.jsonl` and `linked.jsonl`, whose 42 questions have an
+answer, it is the trial on which the prompt for answers is written and a model chosen
+(`docs/superpowers/specs/2027-01-01-answers-design.md`), so that the golden set stays unseen until the result. An AI wrote
+them on 2027-01-01 and searched the corpus for each subject, to be sure the answer is not there. Six near-misses on client
+questions, one for staff, four on other law, two on internal passages, two injections. The same fields and the same rule: nothing runs while
+one is `reviewed: false`. The owner read all 15 and accepted them unchanged on 2027-01-01, before any model had seen them.
+
 ## The fresh questions
 
 `fresh.jsonl` holds 30 questions, one per document of the corpus. They decide, next to the golden set,

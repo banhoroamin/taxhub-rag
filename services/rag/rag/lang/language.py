@@ -26,3 +26,6 @@ class Language:
     """Stemming steps, applied one after the other."""
     linking_morphemes: tuple[str, ...] = ()
     """Letters between two parts of a compound, tried in order: the "s" of "Arbeitsvertrag"."""
+    number_words: tuple[tuple[str, int], ...] = ()
+    """Numbers written as words: "zehn Jahre" says the same as "10 Jahre". Only the evaluation of
+    answers reads them. "Ein" is missing, it is mostly an article."""

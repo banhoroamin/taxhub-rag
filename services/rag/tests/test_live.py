@@ -16,11 +16,12 @@ from rag.eval.run_bm25 import build_index
 from rag.eval.run_dense import vector_of
 from rag.eval.run_hybrid import hybrid_index
 from rag.eval.run_rerank import CANDIDATES, reranked_search
+from rag.models.pause import PAUSE
 from rag.models.remote import InputRefused, ModelError
 from rag.rerank.inputs import STAGES, Pair
 from rag.rerank.store import load_scores, score_of
 from rag.retrieval.dense import DenseHit
-from rag.retrieval.live import PAUSE, LiveSearch, load_search
+from rag.retrieval.live import LiveSearch, load_search
 from rag.retrieval.rerank import DEPTH
 
 PACK = load_pack(DOMAINS_DIR / "steuer")

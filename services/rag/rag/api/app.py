@@ -1,6 +1,8 @@
-"""The service: a question in, the passages its asker may see out, each with the reason.
+"""The service: a question in, and out come passages or an answer written from them.
 
-It asserts nothing. Writing an answer from the passages is the next step of Phase 3.
+``/search`` returns the passages its asker may see, each with the reason for its place, and asserts
+nothing. ``/answer`` has a model write claims from the same passages, and returns those that name a
+source; the code that decides is :mod:`rag.generate.answer`.
 """
 
 from __future__ import annotations
@@ -15,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from rag.api.auth import NotAllowed, audience_of
 from rag.api.settings import Settings
+from rag.generate.answer import Answer, Answerer, Status
 from rag.retrieval.live import Found, LiveSearch, Mode
 from rag.retrieval.rerank import DEPTH, RerankedHit
 
@@ -27,13 +30,16 @@ LONGEST_QUESTION = 4000
 """Characters. Question and passage together must fit the reranker's 8,192 tokens."""
 
 
-class Question(BaseModel):
+class Asked(BaseModel):
     # An unknown field is an error: {"profile": "staff"} must not look as if it had worked.
     model_config = ConfigDict(extra="forbid", strict=True)
 
     question: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=LONGEST_QUESTION)
     ]
+
+
+class Question(Asked):
     top: Annotated[int, Field(ge=1, le=DEPTH)] = TOP
 
 
@@ -80,12 +86,37 @@ class SearchAnswer(BaseModel):
     milliseconds: dict[str, float]
 
 
+class StandingClaim(BaseModel):
+    text: str
+    sources: list[str]
+    """Ids of ``passages``, at least one. That one exists does not prove the claim."""
+
+
+class WrittenAnswer(BaseModel):
+    profile: str
+    mode: Mode
+    status: Status
+    """``answered``: the claims are the answer. ``refused``: the passages do not hold it, a person
+    takes over. ``passages``: no model wrote anything, here is what was found."""
+    claims: list[StandingClaim]
+    invented: list[str]
+    """Sources the model named and did not have. Shown on purpose."""
+    removed: int
+    """Claims left out: no valid source, or the model said itself that the passages do not
+    answer."""
+    left_out: list[str]
+    """Passages the model did not read, because all together were too long."""
+    model: str | None
+    passages: list[Passage]
+    milliseconds: dict[str, float]
+
+
 class Health(BaseModel):
     mode: Mode
     parts: dict[str, bool]
 
 
-def create_app(search: LiveSearch, settings: Settings) -> FastAPI:
+def create_app(search: LiveSearch, answerer: Answerer, settings: Settings) -> FastAPI:
     app = FastAPI(title="RAG service")
 
     @app.exception_handler(RequestValidationError)
@@ -100,16 +131,19 @@ def create_app(search: LiveSearch, settings: Settings) -> FastAPI:
     def failed(_: Request, error: Exception) -> JSONResponse:
         return JSONResponse({"detail": "internal error"}, status_code=500)
 
-    # Plain functions, not `async`: FastAPI runs them in threads, so a question that waits for a
-    # model does not block the others.
-    @app.post("/search")
-    def find(body: Question, authorization: Annotated[str | None, Header()] = None) -> SearchAnswer:
+    def profile_of(authorization: str | None) -> str:
         try:
-            profile = audience_of(authorization, settings.staff_key)
+            return audience_of(authorization, settings.staff_key)
         except NotAllowed:
             raise HTTPException(
                 401, "unknown key", headers={"WWW-Authenticate": "Bearer"}
             ) from None
+
+    # Plain functions, not `async`: FastAPI runs them in threads, so a question that waits for a
+    # model does not block the others.
+    @app.post("/search")
+    def find(body: Question, authorization: Annotated[str | None, Header()] = None) -> SearchAnswer:
+        profile = profile_of(authorization)
         found = search.search(body.question, profile)
         hits = found.hits[: body.top]
         _write_down(profile, found, hits)
@@ -120,10 +154,30 @@ def create_app(search: LiveSearch, settings: Settings) -> FastAPI:
             milliseconds=found.milliseconds,
         )
 
+    @app.post("/answer")
+    def answer(body: Asked, authorization: Annotated[str | None, Header()] = None) -> WrittenAnswer:
+        profile = profile_of(authorization)
+        found = search.search(body.question, profile)
+        hits = found.hits[:TOP]
+        written = answerer.answer(body.question, [hit.chunk for hit in hits])
+        _write_down(profile, found, hits, written)
+        return WrittenAnswer(
+            profile=profile,
+            mode=found.mode,
+            status=written.status,
+            claims=[StandingClaim(text=c.text, sources=list(c.sources)) for c in written.claims],
+            invented=list(written.invented),
+            removed=written.removed,
+            left_out=list(written.left_out),
+            model=written.model,
+            passages=[_passage(hit) for hit in hits],
+            milliseconds={**found.milliseconds, "write": written.milliseconds},
+        )
+
     @app.get("/health")
     def health() -> Health:
-        """Always 200 while the service runs: with BM25 alone it still answers."""
-        parts = search.state()
+        """Always 200 while the service runs: with BM25 alone it still finds passages."""
+        parts = {**search.state(), "writer": answerer.ready()}
         mode: Mode = "bm25"
         if parts["vector_store"] and parts["embedder"]:
             mode = "full" if parts["reranker"] else "hybrid"
@@ -132,11 +186,25 @@ def create_app(search: LiveSearch, settings: Settings) -> FastAPI:
     return app
 
 
-def _write_down(profile: str, found: Found, hits: list[RerankedHit]) -> None:
-    """Never the question: it may hold a client's name and affairs."""
+def _write_down(
+    profile: str, found: Found, hits: list[RerankedHit], written: Answer | None = None
+) -> None:
+    """Never the question, nor an answer: both may hold a client's name and affairs. An invented
+    source is the model's own text, so only their number is written."""
     times = " ".join(f"{name}={ms}" for name, ms in found.milliseconds.items())
     ids = ",".join(hit.chunk.id for hit in hits)
     log.info("profile=%s mode=%s %s passages=%s", profile, found.mode, times, ids)
+    if written is not None:
+        log.info(
+            "status=%s model=%s write=%s claims=%d removed=%d invented=%d left_out=%d",
+            written.status,
+            written.model,
+            written.milliseconds,
+            len(written.claims),
+            written.removed,
+            len(written.invented),
+            len(written.left_out),
+        )
 
 
 def _passage(hit: RerankedHit) -> Passage:

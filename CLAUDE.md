@@ -95,11 +95,13 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           are sent and started by rag/compute.py
   rag/rewrite/            rewrites by a local model in Ollama: requests, store, own worker.py.
                           Dropped (ADR 0016), kept to measure again
+  rag/models/writer.py    the language model behind one interface: Ollama, Anthropic, OpenAI format
   rag/models/             the live models: server.py (runs alone on the compute machine, keeps both
                           loaded), __main__.py (starts it behind an SSH tunnel), remote.py (the
                           Embedder and Reranker interfaces and their client), ADR 0020
   rag/retrieval/live.py   today's ranking for a live question, and its modes full, hybrid, bm25
-  rag/api/                FastAPI: app.py (/search, /health), auth.py (profile from the staff key,
+  rag/generate/answer.py  question and passages → claims with their sources, or a refusal (ADR 0022)
+  rag/api/                FastAPI: app.py (/search, /answer, /health), auth.py (profile from the staff key,
                           ADR 0021), settings.py (environment, checked at start)
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
@@ -107,6 +109,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           fusion_check.py picks the fusion method by a rule fixed in advance,
                           rerank_check.py whether and how to rerank; both measure with measure.py;
                           latency.py: time per question, added step by step;
+                          answers.py judges written answers, run_answers.py has them written;
                           run_windows.py (switch `MEASURED`) and windows_check.py: the dropped
                           search on windows; run_aliases.py (switch `fresh_set`) and
                           aliases_check.py: the ranking without aliases; fresh_sample.py: passages
@@ -118,7 +121,8 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
   tests/fixtures/minimal_pack/  domain-neutral pack the core is tested on
 corpus/                   source documents, shared by web and Python
 sources/                  drop-box: <id>.toml descriptions (committed) + raw PDF/HTML (not)
-eval/datasets/            golden.jsonl — the evaluation set; fresh.jsonl — 30 frozen questions (ADR 0019)
+eval/datasets/            golden.jsonl — the evaluation set; fresh.jsonl — 30 frozen questions (ADR 0019);
+                          answer-trial.jsonl — 15 to refuse, for trying prompts (ADR 0022)
 eval/reports/             committed eval reports, one per run
 docs/                     ROADMAP.md, adr/
 ```
@@ -205,6 +209,14 @@ passages), so two nearly equal passages can swap places: run `make eval-service`
 `rag/models/` or `live.py`, and explain every difference. `server.py` must not import `rag`. Never log
 a question or put it into an error message. Other programs use the same graphics card: look at
 `ollama ps` there before trusting a time or a memory figure.
+
+**Written answers: the form is checked, the truth is not yet** (ADR 0022). `rag/generate/answer.py` removes sources the model was
+not given; a real id under a false sentence passes. The prompt is `domains/steuer/prompts/answer.md`: change it on the trial only
+(`make eval-answers ARGS="trial --local …"`: `fresh`, `linked`, `answer-trial`), never on golden questions. Three
+versions were measured; a stricter one refuses everything it should and a quarter of what it should not
+(`eval/reports/2027-01-01-answers-trial.md`). `SCHEMA` must not list the allowed ids: an invention would then look like a real
+source. Ollama cuts a long text silently unless told `truncate: false`. `reason` is never shown to a caller. With
+all three models loaded an 8 GB card is full, and the reranker can time out.
 
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
@@ -317,6 +329,7 @@ make eval-windows       # searching windows, dropped; first switch on MEASURED (
 make eval-aliases       # today's ranking with and without aliases; first set fresh_set (ADR 0019)
 make eval-latency       # time per question of every way of searching, models on TAXHUB_COMPUTE_HOST
 make eval-service       # the whole chain live: ranking, leaks, fallback, time (ADR 0020)
+make eval-answers       # ARGS="golden" or "trial --local <model>": answers written and judged (ADR 0022)
 make eval-chunking      # same BM25 over structural / fixed / parent-child / document cuts
 make test-rag           # Python tests
 make lint-rag           # ruff + mypy
