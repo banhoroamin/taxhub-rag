@@ -8,6 +8,7 @@ export default {
         ink: { DEFAULT: "#12161f", soft: "#4a5464", faint: "#8b95a5", hero: "#0c1310" },
         paper: { DEFAULT: "#fbfaf8", card: "#ffffff", line: "#e6e3dd" },
         akzent: { DEFAULT: "#1b4d3e", soft: "#e7f0ec", bright: "#7dbfa3" },
+        marker: { DEFAULT: "#fff3b0", rand: "#d9a400" },
         warn: { DEFAULT: "#8a5a00", soft: "#fdf3e0" },
       },
       fontFamily: {

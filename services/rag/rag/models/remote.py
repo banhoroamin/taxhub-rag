@@ -35,6 +35,10 @@ class ModelError(RuntimeError):
     """The model gave nothing usable. The message never holds the question."""
 
 
+class StillLoading(ModelError):
+    """Nothing is broken: the model is on its way into memory. Ask again later."""
+
+
 class InputRefused(ModelError):
     """This text was refused, the model itself works: the next question may pass."""
 

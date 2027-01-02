@@ -6,12 +6,21 @@ import json
 import threading
 from collections.abc import Callable, Iterator
 from http.server import BaseHTTPRequestHandler, HTTPServer
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
-from rag.models.remote import InputRefused, ModelError
-from rag.models.writer import CONTEXT, AnthropicWriter, OllamaWriter, OpenAIWriter, Writer
+from rag.models.pause import PAUSE, Paused
+from rag.models.remote import InputRefused, ModelError, StillLoading
+from rag.models.writer import (
+    CONTEXT,
+    AnthropicWriter,
+    LoadedFirst,
+    OllamaWriter,
+    OpenAIWriter,
+    Reply,
+    Writer,
+)
 
 MODEL, KEY = "a-model", "a-secret-key"
 SCHEMA = {"type": "object", "properties": {"covered": {"type": "boolean"}}}
@@ -199,3 +208,108 @@ def test_a_local_model_is_ready_only_if_it_is_installed(provider: Provider) -> N
     assert not OllamaWriter(provider.url, "another").ready()
     provider.says({}, 500)
     assert not OllamaWriter(provider.url, MODEL).ready()
+
+
+class Loading:
+    """An Ollama that takes as long to load as a test wants."""
+
+    name = "ollama/slow"
+
+    def __init__(self) -> None:
+        self.inside, self.asked, self.loads = False, 0, 0
+        self.may_finish, self.finished = threading.Event(), threading.Event()
+        self.fails = False
+
+    def loaded(self) -> bool:
+        return self.inside
+
+    def load(self) -> None:
+        self.loads += 1
+        assert self.may_finish.wait(5)
+        try:
+            if self.fails:
+                raise ModelError("no such model")
+            self.inside = True
+        finally:
+            self.finished.set()
+
+    def complete(self, system: str, question: str, schema: dict[str, Any]) -> Reply:
+        self.asked += 1
+        return Reply({}, self.name, 0, 0)
+
+
+def test_a_question_does_not_wait_for_a_model_that_is_still_loading() -> None:
+    """Seen on 2027-01-02: loading took 115 s, a question gave up after 45, and Ollama then gave up
+    loading too. The model never answered anything."""
+    slow = Loading()
+    writer = LoadedFirst(cast(OllamaWriter, slow))
+    writer.start_loading()
+    for _ in range(3):
+        with pytest.raises(StillLoading):
+            writer.complete("Regeln", SECRET, SCHEMA)
+    assert not writer.ready()
+    slow.may_finish.set()
+    assert slow.finished.wait(5)
+    assert writer.ready() and writer.complete("Regeln", "Frage", SCHEMA).model == slow.name
+    assert (slow.loads, slow.asked) == (1, 1)
+
+
+def test_loading_is_tried_again_after_it_failed() -> None:
+    slow = Loading()
+    slow.fails = True
+    slow.may_finish.set()
+    writer = LoadedFirst(cast(OllamaWriter, slow))
+    for loads in (1, 2):
+        slow.finished.clear()
+        with pytest.raises(StillLoading):
+            writer.complete("Regeln", "Frage", SCHEMA)
+        assert slow.finished.wait(5)
+        # The lock is given back a moment after the model said no.
+        assert writer._lock.acquire(timeout=5)
+        writer._lock.release()
+        assert slow.loads == loads
+
+
+def test_a_model_that_is_still_loading_is_not_left_alone_afterwards() -> None:
+    now = 0.0
+    paused = Paused("writer", lambda: now)
+
+    def loading() -> str:
+        raise StillLoading("soon")
+
+    def broken() -> str:
+        raise ModelError("down")
+
+    assert paused.call(loading) is None
+    assert paused.call(lambda: "answer") == "answer"
+    assert paused.call(broken) is None
+    assert paused.call(lambda: "answer") is None
+    now = PAUSE + 1
+    assert paused.call(lambda: "answer") == "answer"
+
+
+def test_ollama_loads_with_the_context_it_will_be_asked_for(provider: Provider) -> None:
+    writer = OllamaWriter(provider.url, MODEL)
+    provider.says(ollama("", "load"))
+    writer.load()
+    provider.says(ollama("{}"))
+    writer.complete("Regeln", "Frage", SCHEMA)
+    (_, _, load), (_, _, ask) = provider.requests
+    assert load["messages"] == [] and load["options"]["num_ctx"] == ask["options"]["num_ctx"]
+    assert load["keep_alive"] == ask["keep_alive"]
+
+
+def test_loaded_means_this_model_with_this_context(provider: Provider) -> None:
+    writer = OllamaWriter(provider.url, MODEL)
+    for models, loaded in (
+        ([{"name": MODEL, "context_length": CONTEXT}], True),
+        ([{"name": MODEL, "context_length": 2 * CONTEXT}], False),
+        ([{"name": "another", "context_length": CONTEXT}], False),
+        ([], False),
+    ):
+        provider.says({"models": models})
+        assert writer.loaded() is loaded
+    provider.says({"models": None})
+    with pytest.raises(ModelError):
+        writer.loaded()
+    assert not LoadedFirst(writer).ready()

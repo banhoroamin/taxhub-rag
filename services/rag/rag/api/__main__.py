@@ -8,11 +8,20 @@ import os
 import uvicorn
 
 from rag.api.app import create_app
+from rag.api.documents import Documents
 from rag.api.settings import SettingsError, WriterSettings, load_settings
 from rag.domain import SERVICE_ROOT, active_pack
 from rag.generate.answer import Answerer
+from rag.ingest.chunking import chunk_corpus
+from rag.ingest.markdown import read_corpus
 from rag.models.remote import RemoteEmbedder, RemoteReranker, connect
-from rag.models.writer import AnthropicWriter, OllamaWriter, OpenAIWriter, Writer
+from rag.models.writer import (
+    AnthropicWriter,
+    LoadedFirst,
+    OllamaWriter,
+    OpenAIWriter,
+    Writer,
+)
 from rag.retrieval.live import load_search
 
 CHROMA_DIR = SERVICE_ROOT / ".cache" / "chroma"
@@ -25,7 +34,7 @@ def writer_from(settings: WriterSettings) -> Writer:
     assert settings.url is not None
     if settings.provider == "openai":
         return OpenAIWriter(settings.url, settings.model, settings.key)
-    return OllamaWriter(settings.url, settings.model)
+    return LoadedFirst(OllamaWriter(settings.url, settings.model))
 
 
 def main() -> None:
@@ -42,9 +51,12 @@ def main() -> None:
     search = load_search(pack, RemoteEmbedder(client), RemoteReranker(client), CHROMA_DIR)
     writer = writer_from(settings.writer)
     logging.info("answers are written by %s", writer.name)
+    if isinstance(writer, LoadedFirst):
+        writer.start_loading()
     # Only this machine can reach it. Opening it to others is a decision of Phase 6.
     # No access log: the service writes its own line per question, with the mode and the times.
-    app = create_app(search, Answerer(writer, pack.answer_prompt), settings)
+    documents = Documents(chunk_corpus(read_corpus(pack), pack))
+    app = create_app(search, Answerer(writer, pack.answer_prompt), documents, settings)
     uvicorn.run(app, host="127.0.0.1", port=settings.port, access_log=False)
 
 

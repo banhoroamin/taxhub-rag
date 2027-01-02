@@ -1,4 +1,4 @@
-/** Extractive fallback — runs with NO model call and NO API key.
+/** What the page shows when nobody writes an answer. Runs with NO model and NO service.
  *
  *  Design decision worth stating plainly: this mode never *asserts* an answer.
  *  It surfaces the passages from the knowledge base that best match the request
@@ -9,126 +9,62 @@
  *  fallback declines to make claims at all and presents sources for a human to
  *  read. Being a source finder is honest; being a bad oracle is not.
  *
- *  Its purpose is resilience: if the API key is missing, rate-limited or out of
- *  credit, the live demo degrades to something still useful instead of an error.
+ *  Its purpose is resilience: if the service is not running, the page degrades to
+ *  something still useful instead of an error.
  */
 
-import { index } from "./corpus";
+import { chunks, index } from "./corpus";
 import { tokenisieren } from "./german";
-import type { AskResponse, Kategorie, Zitat } from "./types";
+import type { Chunk, Quelle } from "./types";
 
-const KATEGORIE_REGELN: { kategorie: Kategorie; muster: RegExp }[] = [
-  { kategorie: "Umsatzsteuer", muster: /umsatzsteuer|vorsteuer|kleinunternehm|rechnung|reverse charge|ust|mehrwertsteuer/i },
-  { kategorie: "Aufbewahrung & GoBD", muster: /aufbewahr|archiv|gobd|beleg|unterlagen vernicht|digitalisier/i },
-  { kategorie: "Fristen & Verfahren", muster: /frist|abgabe|versp[äa]t|erkl[äa]rung|finanzamt|bescheid|einspruch|pr[üu]fung|zuschlag/i },
-  { kategorie: "Gewinnermittlung & Abschreibung", muster: /abschreib|gewinn|investition|anschaffung|wirtschaftsgut|betriebsausgab/i },
-  { kategorie: "Kanzleiorganisation", muster: /honorar|kosten|geb[üu]hr|mandat|vollmacht|termin|onboarding|wechsel/i },
-];
+const ANZAHL = 3;
+const MINDESTSCORE = 1.0;
 
-const DRINGEND = /pr[üu]fungsanordnung|betriebspr[üu]fung|vollstreck|mahnung|haftungsbescheid|insolvenz|heute|morgen|dringend|sofort|letzte frist|abgelaufen|verpasst/i;
-const MITTEL = /frist|einspruch|bescheid|termin|gr[üu]ndung/i;
-
-export function klassifizieren(frage: string): {
-  kategorie: Kategorie;
-  dringlichkeit: "hoch" | "mittel" | "niedrig";
-  begruendung: string;
-} {
-  const kategorie = KATEGORIE_REGELN.find((r) => r.muster.test(frage))?.kategorie ?? "Sonstiges";
-
-  if (DRINGEND.test(frage)) {
-    return {
-      kategorie,
-      dringlichkeit: "hoch",
-      begruendung: "Die Anfrage enthält Hinweise auf eine laufende Frist oder ein Verfahren. Rückruf am selben Arbeitstag.",
-    };
-  }
-  if (MITTEL.test(frage)) {
-    return {
-      kategorie,
-      dringlichkeit: "mittel",
-      begruendung: "Fristbezug erkennbar, aber ohne Anzeichen für unmittelbare Dringlichkeit.",
-    };
-  }
-  return {
-    kategorie,
-    dringlichkeit: "niedrig",
-    begruendung: "Kein Fristbezug erkennbar.",
-  };
-}
-
-/** Pick the sentences within a chunk that actually overlap the question, so the
- *  user sees the relevant two or three lines rather than a wall of statute. */
-function relevanteSaetze(text: string, frageTokens: Set<string>, max = 3): string[] {
+/** The sentences of a passage that share the most words with the question, so that a reader sees two
+ *  or three lines rather than a wall of statute. In the order of the text and with "…" where
+ *  something is left out: it must not read like one continuous quotation. */
+export function auszug(text: string, frage: string, max = 3): string | undefined {
+  const gesucht = new Set(tokenisieren(frage));
   const saetze = text
     .split(/\n+|(?<=\.)\s+(?=[A-ZÄÖÜ(])/)
-    .map((s) => s.trim())
-    .filter((s) => s.length > 40);
-
-  const bewertet = saetze.map((satz) => {
-    const tokens = new Set(tokenisieren(satz));
-    let treffer = 0;
-    for (const t of frageTokens) if (tokens.has(t)) treffer++;
-    return { satz, treffer };
-  });
-
-  return bewertet
-    .filter((b) => b.treffer > 0)
+    .map((satz) => satz.trim())
+    .map((satz, stelle) => {
+      const tokens = new Set(tokenisieren(satz));
+      return { satz, stelle, treffer: [...gesucht].filter((t) => tokens.has(t)).length };
+    });
+  const beste = saetze
+    .filter((s) => s.treffer > 0 && s.satz.length > 40)
     .sort((a, b) => b.treffer - a.treffer)
     .slice(0, max)
-    .map((b) => b.satz);
+    .sort((a, b) => a.stelle - b.stelle);
+  return (
+    beste
+      .map((s, i) => (i > 0 && s.stelle > beste[i - 1].stelle + 1 ? `… ${s.satz}` : s.satz))
+      .join(" ") || undefined
+  );
 }
 
-export function extraktivBeantworten(frage: string): AskResponse {
-  const roh = index().suchen(frage, 25);
-  const frageTokens = new Set(tokenisieren(frage));
-  const { kategorie, dringlichkeit, begruendung } = klassifizieren(frage);
+/** ADR 0006: internal sections only for a caller who is staff. */
+export function sichtbar(chunk: Chunk, intern: boolean): boolean {
+  return intern || chunk.sichtbarkeit === "public";
+}
 
-  const top = roh.slice(0, 3).filter((t) => t.score > 1.0);
-
-  const zitate: Zitat[] = top.map((t) => ({
-    id: t.chunk.id,
-    fundstelle: t.chunk.fundstelle,
-    werk: t.chunk.werk,
-    tier: t.chunk.tier,
-    titel: t.chunk.titel,
-    text: t.chunk.text,
-    url: t.chunk.url,
-  }));
-
-  const auszuege = top
-    .map((t) => {
-      const saetze = relevanteSaetze(t.chunk.text, frageTokens);
-      if (saetze.length === 0) return null;
-      return `${t.chunk.fundstelle} — ${t.chunk.titel} [${t.chunk.id}]\n${saetze.join(" ")}`;
-    })
-    .filter((s): s is string => s !== null);
-
-  const gefunden = auszuege.length > 0;
-
-  return {
-    modus: "extraktiv",
-    status: gefunden ? "beantwortet" : "eskalation",
-    intake: {
-      rohtext: frage,
-      kategorie,
-      dringlichkeit,
-      begruendungDringlichkeit: begruendung,
-      entitaeten: [],
-      rueckfragen: [],
-    },
-    antwort: gefunden
-      ? `Es wurde keine Antwort formuliert. Folgende Stellen der Wissensbasis sind für diese Anfrage einschlägig und vom Berufsträger zu prüfen:\n\n${auszuege.join("\n\n")}`
-      : undefined,
-    zitate,
-    verworfeneZitate: [],
-    eskalationsgrund: gefunden
-      ? undefined
-      : "In der Wissensbasis wurde keine hinreichend passende Stelle gefunden.",
-    diagnostik: {
-      kandidaten: roh.length,
-      besterScore: Number((roh[0]?.score ?? 0).toFixed(2)),
-      schwelle: 1.0,
-      ausgewaehlt: top.map((t) => t.chunk.id),
-    },
-  };
+/** The best passages of the app's own corpus that the caller may see. Every match is ranked before
+ *  the hidden ones are dropped, so they never take the place of a visible one. */
+export function fundstellen(frage: string, intern: boolean): Quelle[] {
+  return index()
+    .suchen(frage, chunks().length)
+    .filter((t) => t.score > MINDESTSCORE && sichtbar(t.chunk, intern))
+    .slice(0, ANZAHL)
+    .map(({ chunk }) => ({
+      id: chunk.id,
+      dokumentId: chunk.dokumentId,
+      fundstelle: chunk.fundstelle,
+      werk: chunk.werk,
+      tier: chunk.tier,
+      titel: chunk.titel,
+      text: chunk.text,
+      url: chunk.url,
+      auszug: auszug(chunk.text, frage),
+    }));
 }

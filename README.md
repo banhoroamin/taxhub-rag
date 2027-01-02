@@ -31,26 +31,30 @@ step: every retrieval or generation change ships with a before/after evaluation 
 
 ```mermaid
 flowchart LR
-    Q[Client request<br/>free German text] --> R[BM25 retrieval<br/>German tokenizer]
-    R -->|top 12 chunks| L[LLM: classify,<br/>answer with source ids]
-    L --> V{Citation<br/>validation}
-    V -->|ids not retrieved| X[Stripped and<br/>shown in UI]
-    V -->|covered| A[Grounded draft<br/>with citations]
-    V -->|not covered| E[Refusal and<br/>escalation record]
+    Q[Client request<br/>free German text] --> W[Next.js page]
+    W --> S[RAG service: filter by profile,<br/>BM25 + vectors, reranker]
+    S -->|best 6 sections| L[Local model:<br/>claims with source ids]
+    L --> V{Code checks<br/>the sources}
+    V -->|id not given| X[Removed and<br/>shown in the UI]
+    V -->|a claim is left| A[Claims, each opens<br/>its paragraph]
+    V -->|none left| E[Refusal and<br/>escalation]
+    W -.->|service off| F[Passages only,<br/>nothing asserted]
 ```
 
-1. **Retrieval:** a hand-written BM25 index with a German tokenizer (umlaut folding, light stemming,
-   compound splitting, `§`-reference tokens). Client-language aliases weighted 3×, titles 2×. The
-   index holds sections, not whole documents: one chunk per Absatz of a statute
-   (`UStG-19#abs3`, cited "§ 19 Abs. 3 UStG") and one per numbered section of the firm handbook.
-2. **Generation:** the model classifies the request (topic, urgency, entities) and drafts an answer
-   tagged with source ids, under a system prompt that forbids using model knowledge.
-3. **Citation validation:** every cited section id is checked against the retrieved set. Invented
-   ids are removed *and surfaced in the UI*.
-4. **Refusal gate:** if the sources do not cover the question, no draft is produced; the request is
-   escalated with a structured reason.
-5. **Fallback:** without an API key, or when the API fails, the app degrades to an extractive mode
-   that shows matching passages and never asserts an answer.
+1. **Retrieval:** BM25 and local embeddings fused, reordered by a local reranker. The index holds sections: one chunk per
+   Absatz of a statute (`UStG-19#abs3`, cited "§ 19 Abs. 3 UStG"). Internal sections are left out before the ranking unless the
+   caller has the staff key.
+2. **Generation:** a local model (Qwen 3.5 9B through Ollama) fills in a form: claims, each with the ids of its sources.
+3. **Citation validation:** a source the model was not given is removed *and surfaced in the UI*; a claim without a source is
+   removed too.
+4. **Refusal:** no claim left means no answer. The request is escalated.
+5. **Source panel:** a click opens the whole paragraph, with the cited Absatz highlighted.
+6. **Fallback:** without the reranker, the vectors, the language model or the whole service, what is left still shows passages and
+   never asserts an answer.
+
+**Known weakness:** an existing source does not prove a sentence. On the golden set 4 of 36 questions to refuse were answered, and
+the first example of the page gets a wrong answer with the right paragraph under it
+([ADR 0023](docs/adr/0023-the-page-asks-the-service.md)). The page says so above every answer; checking each claim is the next step.
 
 ## Where it is going
 
@@ -269,7 +273,7 @@ built the same way from the 2025 letter, which restates the margin numbers it ch
 
 | Question | Expected behaviour |
 |---|---|
-| *"Ich habe letztes Jahr 20.000 € Umsatz gemacht…"* | Answers from **§ 19 UStG** with the current thresholds |
+| *"Ich habe letztes Jahr 20.000 € Umsatz gemacht…"* | Answers from **§ 19 UStG** with the current thresholds (the longer example on the page is answered wrongly today) |
 | *"Stimmt es, dass die Kleinunternehmergrenze bei 22.000 € liegt?"* | **Corrects the false premise** |
 | *"Wie lange ist die Kündigungsfrist in meinem Arbeitsvertrag?"* | **Refuses** and escalates — no answer is generated |
 
@@ -282,11 +286,17 @@ Web app (Node 22):
 ```bash
 cd apps/web
 npm install
-cp .env.example .env.local     # then set ANTHROPIC_API_KEY
+cp .env.example .env.local     # then set TAXHUB_STAFF_KEY
 npm run dev                    # http://localhost:3000
 ```
 
-Without a key, the app runs in extractive mode.
+Alone, the app shows passages and writes no answer. For answers, start the service with the same key, and the models on a
+machine with a graphics card that runs Ollama with `qwen3.5:9B`:
+
+```bash
+TAXHUB_COMPUTE_HOST=<ssh name, or local> make models
+TAXHUB_STAFF_KEY=<the same key> make service
+```
 
 RAG core and evaluation (Python 3.12, [uv](https://docs.astral.sh/uv/)):
 
@@ -299,10 +309,10 @@ make eval-retrieval   # golden-set retrieval eval → eval/reports/
 ## Repository layout
 
 ```
-apps/web/             Next.js app: UI (German), API routes, BM25 index, German tokenizer,
-                      extractive fallback, ingestion and ranking-export scripts
+apps/web/             Next.js app: UI (German), client of the service, fallback with its own BM25,
+                      ingestion and ranking-export scripts
 corpus/               source documents (Markdown with front matter)
-services/rag/         Python RAG core (today: evaluation harness)
+services/rag/         Python RAG service: ingestion, retrieval, answers, evaluation
 eval/                 golden set and committed evaluation reports
 docs/                 roadmap and architecture decision records
 ```

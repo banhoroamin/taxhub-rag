@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 from collections.abc import Callable
 
-from rag.models.remote import InputRefused, ModelError
+from rag.models.remote import InputRefused, ModelError, StillLoading
 
 log = logging.getLogger(__name__)
 
@@ -30,6 +30,8 @@ class Paused:
             return ask()
         except InputRefused as error:
             log.warning("%s refused one text: %s", self._name, error)
+        except StillLoading:
+            log.info("%s is still loading", self._name)
         except ModelError as error:
             self._until = self._clock() + PAUSE
             log.warning("%s is down, next try in %.0f s: %s", self._name, PAUSE, error)

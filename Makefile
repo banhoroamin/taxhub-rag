@@ -14,7 +14,8 @@ models:
 
 # The RAG service on http://127.0.0.1:8000 (/search, /answer, /health, /docs). Without `make models` it
 # searches with BM25 alone and writes no answers. They are written by Qwen on the compute machine unless
-# TAXHUB_WRITER names another provider. TAXHUB_STAFF_KEY makes a caller staff; unset, nobody is.
+# TAXHUB_WRITER names another provider. TAXHUB_STAFF_KEY makes a caller staff; unset, nobody is. The
+# web app needs the same key in apps/web/.env.local. Loading Qwen can take two minutes after the start.
 service:
 	cd $(RAG) && uv run python -m rag.api
 

@@ -11,17 +11,25 @@ never repeats the question or the key.
 from __future__ import annotations
 
 import json
+import logging
+import threading
 from dataclasses import dataclass
 from typing import Any, Protocol
 
 import anthropic
 import httpx
 
-from rag.models.remote import CONNECT_SECONDS, InputRefused, ModelError
+from rag.models.remote import CONNECT_SECONDS, InputRefused, ModelError, StillLoading
+
+log = logging.getLogger(__name__)
 
 WRITE_SECONDS = 45.0
-"""As in the web app. An answer took 2 to 10 seconds on the compute machine, and loading the model
-10 to 20 more."""
+"""An answer took 2 to 13 seconds on the compute machine."""
+LOAD_SECONDS = 300.0
+"""Loading took 115 seconds on 2027-01-02, on a card that already held both models of the search."""
+KEEP_LOADED = "30m"
+"""How long Ollama keeps an unused model. Its own default is 5 minutes, and then the next question
+would find nobody to answer it. Forever would block the card for other programs."""
 CONTEXT = 8192
 """Tokens a local model reads and writes in all. More would push it off the graphics card."""
 LONGEST_ANSWER = 1000
@@ -76,6 +84,7 @@ class OllamaWriter:
             "truncate": False,
             "think": False,
             "stream": False,
+            "keep_alive": KEEP_LOADED,
         }
         answer = _post(self._client, "/api/chat", body, too_long="context size")
         read = _count(answer.get("prompt_eval_count"))
@@ -97,6 +106,72 @@ class OllamaWriter:
             models = response.json()["models"] if response.status_code == 200 else []
             return self._model in [model["name"] for model in models]
         except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            return False
+
+    def loaded(self) -> bool:
+        """In memory, with the context it will be asked for. With another one Ollama would load it
+        again first."""
+        try:
+            response = self._client.get("/api/ps", timeout=CONNECT_SECONDS)
+            running = response.json()["models"]
+            return any(
+                model["name"] == self._model and model.get("context_length", CONTEXT) == CONTEXT
+                for model in running
+            )
+        except (httpx.HTTPError, ValueError, KeyError, TypeError) as error:
+            raise ModelError(f"/api/ps: no answer ({type(error).__name__})") from None
+
+    def load(self) -> None:
+        """Waits until the model is in memory. A chat without messages does nothing else."""
+        body = {
+            "model": self._model,
+            "messages": [],
+            "options": {"num_ctx": CONTEXT},
+            "keep_alive": KEEP_LOADED,
+            "stream": False,
+        }
+        patient = httpx.Timeout(LOAD_SECONDS, connect=CONNECT_SECONDS)
+        _post(self._client, "/api/chat", body, too_long="context size", timeout=patient)
+
+
+class LoadedFirst:
+    """A local model for a service people wait for.
+
+    Ollama stops loading when the one who asked hangs up. A question that waits 45 seconds for a
+    model that needs 115 is therefore worse than useless: no later one would find it loaded either.
+    So loading happens in a thread of its own, and a question meanwhile is told at once.
+    """
+
+    def __init__(self, writer: OllamaWriter) -> None:
+        self.name = writer.name
+        self._writer = writer
+        self._lock = threading.Lock()
+        """Held while loading: one thread at a time."""
+
+    def complete(self, system: str, question: str, schema: dict[str, Any]) -> Reply:
+        if not self._writer.loaded():
+            self.start_loading()
+            raise StillLoading("the model is being loaded")
+        return self._writer.complete(system, question, schema)
+
+    def start_loading(self) -> None:
+        if self._lock.acquire(blocking=False):
+            threading.Thread(target=self._load, daemon=True).start()
+
+    def _load(self) -> None:
+        try:
+            log.info("loading %s", self.name)
+            self._writer.load()
+            log.info("%s is loaded", self.name)
+        except ModelError as error:
+            log.warning("%s was not loaded: %s", self.name, error)
+        finally:
+            self._lock.release()
+
+    def ready(self) -> bool:
+        try:
+            return self._writer.loaded()
+        except ModelError:
             return False
 
 
@@ -190,10 +265,16 @@ def _messages(system: str, question: str) -> list[dict[str, str]]:
     return [{"role": "system", "content": system}, {"role": "user", "content": question}]
 
 
-def _post(client: httpx.Client, path: str, body: dict[str, Any], too_long: str) -> dict[str, Any]:
+def _post(
+    client: httpx.Client,
+    path: str,
+    body: dict[str, Any],
+    too_long: str,
+    timeout: httpx.Timeout | None = None,
+) -> dict[str, Any]:
     """``too_long``: words in a refusal (status 400) that say the text does not fit."""
     try:
-        response = client.post(path, json=body)
+        response = client.post(path, json=body, timeout=timeout or client.timeout)
         if response.status_code == 400 and too_long in response.text:
             raise InputRefused("the text is longer than the model reads")
         # The provider's own words stay out: they might repeat the question.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 from collections.abc import Sequence
 from pathlib import Path
@@ -13,11 +14,14 @@ from fastapi.testclient import TestClient
 from rag.api.__main__ import writer_from
 from rag.api.app import create_app
 from rag.api.auth import NotAllowed, audience_of
+from rag.api.documents import Documents
 from rag.api.settings import Settings, SettingsError, WriterSettings, load_settings
 from rag.domain import DOMAINS_DIR, load_pack
 from rag.embed.store import Vector, load_store
 from rag.eval.run_dense import vector_of
 from rag.generate.answer import Answerer
+from rag.ingest.chunking import chunk_corpus
+from rag.ingest.markdown import read_corpus
 from rag.models.remote import ModelError
 from rag.models.writer import Reply
 from rag.retrieval.live import Found, LiveSearch, load_search
@@ -25,6 +29,8 @@ from rag.retrieval.live import Found, LiveSearch, load_search
 PACK = load_pack(DOMAINS_DIR / "steuer")
 assert PACK.embeddings_dir
 VECTORS = load_store(PACK.embeddings_dir)
+CHUNKS = chunk_corpus(read_corpus(PACK), PACK)
+EXAMPLES = Path(__file__).parent / "fixtures" / "service-answers.json"
 KEY = "a-staff-key-for-tests"
 INTERNAL = "Wir haben eine Frist verpasst. Was passiert jetzt intern?"
 """q046: answered by an internal procedure that a client must not see (ADR 0006)."""
@@ -105,7 +111,8 @@ def author() -> Author:
 
 @pytest.fixture
 def client(search: LiveSearch, author: Author) -> TestClient:
-    app = create_app(search, Answerer(author, "Regeln\n{sources}"), settings())
+    answerer = Answerer(author, "Regeln\n{sources}")
+    app = create_app(search, answerer, Documents(CHUNKS), settings())
     return TestClient(app, raise_server_exceptions=False)
 
 
@@ -230,6 +237,60 @@ def test_without_a_writer_there_are_passages_and_no_claim(
     answer = response.json()
     assert (response.status_code, answer["status"], answer["model"]) == (200, "passages", None)
     assert answer["claims"] == [] and len(answer["passages"]) == 6
+
+
+def test_a_document_comes_whole_and_in_order(client: TestClient) -> None:
+    passage = client.post("/search", json={"question": "§ 19 Abs. 2 UStG"}).json()["passages"][0]
+    assert (passage["id"], passage["document"]) == ("UStG-19#abs2", "UStG-19")
+    document = client.get("/documents/UStG-19").json()
+    assert (document["id"], document["tier"]) == ("UStG-19", "gesetz")
+    assert document["work"] and document["title"] and document["version"]
+    assert [s["id"] for s in document["sections"]] == [
+        chunk.id for chunk in CHUNKS if chunk.document_id == "UStG-19"
+    ]
+    cited = next(s for s in document["sections"] if s["id"] == passage["id"])
+    assert (cited["text"], cited["citation"]) == (passage["text"], passage["citation"])
+
+
+def test_a_document_has_only_the_sections_the_asker_may_see(client: TestClient) -> None:
+    for document_id in sorted({chunk.document_id for chunk in CHUNKS}):
+        sections = [chunk for chunk in CHUNKS if chunk.document_id == document_id]
+        public = [chunk.id for chunk in sections if chunk.visibility == "public"]
+        staff = client.get(f"/documents/{document_id}", headers=bearer(KEY)).json()
+        assert [s["id"] for s in staff["sections"]] == [chunk.id for chunk in sections]
+        answer = client.get(f"/documents/{document_id}")
+        if public:
+            assert [s["id"] for s in answer.json()["sections"]] == public
+        else:
+            assert answer.status_code == 404
+
+
+def test_a_hidden_document_looks_like_one_that_does_not_exist(client: TestClient) -> None:
+    hidden, unknown = (client.get(f"/documents/{i}") for i in ("KANZLEI-FRIST-01", "NIE-GEHOERT"))
+    assert (hidden.status_code, hidden.json()) == (unknown.status_code, unknown.json())
+    assert client.get("/documents/UStG-19", headers=bearer("x")).status_code == 401
+
+
+def form(value: object) -> object:
+    """Names and types, without the values: what the other side of a contract relies on."""
+    if isinstance(value, dict):
+        return {name: form(inner) for name, inner in value.items()}
+    if isinstance(value, list):
+        return [form(value[0])] if value else []
+    return "number" if isinstance(value, int | float) else type(value).__name__
+
+
+def test_the_app_is_tested_against_answers_of_this_form(client: TestClient) -> None:
+    """The app reads these examples in its own tests (apps/web/scripts/test-dienst.ts). Rename a
+    field here, and this test fails before the page does."""
+    examples = json.loads(EXAMPLES.read_text(encoding="utf-8"))
+    answer = client.post("/answer", json={"question": "Was sagt § 19 Abs. 1 UStG?"}).json()
+    for body in (answer, examples["answer"]):
+        # What BM25 and the vectors said differs from passage to passage, and the page does not
+        # show it.
+        body["passages"] = [{**passage, "why": None} for passage in body["passages"]]
+    assert form(answer) == form(examples["answer"])
+    assert form(client.get("/documents/UStG-19").json()) == form(examples["document"])
 
 
 def test_health_names_the_mode(client: TestClient, models: Writer) -> None:

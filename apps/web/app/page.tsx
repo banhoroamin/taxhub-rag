@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { AskResponse, DraftResponse, Zitat } from "@/lib/types";
+import { Aussagen, Quellenliste, zitierte } from "@/components/Antwort";
+import { Quellenfenster } from "@/components/Quellenfenster";
+import type { AskResponse, DraftResponse, Quelle } from "@/lib/types";
 
-// Mirrors the real pipeline stages (see CLAUDE.md) rather than a generic
-// spinner, so a 45s+ wait reads as progress instead of a stall.
+// Mirrors the real pipeline stages rather than a generic spinner, so a wait of ten seconds and
+// more reads as progress instead of a stall. The last stage is the long one, so it stays.
 const ASK_PHASEN = [
   "Wissensbasis wird durchsucht …",
   "Passende Quellen werden bewertet …",
@@ -20,7 +22,7 @@ function Ladephase({ phasen }: { phasen: string[] }) {
   const [index, setIndex] = useState(0);
   useEffect(() => {
     setIndex(0);
-    const uhr = setInterval(() => setIndex((i) => (i + 1) % phasen.length), 1800);
+    const uhr = setInterval(() => setIndex((i) => Math.min(i + 1, phasen.length - 1)), 1800);
     return () => clearInterval(uhr);
   }, [phasen]);
 
@@ -61,12 +63,6 @@ const BEISPIELE = [
   },
 ];
 
-const TIER_STIL: Record<Zitat["tier"], { label: string; klasse: string }> = {
-  gesetz: { label: "Gesetz", klasse: "bg-akzent-soft text-akzent border-akzent/30" },
-  verwaltungsanweisung: { label: "Verwaltungsanweisung", klasse: "bg-warn-soft text-warn border-warn/30" },
-  kanzlei: { label: "Kanzleiwissen", klasse: "bg-paper-line/60 text-ink-soft border-ink-faint/30" },
-};
-
 function MarkeIcon({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
@@ -82,25 +78,12 @@ function MarkeIcon({ className }: { className?: string }) {
   );
 }
 
-function ChevronIcon({ offen, className }: { offen: boolean; className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden
-      className={`${className ?? ""} transition-transform duration-200 ${offen ? "rotate-180" : ""}`}
-    >
-      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 export default function Seite() {
   const [frage, setFrage] = useState("");
   const [laedt, setLaedt] = useState(false);
   const [ergebnis, setErgebnis] = useState<AskResponse | null>(null);
   const [fehler, setFehler] = useState<string | null>(null);
-  const [offen, setOffen] = useState<string | null>(null);
+  const [offen, setOffen] = useState<Quelle | null>(null);
   const [entwurf, setEntwurf] = useState<DraftResponse | null>(null);
   const [entwurfLaedt, setEntwurfLaedt] = useState(false);
   const [entwurfFehler, setEntwurfFehler] = useState<string | null>(null);
@@ -117,8 +100,8 @@ export default function Seite() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          frage: e.intake.rohtext,
-          quellenIds: e.zitate.map((z) => z.id),
+          frage: e.frage,
+          quellenIds: zitierte(e).map((q) => q.id),
         }),
         signal: abbruch.signal,
       });
@@ -270,101 +253,69 @@ export default function Seite() {
 
         {ergebnis && (
           <div className="anim-auf space-y-4">
-            {ergebnis.modus === "extraktiv" && (
+            {ergebnis.hinweis && (
               <div className="rounded-2xl border border-warn/30 bg-warn-soft p-4 text-sm text-ink">
-                <p className="font-medium text-warn">Eingeschränkter Modus — nur Quellensuche</p>
+                <p className="font-medium text-warn">Eingeschränkter Modus: nur Quellensuche</p>
                 <p className="mt-1 text-ink-soft">
-                  {ergebnis.hinweis ?? "Es ist kein Modellzugang konfiguriert."} Es wird keine
-                  Antwort formuliert; es werden ausschliesslich die einschlägigen Stellen der
-                  Wissensbasis angezeigt.
+                  {ergebnis.hinweis} Es wird keine Antwort formuliert, nur Stellen der Wissensbasis
+                  werden angezeigt.
                 </p>
               </div>
             )}
-            <IntakeKarte ergebnis={ergebnis} />
+            <EinordnungKarte ergebnis={ergebnis} />
 
-            {ergebnis.status === "beantwortet" ? (
+            {ergebnis.status === "beantwortet" && (
               <section className="rounded-2xl border border-paper-line bg-paper-card p-5 shadow-premium">
-                <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-faint">
-                  {ergebnis.modus === "extraktiv" ? "Einschlägige Fundstellen" : "Belegte Antwort"}
-                </h2>
-                <p className="whitespace-pre-wrap text-[15px] leading-relaxed">{ergebnis.antwort}</p>
-
-                <h3 className="mb-2 mt-5 text-sm font-semibold uppercase tracking-wide text-ink-faint">
-                  Fundstellen
-                </h3>
-                <ul className="space-y-2">
-                  {ergebnis.zitate.map((z) => (
-                    <li key={z.id}>
-                      <button
-                        onClick={() => setOffen(offen === z.id ? null : z.id)}
-                        aria-expanded={offen === z.id}
-                        className="flex w-full items-center gap-2 rounded-lg border border-paper-line px-3 py-2 text-left text-sm transition hover:border-akzent"
-                      >
-                        <span className={`rounded border px-1.5 py-0.5 text-[11px] ${TIER_STIL[z.tier].klasse}`}>
-                          {TIER_STIL[z.tier].label}
-                        </span>
-                        <span className="font-medium">{z.fundstelle}</span>
-                        <span className="truncate text-ink-faint">{z.titel}</span>
-                        <ChevronIcon offen={offen === z.id} className="ml-auto h-4 w-4 shrink-0 text-ink-faint" />
-                      </button>
-                      {offen === z.id && (
-                        <div className="anim-auf mt-1 rounded-lg border border-paper-line bg-paper p-3">
-                          <p className="mb-2 text-xs text-ink-faint">{z.werk}</p>
-                          <pre className="max-h-72 overflow-auto whitespace-pre-wrap font-sans text-[13px] leading-relaxed text-ink-soft">
-                            {z.text}
-                          </pre>
-                          {z.url && (
-                            <a
-                              href={z.url}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="mt-2 inline-block text-xs text-akzent underline"
-                            >
-                              Quelle öffnen
-                            </a>
-                          )}
-                        </div>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-
-                {ergebnis.modus === "generativ" && (
-                  <div className="mt-5 border-t border-paper-line pt-4">
-                    <button
-                      onClick={() => entwerfen(ergebnis)}
-                      disabled={entwurfLaedt}
-                      className="flex min-h-[44px] items-center gap-2 rounded-lg border border-akzent px-4 text-sm font-medium text-akzent transition hover:bg-akzent-soft disabled:opacity-40"
-                    >
-                      {entwurfLaedt && (
-                        <span
-                          className="lade-ring"
-                          style={{ borderColor: "rgba(27,77,62,0.25)", borderTopColor: "#1b4d3e" }}
-                          aria-hidden
-                        />
-                      )}
-                      {entwurfLaedt ? "Entwurf wird erstellt …" : "Mandanten-E-Mail und Checkliste entwerfen"}
-                    </button>
-                    <p className="mt-2 text-xs text-ink-faint">
-                      Erstellt einen Entwurf zur Prüfung durch den Berufsträger. Es wird nichts versendet.
-                    </p>
+                <Aussagen ergebnis={ergebnis} oeffnen={setOffen} />
+                <div className="mt-5 border-t border-paper-line pt-4">
+                  <button
+                    onClick={() => entwerfen(ergebnis)}
+                    disabled={entwurfLaedt || !ergebnis.entwurfMoeglich}
+                    className="flex min-h-[44px] items-center gap-2 rounded-lg border border-akzent px-4 text-sm font-medium text-akzent transition hover:bg-akzent-soft disabled:cursor-not-allowed disabled:opacity-40"
+                  >
                     {entwurfLaedt && (
-                      <div className="mt-3">
-                        <Ladephase phasen={DRAFT_PHASEN} />
-                      </div>
+                      <span
+                        className="lade-ring"
+                        style={{ borderColor: "rgba(27,77,62,0.25)", borderTopColor: "#1b4d3e" }}
+                        aria-hidden
+                      />
                     )}
-                  </div>
-                )}
+                    {entwurfLaedt ? "Entwurf wird erstellt …" : "Mandanten-E-Mail und Checkliste entwerfen"}
+                  </button>
+                  <p className="mt-2 text-xs text-ink-soft">
+                    {ergebnis.entwurfMoeglich
+                      ? "Achtung: Dafür gehen die Anfrage und die Fundstellen an einen externen Anbieter (Anthropic). Es entsteht ein Entwurf zur Prüfung durch den Berufsträger; versendet wird nichts."
+                      : "Nicht verfügbar: Der Entwurf braucht einen externen Modellzugang (ANTHROPIC_API_KEY)."}
+                  </p>
+                  {entwurfLaedt && (
+                    <div className="mt-3">
+                      <Ladephase phasen={DRAFT_PHASEN} />
+                    </div>
+                  )}
+                </div>
               </section>
-            ) : (
+            )}
+
+            {ergebnis.status === "fundstellen" && (
+              <section className="rounded-2xl border border-paper-line bg-paper-card p-5 shadow-premium">
+                <h2 className="mb-1 text-sm font-semibold uppercase tracking-wide text-ink-faint">
+                  Gefundene Stellen
+                </h2>
+                <p className="mb-3 text-sm text-ink-soft">
+                  Ob sie die Frage beantworten, hat niemand geprüft. Ein Berufsträger entscheidet.
+                </p>
+                <Quellenliste quellen={ergebnis.quellen} oeffnen={setOffen} />
+              </section>
+            )}
+
+            {ergebnis.status === "eskalation" && (
               <section className="rounded-2xl border border-warn/30 bg-warn-soft p-5">
                 <h2 className="text-sm font-semibold uppercase tracking-wide text-warn">
                   Keine Antwort — Eskalation an den Berufsträger
                 </h2>
                 <p className="mt-2 text-[15px] leading-relaxed text-ink">{ergebnis.eskalationsgrund}</p>
                 <p className="mt-3 text-sm text-ink-soft">
-                  Die Anfrage wurde strukturiert erfasst und zur Bearbeitung vorgelegt. Es wurde
-                  bewusst keine inhaltliche Auskunft erzeugt.
+                  Es wurde bewusst keine inhaltliche Auskunft erzeugt.
                 </p>
               </section>
             )}
@@ -442,6 +393,8 @@ export default function Seite() {
         )}
       </div>
 
+      {offen && <Quellenfenster key={offen.id} quelle={offen} schliessen={() => setOffen(null)} />}
+
       <footer className="mt-12 border-t border-paper-line pt-5 text-xs text-ink-faint">
         Wissensbasis: reale Gesetzestexte (dejure.org, gemeinfrei nach § 5 UrhG) und Kanzleiwissen
         (synthetisch, als solches gekennzeichnet).
@@ -451,11 +404,12 @@ export default function Seite() {
   );
 }
 
-function IntakeKarte({ ergebnis }: { ergebnis: AskResponse }) {
+function EinordnungKarte({ ergebnis }: { ergebnis: AskResponse }) {
+  const { kategorie, dringlichkeit, begruendung } = ergebnis.einordnung;
   const farbe =
-    ergebnis.intake.dringlichkeit === "hoch"
+    dringlichkeit === "hoch"
       ? "bg-red-50 text-red-800 border-red-200"
-      : ergebnis.intake.dringlichkeit === "mittel"
+      : dringlichkeit === "mittel"
         ? "bg-warn-soft text-warn border-warn/30"
         : "bg-akzent-soft text-akzent border-akzent/30";
 
@@ -465,55 +419,55 @@ function IntakeKarte({ ergebnis }: { ergebnis: AskResponse }) {
         Erfasste Anfrage
       </h2>
       <div className="flex flex-wrap items-center gap-2 text-sm">
-        <span className="rounded-full border border-paper-line px-2.5 py-1">
-          {ergebnis.intake.kategorie}
-        </span>
-        <span className={`rounded-full border px-2.5 py-1 ${farbe}`}>
-          Dringlichkeit: {ergebnis.intake.dringlichkeit}
-        </span>
+        <span className="rounded-full border border-paper-line px-2.5 py-1">{kategorie}</span>
+        <span className={`rounded-full border px-2.5 py-1 ${farbe}`}>Dringlichkeit: {dringlichkeit}</span>
       </div>
-      {ergebnis.intake.begruendungDringlichkeit && (
-        <p className="mt-2 text-sm text-ink-soft">{ergebnis.intake.begruendungDringlichkeit}</p>
-      )}
-
-      {ergebnis.intake.entitaeten.length > 0 && (
-        <dl className="mt-3 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
-          {ergebnis.intake.entitaeten.map((e, i) => (
-            <div key={i} className="flex gap-2">
-              <dt className="text-ink-faint">{e.feld}:</dt>
-              <dd className="font-medium">{e.wert}</dd>
-            </div>
-          ))}
-        </dl>
-      )}
-
-      {ergebnis.intake.rueckfragen.length > 0 && (
-        <div className="mt-3">
-          <p className="text-sm font-medium">Offene Rückfragen</p>
-          <ul className="mt-1 list-disc pl-5 text-sm text-ink-soft">
-            {ergebnis.intake.rueckfragen.map((r, i) => (
-              <li key={i}>{r}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <p className="mt-2 text-sm text-ink-soft">{begruendung}</p>
+      <p className="mt-1 text-xs text-ink-soft">
+        Automatisch nach Stichwörtern eingeordnet. Bitte prüfen, vor allem die Dringlichkeit.
+      </p>
     </section>
   );
 }
 
+const SUCHE: Record<AskResponse["diagnostik"]["suchmodus"], string> = {
+  full: "Wörter und Bedeutung, danach neu sortiert",
+  hybrid: "Wörter und Bedeutung, ohne Nachsortierung (eingeschränkt)",
+  bm25: "nur Wörter (eingeschränkt)",
+};
+
 function Diagnostik({ ergebnis }: { ergebnis: AskResponse }) {
+  const { herkunft, profil, suchmodus, modell, ungelesen, sekunden } = ergebnis.diagnostik;
+  const verworfen = ergebnis.verworfeneZitate;
+  const fundstelle = (id: string) => ergebnis.quellen.find((q) => q.id === id)?.fundstelle ?? id;
   return (
-    <details className="rounded-2xl border border-paper-line bg-paper-card p-4 text-sm">
-      <summary className="cursor-pointer font-medium">Nachvollziehbarkeit</summary>
-      <div className="mt-3 space-y-1 text-ink-soft">
-        <p>Kandidaten aus der lexikalischen Suche: {ergebnis.diagnostik.kandidaten}</p>
-        <p>Bester BM25-Score: {ergebnis.diagnostik.besterScore}</p>
-        <p>Dem Modell vorgelegt: {ergebnis.diagnostik.ausgewaehlt.join(", ") || "—"}</p>
-        <p className={ergebnis.verworfeneZitate.length > 0 ? "font-medium text-red-700" : ""}>
-          Verworfene Zitate (vom Modell erfunden, serverseitig entfernt):{" "}
-          {ergebnis.verworfeneZitate.length > 0 ? ergebnis.verworfeneZitate.join(", ") : "keine"}
+    <>
+      {profil === "client" && (
+        <p className="text-sm text-ink-soft">
+          Ohne gültigen Kanzlei-Schlüssel (TAXHUB_STAFF_KEY): Internes Kanzleiwissen bleibt ausgeblendet.
         </p>
-      </div>
-    </details>
+      )}
+      {verworfen.length > 0 && (
+        <p className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          Verworfene Quellenangaben, die dem Modell nicht vorlagen: {verworfen.join(", ")}.
+          {ergebnis.entfernteAussagen > 0 &&
+            ` Ohne gültige Quelle entfernt: ${ergebnis.entfernteAussagen} ${
+              ergebnis.entfernteAussagen === 1 ? "Aussage" : "Aussagen"
+            }.`}
+        </p>
+      )}
+      <details className="rounded-2xl border border-paper-line bg-paper-card p-4 text-sm">
+        <summary className="cursor-pointer font-medium">Nachvollziehbarkeit</summary>
+        <div className="mt-3 space-y-1 text-ink-soft">
+          <p>Suche: {SUCHE[suchmodus]}{herkunft === "app" && ", in der App selbst"}</p>
+          <p>Gefunden: {ergebnis.quellen.map((q) => q.fundstelle).join(", ") || "nichts"}</p>
+          {ungelesen.length > 0 && (
+            <p>Vom Modell nicht gelesen, weil zu lang: {ungelesen.map(fundstelle).join(", ")}</p>
+          )}
+          <p>Antwort geschrieben von: {modell ?? "niemandem"}</p>
+          {sekunden !== null && <p>Dauer: {sekunden.toFixed(1).replace(".", ",")} Sekunden</p>}
+        </div>
+      </details>
+    </>
   );
 }

@@ -51,19 +51,24 @@ algorithms over opaque library calls when the point is understanding them.
 
 ## Architecture (current → target)
 
-Current (Phase 0): Next.js app with a TypeScript BM25 retriever, plus a Python evaluation harness.
+Current (Phase 3): the page asks the Python service (ADR 0023); only the e-mail draft still calls Claude from the app.
 Target: Python RAG service (FastAPI) owning ingestion, retrieval, generation and grounding; Next.js
 becomes the UI only. See the diagram in `docs/ROADMAP.md`.
 
 ```
 apps/web/                 Next.js app (own package.json, .env.local lives here)
-  app/                    UI (German) and API routes (/api/ask, /api/draft)
-  lib/modell.ts           The one Claude model id. Changing it needs a generation eval
+  app/                    UI (German) and API routes (/api/ask, /api/dokument, /api/draft)
+  components/             Antwort.tsx: claims with their sources; Quellenfenster.tsx: the cited section highlighted
+  lib/dienst.ts           client of the RAG service, checks the form of every answer; server side only
+  lib/antworten.ts        what the page gets: the service's answer, or the fallback
+  lib/einordnung.ts       subject and urgency by keywords
+  lib/modell.ts           The one Claude model id, for /api/draft only. Changing it needs a generation eval
   lib/german.ts           German tokenising: umlaut folding, light stemming,
                           compound splitting, § -reference tokens
   lib/bm25.ts             BM25 index. Aliases weighted 3×, titles 2×
   lib/corpus.ts           Loads data/corpus.json, memoises the index (hot-reload in dev)
-  lib/extraktiv.ts        No-model fallback (see below)
+  lib/extraktiv.ts        Passages without a model or service (see below)
+  scripts/test-dienst.ts  the app with the service and without it, against the service's own examples
   scripts/pfade.ts        Repo-root paths for scripts (corpus/, eval/), never cwd-relative strings
   scripts/ingest.ts       corpus/*.md → sections → apps/web/data/corpus.json, with validation
   scripts/export-rankings.ts  BM25 rankings for every golden question → eval/runs/
@@ -101,7 +106,7 @@ services/rag/             Python core (uv, ruff, mypy strict, pytest)
                           Embedder and Reranker interfaces and their client), ADR 0020
   rag/retrieval/live.py   today's ranking for a live question, and its modes full, hybrid, bm25
   rag/generate/answer.py  question and passages → claims with their sources, or a refusal (ADR 0022)
-  rag/api/                FastAPI: app.py (/search, /answer, /health), auth.py (profile from the staff key,
+  rag/api/                FastAPI: app.py (/search, /answer, /documents, /health), documents.py, auth.py (profile from the staff key,
                           ADR 0021), settings.py (environment, checked at start)
   rag/eval/               golden-set validation, metrics, reports; chroma_check.py compares
                           Chroma with the exact search and times both; index_benchmark.py compares
@@ -133,7 +138,7 @@ docs/                     ROADMAP.md, adr/
 retrieval without compound splitting. That is what `zerlegen()` in `apps/web/lib/german.ts` is for, and
 `split_compound()` in `services/rag/rag/retrieval/tokenizer.py`.
 
-**Two tokenizers, two BM25, one behaviour.** The app ranks with `lib/german.ts`, the Python service with
+**Two tokenizers, two BM25, one behaviour.** The app's fallback ranks with `lib/german.ts`, the Python service with
 `rag/retrieval/tokenizer.py`; the word lists are constants in the first; for the second, general
 German is in `rag/lang/de.py` and tax words in `[tokenizer]` of `pack.toml` (ADR 0007, point 4),
 mirrored by hand. After any change run
@@ -218,6 +223,17 @@ versions were measured; a stricter one refuses everything it should and a quarte
 source. Ollama cuts a long text silently unless told `truncate: false`. `reason` is never shown to a caller. With
 all three models loaded an 8 GB card is full, and the reranker can time out.
 
+**Judged right is not true.** The evaluation by code counts an answer as right if the paragraph and the numbers are; "20.000 Euro
+liegt über 25.000 Euro" passes. The first example on the page gets that answer every time (ADR 0023): the first case for step 5. Do not
+replace the example to hide it.
+
+**The local model is loaded before it is asked** (ADR 0023). Ollama gives up loading when the caller hangs up, and next to the search
+models loading took 115 s: a question with a timeout of 45 s kept the model from ever being ready. `LoadedFirst` in
+`rag/models/writer.py` loads in a thread and answers `StillLoading` meanwhile, which starts no pause.
+
+**The page and the service share examples.** `services/rag/tests/fixtures/service-answers.json` is checked by `tests/test_api.py`
+against the real answers and read by `npm run test:dienst`. Change a field of the API in both, and in `lib/dienst.ts`.
+
 **Chroma is rebuilt, never committed, and approximate** (ADR 0013). `services/rag/.cache/chroma/`
 is built from the committed vectors and rebuilt when its fingerprint (chunks, metadata, vectors,
 settings) or its record count differs; delete it freely. Its HNSW search can miss true neighbours:
@@ -260,8 +276,8 @@ to documents for the document metrics; the span rows score the chunk ids directl
 span must be a chunk id of the current index (`load_cases(known_span_ids=…)`): a chunking change
 that renames sections breaks the golden set loudly, not the scores quietly.
 
-**Timeouts exist for a reason.** The Anthropic client has `timeout: 45_000, maxRetries: 1` and the
-browser fetch has a 55s AbortController. Without them a stalled request hung the dev server so hard
+**Timeouts exist for a reason.** The Anthropic client of `/api/draft` has `timeout: 45_000, maxRetries: 1`, the app waits 50 s for
+the service, and the browser fetch has a 55s AbortController. Without them a stalled request hung the dev server so hard
 that Ctrl+C stopped responding. Keep equivalent timeouts in the Python service.
 
 **`pdf-parse` is imported via a runtime-built specifier** in `apps/web/scripts/ingest.ts` so TypeScript does
@@ -284,7 +300,8 @@ sections, not documents: a bare `[UStG-19]` is not in the candidate set and is s
 **Visibility fails closed** (ADR 0006). `BM25Index.search()` has no default for `visible`: every
 retriever must be told what the caller may see, and filters before scoring. Word statistics
 come from the whole index, so internal chunks slightly influence the order of public ones (measured,
-`eval/reports/2026-12-19-retrieval-bm25-py.md`). The app's TypeScript index does not filter yet. Every tier needs a default in `pack.toml`; firm documents
+`eval/reports/2026-12-19-retrieval-bm25-py.md`). The app's TypeScript index ranks everything; `fundstellen()` in
+`lib/extraktiv.ts` drops hidden passages before it cuts the list. Every tier needs a default in `pack.toml`; firm documents
 are internal except sections listed in `oeffentliche_abschnitte`. A listed section that does not
 exist in the text is an ingestion error. Client golden cases may only expect public passages
 (`test_client_cases_expect_only_public_passages`).
@@ -335,7 +352,8 @@ make test-rag           # Python tests
 make lint-rag           # ruff + mypy
 ```
 
-`apps/web/.env.local` needs `ANTHROPIC_API_KEY=sk-ant-...` (no quotes, no trailing space). Next.js reads env
+`apps/web/.env.local` needs `TAXHUB_STAFF_KEY`, the same value as the service, and only for e-mail drafts
+`ANTHROPIC_API_KEY=sk-ant-...` (no quotes, no trailing space). Next.js reads env
 only at startup — restart after changing it. Never commit it; the repo is public.
 
 ## Evaluation
@@ -347,11 +365,11 @@ corpus grows, out-of-corpus cases that become answerable (e.g. q057, q058) are u
 
 ## Fallback behaviour
 
-If no key is configured, or the API returns 401/400/429/5xx, the route degrades to
-`apps/web/lib/extraktiv.ts` instead of erroring: it returns the matching passages and says so via an orange
-banner, with `modus: "extraktiv"`. **It never asserts an answer in this mode.** The live demo must
-never show a broken page. Keep this fallback chain in the Python service (LLM down → extractive;
-vector store down → BM25 only).
+Service: language model down or loading → passages (`status: "passages"`); reranker down → hybrid; vectors or vector store
+down → BM25 only. Service off, slow, refusing the key or answering in another form → `apps/web/lib/extraktiv.ts` finds passages in the
+app's own corpus. The page shows both as `status: "fundstellen"` under an orange banner with the reason. **It never asserts an answer in
+this mode**, never shows a broken page, and never falls back to a paid model. Internal passages in the fallback need the staff key
+(`darfInternes()` in `lib/antworten.ts`).
 
 ## Corpus
 

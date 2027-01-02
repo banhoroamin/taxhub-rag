@@ -359,7 +359,9 @@ filtered by profile, with BM25 alone when the models are down ([ADR 0020](adr/00
 writes answers as claims with their sources ([ADR 0022](adr/0022-answers-are-claims-with-sources.md)), with a local model
 by default. On the golden set 102 of 134 are right, but 4 of 36 questions to refuse were answered
 ([report](../eval/reports/2027-01-01-answers-golden.md)): checking claims against their sources comes before any client sees them. The
-app itself still uses its own route.
+page now asks the service and shows a cited paragraph highlighted in its document
+([ADR 0023](adr/0023-the-page-asks-the-service.md)). Its first example is answered wrongly, with a real source: the first case for
+checking claims.
 
 Tasks:
 1. **Structured outputs** via tool use / JSON schema (Pydantic models) — remove the regex parser.
